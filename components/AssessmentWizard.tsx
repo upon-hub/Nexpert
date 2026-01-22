@@ -1,0 +1,246 @@
+import React, { useState } from 'react';
+import RIASECAssessment from './RIASECAssessment';
+import TahatuAssessment from './TahatuAssessment';
+import { assessmentService } from '../services/assessmentService';
+import { recommendationService } from '../services/recommendationService';
+import { AssessmentProfile } from '../types';
+import { Sparkles, CheckCircle, ArrowRight, X } from 'lucide-react';
+
+interface AssessmentWizardProps {
+  onComplete: (profile: AssessmentProfile) => void;
+  onSkip: () => void;
+}
+
+const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip }) => {
+  const [step, setStep] = useState<'select' | 'riasec' | 'tahatu' | 'results'>('select');
+  const [riasecAnswers, setRiasecAnswers] = useState<Record<number, number>>({});
+  const [tahatuAnswers, setTahatuAnswers] = useState<Record<number, number>>({});
+  const [results, setResults] = useState<AssessmentProfile | null>(null);
+
+  const handleRIASECComplete = (answers: Record<number, number>) => {
+    setRiasecAnswers(answers);
+    const riasecResults = assessmentService.processRIASEC(answers);
+    
+    // If Tahatu not taken, go to results
+    if (Object.keys(tahatuAnswers).length === 0) {
+      const profile: AssessmentProfile = {
+        riasec: riasecResults,
+        aiRecommendations: {
+          suggestedUniversities: recommendationService.getRecommendedUniversities(riasecResults),
+          suggestedMajors: recommendationService.getRecommendedMajors(riasecResults),
+          careerMatches: recommendationService.getCareerMatches(riasecResults),
+          reasoning: recommendationService.generateReasoning(riasecResults)
+        }
+      };
+      setResults(profile);
+      setStep('results');
+    } else {
+      // Process both
+      const tahatuResults = assessmentService.processTahatu(tahatuAnswers);
+      const profile: AssessmentProfile = {
+        riasec: riasecResults,
+        tahatu: tahatuResults,
+        aiRecommendations: {
+          suggestedUniversities: recommendationService.getRecommendedUniversities(riasecResults, tahatuResults),
+          suggestedMajors: recommendationService.getRecommendedMajors(riasecResults),
+          careerMatches: recommendationService.getCareerMatches(riasecResults, tahatuResults),
+          reasoning: recommendationService.generateReasoning(riasecResults, tahatuResults)
+        }
+      };
+      setResults(profile);
+      setStep('results');
+    }
+  };
+
+  const handleTahatuComplete = (answers: Record<number, number>) => {
+    setTahatuAnswers(answers);
+    const tahatuResults = assessmentService.processTahatu(answers);
+    
+    // If RIASEC not taken, go to results
+    if (Object.keys(riasecAnswers).length === 0) {
+      const profile: AssessmentProfile = {
+        tahatu: tahatuResults,
+        aiRecommendations: {
+          suggestedUniversities: recommendationService.getRecommendedUniversities(undefined, tahatuResults),
+          suggestedMajors: [],
+          careerMatches: recommendationService.getCareerMatches(undefined, tahatuResults),
+          reasoning: recommendationService.generateReasoning(undefined, tahatuResults)
+        }
+      };
+      setResults(profile);
+      setStep('results');
+    } else {
+      // Process both
+      const riasecResults = assessmentService.processRIASEC(riasecAnswers);
+      const profile: AssessmentProfile = {
+        riasec: riasecResults,
+        tahatu: tahatuResults,
+        aiRecommendations: {
+          suggestedUniversities: recommendationService.getRecommendedUniversities(riasecResults, tahatuResults),
+          suggestedMajors: recommendationService.getRecommendedMajors(riasecResults),
+          careerMatches: recommendationService.getCareerMatches(riasecResults, tahatuResults),
+          reasoning: recommendationService.generateReasoning(riasecResults, tahatuResults)
+        }
+      };
+      setResults(profile);
+      setStep('results');
+    }
+  };
+
+  if (step === 'select') {
+    return (
+      <div className="space-y-8">
+        <div className="text-center">
+          <h2 className="text-4xl font-serif font-black text-indigo-950 mb-4">
+            Self-Discovery Assessment
+          </h2>
+          <p className="text-slate-500 text-lg">
+            Take one or both assessments to discover your career interests and get personalized recommendations.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <button
+            onClick={() => setStep('riasec')}
+            className="bg-white p-10 rounded-[2.5rem] border-2 border-indigo-200 hover:border-indigo-600 shadow-lg hover:shadow-2xl transition-all text-left group"
+          >
+            <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <Sparkles className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-2xl font-bold text-indigo-950 mb-2">RIASEC Assessment</h3>
+            <p className="text-slate-500 mb-4">
+              Discover your Holland Code personality type and career matches.
+            </p>
+            <p className="text-sm text-slate-400">~18 questions • 5 minutes</p>
+          </button>
+
+          <button
+            onClick={() => setStep('tahatu')}
+            className="bg-white p-10 rounded-[2.5rem] border-2 border-emerald-200 hover:border-emerald-600 shadow-lg hover:shadow-2xl transition-all text-left group"
+          >
+            <div className="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <Sparkles className="w-8 h-8 text-white" />
+            </div>
+            <h3 className="text-2xl font-bold text-indigo-950 mb-2">Interest Quiz</h3>
+            <p className="text-slate-500 mb-4">
+              Explore NZ career pathways based on your interests.
+            </p>
+            <p className="text-sm text-slate-400">~10 questions • 3 minutes</p>
+          </button>
+        </div>
+
+        <div className="text-center">
+          <button
+            onClick={onSkip}
+            className="text-slate-400 hover:text-indigo-600 font-semibold transition-colors"
+          >
+            Skip Assessment
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (step === 'riasec') {
+    return (
+      <RIASECAssessment
+        onComplete={handleRIASECComplete}
+        onBack={() => setStep('select')}
+      />
+    );
+  }
+
+  if (step === 'tahatu') {
+    return (
+      <TahatuAssessment
+        onComplete={handleTahatuComplete}
+        onBack={() => setStep('select')}
+      />
+    );
+  }
+
+  if (step === 'results' && results) {
+    return (
+      <div className="space-y-8">
+        <div className="text-center">
+          <div className="w-20 h-20 bg-emerald-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-10 h-10 text-white" />
+          </div>
+          <h2 className="text-4xl font-serif font-black text-indigo-950 mb-4">
+            Assessment Complete!
+          </h2>
+          <p className="text-slate-500 text-lg">
+            Based on your results, we've generated personalized recommendations.
+          </p>
+        </div>
+
+        {results.riasec && (
+          <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100">
+            <h3 className="text-2xl font-bold text-indigo-950 mb-4">RIASEC Results</h3>
+            <p className="text-lg font-semibold text-indigo-600 mb-2">
+              Your Holland Code: {results.riasec.topThree}
+            </p>
+            <div className="grid grid-cols-3 gap-4 mt-4">
+              {Object.entries(results.riasec.scores)
+                .sort(([, a], [, b]) => b - a)
+                .slice(0, 3)
+                .map(([code, score]) => (
+                  <div key={code} className="p-4 bg-indigo-50 rounded-xl">
+                    <p className="font-bold text-indigo-950">{code}</p>
+                    <p className="text-sm text-slate-500">Score: {score}</p>
+                  </div>
+                ))}
+            </div>
+          </div>
+        )}
+
+        {results.aiRecommendations && (
+          <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100">
+            <h3 className="text-2xl font-bold text-indigo-950 mb-4">Recommendations</h3>
+            <p className="text-slate-600 mb-6">{results.aiRecommendations.reasoning}</p>
+            
+            {results.aiRecommendations.suggestedUniversities.length > 0 && (
+              <div className="mb-6">
+                <h4 className="font-bold text-indigo-950 mb-2">Suggested Universities</h4>
+                <div className="flex flex-wrap gap-2">
+                  {results.aiRecommendations.suggestedUniversities.map((uni, i) => (
+                    <span key={i} className="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full text-sm font-semibold">
+                      {uni}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {results.aiRecommendations.suggestedMajors.length > 0 && (
+              <div className="mb-6">
+                <h4 className="font-bold text-indigo-950 mb-2">Suggested Majors</h4>
+                <div className="flex flex-wrap gap-2">
+                  {results.aiRecommendations.suggestedMajors.slice(0, 5).map((major, i) => (
+                    <span key={i} className="px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-semibold">
+                      {major}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="flex justify-center">
+          <button
+            onClick={() => onComplete(results)}
+            className="px-12 py-5 bg-indigo-600 text-white rounded-3xl font-bold text-lg shadow-xl hover:scale-105 transition-all flex items-center gap-3"
+          >
+            Continue to Profile Setup
+            <ArrowRight className="w-6 h-6" />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+};
+
+export default AssessmentWizard;

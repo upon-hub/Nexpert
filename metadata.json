@@ -1,0 +1,9 @@
+
+{
+  "name": "Nexpert",
+  "description": "Premium academic architect for elite student journeys across IB, NCEA, and Cambridge pathways.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

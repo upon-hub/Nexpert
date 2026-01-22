@@ -1,0 +1,773 @@
+/* Nexpert Animation Styles */
+/* Comprehensive CSS animations for guided flows and onboarding */
+
+/* ========================
+   Base Keyframe Animations
+   ======================== */
+
+/* Fade Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide Animations */
+@keyframes slideInUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutLeft {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* Scale Animations */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scaleOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  70% {
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Float & Hover Animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatRotate {
+  0%, 100% {
+    transform: translateY(0) rotate(3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(3deg);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    box-shadow: 0 0 5px rgba(99, 102, 241, 0.2),
+                0 0 20px rgba(99, 102, 241, 0.1);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.4),
+                0 0 30px rgba(99, 102, 241, 0.2);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Spinner Animations */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinnerPulse {
+  0%, 80%, 100% {
+    transform: scale(0);
+  }
+  40% {
+    transform: scale(1);
+  }
+}
+
+/* Progress Animations */
+@keyframes progressFill {
+  from { width: 0%; }
+  to { width: var(--progress, 100%); }
+}
+
+@keyframes progressStripe {
+  0% { background-position: 1rem 0; }
+  100% { background-position: 0 0; }
+}
+
+/* Attention Animations */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.1); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.1); }
+  70% { transform: scale(1); }
+}
+
+/* Step Indicator Animations */
+@keyframes stepComplete {
+  0% {
+    background-color: rgb(99, 102, 241);
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    background-color: rgb(34, 197, 94);
+    transform: scale(1);
+  }
+}
+
+@keyframes checkmarkDraw {
+  0% {
+    stroke-dashoffset: 50;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes lineProgress {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+/* Card & Container Animations */
+@keyframes cardLift {
+  from {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    transform: translateY(0);
+  }
+  to {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes borderPulse {
+  0%, 100% {
+    border-color: rgb(99, 102, 241);
+  }
+  50% {
+    border-color: rgb(168, 85, 247);
+  }
+}
+
+/* ========================
+   Utility Animation Classes
+   ======================== */
+
+/* Base Animation Settings */
+.animate {
+  animation-duration: 0.5s;
+  animation-fill-mode: both;
+  animation-timing-function: ease-out;
+}
+
+.animate-slow {
+  animation-duration: 0.8s;
+}
+
+.animate-fast {
+  animation-duration: 0.3s;
+}
+
+.animate-slower {
+  animation-duration: 1.2s;
+}
+
+/* Animation Delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-1000 { animation-delay: 1000ms; }
+
+/* Animation Iterations */
+.animate-infinite { animation-iteration-count: infinite; }
+.animate-twice { animation-iteration-count: 2; }
+.animate-thrice { animation-iteration-count: 3; }
+
+/* Animation Direction */
+.animate-alternate { animation-direction: alternate; }
+.animate-reverse { animation-direction: reverse; }
+
+/* Fade Classes */
+.animate-fade-in { animation-name: fadeIn; }
+.animate-fade-out { animation-name: fadeOut; }
+.animate-fade-in-up { animation-name: fadeInUp; }
+.animate-fade-in-down { animation-name: fadeInDown; }
+.animate-fade-in-left { animation-name: fadeInLeft; }
+.animate-fade-in-right { animation-name: fadeInRight; }
+
+/* Slide Classes */
+.animate-slide-in-up { animation-name: slideInUp; }
+.animate-slide-in-down { animation-name: slideInDown; }
+.animate-slide-in-left { animation-name: slideInLeft; }
+.animate-slide-in-right { animation-name: slideInRight; }
+.animate-slide-out-left { animation-name: slideOutLeft; }
+.animate-slide-out-right { animation-name: slideOutRight; }
+
+/* Scale Classes */
+.animate-scale-in { animation-name: scaleIn; }
+.animate-scale-out { animation-name: scaleOut; }
+.animate-pop-in { animation-name: popIn; }
+.animate-bounce-in { animation-name: bounceIn; }
+
+/* Continuous Classes */
+.animate-float { animation-name: float; animation-duration: 3s; animation-iteration-count: infinite; }
+.animate-pulse { animation-name: pulse; animation-duration: 2s; animation-iteration-count: infinite; }
+.animate-glow { animation-name: glow; animation-duration: 2s; animation-iteration-count: infinite; }
+.animate-spin { animation-name: spin; animation-duration: 1s; animation-iteration-count: infinite; animation-timing-function: linear; }
+
+/* Attention Classes */
+.animate-shake { animation-name: shake; animation-duration: 0.5s; }
+.animate-wiggle { animation-name: wiggle; animation-duration: 0.5s; }
+.animate-heartbeat { animation-name: heartbeat; animation-duration: 1.5s; animation-iteration-count: infinite; }
+
+/* Step Indicator Classes */
+.animate-step-complete { animation-name: stepComplete; animation-duration: 0.5s; }
+.animate-checkmark { animation-name: checkmarkDraw; animation-duration: 0.3s; animation-timing-function: ease-out; }
+.animate-line-progress { animation-name: lineProgress; animation-duration: 0.5s; }
+
+/* ========================
+   Step Wizard Styles
+   ======================== */
+
+.step-wizard {
+  --step-size: 48px;
+  --step-line-width: 2px;
+  --step-color-inactive: #e5e7eb;
+  --step-color-active: #6366f1;
+  --step-color-complete: #22c55e;
+}
+
+.step-indicator {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--step-size);
+  height: var(--step-size);
+  border-radius: 50%;
+  background-color: var(--step-color-inactive);
+  color: #9ca3af;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.step-indicator.active {
+  background-color: #eef2ff;
+  color: var(--step-color-active);
+  border: 2px solid var(--step-color-active);
+  animation: pulse 2s infinite;
+}
+
+.step-indicator.complete {
+  background-color: var(--step-color-complete);
+  color: white;
+  animation: stepComplete 0.5s ease-out;
+}
+
+.step-line {
+  flex: 1;
+  height: var(--step-line-width);
+  background-color: var(--step-color-inactive);
+  margin: 0 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-line.active {
+  background: linear-gradient(90deg, var(--step-color-complete), var(--step-color-active));
+  background-size: 0% 100%;
+  animation: lineProgress 0.5s ease-out forwards;
+}
+
+.step-line.complete {
+  background-color: var(--step-color-complete);
+}
+
+/* ========================
+   Card Transition Styles
+   ======================== */
+
+.card-enter {
+  opacity: 0;
+  transform: translateX(30px);
+}
+
+.card-enter-active {
+  opacity: 1;
+  transform: translateX(0);
+  transition: all 0.4s ease-out;
+}
+
+.card-exit {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.card-exit-active {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.4s ease-out;
+}
+
+/* ========================
+   Progress Bar Styles
+   ======================== */
+
+.progress-bar {
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 4px;
+  transition: width 0.5s ease-out;
+}
+
+.progress-striped .progress-fill {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.15) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.15) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 1rem 1rem;
+  animation: progressStripe 1s linear infinite;
+}
+
+/* ========================
+   Tooltip Animations
+   ======================== */
+
+.tooltip {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(5px);
+  transition: all 0.2s ease;
+}
+
+.tooltip.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* ========================
+   Shimmer Loading Effect
+   ======================== */
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    #f0f0f0 25%,
+    #e0e0e0 50%,
+    #f0f0f0 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ========================
+   Focus Ring Animation
+   ======================== */
+
+@keyframes focusRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.4);
+  }
+  100% {
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0);
+  }
+}
+
+.focus-ring-animate:focus {
+  animation: focusRing 0.3s ease-out;
+}
+
+/* ========================
+   Page Transition Styles
+   ======================== */
+
+.page-transition-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.4s ease-out;
+}
+
+.page-transition-exit {
+  opacity: 1;
+}
+
+.page-transition-exit-active {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+/* ========================
+   Guided Tour Spotlight
+   ======================== */
+
+.spotlight-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 9998;
+  transition: opacity 0.3s ease;
+}
+
+.spotlight-target {
+  position: relative;
+  z-index: 9999;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.5);
+  border-radius: 8px;
+  animation: glow 2s infinite;
+}
+
+.spotlight-tooltip {
+  position: absolute;
+  z-index: 10000;
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  max-width: 320px;
+  animation: popIn 0.3s ease-out;
+}
+
+.spotlight-tooltip::before {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: white;
+  transform: rotate(45deg);
+}
+
+.spotlight-tooltip.top::before {
+  bottom: -6px;
+  left: 50%;
+  margin-left: -6px;
+}
+
+.spotlight-tooltip.bottom::before {
+  top: -6px;
+  left: 50%;
+  margin-left: -6px;
+}
+
+.spotlight-tooltip.left::before {
+  right: -6px;
+  top: 50%;
+  margin-top: -6px;
+}
+
+.spotlight-tooltip.right::before {
+  left: -6px;
+  top: 50%;
+  margin-top: -6px;
+}
+
+/* ========================
+   Confetti Animation
+   ======================== */
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  z-index: 10000;
+  animation: confetti-fall 3s linear forwards;
+}
+
+/* ========================
+   Success/Completion Animation
+   ======================== */
+
+@keyframes successCheck {
+  0% {
+    transform: scale(0) rotate(-45deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.3) rotate(-45deg);
+  }
+  100% {
+    transform: scale(1) rotate(-45deg);
+    opacity: 1;
+  }
+}
+
+.success-checkmark {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  animation: bounceIn 0.6s ease-out;
+}
+
+.success-checkmark svg {
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: checkmarkDraw 0.4s ease-out 0.3s forwards;
+}
+
+/* ========================
+   Typing Animation
+   ======================== */
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+.typing-effect {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid #6366f1;
+  animation:
+    typing 2s steps(40, end),
+    blink 0.75s step-end infinite;
+}
+
+/* ========================
+   Number Counter Animation
+   ======================== */
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.count-up {
+  animation: countUp 0.3s ease-out forwards;
+}
+
+/* ========================
+   Responsive Reduced Motion
+   ======================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

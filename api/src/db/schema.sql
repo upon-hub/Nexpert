@@ -1,0 +1,349 @@
+-- Nexpert.app Database Schema
+-- PostgreSQL 14+
+
+-- Enable UUID extension
+CREATE EXTENSION IF NOT EXISTS "pgcrypto";
+
+-- Enum types
+CREATE TYPE account_type AS ENUM ('parent', 'student');
+CREATE TYPE subscription_tier AS ENUM ('free', 'premium', 'family');
+CREATE TYPE subscription_status AS ENUM ('active', 'cancelled', 'expired', 'trial', 'past_due');
+CREATE TYPE referral_tier AS ENUM ('starter', 'advocate', 'champion', 'ambassador');
+CREATE TYPE referral_status AS ENUM ('clicked', 'signed_up', 'subscribed', 'rewarded');
+CREATE TYPE curriculum_type AS ENUM ('NCEA', 'IB', 'Cambridge');
+CREATE TYPE profile_color AS ENUM ('blue', 'rose', 'emerald', 'amber', 'indigo', 'slate');
+
+-- Users table
+CREATE TABLE users (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    email VARCHAR(255) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    account_type account_type NOT NULL DEFAULT 'student',
+    is_active BOOLEAN DEFAULT true,
+    email_verified BOOLEAN DEFAULT false,
+    email_verification_token VARCHAR(255),
+    password_reset_token VARCHAR(255),
+    password_reset_expires TIMESTAMPTZ,
+    stripe_customer_id VARCHAR(255),
+    avatar_url TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+    last_login_at TIMESTAMPTZ
+);
+
+CREATE INDEX idx_users_email ON users(email);
+CREATE INDEX idx_users_stripe_customer ON users(stripe_customer_id);
+
+-- Subscriptions table
+CREATE TABLE subscriptions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    tier subscription_tier NOT NULL DEFAULT 'free',
+    status subscription_status NOT NULL DEFAULT 'active',
+    stripe_subscription_id VARCHAR(255),
+    stripe_price_id VARCHAR(255),
+    current_period_start TIMESTAMPTZ,
+    current_period_end TIMESTAMPTZ,
+    cancel_at_period_end BOOLEAN DEFAULT false,
+    canceled_at TIMESTAMPTZ,
+    trial_start TIMESTAMPTZ,
+    trial_end TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+
+    CONSTRAINT unique_active_subscription UNIQUE (user_id, status)
+        WHERE status = 'active'
+);
+
+CREATE INDEX idx_subscriptions_user ON subscriptions(user_id);
+CREATE INDEX idx_subscriptions_stripe ON subscriptions(stripe_subscription_id);
+
+-- User Referrals (referrer profile)
+CREATE TABLE user_referrals (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE UNIQUE,
+    referral_code VARCHAR(20) UNIQUE NOT NULL,
+    current_tier referral_tier DEFAULT 'starter',
+    total_clicks INTEGER DEFAULT 0,
+    total_signups INTEGER DEFAULT 0,
+    total_conversions INTEGER DEFAULT 0,
+    total_rewards_earned DECIMAL(10,2) DEFAULT 0,
+    free_months_earned INTEGER DEFAULT 0,
+    is_ambassador BOOLEAN DEFAULT false,
+    ambassador_since TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_user_referrals_code ON user_referrals(referral_code);
+CREATE INDEX idx_user_referrals_user ON user_referrals(user_id);
+
+-- Individual Referral Tracking
+CREATE TABLE referrals (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    referrer_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    referred_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    referral_code VARCHAR(20) NOT NULL,
+    tier_at_referral referral_tier,
+    discount_percentage INTEGER, -- e.g., 15, 20, 25, 30
+    discount_amount DECIMAL(10,2),
+    reward_type VARCHAR(50), -- e.g., '1_month_free', '2_months_free', 'free_year'
+    reward_months INTEGER,
+    status referral_status DEFAULT 'clicked',
+    ip_address VARCHAR(45),
+    user_agent TEXT,
+    clicked_at TIMESTAMPTZ,
+    signed_up_at TIMESTAMPTZ,
+    subscribed_at TIMESTAMPTZ,
+    rewarded_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_referrals_referrer ON referrals(referrer_id);
+CREATE INDEX idx_referrals_referred ON referrals(referred_user_id);
+CREATE INDEX idx_referrals_code ON referrals(referral_code);
+
+-- Coupon Codes
+CREATE TABLE coupons (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    code VARCHAR(20) UNIQUE NOT NULL,
+    description TEXT,
+    discount_type VARCHAR(20) NOT NULL, -- 'percentage' or 'fixed'
+    discount_value INTEGER NOT NULL, -- percentage or cents
+    valid_for_products TEXT[], -- ['premium_yearly', 'family_yearly']
+    max_redemptions INTEGER,
+    current_redemptions INTEGER DEFAULT 0,
+    valid_from TIMESTAMPTZ,
+    valid_until TIMESTAMPTZ,
+    stripe_coupon_id VARCHAR(255),
+    is_active BOOLEAN DEFAULT true,
+    created_by UUID REFERENCES users(id),
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_coupons_code ON coupons(code);
+
+-- Coupon Redemptions
+CREATE TABLE coupon_redemptions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    coupon_id UUID REFERENCES coupons(id) ON DELETE CASCADE,
+    user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    subscription_id UUID REFERENCES subscriptions(id) ON DELETE SET NULL,
+    discount_applied DECIMAL(10,2),
+    redeemed_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Student Profiles
+CREATE TABLE student_profiles (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    parent_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    name VARCHAR(255) NOT NULL,
+    age INTEGER,
+    school VARCHAR(255),
+    school_id VARCHAR(255),
+    curriculum curriculum_type DEFAULT 'NCEA',
+    current_year_level INTEGER,
+    target_year_level INTEGER,
+    sports TEXT[],
+    interests TEXT[],
+    degree_target VARCHAR(255),
+    major_target VARCHAR(255),
+    accelerated_subjects TEXT[],
+    profile_color profile_color DEFAULT 'blue',
+    school_report_summary TEXT,
+    school_report JSONB,
+    detected_curriculum curriculum_type,
+    performance_metrics JSONB,
+    target_universities TEXT[],
+    assessment_profile JSONB,
+    assessment_completed BOOLEAN DEFAULT false,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+    last_reviewed_at TIMESTAMPTZ
+);
+
+CREATE INDEX idx_student_profiles_user ON student_profiles(user_id);
+CREATE INDEX idx_student_profiles_parent ON student_profiles(parent_id);
+
+-- Profile Revisions (History)
+CREATE TABLE profile_revisions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    student_id UUID REFERENCES student_profiles(id) ON DELETE CASCADE,
+    revision_number INTEGER NOT NULL,
+    changed_by UUID REFERENCES users(id) ON DELETE SET NULL,
+    changes JSONB NOT NULL,
+    snapshot JSONB NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_profile_revisions_student ON profile_revisions(student_id);
+
+-- User Settings
+CREATE TABLE user_settings (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE UNIQUE,
+
+    -- Notification Preferences
+    email_notifications BOOLEAN DEFAULT true,
+    push_notifications BOOLEAN DEFAULT true,
+    weekly_digest BOOLEAN DEFAULT true,
+
+    -- Privacy Settings
+    profile_visibility VARCHAR(20) DEFAULT 'private', -- 'private', 'family', 'public'
+    share_assessment_results BOOLEAN DEFAULT false,
+
+    -- AI Preferences
+    ai_chat_enabled BOOLEAN DEFAULT true,
+    preferred_ai_model VARCHAR(20) DEFAULT 'gemini', -- 'gemini', 'chatgpt', 'auto'
+
+    -- Display Settings
+    theme VARCHAR(20) DEFAULT 'light', -- 'light', 'dark', 'system'
+    language VARCHAR(10) DEFAULT 'en', -- 'en', 'mi'
+
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_user_settings_user ON user_settings(user_id);
+
+-- Chat Sessions
+CREATE TABLE chat_sessions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    student_profile_id UUID REFERENCES student_profiles(id) ON DELETE SET NULL,
+    model VARCHAR(20) NOT NULL DEFAULT 'gemini',
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_chat_sessions_user ON chat_sessions(user_id);
+
+-- Chat Messages
+CREATE TABLE chat_messages (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    session_id UUID REFERENCES chat_sessions(id) ON DELETE CASCADE,
+    role VARCHAR(20) NOT NULL, -- 'user', 'assistant', 'system'
+    content TEXT NOT NULL,
+    model VARCHAR(20),
+    tokens_used INTEGER,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_chat_messages_session ON chat_messages(session_id);
+
+-- AI Usage Tracking
+CREATE TABLE ai_usage (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID REFERENCES users(id) ON DELETE CASCADE,
+    request_type VARCHAR(50) NOT NULL, -- 'chat', 'planning', 'assessment'
+    model VARCHAR(20) NOT NULL,
+    tokens_input INTEGER,
+    tokens_output INTEGER,
+    cost_estimate DECIMAL(10,6),
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_ai_usage_user ON ai_usage(user_id);
+CREATE INDEX idx_ai_usage_date ON ai_usage(created_at);
+
+-- Webhook Events (for Stripe event processing)
+CREATE TABLE webhook_events (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    event_id VARCHAR(255) UNIQUE NOT NULL,
+    event_type VARCHAR(100) NOT NULL,
+    payload JSONB NOT NULL,
+    processed BOOLEAN DEFAULT false,
+    processed_at TIMESTAMPTZ,
+    error TEXT,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_webhook_events_type ON webhook_events(event_type);
+CREATE INDEX idx_webhook_events_processed ON webhook_events(processed);
+
+-- Email Queue
+CREATE TABLE email_queue (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    to_email VARCHAR(255) NOT NULL,
+    to_name VARCHAR(255),
+    subject VARCHAR(500) NOT NULL,
+    template VARCHAR(100) NOT NULL,
+    template_data JSONB,
+    status VARCHAR(20) DEFAULT 'pending', -- 'pending', 'sent', 'failed'
+    attempts INTEGER DEFAULT 0,
+    last_attempt_at TIMESTAMPTZ,
+    error TEXT,
+    sent_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_email_queue_status ON email_queue(status);
+
+-- Updated At Trigger
+CREATE OR REPLACE FUNCTION update_updated_at_column()
+RETURNS TRIGGER AS $$
+BEGIN
+    NEW.updated_at = NOW();
+    RETURN NEW;
+END;
+$$ language 'plpgsql';
+
+-- Apply updated_at triggers
+CREATE TRIGGER update_users_updated_at
+    BEFORE UPDATE ON users
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_subscriptions_updated_at
+    BEFORE UPDATE ON subscriptions
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_user_referrals_updated_at
+    BEFORE UPDATE ON user_referrals
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_student_profiles_updated_at
+    BEFORE UPDATE ON student_profiles
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_user_settings_updated_at
+    BEFORE UPDATE ON user_settings
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+CREATE TRIGGER update_chat_sessions_updated_at
+    BEFORE UPDATE ON chat_sessions
+    FOR EACH ROW EXECUTE FUNCTION update_updated_at_column();
+
+-- Referral tier calculation function
+CREATE OR REPLACE FUNCTION calculate_referral_tier(conversions INTEGER)
+RETURNS referral_tier AS $$
+BEGIN
+    IF conversions >= 10 THEN
+        RETURN 'ambassador';
+    ELSIF conversions >= 6 THEN
+        RETURN 'champion';
+    ELSIF conversions >= 3 THEN
+        RETURN 'advocate';
+    ELSE
+        RETURN 'starter';
+    END IF;
+END;
+$$ LANGUAGE plpgsql;
+
+-- Referral rewards function
+CREATE OR REPLACE FUNCTION get_referral_reward(tier referral_tier)
+RETURNS TABLE(discount_percentage INTEGER, reward_months INTEGER, reward_type VARCHAR) AS $$
+BEGIN
+    CASE tier
+        WHEN 'ambassador' THEN
+            RETURN QUERY SELECT 30, 12, 'free_year'::VARCHAR;
+        WHEN 'champion' THEN
+            RETURN QUERY SELECT 25, 3, '3_months_free'::VARCHAR;
+        WHEN 'advocate' THEN
+            RETURN QUERY SELECT 20, 2, '2_months_free'::VARCHAR;
+        ELSE -- starter
+            RETURN QUERY SELECT 15, 1, '1_month_free'::VARCHAR;
+    END CASE;
+END;
+$$ LANGUAGE plpgsql;

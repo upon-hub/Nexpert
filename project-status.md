@@ -165,14 +165,26 @@ Nexpert.app is in **active development** with comprehensive features implemented
 ### Phase 7: School Database & Report Parsing System
 *See `docs/school-database-plan.md` and `docs/master-implementation-plan.md`*
 
-**Status**: Planning Complete - Ready for Implementation
+**Status**: In Progress
 
-**Planned Features:**
-- School database with Top 50 NZ Schools
-- Curriculum offerings per school (NCEA/IB/Cambridge)
-- AI-powered school report parsing
-- Cambridge and IB detailed guides
-- Enhanced wizard with school selection
+**Backend Services (Complete):**
+- `services/schoolData.ts` - 50 NZ schools database with curricula
+- `services/reportParserService.ts` - AI-powered report parsing
+- `services/cambridgeService.ts` - UCAS tariff calculations
+- `services/curriculumEffortService.ts` - Curriculum effort comparison
+
+**UI Components (In Progress):**
+- [ ] IBGuide.tsx - IB Diploma comprehensive guide
+- [ ] CambridgeGuide.tsx - Cambridge UCAS guide
+- [ ] CurriculumComparison.tsx - Side-by-side comparison
+- [ ] SchoolReportUpload.tsx - Report upload and parsing UI
+- [ ] SchoolAutocomplete.tsx - School search for wizard
+- [ ] SystemGuide.tsx - Add new curriculum tabs
+
+**NCEA 2027 Changes:**
+- New achievement standards rolling out from 2024-2027
+- Updated Literacy and Numeracy requirements
+- Changes reflected in school data and parsing
 
 ### Phase 8: Advanced Subject Recommendations
 *See `docs/comprehensive-university-plan.md` and `docs/master-implementation-plan.md`*
@@ -185,6 +197,28 @@ Nexpert.app is in **active development** with comprehensive features implemented
 - Paper-level analysis and recommendations
 - Curriculum effort comparison
 - Subject planning tools
+
+### Phase 9: Future Learning Framework - AI-Driven Apprenticeship (STRATEGIC PRIORITY)
+*See `docs/future-learning-framework.md` and `docs/master-implementation-plan.md`*
+
+**Status**: Strategic Framework Complete - Ready for Implementation
+
+**Critical Shift**: Transform from traditional academic planning to future-ready learning platform
+
+**Core Principles:**
+1. **AI Iteration Mastery** - Most critical skill for next 5 years
+2. **Specific Knowledge Discovery** - Find unique interests that create competitive moats
+3. **Apprenticeship Model** - Learn by doing, not static courses
+4. **Knowledge Scaling** - Build personal brands or software tools
+5. **Overwhelm Support** - Push through difficult learning phases
+
+**Planned Features:**
+- Enhanced RIASEC with Specific Knowledge discovery
+- AI Co-Pilot for rapid iteration
+- Apprenticeship dashboard with mentor matching
+- Knowledge scaling tools (personal brand + software tool)
+- Overwhelm detection and support system
+- Updated success metrics focused on AI iteration and knowledge scaling
 
 ---
 
@@ -297,6 +331,41 @@ Nexpert.app is in **active development** with comprehensive features implemented
    - [ ] Year-by-year subject planning
    - [ ] Prerequisite tracking
    - [ ] Effort vs reward visualization
+
+#### Phase 4: Future Learning Framework (CRITICAL PRIORITY - STRATEGIC)
+**See `docs/future-learning-framework.md` for comprehensive strategic framework**
+
+**The Critical Shift**: Most critical skill for next 5 years is AI iteration ability. Students need to discover "Specific Knowledge" and scale it, not follow static courses.
+
+1. **Enhanced Assessment System**
+   - [ ] Update RIASEC with "Effortless Interest" questions
+   - [ ] Add Specific Knowledge Discovery assessment
+   - [ ] Calculate Knowledge Uniqueness Score
+   - [ ] Identify competitive moats
+
+2. **AI Co-Pilot Integration**
+   - [ ] Build AI Co-Pilot component (always-on assistant)
+   - [ ] AI iteration tracking service
+   - [ ] Project scaffolding generation
+   - [ ] AI tool proficiency tracking (ChatGPT, Claude, Copilot)
+
+3. **Apprenticeship Dashboard**
+   - [ ] Real-world project portfolio
+   - [ ] Mentor matching system
+   - [ ] Skill badge verification
+   - [ ] Apprenticeship relationship management
+
+4. **Knowledge Scaling Tools**
+   - [ ] Personal Brand Builder (content strategy, social media)
+   - [ ] Software Tool Builder (MVP development, market fit)
+   - [ ] Scaling metrics dashboard
+   - [ ] Launch strategy generator
+
+5. **Overwhelm Support System**
+   - [ ] Overwhelm detection algorithms
+   - [ ] Breakthrough strategy generator
+   - [ ] Micro-learning path creator
+   - [ ] Support community network
 
 #### Phase 4: Feature Expansion (Medium Priority)
 4. **Advanced Planning Features**

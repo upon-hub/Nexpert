@@ -11,6 +11,7 @@ This master plan consolidates all enhancement phases for Nexpert.app:
 6. **UI/UX Enhancement** (Phase 6 - COMPLETED)
 7. **School Database & Report Parsing System** (Phase 7 - PLANNED)
 8. **Advanced Subject Recommendations** (Phase 8 - PLANNED)
+9. **Future Learning Framework: AI-Driven Apprenticeship** (Phase 9 - STRATEGIC PRIORITY)
 
 ## Current Status
 
@@ -53,10 +54,21 @@ This master plan consolidates all enhancement phases for Nexpert.app:
 - CSS animations library (50+ keyframes)
 - Landing page redesign with all features
 
-### 📋 Phase 7: School Database & Report Parsing (PLANNED)
-- School database with curriculum offerings
-- AI-powered school report parsing
-- Curriculum detection and recommendations
+### 🚧 Phase 7: School Database & Report Parsing (IN PROGRESS)
+**Backend Services:** COMPLETE
+- schoolData.ts - 50 NZ schools with curricula
+- reportParserService.ts - AI parsing with curriculum detection
+- cambridgeService.ts - UCAS calculations
+- curriculumEffortService.ts - Effort comparison
+
+**UI Components:** IN PROGRESS
+- IBGuide.tsx - IB scoring guide with interactive calculators
+- CambridgeGuide.tsx - UCAS tariff guide
+- CurriculumComparison.tsx - NCEA vs IB vs Cambridge comparison
+- SchoolReportUpload.tsx - Report parsing UI
+- SchoolAutocomplete.tsx - School search for wizard
+
+**NCEA 2027 Changes:** Aware of upcoming changes to achievement standards
 
 ### 📋 Phase 8: Advanced Subject Recommendations (PLANNED)
 - Complete degree/major database for NZ8 and AU8
@@ -435,5 +447,247 @@ This master plan consolidates all enhancement phases for Nexpert.app:
 
 ---
 
-*Last Updated: January 2026*
-*Status: Phases 1-6 Complete, Phases 7-8 Ready for Implementation*
+## Phase 9: Future Learning Framework - AI-Driven Apprenticeship & Specific Knowledge Discovery
+
+### Strategic Priority: CRITICAL
+
+**See `docs/future-learning-framework.md` for comprehensive strategic framework**
+
+### Overview
+
+Transform Nexpert from a traditional academic planning tool to a **future-ready learning platform** that prepares students for the next five years. The most critical skill for new graduates is the ability to iterate quickly with AI, not static knowledge from degrees.
+
+### Core Principles
+
+1. **AI Iteration Mastery** - Most critical skill for next 5 years
+2. **Specific Knowledge Discovery** - Find unique interests that create competitive moats
+3. **Apprenticeship Model** - Learn by doing, not static courses
+4. **Knowledge Scaling** - Build personal brands or software tools
+5. **Overwhelm Support** - Push through difficult learning phases
+
+### Implementation Tasks
+
+#### Task 0: Path Selector System (IMMEDIATE - RISK BALANCE)
+**Priority: Critical**
+
+**Purpose**: Balance generational values - support both traditional university path and emerging skills path.
+
+1. **Path Selector Component** (`components/PathSelector.tsx`)
+   - Four path options: Traditional, Emerging, Hybrid, Exploring
+   - Bilingual support (English/Chinese)
+   - Detailed path information (features, risks, benefits)
+   - Path selection and confirmation
+
+2. **Path Service** (`services/pathService.ts`)
+   - Path options and details
+   - Path comparison tools
+   - Path recommendation algorithm
+   - Path transition support
+
+3. **Smart Wizard Integration**
+   - Add path selection step
+   - Store in StudentProfile.learningPath
+   - Update dashboard based on path
+
+4. **Dashboard Updates**
+   - Traditional path: University planning focus
+   - Emerging path: Skills and projects focus
+   - Hybrid path: Combined view
+   - Exploring mode: All tools available
+
+**Files:**
+- `components/PathSelector.tsx` - Path selection UI
+- `services/pathService.ts` - Path management logic
+- `components/Dashboard.tsx` - Path-based content display
+- `types.ts` - Already updated with LearningPath type
+
+**See `docs/path-selector-implementation.md` for detailed implementation plan**
+
+#### Task 1: Enhanced Assessment System (IMMEDIATE)
+**Priority: Critical**
+
+1. **Update RIASEC Assessment**
+   - Add "Effortless Interest" questions
+   - Identify Specific Knowledge areas
+   - Calculate Knowledge Uniqueness Score
+
+2. **New Assessment: Specific Knowledge Discovery**
+   - Interest Intensity Survey
+   - Unique Combination Finder
+   - Knowledge Scaling Readiness assessment
+
+**Files:**
+- `components/RIASECAssessment.tsx` - Enhanced with Specific Knowledge questions
+- `components/SpecificKnowledgeAssessment.tsx` - New assessment component
+- `services/specificKnowledgeService.ts` - Discovery algorithms
+
+#### Task 2: AI Co-Pilot Integration (HIGH PRIORITY)
+**Priority: Critical**
+
+1. **AI Co-Pilot Component** (`components/AICoPilot.tsx`)
+   - Always-on AI assistant for rapid iteration
+   - Project scaffolding generation
+   - Code generation for software tools
+   - Content creation for personal brands
+   - Iteration tracking
+
+2. **AI Iteration Service** (`services/aiIterationService.ts`)
+   - Track iteration velocity
+   - Measure AI tool proficiency
+   - Generate project ideas
+   - Rapid prototyping assistance
+
+**Features:**
+- ChatGPT, Claude, GitHub Copilot integration
+- Project idea generation based on Specific Knowledge
+- Iteration cycle tracking
+- AI tool proficiency scores
+
+#### Task 3: Apprenticeship Dashboard (HIGH PRIORITY)
+**Priority: High**
+
+1. **Apprenticeship Dashboard** (`components/ApprenticeshipDashboard.tsx`)
+   - Project Portfolio (real-world projects)
+   - Mentor Network connections
+   - Skill Badges (industry-recognized)
+   - Learning Paths (skill-based, not course-based)
+
+2. **Apprenticeship Service** (`services/apprenticeshipService.ts`)
+   - Mentor matching algorithm
+   - Project progress tracking
+   - Skill verification system
+   - Apprenticeship relationship management
+
+**Features:**
+- Real-world project marketplace
+- Mentor-student matching
+- Skill badge system
+- Portfolio building tools
+
+#### Task 4: Knowledge Scaling Tools (MEDIUM PRIORITY)
+**Priority: Medium**
+
+1. **Knowledge Scaling Component** (`components/KnowledgeScaling.tsx`)
+   - Personal Brand Builder
+   - Software Tool Builder
+   - Scaling Metrics dashboard
+   - Launch Strategy guide
+
+2. **Scaling Service** (`services/scalingService.ts`)
+   - Content idea generation
+   - Market opportunity analysis
+   - Scaling metrics tracking
+   - Launch strategy generation
+
+**Features:**
+- Personal brand content strategy
+- Software tool MVP development
+- Market fit analysis
+- Growth tracking
+
+#### Task 5: Overwhelm Support System (MEDIUM PRIORITY)
+**Priority: Medium**
+
+1. **Learning Support Component** (`components/LearningSupport.tsx`)
+   - Overwhelm detection
+   - Breakthrough strategies
+   - Micro-learning paths
+   - Progress visualization
+
+2. **Learning Support Service** (`services/learningSupportService.ts`)
+   - Overwhelm pattern detection
+   - Personalized strategy generation
+   - Breakthrough progress tracking
+   - Community support connections
+
+**Features:**
+- Overwhelm detection algorithms
+- Personalized breakthrough strategies
+- Micro-learning path generation
+- Support community network
+
+### Updated Data Structures
+
+#### Enhanced StudentProfile
+```typescript
+specificKnowledge?: {
+  effortlessInterests: string[];
+  uniqueCombinations: string[];
+  knowledgeUniquenessScore: number;
+  competitiveMoat: string;
+};
+
+aiIterationProfile?: {
+  aiToolProficiency: Record<string, number>;
+  iterationVelocity: number;
+  averageIterationTime: number;
+  projectsCompleted: number;
+};
+
+apprenticeshipProfile?: {
+  mentorId?: string;
+  activeProjects: Project[];
+  skillBadges: SkillBadge[];
+  apprenticeshipLevel: string;
+  realWorldExperience: number;
+};
+
+scalingProfile?: {
+  scalingPath: 'Personal Brand' | 'Software Tool' | 'Both';
+  personalBrand?: PersonalBrandMetrics;
+  softwareTool?: SoftwareToolMetrics;
+};
+
+learningResilience?: {
+  overwhelmDetectionScore: number;
+  breakthroughRate: number;
+  microLearningPreference: boolean;
+  supportNetworkSize: number;
+};
+```
+
+### Updated AI Prompts
+
+Strategic plan generation must now consider:
+- Specific Knowledge discovery and competitive moats
+- AI iteration skill development
+- Apprenticeship opportunities
+- Knowledge scaling pathways
+- Overwhelm support strategies
+
+### Success Metrics
+
+**New Critical Metrics:**
+- Iteration Velocity (projects/month)
+- AI Tool Proficiency scores
+- Knowledge Uniqueness Score
+- Real-World Project Completion
+- Personal Brand Growth / Software Tool Success
+- Overwhelm Recovery Rate
+
+### Implementation Timeline
+
+**Immediate (Next 2 Weeks):**
+- Update RIASEC with Specific Knowledge questions
+- Add Specific Knowledge discovery to Smart Wizard
+- Update AI prompts
+
+**Short-Term (Next Month):**
+- Build AI Co-Pilot component
+- Create AI iteration tracking
+- Foundation for apprenticeship dashboard
+
+**Medium-Term (Next 3 Months):**
+- Complete apprenticeship matching
+- Build knowledge scaling tools
+- Implement overwhelm support
+
+**Long-Term (Next 6 Months):**
+- Full apprenticeship marketplace
+- AI-powered project generation
+- Community support network
+
+---
+
+*Last Updated: February 2026*
+*Status: Phases 1-6 Complete, Phases 7-8 Ready, Phase 9 Strategic Priority*

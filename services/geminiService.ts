@@ -2,6 +2,7 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { StudentProfile, AIResponse } from "../types";
 import { UNIVERSITY_DB } from "./universityData";
+import { formatAchievementsForAI, filterByCategory } from "./achievementService";
 
 const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
 
@@ -50,9 +51,53 @@ export const generateStrategicPlan = async (profile: StudentProfile): Promise<AI
     assessmentContext += '\nUse these assessment results to inform and enhance the strategic plan recommendations.\n';
   }
 
+  // Build achievements context
+  let achievementsContext = '';
+  if (profile.achievements && profile.achievements.length > 0) {
+    achievementsContext = '\n**ACHIEVEMENTS & COMPETENCIES:**\n';
+    achievementsContext += formatAchievementsForAI(profile.achievements);
+    
+    // Achievement analysis
+    const leadershipRoles = filterByCategory(profile.achievements, 'leadership');
+    const musicAchievements = filterByCategory(profile.achievements, 'music');
+    const awards = filterByCategory(profile.achievements, 'award');
+    const sportsAchievements = filterByCategory(profile.achievements, 'sports');
+    const debateAchievements = filterByCategory(profile.achievements, 'debate');
+    const academyAchievements = filterByCategory(profile.achievements, 'academy');
+    
+    achievementsContext += '\n\n**ACHIEVEMENT ANALYSIS:**\n';
+    achievementsContext += `- Total Achievements: ${profile.achievements.length}\n`;
+    achievementsContext += `- Leadership Roles: ${leadershipRoles.length}\n`;
+    achievementsContext += `- Music Achievements: ${musicAchievements.length}\n`;
+    achievementsContext += `- Awards: ${awards.length} (${awards.map(a => a.title).join(', ')})\n`;
+    achievementsContext += `- Sports Achievements: ${sportsAchievements.length}\n`;
+    achievementsContext += `- Debate Achievements: ${debateAchievements.length}\n`;
+    achievementsContext += `- Academic Competitions: ${academyAchievements.length}\n`;
+    
+    // Highlight high-value achievements
+    const highValueAchievements = profile.achievements.filter(a => 
+      a.title.toLowerCase().includes('duke of edinburgh') ||
+      a.level === 'gold' ||
+      a.level === 'national' ||
+      a.level === 'international'
+    );
+    if (highValueAchievements.length > 0) {
+      achievementsContext += `\n- High-Value Achievements: ${highValueAchievements.map(a => a.title).join(', ')}\n`;
+    }
+    
+    achievementsContext += '\n**IMPORTANT:** Consider these achievements when:\n';
+    achievementsContext += '1. Recommending universities (many value well-rounded students with diverse achievements)\n';
+    achievementsContext += '2. Suggesting scholarship opportunities (achievements strengthen applications)\n';
+    achievementsContext += '3. Identifying Specific Knowledge areas (achievements reveal unique strengths)\n';
+    achievementsContext += '4. Building competitive moat analysis (achievements create differentiation)\n';
+    achievementsContext += '5. Assessing leadership potential (leadership roles indicate readiness)\n';
+    achievementsContext += '6. Evaluating well-roundedness (diverse achievements show versatility)\n';
+  }
+
   const prompt = `
     ${SYSTEM_KNOWLEDGE}
     ${assessmentContext}
+    ${achievementsContext}
     
     **STUDENT PROFILE:**
     - Name: ${profile.name}
@@ -60,11 +105,15 @@ export const generateStrategicPlan = async (profile: StudentProfile): Promise<AI
     - Current Year: ${profile.currentYearLevel}
     - Target: ${profile.degreeTarget} in ${profile.majorTarget} at ${profile.targetUniversities[0]}
     - Interests: ${profile.interests.join(', ')}
+    ${profile.achievements && profile.achievements.length > 0 
+      ? `- Achievements: ${profile.achievements.length} total (see detailed breakdown above)`
+      : '- Achievements: None recorded yet'}
 
     **CRITICAL OUTPUT CONSTRAINTS:**
     1. **VALID JSON**: single object, no markdown.
     2. **CURRICULUM SPECIFICITY**: If NCEA, use Achievement Standard codes (e.g. AS91585). If IB, use HL/SL designations. If Cambridge, use A/AS Level codes.
     3. **COMPLETE**: 4 terms per year, 7 days per week.
+    4. **ACHIEVEMENT INTEGRATION**: When recommending universities and pathways, consider how the student's achievements strengthen their application and demonstrate Specific Knowledge.
     
     Format according to the schema.
   `;

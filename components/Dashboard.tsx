@@ -1,7 +1,13 @@
 
 import React, { useState } from 'react';
 import { StudentProfile, AIResponse } from '../types';
-import { CheckCircle2, Star, MapPin, Shield, TrendingUp, Globe, Award } from 'lucide-react';
+import { CheckCircle2, Star, MapPin, Shield, TrendingUp, Globe, Award, BookOpen, Target, BarChart3 } from 'lucide-react';
+import { subjectRecommendationService } from '../services/subjectRecommendationService';
+import { curriculumEffortService } from '../services/curriculumEffortService';
+import TraditionalPathDashboard from './pathDashboards/TraditionalPathDashboard';
+import EmergingPathDashboard from './pathDashboards/EmergingPathDashboard';
+import HybridPathDashboard from './pathDashboards/HybridPathDashboard';
+import ExploringPathDashboard from './pathDashboards/ExploringPathDashboard';
 
 interface DashboardProps {
   student: StudentProfile;
@@ -9,6 +15,27 @@ interface DashboardProps {
 }
 
 const Dashboard: React.FC<DashboardProps> = ({ student, plan }) => {
+  // Route to path-specific dashboard based on learningPath
+  const learningPath = student.learningPath || 'traditional'; // Default to traditional if not set
+
+  // Render path-specific dashboard
+  switch (learningPath) {
+    case 'traditional':
+      return <TraditionalPathDashboard student={student} plan={plan} />;
+    case 'emerging':
+      return <EmergingPathDashboard student={student} plan={plan} />;
+    case 'hybrid':
+      return <HybridPathDashboard student={student} plan={plan} />;
+    case 'exploring':
+      return <ExploringPathDashboard student={student} plan={plan} />;
+    default:
+      // Fallback to traditional if path is not recognized
+      return <TraditionalPathDashboard student={student} plan={plan} />;
+  }
+};
+
+// Keep the original dashboard implementation for reference/fallback
+const OriginalDashboard: React.FC<DashboardProps> = ({ student, plan }) => {
   const hasData = plan && plan.universityGoals && plan.universityGoals.length > 0;
   const [selectedUniId, setSelectedUniId] = useState<string>(hasData ? plan!.universityGoals[0].id : "");
   const [selectedPathwayType, setSelectedPathwayType] = useState<string>("");
@@ -17,6 +44,19 @@ const Dashboard: React.FC<DashboardProps> = ({ student, plan }) => {
 
   const activeUni = plan.universityGoals.find(u => u.id === selectedUniId) || plan.universityGoals[0];
   const activePathway = activeUni.pathways.find(p => p.type === (selectedPathwayType || activeUni.pathways[0].type)) || activeUni.pathways[0];
+
+  // Get subject recommendations and alignment
+  const subjectRecs = student.degreeTarget && student.majorTarget
+    ? subjectRecommendationService.recommendSubjects(student, student.degreeTarget, student.majorTarget)
+    : null;
+
+  // Get curriculum effort metrics
+  const curriculum = student.curriculum || 'NCEA';
+  const effortMetrics = curriculum === 'NCEA'
+    ? curriculumEffortService.getNCEAMetrics()
+    : curriculum === 'IB'
+    ? curriculumEffortService.getIBMetrics()
+    : curriculumEffortService.getCambridgeMetrics();
 
   return (
     <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-700">
@@ -121,6 +161,70 @@ const Dashboard: React.FC<DashboardProps> = ({ student, plan }) => {
               </div>
            </div>
 
+           {/* Curriculum & Subject Alignment Section */}
+           <div className="grid lg:grid-cols-2 gap-10 mb-16">
+              <div className="p-8 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-[2rem] border border-indigo-100">
+                 <div className="flex items-center gap-3 mb-4">
+                    <BookOpen className="w-5 h-5 text-indigo-600" />
+                    <p className="text-[10px] font-bold text-indigo-600 uppercase tracking-widest">Curriculum Effort</p>
+                 </div>
+                 <div className="mb-4">
+                    <div className="text-3xl font-serif font-bold text-[#00204E] mb-1">{curriculum}</div>
+                    <div className="text-sm text-slate-600">Effort Level: <span className="font-semibold">{effortMetrics.effortLevel}</span></div>
+                 </div>
+                 <div className="space-y-2 text-xs text-slate-700">
+                    <div className="flex justify-between">
+                       <span>Subjects Required:</span>
+                       <span className="font-semibold">{effortMetrics.subjectsRequired}</span>
+                    </div>
+                    <div className="flex justify-between">
+                       <span>Workload:</span>
+                       <span className="font-semibold">{effortMetrics.workloadEstimate}</span>
+                    </div>
+                    <div className="flex justify-between">
+                       <span>External Exams:</span>
+                       <span className="font-semibold">{Math.round(effortMetrics.externalExamRatio * 100)}%</span>
+                    </div>
+                 </div>
+              </div>
+
+              {subjectRecs && (
+                 <div className="p-8 bg-gradient-to-br from-green-50 to-emerald-50 rounded-[2rem] border border-green-100">
+                    <div className="flex items-center gap-3 mb-4">
+                       <Target className="w-5 h-5 text-green-600" />
+                       <p className="text-[10px] font-bold text-green-600 uppercase tracking-widest">Subject Alignment</p>
+                    </div>
+                    <div className="mb-4">
+                       <div className="flex items-end gap-2">
+                          <span className="text-4xl font-serif font-bold text-[#00204E]">{subjectRecs.currentAlignment.score}</span>
+                          <span className="text-slate-300 text-sm mb-1 font-bold">%</span>
+                       </div>
+                       <div className="w-full bg-white/50 rounded-full h-2 mt-3">
+                          <div
+                             className="bg-green-600 h-2 rounded-full transition-all"
+                             style={{ width: `${subjectRecs.currentAlignment.score}%` }}
+                          />
+                       </div>
+                    </div>
+                    <div className="space-y-2 text-xs text-slate-700">
+                       <div className="flex justify-between">
+                          <span>Strengths:</span>
+                          <span className="font-semibold text-green-700">{subjectRecs.currentAlignment.strengths.length} subjects</span>
+                       </div>
+                       <div className="flex justify-between">
+                          <span>Missing Essential:</span>
+                          <span className="font-semibold text-red-700">{subjectRecs.currentAlignment.missingEssential.length}</span>
+                       </div>
+                       <div className="flex justify-between">
+                          <span>Missing Recommended:</span>
+                          <span className="font-semibold text-amber-700">{subjectRecs.currentAlignment.missingRecommended.length}</span>
+                       </div>
+                    </div>
+                 </div>
+              )}
+           </div>
+           </div>
+
            <div className="space-y-16">
               {activePathway.years.map((year, idx) => (
                 <div key={idx} className="relative pl-12 border-l-4 border-slate-50">
@@ -158,3 +262,4 @@ const Dashboard: React.FC<DashboardProps> = ({ student, plan }) => {
 };
 
 export default Dashboard;
+export { OriginalDashboard };

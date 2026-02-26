@@ -1,5 +1,7 @@
-import { RIASECResults, TahatuResults } from '../types';
+import { RIASECResults, TahatuResults, Achievement } from '../types';
 import { UNIVERSITY_DB } from './universityData';
+import { valueAchievement, calculatePortfolioScore } from './achievementValuationService';
+import { filterByCategory } from './achievementService';
 
 // RIASEC to Major Mapping
 const RIASEC_TO_MAJORS: Record<string, string[]> = {
@@ -40,9 +42,16 @@ export const recommendationService = {
     return [...new Set(majors)];
   },
 
-  // Get recommended universities based on RIASEC and Tahatu
-  getRecommendedUniversities: (riasec?: RIASECResults, tahatu?: TahatuResults): string[] => {
+  // Get recommended universities based on RIASEC, Tahatu, and Achievements
+  getRecommendedUniversities: (
+    riasec?: RIASECResults, 
+    tahatu?: TahatuResults,
+    achievements?: Achievement[],
+    targetDegree?: string,
+    targetMajor?: string
+  ): string[] => {
     const universities: string[] = [];
+    const universityScores: Record<string, number> = {};
 
     // Get majors from RIASEC
     if (riasec) {
@@ -56,6 +65,8 @@ export const recommendationService = {
               if (!universities.includes(uni.name)) {
                 universities.push(uni.name);
               }
+              // Score universities
+              universityScores[uni.name] = (universityScores[uni.name] || 0) + 10;
             }
           });
         });
@@ -74,6 +85,7 @@ export const recommendationService = {
                   if (!universities.includes(uni.name)) {
                     universities.push(uni.name);
                   }
+                  universityScores[uni.name] = (universityScores[uni.name] || 0) + 8;
                 }
               });
             });
@@ -82,7 +94,68 @@ export const recommendationService = {
       });
     }
 
-    return universities.slice(0, 5); // Return top 5
+    // ACHIEVEMENT-BASED SCORING
+    if (achievements && achievements.length > 0) {
+      const portfolioScore = calculatePortfolioScore(achievements, {
+        targetDegree,
+        targetMajor
+      });
+
+      // Boost universities based on achievement portfolio strength
+      // Universities value well-rounded students with diverse achievements
+      const achievementBoost = Math.min(20, portfolioScore.averageWeight);
+      
+      universities.forEach(uni => {
+        universityScores[uni.name] = (universityScores[uni.name] || 0) + achievementBoost;
+      });
+
+      // High-value achievements boost all universities
+      const highValueAchievements = achievements.filter(a => 
+        a.title.toLowerCase().includes('duke of edinburgh') ||
+        a.level === 'gold' ||
+        a.level === 'national' ||
+        a.level === 'international'
+      );
+      
+      if (highValueAchievements.length > 0) {
+        universities.forEach(uni => {
+          universityScores[uni.name] = (universityScores[uni.name] || 0) + 15;
+        });
+      }
+
+      // Leadership roles boost (universities value leadership)
+      const leadershipRoles = filterByCategory(achievements, 'leadership');
+      if (leadershipRoles.length > 0) {
+        universities.forEach(uni => {
+          universityScores[uni.name] = (universityScores[uni.name] || 0) + 10;
+        });
+      }
+
+      // Awards boost (especially Duke of Edinburgh)
+      const awards = filterByCategory(achievements, 'award');
+      if (awards.length > 0) {
+        const hasDukeOfEdinburgh = awards.some(a => 
+          a.title.toLowerCase().includes('duke of edinburgh')
+        );
+        if (hasDukeOfEdinburgh) {
+          universities.forEach(uni => {
+            universityScores[uni.name] = (universityScores[uni.name] || 0) + 12;
+          });
+        } else {
+          universities.forEach(uni => {
+            universityScores[uni.name] = (universityScores[uni.name] || 0) + 8;
+          });
+        }
+      }
+    }
+
+    // Sort by score and return top 5
+    const sortedUniversities = universities
+      .map(uni => ({ name: uni, score: universityScores[uni] || 0 }))
+      .sort((a, b) => b.score - a.score)
+      .map(u => u.name);
+
+    return sortedUniversities.slice(0, 5);
   },
 
   // Get career matches
@@ -108,8 +181,17 @@ export const recommendationService = {
   },
 
   // Generate AI recommendations reasoning
-  generateReasoning: (riasec?: RIASECResults, tahatu?: TahatuResults): string => {
-    let reasoning = 'Based on your assessment results, ';
+  generateReasoning: (
+    riasec?: RIASECResults, 
+    tahatu?: TahatuResults,
+    achievements?: Achievement[]
+  ): string => {
+    let reasoning = 'Based on your assessment results';
+    
+    if (achievements && achievements.length > 0) {
+      reasoning += ' and achievements';
+    }
+    reasoning += ', ';
 
     if (riasec) {
       const topCodes = riasec.topThree.split('');
@@ -128,8 +210,69 @@ export const recommendationService = {
       reasoning += `and your primary interests align with ${tahatu.topInterests.join(', ')}. `;
     }
 
+    // Add achievement context
+    if (achievements && achievements.length > 0) {
+      const leadershipRoles = filterByCategory(achievements, 'leadership');
+      const awards = filterByCategory(achievements, 'award');
+      const highValueAchievements = achievements.filter(a => 
+        a.title.toLowerCase().includes('duke of edinburgh') ||
+        a.level === 'gold' ||
+        a.level === 'national'
+      );
+
+      const achievementNotes: string[] = [];
+      if (leadershipRoles.length > 0) {
+        achievementNotes.push(`${leadershipRoles.length} leadership role(s)`);
+      }
+      if (awards.length > 0) {
+        achievementNotes.push(`${awards.length} award(s)`);
+      }
+      if (highValueAchievements.length > 0) {
+        achievementNotes.push('high-value achievements');
+      }
+
+      if (achievementNotes.length > 0) {
+        reasoning += `Your achievements (${achievementNotes.join(', ')}) strengthen your university applications and demonstrate well-roundedness. `;
+      }
+    }
+
     reasoning += 'This suggests you would excel in careers that combine these interests and personality traits.';
 
     return reasoning;
+  },
+
+  // Enhanced AI-powered recommendations (can be called asynchronously)
+  generateAIRecommendations: async (
+    riasec?: RIASECResults, 
+    tahatu?: TahatuResults,
+    achievements?: Achievement[],
+    targetDegree?: string,
+    targetMajor?: string
+  ): Promise<{
+    suggestedUniversities: string[];
+    suggestedMajors: string[];
+    careerMatches: string[];
+    reasoning: string;
+  }> => {
+    // Start with static recommendations (now including achievements)
+    const staticUnis = recommendationService.getRecommendedUniversities(
+      riasec, 
+      tahatu, 
+      achievements,
+      targetDegree,
+      targetMajor
+    );
+    const staticMajors = riasec ? recommendationService.getRecommendedMajors(riasec) : [];
+    const staticCareers = recommendationService.getCareerMatches(riasec, tahatu);
+    const staticReasoning = recommendationService.generateReasoning(riasec, tahatu, achievements);
+
+    // In production, this would call Gemini API for enhanced recommendations
+    // For now, return static recommendations with enhanced reasoning
+    return {
+      suggestedUniversities: staticUnis,
+      suggestedMajors: staticMajors,
+      careerMatches: staticCareers,
+      reasoning: staticReasoning
+    };
   }
 };

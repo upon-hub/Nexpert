@@ -2,9 +2,11 @@
 
 # Nexpert.app
 
-### Premium Academic Planning SaaS Platform
+### Future-Ready Learning Platform
 
-**Architect Individualized Student Journeys Across NCEA, IB, and Cambridge**
+**Discover Your Specific Knowledge, Build Your Competitive Edge - Whether Through University or Alternative Paths**
+
+*支持传统大学路径和新兴技能路径的双路径平台 / Dual-Path Platform Supporting Traditional University and Emerging Skills Paths*
 
 [![React](https://img.shields.io/badge/React-19.2.3-61DAFB?logo=react)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8.2-3178C6?logo=typescript)](https://www.typescriptlang.org)
@@ -17,14 +19,24 @@
 
 ## Overview
 
-Nexpert is a high-performance academic SaaS platform designed to architect individualized student journeys. It bridges the gap between high school curriculum choices (NCEA, IB, Cambridge) and global university aspirations (NZ Top 8, AU Group of Eight, and beyond).
+Nexpert is a future-ready learning platform designed to help students discover their Specific Knowledge and build competitive advantages. Whether you choose the traditional university path or emerging skills path, Nexpert provides the tools and guidance you need to succeed.
+
+**双路径支持 / Dual-Path Support:**
+- **传统路径 (Traditional Path)**: 大学入学规划、学术成绩优化、奖学金机会
+- **新兴路径 (Emerging Path)**: 特定知识发现、AI迭代能力、项目作品集、知识扩展
+- **混合路径 (Hybrid Path)**: 结合大学和技能的最佳路径
+- **探索模式 (Exploring Mode)**: 不确定时的探索和发现
 
 ### Core Value Proposition
 
+- **Path Flexibility**: Choose traditional university path, emerging skills path, hybrid, or explore options
+- **Specific Knowledge Discovery**: Find your unique interests that create competitive moats (regardless of path)
+- **AI Iteration Mastery**: Develop the most critical skill for the next 5 years
 - **Multi-Tenant Architecture**: Secure parent portals for managing multiple children, or independent scholar portals for self-managed students
-- **AI-Powered Planning**: Context-aware counselor using Google Gemini API for nuanced academic advice
+- **AI-Powered Planning**: Context-aware counselor using Google Gemini API for nuanced guidance
 - **Curriculum Calibration**: Automatic conversion between NCEA Rank Scores, IB Points, ATAR, and UCAS Tariffs
-- **University Matching**: Confidence scores based on rank-calibrated data from verified university repositories
+- **University Matching** (Traditional Path): Confidence scores based on rank-calibrated data from verified university repositories
+- **Skills & Projects** (Emerging Path): Portfolio building, apprenticeship matching, knowledge scaling tools
 
 ---
 

@@ -142,11 +142,11 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
               <Brain className="w-10 h-10 text-white" />
             </div>
 
-            <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">
-              Career Discovery Assessment
+            <h1 className="text-3xl md:text-5xl font-serif font-black text-slate-900 mb-6 leading-tight">
+              80% of students choose the <span className="text-red-500">wrong degree.</span>
             </h1>
-            <p className="text-lg text-slate-600 mb-8 max-w-md mx-auto">
-              Discover your ideal career path, strengths, and university matches in just 2 minutes.
+            <p className="text-xl text-slate-600 mb-8 max-w-lg mx-auto leading-relaxed">
+              Don't be a statistic. Stop guessing and get a data-backed <span className="font-bold text-indigo-900">Career Strategy</span> in 2 minutes.
             </p>
 
             <div className="grid grid-cols-3 gap-4 mb-8">
@@ -160,7 +160,7 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
               </div>
               <div className="bg-rose-50 rounded-2xl p-4">
                 <Sparkles className="w-6 h-6 text-rose-600 mx-auto mb-2" />
-                <p className="text-xs font-semibold text-slate-600">AI Insights</p>
+                <p className="text-xs font-semibold text-slate-600">Strategic Edge</p>
               </div>
             </div>
 
@@ -168,7 +168,7 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
               onClick={() => setStage('questions')}
               className="w-full py-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-lg font-bold rounded-2xl hover:shadow-xl hover:shadow-indigo-200 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3"
             >
-              Start Assessment
+              Start Strategic Diagnostic
               <ArrowRight className="w-5 h-5" />
             </button>
 
@@ -205,7 +205,7 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
                 </div>
                 <div>
                   <h3 className="font-bold text-slate-900">Career Discovery</h3>
-                  <p className="text-xs text-slate-400">Quick Assessment</p>
+                  <p className="text-xs text-slate-400">Strategic Diagnostic</p>
                 </div>
               </div>
               <div className="text-right">
@@ -237,15 +237,13 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
                   <button
                     key={option.value}
                     onClick={() => handleAnswer(question.id, option.value)}
-                    className={`w-full p-5 rounded-2xl border-2 text-left transition-all hover:border-indigo-300 hover:bg-indigo-50 ${
-                      answers[question.id] === option.value
-                        ? 'border-indigo-600 bg-indigo-50'
-                        : 'border-slate-100 bg-white hover:shadow-lg'
-                    }`}
+                    className={`w-full p-5 rounded-2xl border-2 text-left transition-all hover:border-indigo-300 hover:bg-indigo-50 ${answers[question.id] === option.value
+                      ? 'border-indigo-600 bg-indigo-50'
+                      : 'border-slate-100 bg-white hover:shadow-lg'
+                      }`}
                   >
-                    <span className={`font-semibold ${
-                      answers[question.id] === option.value ? 'text-indigo-600' : 'text-slate-700'
-                    }`}>
+                    <span className={`font-semibold ${answers[question.id] === option.value ? 'text-indigo-600' : 'text-slate-700'
+                      }`}>
                       {option.label}
                     </span>
                   </button>
@@ -299,10 +297,10 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
           </div>
 
           <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">
-            Assessment Complete!
+            Diagnostic Complete.
           </h1>
           <p className="text-lg text-slate-600">
-            Here's a preview of your career insights
+            We've identified your core drivers. Here is your competitive edge:
           </p>
         </div>
 
@@ -370,10 +368,10 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
               <Lock className="w-8 h-8 text-indigo-600" />
             </div>
             <h3 className="text-2xl font-bold text-slate-900 mb-2 text-center">
-              Unlock Your Full Results
+              Unlock Your Strategic Roadmap
             </h3>
             <p className="text-slate-600 text-center max-w-md mb-6">
-              Sign up free to access your complete career profile, university matches, personalized recommendations, and AI-powered guidance.
+              The top 1% don't just guess—they plan. Sign up free to access your full <span className="font-bold text-indigo-900">University & Career Roadmap</span>.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
               <button
@@ -423,22 +421,22 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-purple-100 rounded-lg" />
                   <div>
-                    <p className="font-medium text-slate-700">Degree Pathways</p>
-                    <p className="text-sm text-slate-500">Matching degree programs</p>
+                    <p className="font-medium text-slate-700">Go8 / Top Tier Admissions</p>
+                    <p className="text-sm text-slate-500">Matching degree programs & entry reqs</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-rose-100 rounded-lg" />
                   <div>
-                    <p className="font-medium text-slate-700">AI Career Counselor</p>
-                    <p className="text-sm text-slate-500">Personalized AI guidance</p>
+                    <p className="font-medium text-slate-700">Competition Analysis</p>
+                    <p className="text-sm text-slate-500">See how you rank vs other applicants</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-indigo-100 rounded-lg" />
                   <div>
-                    <p className="font-medium text-slate-700">Strategic Plan</p>
-                    <p className="text-sm text-slate-500">Year-by-year roadmap</p>
+                    <p className="font-medium text-slate-700">Strategic 3-Year Plan</p>
+                    <p className="text-sm text-slate-500">Year-by-year subject & extracurricular roadmap</p>
                   </div>
                 </div>
               </div>
@@ -448,54 +446,52 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
 
         {/* Benefits of Signing Up */}
         <div className="mt-8 grid md:grid-cols-3 gap-6">
-          <div className="bg-white rounded-2xl p-6 shadow-lg shadow-slate-100 text-center">
-            <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <CheckCircle className="w-6 h-6 text-green-600" />
-            </div>
-            <h4 className="font-bold text-slate-900 mb-2">Save Your Results</h4>
-            <p className="text-sm text-slate-500">
-              Keep your assessment results and track progress over time
-            </p>
+          <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <CheckCircle className="w-6 h-6 text-green-600" />
           </div>
-          <div className="bg-white rounded-2xl p-6 shadow-lg shadow-slate-100 text-center">
-            <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <GraduationCap className="w-6 h-6 text-indigo-600" />
-            </div>
-            <h4 className="font-bold text-slate-900 mb-2">University Matching</h4>
-            <p className="text-sm text-slate-500">
-              Get matched to 16 top NZ & Australian universities
-            </p>
-          </div>
-          <div className="bg-white rounded-2xl p-6 shadow-lg shadow-slate-100 text-center">
-            <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
-              <Sparkles className="w-6 h-6 text-purple-600" />
-            </div>
-            <h4 className="font-bold text-slate-900 mb-2">AI Guidance</h4>
-            <p className="text-sm text-slate-500">
-              24/7 AI counselor to answer your career questions
-            </p>
-          </div>
-        </div>
-
-        {/* Final CTA */}
-        <div className="mt-12 text-center">
-          <p className="text-slate-500 mb-4">
-            Already have an account?{' '}
-            <button
-              onClick={() => onLogin(getAssessmentData())}
-              className="text-indigo-600 font-semibold hover:underline"
-            >
-              Log in here
-            </button>
+          <h4 className="font-bold text-slate-900 mb-2">Beat the Competition</h4>
+          <p className="text-sm text-slate-500">
+            Know exactly what grades and subjects you need to win
           </p>
-          <button
-            onClick={() => onSignUp(getAssessmentData())}
-            className="px-12 py-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-lg font-bold rounded-2xl hover:shadow-2xl hover:shadow-indigo-200 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
-          >
-            Create Free Account
-            <ArrowRight className="w-5 h-5" />
-          </button>
         </div>
+        <div className="bg-white rounded-2xl p-6 shadow-lg shadow-slate-100 text-center">
+          <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <GraduationCap className="w-6 h-6 text-indigo-600" />
+          </div>
+          <h4 className="font-bold text-slate-900 mb-2">University Matching</h4>
+          <p className="text-sm text-slate-500">
+            Get matched to 16 top NZ & Australian universities
+          </p>
+        </div>
+        <div className="bg-white rounded-2xl p-6 shadow-lg shadow-slate-100 text-center">
+          <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
+            <Sparkles className="w-6 h-6 text-purple-600" />
+          </div>
+          <h4 className="font-bold text-slate-900 mb-2">AI Guidance</h4>
+          <p className="text-sm text-slate-500">
+            24/7 AI counselor to answer your career questions
+          </p>
+        </div>
+      </div>
+
+      {/* Final CTA */}
+      <div className="mt-12 text-center">
+        <p className="text-slate-500 mb-4">
+          Already have an account?{' '}
+          <button
+            onClick={() => onLogin(getAssessmentData())}
+            className="text-indigo-600 font-semibold hover:underline"
+          >
+            Log in here
+          </button>
+        </p>
+        <button
+          onClick={() => onSignUp(getAssessmentData())}
+          className="px-12 py-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-lg font-bold rounded-2xl hover:shadow-2xl hover:shadow-indigo-200 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
+        >
+          Claim Your Strategy
+          <ArrowRight className="w-5 h-5" />
+        </button>
       </div>
     </div>
   );

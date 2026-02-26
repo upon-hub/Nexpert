@@ -20,7 +20,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
   const handleRIASECComplete = (answers: Record<number, number>) => {
     setRiasecAnswers(answers);
     const riasecResults = assessmentService.processRIASEC(answers);
-    
+
     // If Tahatu not taken, go to results
     if (Object.keys(tahatuAnswers).length === 0) {
       const profile: AssessmentProfile = {
@@ -55,7 +55,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
   const handleTahatuComplete = (answers: Record<number, number>) => {
     setTahatuAnswers(answers);
     const tahatuResults = assessmentService.processTahatu(answers);
-    
+
     // If RIASEC not taken, go to results
     if (Object.keys(riasecAnswers).length === 0) {
       const profile: AssessmentProfile = {
@@ -92,10 +92,10 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
       <div className="space-y-8">
         <div className="text-center">
           <h2 className="text-4xl font-serif font-black text-indigo-950 mb-4">
-            Self-Discovery Assessment
+            Build Your Strategic Profile
           </h2>
-          <p className="text-slate-500 text-lg">
-            Take one or both assessments to discover your career interests and get personalized recommendations.
+          <p className="text-slate-500 text-lg max-w-2xl mx-auto">
+            Elite admissions require two things: <span className="font-bold text-indigo-700">Self-Knowledge</span> and <span className="font-bold text-emerald-700">Market Awareness</span>.
           </p>
         </div>
 
@@ -107,11 +107,11 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
             <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Sparkles className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-indigo-950 mb-2">RIASEC Assessment</h3>
+            <h3 className="text-2xl font-bold text-indigo-950 mb-2">Personality Fit</h3>
             <p className="text-slate-500 mb-4">
-              Discover your Holland Code personality type and career matches.
+              <span className="font-bold text-indigo-600">WHO YOU ARE.</span> Discover your Holland Code to find environments where you naturally thrive.
             </p>
-            <p className="text-sm text-slate-400">~18 questions • 5 minutes</p>
+            <p className="text-sm text-slate-400 font-bold uppercase tracking-wider">Diagnostic • 5 Mins</p>
           </button>
 
           <button
@@ -121,11 +121,11 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
             <div className="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Sparkles className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-indigo-950 mb-2">Interest Quiz</h3>
+            <h3 className="text-2xl font-bold text-indigo-950 mb-2">Market Fit</h3>
             <p className="text-slate-500 mb-4">
-              Explore NZ career pathways based on your interests.
+              <span className="font-bold text-emerald-600">WHERE YOU WIN.</span> Align your interests with high-value NZ career pathways.
             </p>
-            <p className="text-sm text-slate-400">~10 questions • 3 minutes</p>
+            <p className="text-sm text-slate-400 font-bold uppercase tracking-wider">Strategy • 3 Mins</p>
           </button>
         </div>
 
@@ -170,7 +170,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
             Assessment Complete!
           </h2>
           <p className="text-slate-500 text-lg">
-            Based on your results, we've generated personalized recommendations.
+            We've analyzed your strategic gap. Here is your initial roadmap.
           </p>
         </div>
 
@@ -196,9 +196,13 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
 
         {results.aiRecommendations && (
           <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100">
-            <h3 className="text-2xl font-bold text-indigo-950 mb-4">Recommendations</h3>
-            <p className="text-slate-600 mb-6">{results.aiRecommendations.reasoning}</p>
-            
+            <h3 className="text-2xl font-bold text-indigo-950 mb-4">Strategic Recommendations</h3>
+            <div className="bg-amber-50 p-4 rounded-xl border border-amber-100 mb-6">
+              <p className="text-amber-800 font-medium text-sm">
+                <span className="font-bold">The Gap:</span> {results.aiRecommendations.reasoning}
+              </p>
+            </div>
+
             {results.aiRecommendations.suggestedUniversities.length > 0 && (
               <div className="mb-6">
                 <h4 className="font-bold text-indigo-950 mb-2">Suggested Universities</h4>

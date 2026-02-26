@@ -9,12 +9,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Planned - Phase 7: School Database & Report Parsing System
-- School database with Top 50 NZ Schools and curriculum offerings
-- AI-powered school report parsing (NCEA/IB/Cambridge)
-- Cambridge and IB detailed guides
-- Curriculum comparison component
-- Enhanced wizard with school selection and report upload
+### Phase 7: School Database UI (In Progress)
+- IB Diploma Programme comprehensive guide with interactive calculators
+- Cambridge A-Level and UCAS tariff guide
+- Curriculum comparison tool (NCEA vs IB vs Cambridge)
+- School report upload and AI parsing UI
+- School autocomplete for wizard integration
+- SystemGuide integration with new curriculum tabs
+- NCEA 2027 changes awareness (new achievement standards)
+
+**Backend Services (Complete):**
+- schoolData.ts - 50 NZ schools database
+- reportParserService.ts - AI-powered parsing
+- cambridgeService.ts - UCAS calculations
+- curriculumEffortService.ts - effort comparison
 
 ### Planned - Phase 8: Advanced Subject Recommendations
 - Complete degree/major database for NZ Top 8 and AU Go8

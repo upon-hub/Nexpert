@@ -119,6 +119,13 @@ App.tsx (Root Container)
 ├── Assessments
 │   ├── RIASECAssessment.tsx (Holland Code)
 │   └── TahatuAssessment.tsx (NZ Vocational)
+├── Guides
+│   ├── IBGuide.tsx (IB scoring system)
+│   ├── CambridgeGuide.tsx (UCAS tariff)
+│   └── CurriculumComparison.tsx (side-by-side)
+├── School
+│   ├── SchoolReportUpload.tsx (AI parsing UI)
+│   └── SchoolAutocomplete.tsx (wizard enhancement)
 ├── Billing
 │   ├── PricingPage.tsx
 │   ├── BillingDashboard.tsx

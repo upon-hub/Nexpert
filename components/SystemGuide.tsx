@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
-import { BookOpen, Award, AlertTriangle, Calculator, CheckCircle2, Globe, GraduationCap, MapPin, Zap, Search, ChevronDown, Filter, ExternalLink, Briefcase } from 'lucide-react';
+import { BookOpen, Award, AlertTriangle, Calculator, CheckCircle2, Globe, GraduationCap, MapPin, Zap, Search, ChevronDown, Filter, ExternalLink, Briefcase, Target, TrendingUp, BarChart3 } from 'lucide-react';
 import { UNIVERSITY_DB, University, Degree } from '../services/universityData';
+import { curriculumEffortService } from '../services/curriculumEffortService';
+import { CurriculumEffortComparison } from './CurriculumEffortComparison';
 
 export const SystemGuide: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'NZ' | 'AU' | 'QUAL' | 'DB'>('NZ');
@@ -125,15 +127,15 @@ export const SystemGuide: React.FC = () => {
                                   <div className="grid grid-cols-3 gap-3 mb-6">
                                      <div className="bg-white p-3 rounded-xl border border-slate-100 text-center">
                                         <div className="text-[8px] font-bold text-slate-400 uppercase mb-1">NCEA</div>
-                                        <div className="text-xs font-bold text-[#00204E]">{deg.requirements.ncea}</div>
+                                        <div className="text-xs font-bold text-[#00204E]">{deg.generalRequirements.ncea.rankScore}</div>
                                      </div>
                                      <div className="bg-white p-3 rounded-xl border border-slate-100 text-center">
                                         <div className="text-[8px] font-bold text-slate-400 uppercase mb-1">IB</div>
-                                        <div className="text-xs font-bold text-[#00204E]">{deg.requirements.ib}</div>
+                                        <div className="text-xs font-bold text-[#00204E]">{deg.generalRequirements.ib.points}</div>
                                      </div>
                                      <div className="bg-white p-3 rounded-xl border border-slate-100 text-center">
-                                        <div className="text-[8px] font-bold text-slate-400 uppercase mb-1">ATAR</div>
-                                        <div className="text-xs font-bold text-[#00204E]">{deg.requirements.atar}</div>
+                                        <div className="text-[8px] font-bold text-slate-400 uppercase mb-1">Cambridge</div>
+                                        <div className="text-xs font-bold text-[#00204E]">{deg.generalRequirements.cambridge.ucasPoints}</div>
                                      </div>
                                   </div>
                                   <div className="space-y-4">
@@ -164,8 +166,11 @@ export const SystemGuide: React.FC = () => {
                           <div className="bg-amber-50 p-8 rounded-[2.5rem] border border-amber-100">
                              <h5 className="font-bold text-amber-900 mb-4">MANDATORY SUBJECTS</h5>
                              <div className="flex flex-wrap gap-2 mb-8">
-                                {uni.degrees[0].requirements.prerequisites.map((p, i) => (
+                                {uni.degrees[0]?.generalRequirements?.ncea?.specificRequirements?.map((p, i) => (
                                    <span key={i} className="px-4 py-2 bg-white rounded-xl text-xs font-bold text-amber-700 shadow-sm border border-amber-200">{p}</span>
+                                ))}
+                                {uni.degrees[0]?.majors?.[0]?.subjectRecommendations?.essential?.map((p, i) => (
+                                   <span key={`essential-${i}`} className="px-4 py-2 bg-white rounded-xl text-xs font-bold text-amber-700 shadow-sm border border-amber-200">{p}</span>
                                 ))}
                              </div>
                              <div className="space-y-4">
@@ -197,58 +202,100 @@ export const SystemGuide: React.FC = () => {
 
       {/* QUALIFICATION SYSTEMS (Kept from previous version but refined) */}
       {activeTab === 'QUAL' && (
-         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+         <div className="space-y-8">
+            {/* Curriculum Effort Comparison */}
             <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
                <div className="flex items-center gap-4 mb-6">
-                  <div className="p-3 bg-emerald-50 rounded-xl"><Calculator className="w-6 h-6 text-emerald-600" /></div>
-                  <h3 className="font-serif font-bold text-2xl text-[#00204E]">NCEA UE Threshold</h3>
+                  <div className="p-3 bg-indigo-50 rounded-xl"><BarChart3 className="w-6 h-6 text-indigo-600" /></div>
+                  <h3 className="font-serif font-bold text-2xl text-[#00204E]">Curriculum Effort Comparison</h3>
                </div>
-               <ul className="space-y-4">
-                  <li className="flex gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                     <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                     <div>
-                        <div className="font-bold text-sm text-[#00204E]">L3 Requirement</div>
-                        <p className="text-xs text-slate-500 mt-1">80 total credits at Level 3 including Approved Subjects.</p>
-                     </div>
-                  </li>
-                  <li className="flex gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                     <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                     <div>
-                        <div className="font-bold text-sm text-[#00204E]">The 3-Subject Rule</div>
-                        <p className="text-xs text-slate-500 mt-1">Min 14 credits in EACH of 3 approved subjects (Total 42).</p>
-                     </div>
-                  </li>
-                  <li className="flex gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
-                     <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
-                     <div>
-                        <div className="font-bold text-sm text-[#00204E]">Literacy & Numeracy</div>
-                        <p className="text-xs text-slate-500 mt-1">10 Literacy (5R/5W) and 10 Numeracy credits required.</p>
-                     </div>
-                  </li>
-               </ul>
+               <CurriculumEffortComparison />
             </div>
-            
-            <div className="space-y-6">
-               <div className="bg-[#00204E] text-white p-8 rounded-[2.5rem] shadow-xl">
-                  <h4 className="font-serif font-bold text-xl mb-4">Rank Score Calculation</h4>
-                  <div className="space-y-3 mb-6">
-                     <div className="flex justify-between items-center text-sm border-b border-white/10 pb-2">
-                        <span className="opacity-70">Excellence Credits</span>
-                        <span className="font-bold text-sky-300">4 Points</span>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+               <div className="bg-white p-8 rounded-[2.5rem] border border-slate-100 shadow-sm">
+                  <div className="flex items-center gap-4 mb-6">
+                     <div className="p-3 bg-emerald-50 rounded-xl"><Calculator className="w-6 h-6 text-emerald-600" /></div>
+                     <h3 className="font-serif font-bold text-2xl text-[#00204E]">NCEA UE Threshold</h3>
+                  </div>
+                  <ul className="space-y-4">
+                     <li className="flex gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                        <div>
+                           <div className="font-bold text-sm text-[#00204E]">L3 Requirement</div>
+                           <p className="text-xs text-slate-500 mt-1">80 total credits at Level 3 including Approved Subjects.</p>
+                        </div>
+                     </li>
+                     <li className="flex gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                        <div>
+                           <div className="font-bold text-sm text-[#00204E]">The 3-Subject Rule</div>
+                           <p className="text-xs text-slate-500 mt-1">Min 14 credits in EACH of 3 approved subjects (Total 42).</p>
+                        </div>
+                     </li>
+                     <li className="flex gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-100">
+                        <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                        <div>
+                           <div className="font-bold text-sm text-[#00204E]">Literacy & Numeracy</div>
+                           <p className="text-xs text-slate-500 mt-1">10 Literacy (5R/5W) and 10 Numeracy credits required.</p>
+                        </div>
+                     </li>
+                  </ul>
+               </div>
+               
+               <div className="space-y-6">
+                  <div className="bg-[#00204E] text-white p-8 rounded-[2.5rem] shadow-xl">
+                     <h4 className="font-serif font-bold text-xl mb-4">Rank Score Calculation</h4>
+                     <div className="space-y-3 mb-6">
+                        <div className="flex justify-between items-center text-sm border-b border-white/10 pb-2">
+                           <span className="opacity-70">Excellence Credits</span>
+                           <span className="font-bold text-sky-300">4 Points</span>
+                        </div>
+                        <div className="flex justify-between items-center text-sm border-b border-white/10 pb-2">
+                           <span className="opacity-70">Merit Credits</span>
+                           <span className="font-bold text-blue-300">3 Points</span>
+                        </div>
+                        <div className="flex justify-between items-center text-sm">
+                           <span className="opacity-70">Achieved Credits</span>
+                           <span className="font-bold text-slate-400">2 Points</span>
+                        </div>
                      </div>
-                     <div className="flex justify-between items-center text-sm border-b border-white/10 pb-2">
-                        <span className="opacity-70">Merit Credits</span>
-                        <span className="font-bold text-blue-300">3 Points</span>
+                     <p className="text-xs text-blue-200 italic leading-relaxed">
+                        Based on best 80 credits at Level 3. Max score: 320. 
+                        Medicine/Law targets typically require 280+.
+                     </p>
+                  </div>
+
+                  {/* Subject Recommendations & Opportunity Costs */}
+                  <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-[2.5rem] border border-green-100 shadow-sm">
+                     <div className="flex items-center gap-4 mb-6">
+                        <div className="p-3 bg-green-100 rounded-xl"><Target className="w-6 h-6 text-green-600" /></div>
+                        <h4 className="font-serif font-bold text-xl text-[#00204E]">Subject Recommendations</h4>
                      </div>
-                     <div className="flex justify-between items-center text-sm">
-                        <span className="opacity-70">Achieved Credits</span>
-                        <span className="font-bold text-slate-400">2 Points</span>
+                     <div className="space-y-4">
+                        <div className="bg-white p-4 rounded-2xl border border-green-200">
+                           <div className="font-bold text-sm text-[#00204E] mb-2">Understanding Opportunity Costs</div>
+                           <p className="text-xs text-slate-600 leading-relaxed">
+                              Each subject choice opens or closes doors to different degrees and majors. 
+                              Our system analyzes what becomes available or unavailable with each subject combination.
+                           </p>
+                        </div>
+                        <div className="bg-white p-4 rounded-2xl border border-green-200">
+                           <div className="font-bold text-sm text-[#00204E] mb-2">Effort vs Reward</div>
+                           <p className="text-xs text-slate-600 leading-relaxed">
+                              Different curricula require different effort levels. Consider the workload 
+                              and assessment types when choosing your pathway.
+                           </p>
+                        </div>
+                        <div className="bg-white p-4 rounded-2xl border border-green-200">
+                           <div className="font-bold text-sm text-[#00204E] mb-2">Prerequisite Tracking</div>
+                           <p className="text-xs text-slate-600 leading-relaxed">
+                              Plan your subjects year-by-year to ensure you meet all prerequisites 
+                              for your target degree and major.
+                           </p>
+                        </div>
                      </div>
                   </div>
-                  <p className="text-xs text-blue-200 italic leading-relaxed">
-                     Based on best 80 credits at Level 3. Max score: 320. 
-                     Medicine/Law targets typically require 280+.
-                  </p>
                </div>
             </div>
          </div>

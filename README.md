@@ -454,6 +454,7 @@ Premium users have access to:
 
 ## Documentation
 
+- [**Cloud Deployment Guide**](./docs/CLOUD-DEPLOYMENT-GUIDE.md) – Step-by-step: Vercel + Render + Supabase + Upstash
 - [Architecture Documentation](./architecture.md)
 - [Infrastructure Guide](./INFRASTRUCTURE.md)
 - [Changelog](./CHANGELOG.md)

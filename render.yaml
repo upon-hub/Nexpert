@@ -1,0 +1,22 @@
+# Render Blueprint - Nexpert API
+# Deploy: Render Dashboard → New → Blueprint → Connect repo → Select this file
+services:
+  - type: web
+    name: nexpert-api
+    runtime: node
+    region: singapore
+
+    # Build from api folder
+    rootDir: api
+
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      # Add these in Render Dashboard - do NOT commit secrets:
+      # DATABASE_URL, REDIS_URL, JWT_SECRET, ENCRYPTION_KEY
+      # GEMINI_API_KEY, STRIPE_*, RESEND_*, FRONTEND_URL

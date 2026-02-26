@@ -6,6 +6,19 @@
 
 import React, { useState, useCallback, useRef } from 'react';
 import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  PieChart,
+  Pie,
+  Cell,
+  ResponsiveContainer,
+  LabelList
+} from 'recharts';
+import {
   Upload,
   FileText,
   ClipboardPaste,
@@ -28,6 +41,13 @@ import {
   detectCurriculum,
   validateParsedReport
 } from '../services/reportParserService';
+import {
+  getGradeDistribution,
+  getLevelDistribution,
+  getCategoryDistribution,
+  getSubjectPerformance,
+  getCurriculumSummary
+} from '../services/reportAnalyticsService';
 import { SchoolReport, SubjectResult, CurriculumType } from '../types';
 
 // Parsing steps for progress display
@@ -237,42 +257,14 @@ export const SchoolReportUpload: React.FC<SchoolReportUploadProps> = ({
     setCurrentStep(0);
   };
 
-  // Get performance summary text
-  const getPerformanceSummary = () => {
-    if (!parsedReport?.overallPerformance) return null;
-    const perf = parsedReport.overallPerformance;
+  const curriculumSummary = parsedReport ? getCurriculumSummary(parsedReport) : null;
 
-    if (parsedReport.curriculum === 'NCEA' && perf.nceaRankScore !== undefined) {
-      return {
-        label: 'NCEA Rank Score',
-        value: perf.nceaRankScore,
-        max: 320,
-        color: perf.nceaRankScore >= 200 ? 'emerald' : perf.nceaRankScore >= 140 ? 'amber' : 'rose'
-      };
-    }
-
-    if (parsedReport.curriculum === 'IB' && perf.ibPoints !== undefined) {
-      return {
-        label: 'IB Points',
-        value: perf.ibPoints,
-        max: 45,
-        color: perf.ibPoints >= 36 ? 'emerald' : perf.ibPoints >= 24 ? 'amber' : 'rose'
-      };
-    }
-
-    if (parsedReport.curriculum === 'Cambridge' && perf.ucasPoints !== undefined) {
-      return {
-        label: 'UCAS Points',
-        value: perf.ucasPoints,
-        max: 168, // 3 A* A-Levels
-        color: perf.ucasPoints >= 128 ? 'emerald' : perf.ucasPoints >= 80 ? 'amber' : 'rose'
-      };
-    }
-
-    return null;
+  // Fixed color classes for performance summary (Tailwind needs static classes)
+  const summaryColorClasses: Record<string, string> = {
+    emerald: 'bg-emerald-50 border-emerald-200 text-emerald-600 [&_.bar]:bg-emerald-500',
+    amber: 'bg-amber-50 border-amber-200 text-amber-600 [&_.bar]:bg-amber-500',
+    rose: 'bg-rose-50 border-rose-200 text-rose-600 [&_.bar]:bg-rose-500',
   };
-
-  const performanceSummary = getPerformanceSummary();
 
   return (
     <div className="bg-white rounded-xl shadow-lg overflow-hidden">
@@ -496,26 +488,143 @@ The AI will automatically detect your curriculum type and extract the relevant i
             )}
 
             {/* Performance Summary */}
-            {performanceSummary && (
-              <div className={`bg-${performanceSummary.color}-50 rounded-xl p-5 border border-${performanceSummary.color}-200`}>
+            {curriculumSummary && (
+              <div className={`rounded-xl p-5 border ${summaryColorClasses[curriculumSummary.color] || summaryColorClasses.emerald}`}>
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
-                    <BarChart3 className={`w-5 h-5 text-${performanceSummary.color}-600`} />
-                    <span className="font-semibold text-gray-800">{performanceSummary.label}</span>
+                    <BarChart3 className="w-5 h-5" />
+                    <span className="font-semibold text-gray-800">{curriculumSummary.label}</span>
                   </div>
-                  <span className={`text-2xl font-bold text-${performanceSummary.color}-600`}>
-                    {performanceSummary.value}
+                  <span className="text-2xl font-bold">
+                    {curriculumSummary.value}
                   </span>
                 </div>
                 <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
                   <div
-                    className={`h-full bg-${performanceSummary.color}-500 rounded-full transition-all duration-500`}
-                    style={{ width: `${(performanceSummary.value / performanceSummary.max) * 100}%` }}
+                    className="bar h-full rounded-full transition-all duration-500"
+                    style={{ width: `${(curriculumSummary.value / curriculumSummary.max) * 100}%` }}
                   />
                 </div>
                 <p className="text-xs text-gray-500 mt-2 text-right">
-                  out of {performanceSummary.max} possible
+                  out of {curriculumSummary.max} possible {curriculumSummary.unit}
                 </p>
+              </div>
+            )}
+
+            {/* Performance Analytics Charts */}
+            {parsedReport && parsedReport.subjects.length > 0 && (
+              <div className="space-y-6">
+                <h4 className="font-semibold text-gray-800 flex items-center gap-2">
+                  <BarChart3 className="w-5 h-5 text-indigo-600" />
+                  Performance Analytics
+                </h4>
+
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  {/* Grade Distribution (Pie) */}
+                  <div className="bg-white rounded-xl border border-gray-200 p-4">
+                    <h5 className="text-sm font-medium text-gray-700 mb-3">
+                      Grade Distribution ({parsedReport.curriculum})
+                    </h5>
+                    <div className="h-64">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <PieChart>
+                          <Pie
+                            data={getGradeDistribution(parsedReport)}
+                            dataKey="count"
+                            nameKey="grade"
+                            cx="50%"
+                            cy="50%"
+                            outerRadius={80}
+                            label={({ grade, count, percentage }) => `${grade}: ${count} (${percentage.toFixed(0)}%)`}
+                          >
+                            {getGradeDistribution(parsedReport).map((entry, index) => (
+                              <Cell key={index} fill={entry.fill} />
+                            ))}
+                          </Pie>
+                          <Tooltip formatter={(value: number, _name: string, props: { payload: { grade: string; percentage: number } }) =>
+                            [`${value} (${props.payload.percentage.toFixed(1)}%)`, props.payload.grade]
+                          } />
+                        </PieChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                  {/* Performance by Level */}
+                  <div className="bg-white rounded-xl border border-gray-200 p-4">
+                    <h5 className="text-sm font-medium text-gray-700 mb-3">
+                      Performance by Level ({parsedReport.curriculum})
+                    </h5>
+                    <div className="h-64">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={getLevelDistribution(parsedReport)} layout="vertical" margin={{ left: 20, right: 20 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                          <XAxis type="number" domain={[0, 'auto']} />
+                          <YAxis type="category" dataKey="level" width={70} tick={{ fontSize: 12 }} />
+                          <Tooltip
+                            formatter={(value: number, _name: string, props: { payload: { level: string; count: number; avgGrade: string; credits?: number } }) => {
+                              const p = props.payload;
+                              return [`${p.count} subjects · Avg: ${p.avgGrade}`, p.credits != null ? `Credits: ${p.credits}` : null].filter(Boolean);
+                            }}
+                          />
+                          <Bar dataKey="count" fill="#6366f1" radius={[0, 4, 4, 0]}>
+                            <LabelList dataKey="avgGrade" position="right" />
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                  {/* Performance by Subject Category */}
+                  <div className="bg-white rounded-xl border border-gray-200 p-4 lg:col-span-2">
+                    <h5 className="text-sm font-medium text-gray-700 mb-3">
+                      Performance by Subject Category
+                    </h5>
+                    <div className="h-72">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={getCategoryDistribution(parsedReport)} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                          <XAxis dataKey="category" tick={{ fontSize: 11 }} />
+                          <YAxis tick={{ fontSize: 11 }} />
+                          <Tooltip
+                            formatter={(value: number, _name: string, props: { payload: { category: string; subjectCount: number; avgGrade: string; credits?: number } }) => {
+                              const p = props.payload;
+                              return [`${p.subjectCount} subjects`, `Avg: ${p.avgGrade}`, p.credits != null ? `Credits: ${p.credits}` : null].filter(Boolean);
+                            }}
+                          />
+                          <Bar dataKey="subjectCount" fill="#8b5cf6" radius={[4, 4, 0, 0]} name="Subjects" />
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+
+                  {/* Subject Performance Breakdown */}
+                  <div className="bg-white rounded-xl border border-gray-200 p-4 lg:col-span-2">
+                    <h5 className="text-sm font-medium text-gray-700 mb-3">
+                      Subject Performance Breakdown
+                    </h5>
+                    <div className="h-80">
+                      <ResponsiveContainer width="100%" height="100%">
+                        <BarChart data={getSubjectPerformance(parsedReport)} layout="vertical" margin={{ left: 10, right: 30 }}>
+                          <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                          <XAxis type="number" domain={[0, 8]} tick={{ fontSize: 10 }} />
+                          <YAxis type="category" dataKey="subject" width={120} tick={{ fontSize: 11 }} />
+                          <Tooltip
+                            formatter={(value: number, _name: string, props: { payload: { subject: string; level: string; grade: string; credits?: number; category: string } }) => {
+                              const p = props.payload;
+                              return [`${p.level} · ${p.grade}`, p.category, p.credits != null ? `Credits: ${p.credits}` : null].filter(Boolean);
+                            }}
+                          />
+                          <Bar dataKey="gradeValue" radius={[0, 4, 4, 0]}>
+                            {getSubjectPerformance(parsedReport).map((entry, index) => (
+                              <Cell key={index} fill={entry.fill} />
+                            ))}
+                            <LabelList dataKey="grade" position="right" fontSize={10} />
+                          </Bar>
+                        </BarChart>
+                      </ResponsiveContainer>
+                    </div>
+                  </div>
+                </div>
               </div>
             )}
 

@@ -1,6 +1,46 @@
 
 export type CurriculumType = 'NCEA' | 'IB' | 'Cambridge';
 
+export type LearningPath = 'traditional' | 'emerging' | 'hybrid' | 'exploring';
+// traditional: University-focused path (for parents/students who value traditional education)
+// emerging: Skills-focused path (for students who prefer alternative paths)
+// hybrid: Combination of university + skills (best of both worlds)
+// exploring: Not sure yet, need to discover
+
+// Achievement categories for extracurricular competencies
+export type AchievementCategory = 
+  | 'music'           // Music/instrument achievements
+  | 'sports'          // Sports achievements
+  | 'academy'         // Academic competitions (debate, math olympiad, etc.)
+  | 'debate'          // Debate competitions
+  | 'award'           // Awards (Duke of Edinburgh, citizenship, etc.)
+  | 'leadership'      // Leadership roles
+  | 'culture'         // Cultural activities
+  | 'communication'   // Communication/human skills
+  | 'volunteer'       // Volunteer work
+  | 'other';          // Other achievements
+
+// Achievement level/rank
+export type AchievementLevel = 
+  | 'beginner' | 'intermediate' | 'advanced' | 'expert'
+  | 'bronze' | 'silver' | 'gold' | 'platinum'
+  | 'local' | 'regional' | 'national' | 'international'
+  | 'participant' | 'finalist' | 'winner' | 'champion'
+  | string; // For custom levels (e.g., "Grade 8", "Level 3")
+
+// Achievement interface
+export interface Achievement {
+  id: string;
+  category: AchievementCategory;
+  title: string;
+  description?: string;
+  level?: AchievementLevel;
+  year: number; // Year achieved
+  organization?: string; // Awarding organization
+  verification?: string; // Evidence/verification (certificate number, etc.)
+  relevanceScore?: number; // 0-100, calculated based on target degree/university
+}
+
 export interface NCEAStandard {
   number: string;
   title: string;
@@ -89,6 +129,40 @@ export interface StudentProfile {
     ucasPoints?: number;
   };
   targetUniversities: string[];
+  // NEW: Learning Path Selection (for risk balance between traditional and emerging paths)
+  learningPath?: LearningPath; // 'traditional' | 'emerging' | 'hybrid' | 'exploring'
+  pathSelectedAt?: Date | string; // When path was selected
+  pathChangedAt?: Date | string; // If path was changed
+  // NEW: Comprehensive achievements and competencies
+  achievements?: Achievement[];
+  // NEW: Specific achievement categories (for quick access - computed from achievements)
+  musicAchievements?: Achievement[];      // Filtered from achievements
+  sportsAchievements?: Achievement[];     // Filtered from achievements
+  awards?: Achievement[];                 // Duke of Edinburgh, citizenship, etc.
+  leadershipRoles?: Achievement[];       // Leadership positions
+  culturalActivities?: Achievement[];     // Cultural achievements
+  // NEW: Skill levels (structured)
+  skillLevels?: {
+    music?: {
+      instruments: Array<{
+        instrument: string; // e.g., "Piano", "Violin"
+        grade?: string;     // e.g., "Grade 8", "ABRSM 7"
+        level: AchievementLevel;
+      }>;
+    };
+    communication?: {
+      publicSpeaking?: AchievementLevel;
+      debate?: AchievementLevel;
+      writing?: AchievementLevel;
+    };
+    leadership?: {
+      roles: Array<{
+        role: string;      // e.g., "Student Council President"
+        organization: string;
+        year: number;
+      }>;
+    };
+  };
   createdAt?: Date | string;
   updatedAt?: Date | string;
   lastReviewedAt?: Date | string;
@@ -318,7 +392,7 @@ export interface UserSettings {
   language: 'en' | 'mi'; // English or Te Reo Māori
 
   // Subscription
-  subscriptionTier: 'free' | 'premium' | 'enterprise';
+  subscriptionTier: 'free' | 'premium' | 'family';
   subscriptionStatus: 'active' | 'cancelled' | 'expired' | 'trial';
 
   createdAt: Date | string;
@@ -536,7 +610,7 @@ export interface AIChatConfig {
   rateLimit: {
     free: number;      // requests per day
     premium: number;   // requests per day
-    enterprise: number; // requests per day
+    family: number;    // requests per day
   };
 }
 

@@ -12,6 +12,7 @@ import { subscriptionsRouter } from './routes/subscriptions.js';
 import { referralsRouter } from './routes/referrals.js';
 import { couponsRouter } from './routes/coupons.js';
 import { profilesRouter } from './routes/profiles.js';
+import { aiRouter } from './routes/ai.js';
 import paypalRouter from './routes/paypal.js';
 import gdprRouter from './routes/gdpr.js';
 import { errorHandler } from './middleware/errorHandler.js';
@@ -64,6 +65,7 @@ app.use('/api/subscriptions', subscriptionsRouter);
 app.use('/api/referrals', referralsRouter);
 app.use('/api/coupons', couponsRouter);
 app.use('/api/profiles', profilesRouter);
+app.use('/api/ai', aiRouter);
 app.use('/api/paypal', paypalRouter);
 app.use('/api/gdpr', gdprRouter);
 

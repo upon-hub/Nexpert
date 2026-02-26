@@ -341,6 +341,29 @@ export const profilesApi = {
   },
 };
 
+// AI API (server-side proxy with filtering and token tracking)
+export const aiApi = {
+  async generateStrategicPlan(profile: Record<string, any>): Promise<{
+    data: any;
+    tokenUsage?: { inputTokens: number; outputTokens: number; totalTokens: number };
+  }> {
+    return request('/ai/strategic-plan', {
+      method: 'POST',
+      body: JSON.stringify(profile),
+    });
+  },
+
+  async chat(message: string, history: { role: string; text: string }[] = []): Promise<{
+    message: string;
+    tokenUsage?: { inputTokens: number; outputTokens: number; totalTokens: number };
+  }> {
+    return request('/ai/chat', {
+      method: 'POST',
+      body: JSON.stringify({ message, history }),
+    });
+  },
+};
+
 // Export combined API
 export const api = {
   auth: authApi,
@@ -350,6 +373,7 @@ export const api = {
   coupons: couponsApi,
   profiles: profilesApi,
   paypal: paypalApi,
+  ai: aiApi,
 };
 
 export { ApiError };

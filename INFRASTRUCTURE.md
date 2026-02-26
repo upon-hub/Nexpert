@@ -152,7 +152,7 @@ CREATE TABLE users (
     name VARCHAR(255) NOT NULL,
     password_hash VARCHAR(255) NOT NULL,
     account_type VARCHAR(20) NOT NULL CHECK (account_type IN ('parent', 'student')),
-    subscription_tier VARCHAR(20) DEFAULT 'free' CHECK (subscription_tier IN ('free', 'premium', 'enterprise')),
+    subscription_tier VARCHAR(20) DEFAULT 'free' CHECK (subscription_tier IN ('free', 'premium', 'family')),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     last_login_at TIMESTAMP WITH TIME ZONE,
     is_active BOOLEAN DEFAULT true
@@ -305,7 +305,7 @@ interface UserSettings {
   language: 'en' | 'mi';  // English or Te Reo Māori
 
   // Subscription
-  subscriptionTier: 'free' | 'premium' | 'enterprise';
+  subscriptionTier: 'free' | 'premium' | 'family';
   subscriptionStatus: 'active' | 'cancelled' | 'expired';
 
   createdAt: Date;
@@ -381,8 +381,8 @@ function selectAIProvider(user: User, preference: string): string {
 
 ### Feature Matrix
 
-| Feature | Free | Premium | Enterprise |
-|---------|------|---------|------------|
+| Feature | Free | Premium | Family |
+|---------|------|---------|--------|
 | Student Profiles | 1 | 5 | Unlimited |
 | University Browser | Yes | Yes | Yes |
 | Basic Planning | Yes | Yes | Yes |
@@ -391,18 +391,17 @@ function selectAIProvider(user: User, preference: string): string {
 | AI Strategic Plans | No | Yes | Yes |
 | AI Chatbot (Gemini) | No | Yes | Yes |
 | AI Chatbot (ChatGPT) | No | Yes | Yes |
-| Profile History | 7 days | 1 year | Unlimited |
-| Priority Support | No | Email | Dedicated |
-| API Access | No | No | Yes |
-| White-label | No | No | Yes |
+| Profile History | 7 days | 1 year | 1 year |
+| Priority Support | No | Email | Yes |
+| Multi-parent Access | No | No | Yes (2 parents) |
 
-### Pricing Structure (Suggested)
+### Pricing Structure (Low-Frequency Use: 1-2x/year)
 
-| Tier | Monthly | Annual (Save 20%) |
+| Tier | Monthly | Annual (Save ~33%) |
 |------|---------|-------------------|
 | Free | $0 | $0 |
-| Premium | $19.99 | $191.90 |
-| Enterprise | Contact Sales | Contact Sales |
+| Premium | $9.99 | $79.99 |
+| Family | $14.99 | $119.99 |
 
 ---
 

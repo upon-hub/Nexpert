@@ -248,28 +248,24 @@ export const featureAccessService = {
     // Feature access matrix
     const featureMatrix: Record<string, SubscriptionTier[]> = {
       // Free features
-      'basic_profile': ['free', 'premium', 'enterprise'],
-      'university_browser': ['free', 'premium', 'enterprise'],
-      'single_profile': ['free', 'premium', 'enterprise'],
-      'riasec_assessment': ['free', 'premium', 'enterprise'],
-      'tahatu_assessment': ['free', 'premium', 'enterprise'],
+      'basic_profile': ['free', 'premium', 'family'],
+      'university_browser': ['free', 'premium', 'family'],
+      'single_profile': ['free', 'premium', 'family'],
+      'riasec_assessment': ['free', 'premium', 'family'],
+      'tahatu_assessment': ['free', 'premium', 'family'],
 
       // Premium features
-      'ai_chatbot': ['premium', 'enterprise'],
-      'strategic_plan': ['premium', 'enterprise'],
-      'multiple_profiles': ['premium', 'enterprise'],
-      'assessment_recommendations': ['premium', 'enterprise'],
-      'export_plans': ['premium', 'enterprise'],
-      'chatgpt_access': ['premium', 'enterprise'],
-      'profile_history': ['premium', 'enterprise'],
-      'unlimited_chat': ['premium', 'enterprise'],
+      'ai_chatbot': ['premium', 'family'],
+      'strategic_plan': ['premium', 'family'],
+      'multiple_profiles': ['premium', 'family'],
+      'assessment_recommendations': ['premium', 'family'],
+      'export_plans': ['premium', 'family'],
+      'chatgpt_access': ['premium', 'family'],
+      'profile_history': ['premium', 'family'],
+      'unlimited_chat': ['premium', 'family'],
 
-      // Enterprise features
-      'api_access': ['enterprise'],
-      'white_label': ['enterprise'],
-      'priority_support': ['enterprise'],
-      'custom_branding': ['enterprise'],
-      'bulk_management': ['enterprise']
+      // Family features (deferred: api_access, white_label, custom_branding, bulk_management)
+      'priority_support': ['family']
     };
 
     const allowedTiers = featureMatrix[feature];
@@ -315,11 +311,7 @@ export const featureAccessService = {
       'chatgpt_access',
       'profile_history',
       'unlimited_chat',
-      'api_access',
-      'white_label',
-      'priority_support',
-      'custom_branding',
-      'bulk_management'
+      'priority_support'
     ];
 
     return allFeatures.filter(feature => {
@@ -385,7 +377,7 @@ export const SUBSCRIPTION_TIERS: Record<SubscriptionTier, TierInfo> = {
   },
   premium: {
     name: 'Premium',
-    price: { monthly: 19.99, annual: 191.90 },
+    price: { monthly: 9.99, annual: 79.99 },
     features: [
       'Up to 5 student profiles',
       'AI counselor chatbot',
@@ -403,23 +395,21 @@ export const SUBSCRIPTION_TIERS: Record<SubscriptionTier, TierInfo> = {
     },
     recommended: true
   },
-  enterprise: {
-    name: 'Enterprise',
-    price: { monthly: 0, annual: 0 }, // Contact for pricing
+  family: {
+    name: 'Family',
+    price: { monthly: 14.99, annual: 119.99 },
     features: [
       'Unlimited student profiles',
       'All Premium features',
-      'API access',
-      'White-label options',
-      'Custom branding',
-      'Bulk student management',
+      'Multi-parent access (2 parents)',
+      'Family dashboard view',
       'Priority support',
-      'Dedicated account manager'
+      'Early access to new features'
     ],
     limits: {
       profiles: 'unlimited',
-      aiRequestsPerDay: 'unlimited',
-      historyDays: 'unlimited'
+      aiRequestsPerDay: 100,
+      historyDays: 365
     }
   }
 };

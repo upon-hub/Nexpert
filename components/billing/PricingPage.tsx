@@ -95,7 +95,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
 
     setCheckoutLoading(planId);
     try {
-      const tier = planId === 'premium' ? 'premium' : 'family';
+      const tier = (planId === 'premium' || planId === 'premium_monthly') ? 'premium' : 'family';
       const response = await paypalApi.createOrder(tier, referralCode, couponValidation?.code);
 
       // Find the approval URL from PayPal response
@@ -237,8 +237,8 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
         )}
       </div>
 
-      {/* Plans Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* Plans Grid - Free, Premium (Monthly/Yearly), Family (Monthly/Yearly) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
         {plans.map((plan) => {
           const isPopular = plan.popular;
           const isFree = plan.id === 'free';
@@ -265,9 +265,9 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
 
               <div className="text-center mb-6">
                 <div className={`inline-flex p-3 rounded-xl mb-4 ${
-                  plan.id === 'family' ? 'bg-purple-100' : isPopular ? 'bg-indigo-100' : 'bg-gray-100'
+                  plan.id === 'family' || plan.id === 'family_monthly' ? 'bg-purple-100' : isPopular ? 'bg-indigo-100' : 'bg-gray-100'
                 }`}>
-                  {plan.id === 'family' ? (
+                  {plan.id === 'family' || plan.id === 'family_monthly' ? (
                     <Users className={`w-8 h-8 text-purple-600`} />
                   ) : (
                     <Sparkles className={`w-8 h-8 ${isPopular ? 'text-indigo-600' : 'text-gray-600'}`} />

@@ -13,15 +13,16 @@ export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY || '', {
 });
 
 // Product and Price configuration
+// Pricing aligned for low-frequency use (1-2x/year: report cards, term changes)
 export const STRIPE_PRODUCTS = {
-  PREMIUM_YEARLY: {
-    name: 'Nexpert Premium Yearly',
-    price: 9999, // $99.99 in cents
-    interval: 'year' as const,
-    priceId: process.env.STRIPE_PREMIUM_PRICE_ID || '',
+  PREMIUM_MONTHLY: {
+    name: 'Nexpert Premium Monthly',
+    price: 999, // $9.99 in cents
+    interval: 'month' as const,
+    priceId: process.env.STRIPE_PREMIUM_MONTHLY_PRICE_ID || '',
     features: [
       '5 student profiles',
-      'Unlimited AI chatbot',
+      'AI counselor chatbot',
       'Strategic plan generation',
       'Assessment-based recommendations',
       'Export to PDF',
@@ -29,9 +30,38 @@ export const STRIPE_PRODUCTS = {
       'Email support',
     ],
   },
+  PREMIUM_YEARLY: {
+    name: 'Nexpert Premium Yearly',
+    price: 7999, // $79.99 in cents (save ~33% vs monthly)
+    interval: 'year' as const,
+    priceId: process.env.STRIPE_PREMIUM_PRICE_ID || '',
+    features: [
+      '5 student profiles',
+      'AI counselor chatbot',
+      'Strategic plan generation',
+      'Assessment-based recommendations',
+      'Export to PDF',
+      '1-year profile history',
+      'Email support',
+    ],
+  },
+  FAMILY_MONTHLY: {
+    name: 'Nexpert Family Monthly',
+    price: 1499, // $14.99 in cents
+    interval: 'month' as const,
+    priceId: process.env.STRIPE_FAMILY_MONTHLY_PRICE_ID || '',
+    features: [
+      'Unlimited student profiles',
+      'All Premium features',
+      'Multi-parent access (2 parents)',
+      'Family dashboard view',
+      'Priority support',
+      'Early access to new features',
+    ],
+  },
   FAMILY_YEARLY: {
     name: 'Nexpert Family Yearly',
-    price: 19900, // $199.00 in cents
+    price: 11999, // $119.99 in cents (save ~33% vs monthly)
     interval: 'year' as const,
     priceId: process.env.STRIPE_FAMILY_PRICE_ID || '',
     features: [

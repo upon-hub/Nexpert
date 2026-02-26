@@ -154,10 +154,14 @@ async function handleCheckoutCompleted(session: Stripe.Checkout.Session) {
       session.subscription as string
     );
 
-    // Determine tier from price
+    // Determine tier from price (monthly or yearly)
     const priceId = subscription.items.data[0]?.price.id;
+    const familyPriceIds = [
+      process.env.STRIPE_FAMILY_PRICE_ID,
+      process.env.STRIPE_FAMILY_MONTHLY_PRICE_ID,
+    ].filter(Boolean);
     let tier: 'premium' | 'family' = 'premium';
-    if (priceId === process.env.STRIPE_FAMILY_PRICE_ID) {
+    if (familyPriceIds.includes(priceId)) {
       tier = 'family';
     }
 
@@ -213,8 +217,12 @@ async function handleSubscriptionUpdated(subscription: Stripe.Subscription) {
   if (!userId) return;
 
   const priceId = subscription.items.data[0]?.price.id;
+  const familyPriceIds = [
+    process.env.STRIPE_FAMILY_PRICE_ID,
+    process.env.STRIPE_FAMILY_MONTHLY_PRICE_ID,
+  ].filter(Boolean);
   let tier: 'premium' | 'family' = 'premium';
-  if (priceId === process.env.STRIPE_FAMILY_PRICE_ID) {
+  if (familyPriceIds.includes(priceId)) {
     tier = 'family';
   }
 

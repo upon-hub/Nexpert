@@ -25,7 +25,7 @@ export const AI_CHAT_CONFIG: AIChatConfig = {
   rateLimit: {
     free: 5,      // 5 requests per day for free users (limited trial)
     premium: 100, // 100 requests per day
-    enterprise: 500 // 500 requests per day
+    family: 100   // 100 requests per day (same as premium)
   }
 };
 
@@ -85,7 +85,7 @@ interface RateLimitEntry {
 
 const rateLimitStore: Map<string, RateLimitEntry> = new Map();
 
-export const checkRateLimit = (userId: string, tier: 'free' | 'premium' | 'enterprise'): boolean => {
+export const checkRateLimit = (userId: string, tier: 'free' | 'premium' | 'family'): boolean => {
   const limit = AI_CHAT_CONFIG.rateLimit[tier];
   const now = new Date();
   const entry = rateLimitStore.get(userId);
@@ -106,7 +106,7 @@ export const checkRateLimit = (userId: string, tier: 'free' | 'premium' | 'enter
   return true;
 };
 
-export const getRemainingRequests = (userId: string, tier: 'free' | 'premium' | 'enterprise'): number => {
+export const getRemainingRequests = (userId: string, tier: 'free' | 'premium' | 'family'): number => {
   const limit = AI_CHAT_CONFIG.rateLimit[tier];
   const entry = rateLimitStore.get(userId);
 
@@ -262,7 +262,7 @@ export interface ChatRequest {
   newMessage: string;
   studentProfile?: StudentProfile;
   preferredModel?: 'gemini' | 'chatgpt' | 'auto';
-  userTier: 'free' | 'premium' | 'enterprise';
+  userTier: 'free' | 'premium' | 'family';
 }
 
 export interface ChatResponse {
@@ -294,7 +294,7 @@ export const sendChatMessage = async (request: ChatRequest): Promise<ChatRespons
     selectedModel = 'chatgpt';
   } else if (preferredModel === 'auto') {
     // Auto-select based on availability and user tier
-    if (userTier === 'premium' || userTier === 'enterprise') {
+    if (userTier === 'premium' || userTier === 'family') {
       // Premium users get ChatGPT for complex queries
       selectedModel = process.env.OPENAI_API_KEY ? 'chatgpt' : 'gemini';
     }
@@ -389,7 +389,7 @@ export const isPremiumFeature = (feature: string): boolean => {
   return premiumFeatures.includes(feature);
 };
 
-export const canAccessFeature = (feature: string, userTier: 'free' | 'premium' | 'enterprise'): boolean => {
+export const canAccessFeature = (feature: string, userTier: 'free' | 'premium' | 'family'): boolean => {
   if (!isPremiumFeature(feature)) {
     return true; // Free features available to all
   }
@@ -400,7 +400,7 @@ export const canAccessFeature = (feature: string, userTier: 'free' | 'premium' |
     return limitedFreeFeatures.includes(feature);
   }
 
-  return true; // Premium and Enterprise have access to all features
+  return true; // Premium and Family have access to all features
 };
 
 // ============================================================================

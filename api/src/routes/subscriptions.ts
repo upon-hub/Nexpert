@@ -31,6 +31,14 @@ subscriptionsRouter.get('/plans', (req: Request, res: Response) => {
         ],
       },
       {
+        id: 'premium_monthly',
+        name: 'Premium Monthly',
+        price: STRIPE_PRODUCTS.PREMIUM_MONTHLY.price / 100,
+        interval: 'month',
+        priceId: STRIPE_PRODUCTS.PREMIUM_MONTHLY.priceId,
+        features: STRIPE_PRODUCTS.PREMIUM_MONTHLY.features,
+      },
+      {
         id: 'premium',
         name: 'Premium Yearly',
         price: STRIPE_PRODUCTS.PREMIUM_YEARLY.price / 100,
@@ -38,6 +46,14 @@ subscriptionsRouter.get('/plans', (req: Request, res: Response) => {
         priceId: STRIPE_PRODUCTS.PREMIUM_YEARLY.priceId,
         features: STRIPE_PRODUCTS.PREMIUM_YEARLY.features,
         popular: true,
+      },
+      {
+        id: 'family_monthly',
+        name: 'Family Monthly',
+        price: STRIPE_PRODUCTS.FAMILY_MONTHLY.price / 100,
+        interval: 'month',
+        priceId: STRIPE_PRODUCTS.FAMILY_MONTHLY.priceId,
+        features: STRIPE_PRODUCTS.FAMILY_MONTHLY.features,
       },
       {
         id: 'family',
@@ -71,8 +87,12 @@ subscriptionsRouter.post('/checkout', authenticateToken, async (req: AuthRequest
     let priceId: string;
     if (planId === 'premium' || planId === 'premium_yearly') {
       priceId = STRIPE_PRODUCTS.PREMIUM_YEARLY.priceId;
+    } else if (planId === 'premium_monthly') {
+      priceId = STRIPE_PRODUCTS.PREMIUM_MONTHLY.priceId;
     } else if (planId === 'family' || planId === 'family_yearly') {
       priceId = STRIPE_PRODUCTS.FAMILY_YEARLY.priceId;
+    } else if (planId === 'family_monthly') {
+      priceId = STRIPE_PRODUCTS.FAMILY_MONTHLY.priceId;
     } else {
       return res.status(400).json({ error: 'Invalid plan ID' });
     }

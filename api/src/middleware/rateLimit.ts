@@ -40,9 +40,11 @@ export async function aiRateLimit(
 
     next();
   } catch (error) {
-    // If Redis fails, allow the request but log the error
-    console.error('Rate limit check failed:', error);
-    next();
+    // Redis is down — fail closed for AI endpoints to prevent cost explosion
+    console.error('AI rate limit check failed (Redis down):', error);
+    return res.status(503).json({
+      error: 'Rate limiting unavailable. Please try again shortly.',
+    });
   }
 }
 

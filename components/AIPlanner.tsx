@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { api } from '../services/apiClient';
 import { generateStrategicPlan, chatWithCounselor } from '../services/geminiService';
 import { StudentProfile, AIResponse } from '../types';
 import Dashboard from './Dashboard';
@@ -26,19 +25,10 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
 
     const fetchPlan = async () => {
       try {
-        // Prefer server-side API (filtered, logged) when authenticated
-        const token = localStorage.getItem('auth_token');
-        if (token && import.meta.env.VITE_API_URL) {
-          const res = await api.ai.generateStrategicPlan(student);
-          setPlan(res.data);
-        } else {
-          const data = await generateStrategicPlan(student);
-          setPlan(data);
-        }
-      } catch (e) {
-        // Fallback to client-side if API fails
         const data = await generateStrategicPlan(student);
         setPlan(data);
+      } catch (e) {
+        setPlan(null);
       } finally {
         setLoading(false);
       }
@@ -67,14 +57,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
         : chatInput;
 
       try {
-        const token = localStorage.getItem('auth_token');
-        let responseText: string;
-        if (token && import.meta.env.VITE_API_URL) {
-          const res = await api.ai.chat(contextAwareMessage, chatHistory);
-          responseText = res.message;
-        } else {
-          responseText = await chatWithCounselor(chatHistory, contextAwareMessage);
-        }
+        const responseText = await chatWithCounselor(chatHistory, contextAwareMessage);
         setChatHistory(prev => [...prev, { role: 'model', text: responseText }]);
       } catch (e) {
           console.error("Chat Error:", e);

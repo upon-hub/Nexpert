@@ -1,4 +1,4 @@
-# Nexpert.app Architecture Documentation
+# Nexpert Architecture Documentation
 
 ## System Overview
 
@@ -639,7 +639,7 @@ GEMINI_API_KEY=your_api_key_here
 - `components/legal/PrivacyPolicy.tsx` - GDPR-compliant privacy documentation
 
 **Key Features:**
-- AES-256-GCM encryption for all PII
+- AES-256-GCM encryption for PII when `PII_ENCRYPTION_KEY` is configured (mandatory in production)
 - Data subject rights (Articles 15-21)
 - Consent management with version history
 - Audit logging

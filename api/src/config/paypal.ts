@@ -1,4 +1,4 @@
-// PayPal Configuration for Nexpert.app
+// PayPal Configuration for nexpert.co.nz
 import paypal from '@paypal/checkout-server-sdk';
 
 // PayPal Environment Configuration
@@ -66,7 +66,7 @@ export async function createPayPalOrder(
       },
     ],
     application_context: {
-      brand_name: 'Nexpert.app',
+      brand_name: 'nexpert.co.nz',
       landing_page: 'BILLING',
       user_action: 'PAY_NOW',
       return_url: `${process.env.FRONTEND_URL}/checkout/success?provider=paypal`,
@@ -113,35 +113,80 @@ export async function createPayPalSubscription(
     planId: product.planId,
     customId: JSON.stringify({ userId, tier, referralCode }),
     applicationContext: {
-      brand_name: 'Nexpert.app',
+      brand_name: 'nexpert.co.nz',
       return_url: `${process.env.FRONTEND_URL}/checkout/success?provider=paypal&type=subscription`,
       cancel_url: `${process.env.FRONTEND_URL}/checkout/cancel?provider=paypal`,
     },
   };
 }
 
-// Verify PayPal Webhook Signature
-export function verifyPayPalWebhook(
+const PAYPAL_BASE = process.env.NODE_ENV === 'production'
+  ? 'https://api-m.paypal.com'
+  : 'https://api-m.sandbox.paypal.com';
+
+async function getPayPalAccessToken(): Promise<string> {
+  const clientId = process.env.PAYPAL_CLIENT_ID;
+  const secret = process.env.PAYPAL_CLIENT_SECRET;
+  if (!clientId || !secret) {
+    throw new Error('PayPal client credentials not configured');
+  }
+  const auth = Buffer.from(`${clientId}:${secret}`).toString('base64');
+  const res = await fetch(`${PAYPAL_BASE}/v1/oauth2/token`, {
+    method: 'POST',
+    headers: {
+      'Authorization': `Basic ${auth}`,
+      'Content-Type': 'application/x-www-form-urlencoded',
+    },
+    body: 'grant_type=client_credentials',
+  });
+  if (!res.ok) {
+    throw new Error(`PayPal OAuth failed: ${res.status}`);
+  }
+  const data = await res.json() as { access_token: string };
+  return data.access_token;
+}
+
+/** Verify PayPal webhook signature via PayPal REST API. Use raw request body string. */
+export async function verifyPayPalWebhook(
   headers: Record<string, string>,
-  body: string,
+  rawBody: string,
   webhookId: string
-): boolean {
-  // PayPal webhook verification requires specific headers
-  // This is a placeholder - actual implementation would use PayPal's verification API
+): Promise<boolean> {
   const transmissionId = headers['paypal-transmission-id'];
   const transmissionTime = headers['paypal-transmission-time'];
   const certUrl = headers['paypal-cert-url'];
   const authAlgo = headers['paypal-auth-algo'];
   const transmissionSig = headers['paypal-transmission-sig'];
 
-  if (!transmissionId || !transmissionTime || !certUrl || !authAlgo || !transmissionSig) {
+  if (!transmissionId || !transmissionTime || !certUrl || !authAlgo || !transmissionSig || !webhookId) {
     return false;
   }
 
-  // In production, you would verify the signature using PayPal's verification endpoint
-  // For now, we'll assume it's valid if all required headers are present
-  // TODO: Implement proper PayPal webhook signature verification
-  return true;
+  try {
+    const token = await getPayPalAccessToken();
+    const webhookEvent = rawBody ? JSON.parse(rawBody) : {};
+    const res = await fetch(`${PAYPAL_BASE}/v1/notifications/verify-webhook-signature`, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        transmission_id: transmissionId,
+        transmission_time: transmissionTime,
+        cert_url: certUrl,
+        auth_algo: authAlgo,
+        transmission_sig: transmissionSig,
+        webhook_id: webhookId,
+        webhook_event: webhookEvent,
+      }),
+    });
+    if (!res.ok) return false;
+    const data = await res.json() as { verification_status?: string };
+    return data.verification_status === 'SUCCESS';
+  } catch {
+    return false;
+  }
 }
 
 export default {

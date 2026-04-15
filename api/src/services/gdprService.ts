@@ -4,8 +4,15 @@
 import { pool } from '../config/database.js';
 import crypto from 'crypto';
 
-// PII field encryption key (should be stored in environment variables)
-const ENCRYPTION_KEY = process.env.PII_ENCRYPTION_KEY || crypto.randomBytes(32).toString('hex');
+// PII field encryption key - must be set in environment; no default to avoid unrecoverable data after restart
+function getEncryptionKey(): string {
+  const key = process.env.PII_ENCRYPTION_KEY;
+  if (!key || key.length < 32) {
+    throw new Error('PII_ENCRYPTION_KEY must be set and at least 32 characters (e.g. 32-byte hex). Refusing to use random default.');
+  }
+  return key;
+}
+
 const ENCRYPTION_ALGORITHM = 'aes-256-gcm';
 
 // ============================================================================
@@ -13,10 +20,11 @@ const ENCRYPTION_ALGORITHM = 'aes-256-gcm';
 // ============================================================================
 
 export function encryptPII(data: string): { encrypted: string; iv: string; authTag: string } {
+  const key = getEncryptionKey();
   const iv = crypto.randomBytes(16);
   const cipher = crypto.createCipheriv(
     ENCRYPTION_ALGORITHM,
-    Buffer.from(ENCRYPTION_KEY, 'hex'),
+    Buffer.from(key, 'hex'),
     iv
   );
 
@@ -32,9 +40,10 @@ export function encryptPII(data: string): { encrypted: string; iv: string; authT
 }
 
 export function decryptPII(encrypted: string, iv: string, authTag: string): string {
+  const key = getEncryptionKey();
   const decipher = crypto.createDecipheriv(
     ENCRYPTION_ALGORITHM,
-    Buffer.from(ENCRYPTION_KEY, 'hex'),
+    Buffer.from(key, 'hex'),
     Buffer.from(iv, 'hex')
   );
 
@@ -49,7 +58,7 @@ export function decryptPII(encrypted: string, iv: string, authTag: string): stri
 // Hash sensitive data for pseudonymization
 export function hashPII(data: string): string {
   return crypto
-    .createHmac('sha256', ENCRYPTION_KEY)
+    .createHmac('sha256', getEncryptionKey())
     .update(data)
     .digest('hex');
 }
@@ -341,17 +350,17 @@ export async function deleteUserData(
   try {
     await client.query('BEGIN');
 
-    // Delete student profiles
-    const profilesDeleted = await client.query(
-      `DELETE FROM student_profiles WHERE user_id = $1`,
+    // Delete profile revisions first (FK references student_profiles)
+    await client.query(
+      `DELETE FROM profile_revisions WHERE student_id IN (
+        SELECT id FROM student_profiles WHERE user_id = $1
+      )`,
       [userId]
     );
 
-    // Delete profile revisions
-    await client.query(
-      `DELETE FROM profile_revisions WHERE profile_id IN (
-        SELECT id FROM student_profiles WHERE user_id = $1
-      )`,
+    // Delete student profiles
+    const profilesDeleted = await client.query(
+      `DELETE FROM student_profiles WHERE user_id = $1`,
       [userId]
     );
 

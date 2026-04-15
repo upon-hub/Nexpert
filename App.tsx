@@ -19,10 +19,13 @@ import {
   Menu, X, Calendar, Flag, BookOpen, GraduationCap, ChevronRight,
   PlusCircle, RefreshCw, Edit2, Trash2, Save, User, Users, LogOut, ShieldCheck,
   Lock, ArrowLeft, Settings, Search, MapPin, Sparkles, Target, Zap,
-  ArrowRight, CheckCircle, Award, BarChart3, Globe, Briefcase, Clock, Mail
+  ArrowRight, CheckCircle, Award, BarChart3, Globe, Briefcase, Clock, Mail, History
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
 
 function App() {
+  const { t } = useTranslation();
   const [authState, setAuthState] = useState<'landing' | 'login' | 'register' | 'portal-select' | 'active'>('landing');
   const [parents, setParents] = useState<ParentProfile[]>([]);
   const [activeParentId, setActiveParentId] = useState<string | null>(null);
@@ -168,7 +171,7 @@ function App() {
         setAuthState('portal-select');
       }
     } catch (error: any) {
-      setLoginError(error.message || 'Login failed. Please check your credentials.');
+      setLoginError(error.message || t('loginFailed'));
     }
   };
 
@@ -188,18 +191,30 @@ function App() {
       return (
         <AssessmentTeaser
           onBack={() => setShowTeaser(false)}
-          onSignUp={() => setAuthState('register')}
-          onLogin={() => setAuthState('login')}
+          onSignUp={() => {
+            window.history.pushState({}, '', '/register');
+            window.dispatchEvent(new PopStateEvent('popstate'));
+          }}
+          onLogin={() => {
+            window.history.pushState({}, '', '/login');
+            window.dispatchEvent(new PopStateEvent('popstate'));
+          }}
         />
       );
     }
     return (
       <LandingPage
-        onGetStarted={() => setAuthState('register')}
-        onLogin={() => setAuthState('login')}
+        onGetStarted={() => {
+          window.history.pushState({}, '', '/register');
+          window.dispatchEvent(new PopStateEvent('popstate'));
+        }}
+        onLogin={() => {
+          window.history.pushState({}, '', '/login');
+          window.dispatchEvent(new PopStateEvent('popstate'));
+        }}
         onTakeAssessment={() => setShowTeaser(true)}
         onViewPricing={() => {
-          const element = document.getElementById('features'); // Pricing is near features or we can just scroll down
+          const element = document.getElementById('pricing');
           if (element) element.scrollIntoView({ behavior: 'smooth' });
         }}
       />
@@ -229,14 +244,17 @@ function App() {
   if (authState === 'login') {
     return (
       <div className="min-h-screen bg-indigo-50 flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white rounded-[3rem] p-12 shadow-2xl border border-white">
-          <button onClick={() => setAuthState('landing')} className="mb-10 text-slate-400 hover:text-indigo-600 transition-colors flex items-center gap-2 font-bold text-xs uppercase tracking-widest">
-            <ArrowLeft className="w-4 h-4" /> Back to Home
-          </button>
+        <div className="max-w-md w-full bg-white rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 md:p-12 shadow-2xl border border-white">
+          <div className="flex items-center justify-between mb-10">
+            <button onClick={() => setAuthState('landing')} className="text-slate-400 hover:text-indigo-600 transition-colors flex items-center gap-2 font-bold text-xs uppercase tracking-widest">
+              <ArrowLeft className="w-4 h-4" /> {t('backToHome')}
+            </button>
+            <LanguageSwitcher />
+          </div>
           <div className="text-center mb-10">
             <div className="w-20 h-20 bg-indigo-600 rounded-[1.5rem] flex items-center justify-center text-white font-bold text-3xl shadow-xl mx-auto mb-6">N</div>
-            <h2 className="text-4xl font-serif font-bold text-indigo-950">Welcome Back</h2>
-            <p className="text-slate-500 mt-2 font-medium">Continue your architectural journey.</p>
+            <h2 className="text-4xl font-serif font-bold text-indigo-950">{t('welcomeBack')}</h2>
+            <p className="text-slate-500 mt-2 font-medium">{t('continueJourney')}</p>
           </div>
 
           {loginError && (
@@ -253,7 +271,7 @@ function App() {
                   type="email"
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
-                  placeholder="Email Address"
+                  placeholder={t('emailAddress')}
                   className="w-full bg-slate-50 border border-slate-100 px-12 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium"
                   required
                 />
@@ -266,7 +284,7 @@ function App() {
                   type="password"
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
-                  placeholder="Password"
+                  placeholder={t('password')}
                   className="w-full bg-slate-50 border border-slate-100 px-12 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium"
                   required
                 />
@@ -280,7 +298,7 @@ function App() {
                   onChange={(e) => setRememberMe(e.target.checked)}
                   className="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-600"
                 />
-                <span className="text-sm text-slate-600 font-medium">Remember me</span>
+                <span className="text-sm text-slate-600 font-medium">{t('rememberMe')}</span>
               </label>
               <button
                 type="button"
@@ -295,31 +313,31 @@ function App() {
                 }}
                 className="text-sm text-indigo-600 hover:underline font-semibold"
               >
-                Forgot password?
+                {t('forgotPassword')}
               </button>
             </div>
             <button
               type="submit"
               className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-bold shadow-xl shadow-indigo-100 hover:brightness-110 active:scale-95 transition-all text-lg mt-4"
             >
-              Sign In
+              {t('signIn')}
             </button>
           </form>
 
           <div className="mt-8 text-center">
             <p className="text-sm text-slate-500">
-              Don't have an account?{' '}
+              {t('dontHaveAccount')}{' '}
               <button
                 onClick={() => setAuthState('register')}
                 className="text-indigo-600 hover:underline font-semibold"
               >
-                Sign Up
+                {t('signUp')}
               </button>
             </p>
           </div>
 
           <div className="mt-10 text-center">
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Secure AES-256 Encrypted Session</p>
+            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t('secureSession')}</p>
           </div>
         </div>
       </div>
@@ -330,28 +348,29 @@ function App() {
   if (authState === 'portal-select') {
     return (
       <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-6">
+        <div className="absolute top-6 right-6"><LanguageSwitcher /></div>
         <div className="max-w-2xl w-full">
-          <div className="text-center mb-16">
-            <h1 className="text-5xl font-serif font-black text-indigo-950 mb-3">Identity Access</h1>
-            <p className="text-slate-500 font-medium text-lg">Select your secure workspace to continue.</p>
+          <div className="text-center mb-10 sm:mb-16">
+            <h1 className="text-3xl sm:text-5xl font-serif font-black text-indigo-950 mb-3">{t('identityAccess')}</h1>
+            <p className="text-slate-500 font-medium text-lg">{t('selectWorkspace')}</p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <button onClick={() => { setPortalType('parent'); setAuthState('active'); }} className="group bg-white p-12 rounded-[2.5rem] border border-slate-200 shadow-sm hover:shadow-2xl hover:border-indigo-300 transition-all flex flex-col items-center gap-8 relative overflow-hidden">
+            <button onClick={() => { setPortalType('parent'); setAuthState('active'); }} className="group bg-white p-8 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] border border-slate-200 shadow-sm hover:shadow-2xl hover:border-indigo-300 transition-all flex flex-col items-center gap-8 relative overflow-hidden">
               <div className="w-24 h-24 rounded-3xl bg-indigo-600 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"><Users className="w-12 h-12" /></div>
               <div className="text-center">
-                <h3 className="text-3xl font-bold text-indigo-950">Family Portal</h3>
-                <p className="text-sm text-slate-400 mt-2 leading-relaxed font-medium">Manage multiple students under one account.</p>
+                <h3 className="text-3xl font-bold text-indigo-950">{t('familyPortal')}</h3>
+                <p className="text-sm text-slate-400 mt-2 leading-relaxed font-medium">{t('familyPortalDesc')}</p>
               </div>
             </button>
-            <button onClick={() => { setPortalType('student'); setAuthState('active'); setActiveStudentId('s-standalone'); }} className="group bg-white p-12 rounded-[2.5rem] border border-slate-200 shadow-sm hover:shadow-2xl hover:border-emerald-300 transition-all flex flex-col items-center gap-8 relative overflow-hidden">
+            <button onClick={() => { setPortalType('student'); setAuthState('active'); setActiveStudentId('s-standalone'); }} className="group bg-white p-8 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] border border-slate-200 shadow-sm hover:shadow-2xl hover:border-emerald-300 transition-all flex flex-col items-center gap-8 relative overflow-hidden">
               <div className="w-24 h-24 rounded-3xl bg-indigo-950 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"><User className="w-12 h-12" /></div>
               <div className="text-center">
-                <h3 className="text-3xl font-bold text-indigo-950">Independent</h3>
-                <p className="text-sm text-slate-400 mt-2 leading-relaxed font-medium">A personal workspace for scholarly focus.</p>
+                <h3 className="text-3xl font-bold text-indigo-950">{t('independent')}</h3>
+                <p className="text-sm text-slate-400 mt-2 leading-relaxed font-medium">{t('independentDesc')}</p>
               </div>
             </button>
           </div>
-          <button onClick={() => setAuthState('login')} className="mt-12 mx-auto block text-slate-400 font-bold hover:text-indigo-600 transition-colors uppercase tracking-widest text-xs">Switch User</button>
+          <button onClick={() => setAuthState('login')} className="mt-12 mx-auto block text-slate-400 font-bold hover:text-indigo-600 transition-colors uppercase tracking-widest text-xs">{t('switchUser')}</button>
         </div>
       </div>
     );
@@ -360,31 +379,34 @@ function App() {
   // 5. MAIN APP LOGIC (Wizard/Dashboard)
   if (authState === 'active' && !activeStudentId && currentView !== 'review' && currentView !== 'history') {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] p-12">
+      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-8 lg:p-12">
         <div className="max-w-7xl mx-auto">
-          <div className="flex justify-between items-center mb-16">
+          <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center mb-10 sm:mb-16">
             <div>
-              <h1 className="text-4xl font-serif font-black text-indigo-950">Student Profiles</h1>
-              <p className="text-slate-400 font-medium">Select a journey to continue architecting.</p>
+              <h1 className="text-3xl sm:text-4xl font-serif font-black text-indigo-950">{t('studentProfiles')}</h1>
+              <p className="text-slate-400 font-medium">{t('selectJourney')}</p>
             </div>
-            <button onClick={() => { setIsAddingNew(true); setWizardStep(-1); }} className="px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg flex items-center gap-3 hover:scale-105 transition-all"><PlusCircle className="w-5 h-5" /> Add Student</button>
+            <div className="flex items-center gap-4">
+              <LanguageSwitcher />
+              <button onClick={() => { setIsAddingNew(true); setWizardStep(-1); }} className="w-full sm:w-auto px-6 sm:px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg flex items-center justify-center gap-3 hover:scale-105 transition-all"><PlusCircle className="w-5 h-5" /> {t('addStudent')}</button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
             {students.map(s => (
-              <div key={s.id} className="bg-white rounded-[3rem] p-12 border border-slate-100 shadow-sm hover:shadow-2xl transition-all flex flex-col group relative overflow-hidden">
+              <div key={s.id} className="bg-white rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 lg:p-12 border border-slate-100 shadow-sm hover:shadow-2xl transition-all flex flex-col group relative overflow-hidden">
                 <div className={`w-20 h-20 rounded-2xl bg-${s.profileColor}-600 text-white flex items-center justify-center text-3xl font-serif font-bold shadow-xl mb-10 transform group-hover:-rotate-3 transition-transform`}>{s.name[0]}</div>
                 <div className="flex-1 space-y-6 mb-12">
                   <div>
                     <h3 className="text-3xl font-bold text-indigo-950 leading-tight group-hover:text-indigo-600 transition-colors">{s.name}</h3>
-                    <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-2">Year {s.currentYearLevel} — {s.curriculum}</p>
+                    <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-2">{t('year')} {s.currentYearLevel} — {s.curriculum}</p>
                   </div>
                   <div className="space-y-3">
-                    <div className="flex items-center gap-3 text-xs font-bold text-slate-600"><Target className="w-4 h-4 text-slate-300" /> {s.degreeTarget || 'Unset Goal'}</div>
+                    <div className="flex items-center gap-3 text-xs font-bold text-slate-600"><Target className="w-4 h-4 text-slate-300" /> {s.degreeTarget || t('unsetGoal')}</div>
                     <div className="flex items-center gap-3 text-xs font-bold text-slate-600"><MapPin className="w-4 h-4 text-slate-300" /> {s.targetUniversities[0]}</div>
                   </div>
                 </div>
-                <button onClick={() => setActiveStudentId(s.id)} className="w-full bg-indigo-950 text-white py-5 rounded-3xl font-bold hover:scale-[1.02] shadow-2xl transition-all flex items-center justify-center gap-4 text-lg">Open Path <ChevronRight className="w-6 h-6" /></button>
+                <button onClick={() => setActiveStudentId(s.id)} className="w-full bg-indigo-950 text-white py-5 rounded-3xl font-bold hover:scale-[1.02] shadow-2xl transition-all flex items-center justify-center gap-4 text-lg">{t('openPath')} <ChevronRight className="w-6 h-6" /></button>
               </div>
             ))}
           </div>
@@ -410,40 +432,40 @@ function App() {
 
         {/* SMART WIZARD / SURVEY MODAL */}
         {(editingStudentId || isAddingNew) && (
-          <div className="fixed inset-0 bg-indigo-950/40 backdrop-blur-xl z-[100] flex items-center justify-center p-6 overflow-y-auto">
-            <div className="bg-white rounded-[3rem] w-full max-w-4xl p-16 shadow-2xl animate-in zoom-in-95 duration-300 relative my-auto">
+          <div className="fixed inset-0 bg-indigo-950/40 backdrop-blur-xl z-[100] flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto">
+            <div className="bg-white rounded-[2rem] sm:rounded-[3rem] w-full max-w-4xl p-4 sm:p-10 lg:p-16 shadow-2xl animate-in zoom-in-95 duration-300 relative my-auto max-h-[calc(100vh-1.5rem)] sm:max-h-[90vh] overflow-y-auto">
               <div className="absolute top-0 left-0 w-full h-3 bg-slate-50 rounded-t-full overflow-hidden">
                 <div className="h-full bg-indigo-600 transition-all duration-700 ease-out" style={{ width: `${wizardStep === -1 ? 0 : wizardStep === 0 ? 0 : ((wizardStep) / 5) * 100}%` }}></div>
               </div>
 
-              <div className="flex justify-between items-start mb-16">
-                <div className="flex items-center gap-6">
-                  <div className="w-16 h-16 bg-indigo-50 rounded-[1.25rem] flex items-center justify-center text-indigo-600">
-                    {wizardStep === -1 && <Target className="w-8 h-8" />}
-                    {wizardStep === 1 && <User className="w-8 h-8" />}
-                    {wizardStep === 2 && <BookOpen className="w-8 h-8" />}
-                    {wizardStep === 3 && <Target className="w-8 h-8" />}
-                    {wizardStep === 4 && <Briefcase className="w-8 h-8" />}
-                    {wizardStep === 5 && <Award className="w-8 h-8" />}
+              <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-start mb-8 sm:mb-16">
+                <div className="flex items-start sm:items-center gap-4 sm:gap-6 min-w-0">
+                  <div className="w-12 h-12 sm:w-16 sm:h-16 bg-indigo-50 rounded-[1rem] sm:rounded-[1.25rem] flex items-center justify-center text-indigo-600 shrink-0">
+                    {wizardStep === -1 && <Target className="w-6 h-6 sm:w-8 sm:h-8" />}
+                    {wizardStep === 1 && <User className="w-6 h-6 sm:w-8 sm:h-8" />}
+                    {wizardStep === 2 && <BookOpen className="w-6 h-6 sm:w-8 sm:h-8" />}
+                    {wizardStep === 3 && <Target className="w-6 h-6 sm:w-8 sm:h-8" />}
+                    {wizardStep === 4 && <Briefcase className="w-6 h-6 sm:w-8 sm:h-8" />}
+                    {wizardStep === 5 && <Award className="w-6 h-6 sm:w-8 sm:h-8" />}
                   </div>
-                  <div>
-                    <h2 className="text-4xl font-serif font-black text-indigo-950">
-                      {wizardStep === -1 && "Choose Your Learning Path"}
-                      {wizardStep === 1 && "Scholarly Identity"}
-                      {wizardStep === 2 && "Academic Framework"}
-                      {wizardStep === 3 && "University Goals"}
-                      {wizardStep === 4 && "Interests & Routine"}
-                      {wizardStep === 5 && "Achievements & Competencies"}
+                  <div className="min-w-0">
+                    <h2 className="text-2xl sm:text-4xl leading-tight font-serif font-black text-indigo-950 break-words">
+                      {wizardStep === -1 && t('chooseLearningPath')}
+                      {wizardStep === 1 && t('scholarlyIdentity')}
+                      {wizardStep === 2 && t('academicFramework')}
+                      {wizardStep === 3 && t('universityGoals')}
+                      {wizardStep === 4 && t('interestsAndRoutine')}
+                      {wizardStep === 5 && t('achievementsCompetencies')}
                     </h2>
                     <p className="text-slate-400 text-xs font-bold uppercase tracking-widest mt-2">
-                      {wizardStep === -1 && 'Path Selection'}
-                      {wizardStep === 0 && 'Assessment Step (Optional)'}
-                      {wizardStep > 0 && wizardStep < 5 && `Survey Step ${wizardStep} of 5`}
-                      {wizardStep === 5 && 'Achievements Step (Optional)'}
+                      {wizardStep === -1 && t('pathSelection')}
+                      {wizardStep === 0 && t('assessmentStep')}
+                      {wizardStep > 0 && wizardStep < 5 && t('surveyStep', { current: wizardStep })}
+                      {wizardStep === 5 && t('achievementsStep')}
                     </p>
                   </div>
                 </div>
-                <button onClick={() => { setIsAddingNew(false); setWizardStep(-1); setSelectedLearningPath(undefined); }} className="p-4 hover:bg-slate-50 rounded-full transition-colors"><X className="w-7 h-7 text-slate-300" /></button>
+                <button onClick={() => { setIsAddingNew(false); setWizardStep(-1); setSelectedLearningPath(undefined); }} className="self-end sm:self-auto p-2.5 sm:p-4 hover:bg-slate-50 rounded-full transition-colors"><X className="w-6 h-6 sm:w-7 sm:h-7 text-slate-300" /></button>
               </div>
 
               {/* Wizard Steps Content */}
@@ -468,22 +490,22 @@ function App() {
                   />
                 )}
                 {wizardStep === 1 && (
-                  <div className="space-y-10 animate-in slide-in-from-right-8 duration-500">
-                    <div className="grid grid-cols-2 gap-10">
+                  <div className="space-y-8 sm:space-y-10 animate-in slide-in-from-right-8 duration-500">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-10">
                       <div className="space-y-4">
-                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">Full Scholar Name</label>
-                        <input type="text" value={editForm.name} onChange={e => setEditForm({ ...editForm, name: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-8 py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-xl" placeholder="e.g. Leo Robertson" />
+                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">{t('fullScholarName')}</label>
+                        <input type="text" value={editForm.name} onChange={e => setEditForm({ ...editForm, name: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-5 sm:px-8 py-4 sm:py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-base sm:text-xl" placeholder={t('fullScholarPlaceholder')} />
                       </div>
                       <div className="space-y-4">
-                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">Current Age</label>
-                        <input type="number" value={editForm.age} onChange={e => setEditForm({ ...editForm, age: Number(e.target.value) })} className="w-full bg-slate-50 border border-slate-100 px-8 py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-xl" />
+                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">{t('currentAge')}</label>
+                        <input type="number" value={editForm.age} onChange={e => setEditForm({ ...editForm, age: Number(e.target.value) })} className="w-full bg-slate-50 border border-slate-100 px-5 sm:px-8 py-4 sm:py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-base sm:text-xl" />
                       </div>
                     </div>
                     <div className="space-y-4">
-                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">Current School Year</label>
-                      <div className="grid grid-cols-5 gap-4">
+                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">{t('currentSchoolYear')}</label>
+                      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
                         {[9, 10, 11, 12, 13].map(yr => (
-                          <button key={yr} onClick={() => setEditForm({ ...editForm, yearLevel: yr })} className={`py-6 rounded-[1.5rem] border font-black text-lg transition-all ${editForm.yearLevel === yr ? 'bg-indigo-950 text-white border-indigo-950 shadow-2xl' : 'bg-slate-50 border-slate-100 text-slate-400 hover:border-indigo-300'}`}>Year {yr}</button>
+                          <button key={yr} onClick={() => setEditForm({ ...editForm, yearLevel: yr })} className={`py-4 sm:py-6 rounded-[1.5rem] border font-black text-base sm:text-lg transition-all ${editForm.yearLevel === yr ? 'bg-indigo-950 text-white border-indigo-950 shadow-2xl' : 'bg-slate-50 border-slate-100 text-slate-400 hover:border-indigo-300'}`}>{t('year')} {yr}</button>
                         ))}
                       </div>
                     </div>
@@ -491,21 +513,21 @@ function App() {
                 )}
 
                 {wizardStep === 2 && (
-                  <div className="space-y-10 animate-in slide-in-from-right-8 duration-500">
+                  <div className="space-y-8 sm:space-y-10 animate-in slide-in-from-right-8 duration-500">
                     <div className="space-y-6">
-                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">Select Active Curriculum</label>
-                      <div className="grid grid-cols-3 gap-6">
+                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">{t('selectCurriculum')}</label>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                         {['NCEA', 'IB', 'Cambridge'].map(sys => (
-                          <button key={sys} onClick={() => setEditForm({ ...editForm, curriculum: sys as CurriculumType })} className={`p-10 rounded-[2.5rem] border flex flex-col items-center gap-6 transition-all ${editForm.curriculum === sys ? 'bg-indigo-50 border-indigo-600 shadow-xl' : 'bg-slate-50 border-slate-100 opacity-60 hover:opacity-100'}`}>
-                            <div className={`w-14 h-14 rounded-2xl flex items-center justify-center font-black text-2xl ${editForm.curriculum === sys ? 'bg-indigo-600 text-white' : 'bg-white text-slate-300'}`}>{sys[0]}</div>
-                            <span className={`font-black text-xl ${editForm.curriculum === sys ? 'text-indigo-950' : 'text-slate-400'}`}>{sys}</span>
+                          <button key={sys} onClick={() => setEditForm({ ...editForm, curriculum: sys as CurriculumType })} className={`p-6 sm:p-10 rounded-[2.5rem] border flex flex-col items-center gap-4 sm:gap-6 transition-all ${editForm.curriculum === sys ? 'bg-indigo-50 border-indigo-600 shadow-xl' : 'bg-slate-50 border-slate-100 opacity-60 hover:opacity-100'}`}>
+                            <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center font-black text-xl sm:text-2xl ${editForm.curriculum === sys ? 'bg-indigo-600 text-white' : 'bg-white text-slate-300'}`}>{sys[0]}</div>
+                            <span className={`font-black text-lg sm:text-xl ${editForm.curriculum === sys ? 'text-indigo-950' : 'text-slate-400'}`}>{sys}</span>
                           </button>
                         ))}
                       </div>
                     </div>
-                    <div className="p-8 bg-indigo-50 rounded-[2rem] border border-indigo-100 flex items-start gap-6">
-                      <ShieldCheck className="w-8 h-8 text-indigo-600 shrink-0" />
-                      <p className="text-sm text-indigo-900 leading-relaxed font-semibold">Nexpert automatically calibrates Rank Scores, UCAS Tariffs, and IB Point requirements based on your selection.</p>
+                    <div className="p-5 sm:p-8 bg-indigo-50 rounded-[2rem] border border-indigo-100 flex items-start gap-4 sm:gap-6">
+                      <ShieldCheck className="w-6 h-6 sm:w-8 sm:h-8 text-indigo-600 shrink-0" />
+                      <p className="text-sm text-indigo-900 leading-relaxed font-semibold">{t('nexpertCalibrate')}</p>
                     </div>
                   </div>
                 )}
@@ -520,11 +542,11 @@ function App() {
                             <Sparkles className="w-6 h-6 text-white" />
                           </div>
                           <div className="flex-1">
-                            <h4 className="font-bold text-indigo-950 mb-2 text-lg">AI Recommendations from Assessment</h4>
+                            <h4 className="font-bold text-indigo-950 mb-2 text-lg">{t('aiRecommendationsTitle')}</h4>
                             <p className="text-sm text-indigo-700 mb-4">{assessmentResults.aiRecommendations.reasoning}</p>
                             {assessmentResults.aiRecommendations.suggestedUniversities.length > 0 && (
                               <div className="mb-3">
-                                <div className="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-2">Suggested Universities</div>
+                                <div className="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-2">{t('suggestedUniversities')}</div>
                                 <div className="flex flex-wrap gap-2">
                                   {assessmentResults.aiRecommendations.suggestedUniversities.map((uni, idx) => (
                                     <button
@@ -550,7 +572,7 @@ function App() {
                             )}
                             {assessmentResults.aiRecommendations.suggestedMajors.length > 0 && (
                               <div>
-                                <div className="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-2">Suggested Majors</div>
+                                <div className="text-xs font-bold text-indigo-600 uppercase tracking-wider mb-2">{t('suggestedMajors')}</div>
                                 <div className="flex flex-wrap gap-2">
                                   {assessmentResults.aiRecommendations.suggestedMajors.slice(0, 5).map((major, idx) => (
                                     <button
@@ -573,26 +595,26 @@ function App() {
                       </div>
                     )}
 
-                    <div className="grid grid-cols-2 gap-10">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-10">
                       <div className="space-y-4">
-                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Global Destination</label>
-                        <select value={editForm.targetUni} onChange={e => setEditForm({ ...editForm, targetUni: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-8 py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-lg">
-                          <option value="">Select University</option>
+                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t('globalDestination')}</label>
+                        <select value={editForm.targetUni} onChange={e => setEditForm({ ...editForm, targetUni: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-5 sm:px-8 py-4 sm:py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-base sm:text-lg">
+                          <option value="">{t('selectUniversity')}</option>
                           {UNIVERSITY_DB.map(u => <option key={u.id} value={u.name}>{u.name} ({u.qsRank})</option>)}
                         </select>
                       </div>
                       <div className="space-y-4">
-                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Aspirational Degree</label>
-                        <select value={editForm.degree} onChange={e => setEditForm({ ...editForm, degree: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-8 py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-lg" disabled={!selectedUniObj}>
-                          <option value="">Select Degree</option>
+                        <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t('aspirationalDegree')}</label>
+                        <select value={editForm.degree} onChange={e => setEditForm({ ...editForm, degree: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-5 sm:px-8 py-4 sm:py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-base sm:text-lg" disabled={!selectedUniObj}>
+                          <option value="">{t('selectDegree')}</option>
                           {selectedUniObj?.degrees.map((d, i) => <option key={i} value={d.name}>{d.name}</option>)}
                         </select>
                       </div>
                     </div>
                     <div className="space-y-4">
-                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Focus Major / Specialization</label>
-                      <select value={editForm.major} onChange={e => setEditForm({ ...editForm, major: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-8 py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-lg" disabled={!editForm.degree}>
-                        <option value="">Select Major</option>
+                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t('focusMajor')}</label>
+                      <select value={editForm.major} onChange={e => setEditForm({ ...editForm, major: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-5 sm:px-8 py-4 sm:py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-base sm:text-lg" disabled={!editForm.degree}>
+                        <option value="">{t('selectMajor')}</option>
                         {selectedUniObj?.degrees.find(d => d.name === editForm.degree)?.majors.map((m, i) => <option key={i} value={m.name}>{m.name}</option>)}
                       </select>
                     </div>
@@ -609,9 +631,9 @@ function App() {
                             <Target className="w-6 h-6 text-white" />
                           </div>
                           <div className="flex-1">
-                            <h4 className="font-bold text-emerald-950 mb-2 text-lg">Interests from Assessment</h4>
+                            <h4 className="font-bold text-emerald-950 mb-2 text-lg">{t('interestsFromAssessment')}</h4>
                             <p className="text-sm text-emerald-700 mb-4">
-                              Based on your assessment results, here are some interests you might want to include:
+                              {t('interestsFromAssessmentDesc')}
                             </p>
                             <div className="flex flex-wrap gap-2 mb-4">
                               {assessmentResults.tahatu?.topInterests.map((interest, idx) => (
@@ -655,12 +677,12 @@ function App() {
                     )}
 
                     <div className="space-y-4">
-                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Passions & High-Performance Routine</label>
-                      <textarea value={editForm.interests} onChange={e => setEditForm({ ...editForm, interests: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-8 py-6 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-lg h-44 resize-none" placeholder="e.g. Competitive Fencing, Machine Learning Research, Sustainability Advocacy..."></textarea>
+                      <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">{t('passionsRoutine')}</label>
+                      <textarea value={editForm.interests} onChange={e => setEditForm({ ...editForm, interests: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-5 sm:px-8 py-5 sm:py-6 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-base sm:text-lg h-44 resize-none" placeholder={t('passionsPlaceholder')}></textarea>
                     </div>
-                    <div className="bg-indigo-950 p-10 rounded-[2.5rem] text-white flex items-center justify-between shadow-2xl">
-                      <div><h4 className="text-2xl font-serif font-black mb-1">Architecture Ready</h4><p className="text-indigo-300 text-sm font-medium">Calibrating pathways across {editForm.curriculum} for {editForm.targetUni}.</p></div>
-                      <div className="p-5 bg-white/10 rounded-2xl"><Sparkles className="w-8 h-8 text-indigo-300" /></div>
+                    <div className="bg-indigo-950 p-6 sm:p-10 rounded-[2.5rem] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-2xl">
+                      <div><h4 className="text-xl sm:text-2xl font-serif font-black mb-1">{t('architectureReady')}</h4><p className="text-indigo-300 text-sm font-medium break-words">{t('calibratingPathways', { curriculum: editForm.curriculum, university: editForm.targetUni })}</p></div>
+                      <div className="p-4 sm:p-5 bg-white/10 rounded-2xl"><Sparkles className="w-6 h-6 sm:w-8 sm:h-8 text-indigo-300" /></div>
                     </div>
                   </div>
                 )}
@@ -678,21 +700,21 @@ function App() {
 
               {/* Wizard Footer Controls */}
               {wizardStep > 0 && (
-                <div className="flex justify-between items-center mt-16 pt-10 border-t border-slate-50">
-                  <button onClick={() => setWizardStep(prev => Math.max(0, prev - 1))} disabled={wizardStep === 0} className="px-10 py-4 font-black text-slate-400 hover:text-indigo-600 disabled:opacity-0 transition-all uppercase tracking-widest text-xs">Previous</button>
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-8 sm:mt-16 pt-6 sm:pt-10 border-t border-slate-50">
+                  <button onClick={() => setWizardStep(prev => Math.max(0, prev - 1))} disabled={wizardStep === 0} className="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 text-center font-black text-slate-400 hover:text-indigo-600 disabled:opacity-0 transition-all uppercase tracking-widest text-xs">{t('previous')}</button>
                   {wizardStep < 5 ? (
-                    <div className="flex gap-3">
+                    <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
                       {wizardStep === 4 && (
-                        <button onClick={() => setWizardStep(5)} className="px-8 py-4 bg-slate-100 text-slate-600 rounded-2xl font-bold hover:bg-slate-200 transition-all">
-                          Skip Achievements
+                        <button onClick={() => setWizardStep(5)} className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-slate-100 text-slate-600 rounded-2xl font-bold hover:bg-slate-200 transition-all">
+                          {t('skipAchievements')}
                         </button>
                       )}
-                      <button onClick={() => setWizardStep(prev => prev + 1)} className="bg-indigo-950 text-white px-12 py-5 rounded-3xl font-black text-lg shadow-2xl hover:scale-105 active:scale-95 transition-all">
-                        {wizardStep === 4 ? 'Add Achievements' : 'Continue Journey'}
+                      <button onClick={() => setWizardStep(prev => prev + 1)} className="w-full sm:w-auto bg-indigo-950 text-white px-6 sm:px-12 py-4 sm:py-5 rounded-3xl font-black text-base sm:text-lg shadow-2xl hover:scale-105 active:scale-95 transition-all">
+                        {wizardStep === 4 ? t('addAchievements') : t('continueJourneyBtn')}
                       </button>
                     </div>
                   ) : (
-                    <button onClick={handleSaveStudent} className="bg-indigo-600 text-white px-16 py-6 rounded-[2rem] font-black text-xl shadow-2xl hover:brightness-110 active:scale-95 transition-all flex items-center gap-4">Finalize & Build <Sparkles className="w-6 h-6" /></button>
+                    <button onClick={handleSaveStudent} className="w-full sm:w-auto bg-indigo-600 text-white px-8 sm:px-16 py-4 sm:py-6 rounded-[2rem] font-black text-lg sm:text-xl shadow-2xl hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3 sm:gap-4">{t('finalizeBuild')} <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" /></button>
                   )}
                 </div>
               )}
@@ -706,7 +728,7 @@ function App() {
   // Profile Review View
   if (authState === 'active' && currentView === 'review' && reviewingProfileId) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] p-12">
+      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-8 lg:p-12">
         <div className="max-w-7xl mx-auto">
           <ProfileReview
             profileId={reviewingProfileId}
@@ -727,7 +749,7 @@ function App() {
   // Profile History View
   if (authState === 'active' && currentView === 'history' && viewingHistoryFor) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] p-12">
+      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-8 lg:p-12">
         <div className="max-w-7xl mx-auto">
           <ProfileHistory
             studentId={viewingHistoryFor}
@@ -746,28 +768,42 @@ function App() {
   }
 
   // 6. ACTIVE DASHBOARD
+  const dashboardNavItems = [
+    { id: 'profiles', icon: Users, labelKey: 'profiles' },
+    { id: 'roadmap', icon: GraduationCap, labelKey: 'architect' },
+    { id: 'system', icon: Globe, labelKey: 'universityRepo' },
+    { id: 'term', icon: Calendar, labelKey: 'termView' },
+    { id: 'weekly', icon: Clock, labelKey: 'routineSync' }
+  ];
+
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex">
+    <div className="min-h-screen bg-[#F8FAFC] flex flex-col md:flex-row">
+      <div className="md:hidden sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur px-4 py-3 flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-serif font-bold">N</div>
+          <span className="text-sm font-bold text-indigo-950">{t('appName')}</span>
+        </div>
+        <div className="flex items-center gap-2">
+          <LanguageSwitcher />
+          <button onClick={handleLogout} className="text-xs font-semibold text-slate-500 hover:text-red-600 transition-colors">
+            {t('signOut')}
+          </button>
+        </div>
+      </div>
       <aside className="w-80 bg-white border-r border-slate-200 hidden md:flex flex-col sticky top-0 h-screen">
         <div className="p-12 flex items-center gap-4">
           <div className="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white font-serif font-bold text-2xl shadow-xl">N</div>
-          <span className="text-2xl font-serif font-black text-indigo-950 tracking-tighter">Nexpert</span>
+          <span className="text-2xl font-serif font-black text-indigo-950 tracking-tighter">{t('appName')}</span>
         </div>
         <nav className="flex-1 p-6 space-y-3">
-          {[
-            { id: 'profiles', icon: Users, label: 'Profiles' },
-            { id: 'roadmap', icon: GraduationCap, label: 'Architect' },
-            { id: 'system', icon: Globe, label: 'University Repo' },
-            { id: 'term', icon: Calendar, label: 'Term View' },
-            { id: 'weekly', icon: Clock, label: 'Routine Sync' }
-          ].map(item => (
+          {dashboardNavItems.map(item => (
             <button key={item.id} onClick={() => {
               if (item.id === 'profiles' && activeStudentId) {
                 setActiveStudentId(null);
               }
               setCurrentView(item.id as any);
             }} className={`w-full flex items-center gap-5 px-8 py-5 rounded-[1.5rem] font-black text-xs uppercase tracking-widest transition-all ${currentView === item.id ? 'bg-indigo-950 text-white shadow-2xl' : 'text-slate-400 hover:bg-slate-50 hover:text-indigo-950'}`}>
-              <item.icon className={`w-5 h-5 ${currentView === item.id ? 'text-indigo-400' : 'text-slate-300'}`} /> {item.label}
+              <item.icon className={`w-5 h-5 ${currentView === item.id ? 'text-indigo-400' : 'text-slate-300'}`} /> {t(item.labelKey)}
             </button>
           ))}
         </nav>
@@ -776,7 +812,7 @@ function App() {
             <>
               <button onClick={() => setActiveStudentId(null)} className="w-full flex items-center gap-4 p-5 rounded-3xl bg-slate-50 hover:bg-white border border-transparent hover:border-slate-100 transition-all group mb-3">
                 <div className={`w-14 h-14 rounded-2xl bg-${activeStudent.profileColor}-600 text-white flex items-center justify-center text-xl font-bold`}>{activeStudent.name[0]}</div>
-                <div className="text-left flex-1 min-w-0"><p className="text-sm font-black text-indigo-950 truncate">{activeStudent.name}</p><p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Switch Scholar</p></div>
+                <div className="text-left flex-1 min-w-0"><p className="text-sm font-black text-indigo-950 truncate">{activeStudent.name}</p><p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{t('switchScholar')}</p></div>
                 <RefreshCw className="w-4 h-4 text-slate-300 group-hover:rotate-180 transition-all duration-700" />
               </button>
               <button
@@ -787,14 +823,14 @@ function App() {
                 className="w-full flex items-center gap-3 p-4 rounded-2xl border border-slate-100 text-slate-400 font-bold text-xs uppercase tracking-widest hover:bg-indigo-50 hover:text-indigo-600 transition-all mb-3"
               >
                 <History className="w-4 h-4" />
-                View History
+                {t('viewHistory')}
               </button>
             </>
           )}
-          <button onClick={handleLogout} className="w-full py-4 rounded-2xl border border-slate-100 text-slate-400 font-bold text-xs uppercase tracking-widest hover:bg-red-50 hover:text-red-600 transition-all">Sign Out</button>
+          <button onClick={handleLogout} className="w-full py-4 rounded-2xl border border-slate-100 text-slate-400 font-bold text-xs uppercase tracking-widest hover:bg-red-50 hover:text-red-600 transition-all">{t('signOut')}</button>
         </div>
       </aside>
-      <main className="flex-1 p-16 overflow-y-auto">
+      <main className="flex-1 min-w-0 p-4 sm:p-8 lg:p-16 pb-24 md:pb-16 overflow-y-auto">
         {activeStudent ? (
           <AIPlanner key={activeStudentId} student={activeStudent} activeView={currentView} />
         ) : currentView === 'profiles' ? (
@@ -814,6 +850,27 @@ function App() {
           />
         ) : null}
       </main>
+      <nav className="md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-slate-200 bg-white/95 backdrop-blur">
+        <div className="flex overflow-x-auto px-2 py-2 gap-2">
+          {dashboardNavItems.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => {
+                if (item.id === 'profiles' && activeStudentId) {
+                  setActiveStudentId(null);
+                }
+                setCurrentView(item.id as any);
+              }}
+              className={`shrink-0 inline-flex items-center gap-1 rounded-xl px-3 py-2 text-[11px] font-semibold transition-all ${
+                currentView === item.id ? 'bg-indigo-950 text-white' : 'text-slate-500 bg-slate-100'
+              }`}
+            >
+              <item.icon className="w-3.5 h-3.5" />
+              {t(item.labelKey)}
+            </button>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }

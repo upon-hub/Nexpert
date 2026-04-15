@@ -1,0 +1,1233 @@
+{
+  "generated_at": "2026-03-03T02:28:49.070Z",
+  "total_institutions": 76,
+  "by_country": {
+    "NZ": 8,
+    "AU": 8,
+    "UK": 30,
+    "US": 30
+  },
+  "entries": [
+    {
+      "country": "NZ",
+      "university_name": "University of Auckland",
+      "official_university_url": "https://www.auckland.ac.nz",
+      "admissions_menu_url": "https://www.auckland.ac.nz/study/apply",
+      "programs_or_subjects_url": "https://www.auckland.ac.nz/study/study-options",
+      "evidence_url_list": [
+        "https://www.auckland.ac.nz/study/apply",
+        "https://www.auckland.ac.nz/study/study-options"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "NZ",
+      "university_name": "University of Otago",
+      "official_university_url": "https://www.otago.ac.nz",
+      "admissions_menu_url": "https://www.otago.ac.nz/study/apply",
+      "programs_or_subjects_url": "https://www.otago.ac.nz/study/courses",
+      "evidence_url_list": [
+        "https://www.otago.ac.nz/study/apply",
+        "https://www.otago.ac.nz/study/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "NZ",
+      "university_name": "Victoria University of Wellington",
+      "official_university_url": "https://www.wgtn.ac.nz",
+      "admissions_menu_url": "https://www.wgtn.ac.nz/study/apply",
+      "programs_or_subjects_url": "https://www.wgtn.ac.nz/study/subjects",
+      "evidence_url_list": [
+        "https://www.wgtn.ac.nz/study/apply",
+        "https://www.wgtn.ac.nz/study/subjects"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "NZ",
+      "university_name": "University of Canterbury",
+      "official_university_url": "https://www.canterbury.ac.nz",
+      "admissions_menu_url": "https://www.canterbury.ac.nz/study/apply",
+      "programs_or_subjects_url": "https://www.canterbury.ac.nz/study/courses",
+      "evidence_url_list": [
+        "https://www.canterbury.ac.nz/study/apply",
+        "https://www.canterbury.ac.nz/study/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "NZ",
+      "university_name": "University of Waikato",
+      "official_university_url": "https://www.waikato.ac.nz",
+      "admissions_menu_url": "https://www.waikato.ac.nz/study/apply",
+      "programs_or_subjects_url": "https://www.waikato.ac.nz/study/subjects",
+      "evidence_url_list": [
+        "https://www.waikato.ac.nz/study/apply",
+        "https://www.waikato.ac.nz/study/subjects"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "NZ",
+      "university_name": "Massey University",
+      "official_university_url": "https://www.massey.ac.nz",
+      "admissions_menu_url": "https://www.massey.ac.nz/study/apply",
+      "programs_or_subjects_url": "https://www.massey.ac.nz/study/courses",
+      "evidence_url_list": [
+        "https://www.massey.ac.nz/study/apply",
+        "https://www.massey.ac.nz/study/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "NZ",
+      "university_name": "Lincoln University",
+      "official_university_url": "https://www.lincoln.ac.nz",
+      "admissions_menu_url": "https://www.lincoln.ac.nz/study/apply",
+      "programs_or_subjects_url": "https://www.lincoln.ac.nz/study/courses",
+      "evidence_url_list": [
+        "https://www.lincoln.ac.nz/study/apply",
+        "https://www.lincoln.ac.nz/study/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "NZ",
+      "university_name": "Auckland University of Technology",
+      "official_university_url": "https://www.aut.ac.nz",
+      "admissions_menu_url": "https://www.aut.ac.nz/study/apply",
+      "programs_or_subjects_url": "https://www.aut.ac.nz/study/courses",
+      "evidence_url_list": [
+        "https://www.aut.ac.nz/study/apply",
+        "https://www.aut.ac.nz/study/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "AU",
+      "university_name": "University of Melbourne",
+      "official_university_url": "https://www.unimelb.edu.au",
+      "admissions_menu_url": "https://study.unimelb.edu.au/how-to-apply/",
+      "programs_or_subjects_url": "https://study.unimelb.edu.au/find/",
+      "evidence_url_list": [
+        "https://study.unimelb.edu.au/how-to-apply/",
+        "https://study.unimelb.edu.au/find/"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "AU",
+      "university_name": "University of Sydney",
+      "official_university_url": "https://www.sydney.edu.au",
+      "admissions_menu_url": "https://www.sydney.edu.au/study/how-to-apply.html",
+      "programs_or_subjects_url": "https://www.sydney.edu.au/courses.html",
+      "evidence_url_list": [
+        "https://www.sydney.edu.au/study/how-to-apply.html",
+        "https://www.sydney.edu.au/courses.html"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "AU",
+      "university_name": "University of New South Wales",
+      "official_university_url": "https://www.unsw.edu.au",
+      "admissions_menu_url": "https://www.unsw.edu.au/study/how-to-apply",
+      "programs_or_subjects_url": "https://www.unsw.edu.au/study/undergraduate",
+      "evidence_url_list": [
+        "https://www.unsw.edu.au/study/how-to-apply",
+        "https://www.unsw.edu.au/study/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "AU",
+      "university_name": "Australian National University",
+      "official_university_url": "https://www.anu.edu.au",
+      "admissions_menu_url": "https://www.anu.edu.au/study/apply",
+      "programs_or_subjects_url": "https://www.anu.edu.au/study",
+      "evidence_url_list": [
+        "https://www.anu.edu.au/study/apply",
+        "https://www.anu.edu.au/study"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "AU",
+      "university_name": "Monash University",
+      "official_university_url": "https://www.monash.edu",
+      "admissions_menu_url": "https://www.monash.edu/study/apply",
+      "programs_or_subjects_url": "https://www.monash.edu/study/courses",
+      "evidence_url_list": [
+        "https://www.monash.edu/study/apply",
+        "https://www.monash.edu/study/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "AU",
+      "university_name": "University of Queensland",
+      "official_university_url": "https://www.uq.edu.au",
+      "admissions_menu_url": "https://study.uq.edu.au/apply",
+      "programs_or_subjects_url": "https://study.uq.edu.au/study-areas",
+      "evidence_url_list": [
+        "https://study.uq.edu.au/apply",
+        "https://study.uq.edu.au/study-areas"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "AU",
+      "university_name": "University of Western Australia",
+      "official_university_url": "https://www.uwa.edu.au",
+      "admissions_menu_url": "https://www.uwa.edu.au/study/apply",
+      "programs_or_subjects_url": "https://www.uwa.edu.au/study/courses",
+      "evidence_url_list": [
+        "https://www.uwa.edu.au/study/apply",
+        "https://www.uwa.edu.au/study/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "AU",
+      "university_name": "University of Adelaide",
+      "official_university_url": "https://www.adelaide.edu.au",
+      "admissions_menu_url": "https://www.adelaide.edu.au/degree-finder/apply",
+      "programs_or_subjects_url": "https://www.adelaide.edu.au/degree-finder",
+      "evidence_url_list": [
+        "https://www.adelaide.edu.au/degree-finder/apply",
+        "https://www.adelaide.edu.au/degree-finder"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Cambridge",
+      "official_university_url": "https://www.cam.ac.uk",
+      "admissions_menu_url": "https://www.undergraduate.study.cam.ac.uk/apply",
+      "programs_or_subjects_url": "https://www.undergraduate.study.cam.ac.uk/courses",
+      "evidence_url_list": [
+        "https://www.undergraduate.study.cam.ac.uk/apply",
+        "https://www.undergraduate.study.cam.ac.uk/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Oxford",
+      "official_university_url": "https://www.ox.ac.uk",
+      "admissions_menu_url": "https://www.ox.ac.uk/admissions/undergraduate",
+      "programs_or_subjects_url": "https://www.ox.ac.uk/admissions/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.ox.ac.uk/admissions/undergraduate",
+        "https://www.ox.ac.uk/admissions/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "Imperial College London",
+      "official_university_url": "https://www.imperial.ac.uk",
+      "admissions_menu_url": "https://www.imperial.ac.uk/study/apply/undergraduate",
+      "programs_or_subjects_url": "https://www.imperial.ac.uk/study/courses/undergraduate",
+      "evidence_url_list": [
+        "https://www.imperial.ac.uk/study/apply/undergraduate",
+        "https://www.imperial.ac.uk/study/courses/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "UCL",
+      "official_university_url": "https://www.ucl.ac.uk",
+      "admissions_menu_url": "https://www.ucl.ac.uk/prospective-students/undergraduate",
+      "programs_or_subjects_url": "https://www.ucl.ac.uk/prospective-students/undergraduate/undergraduate-courses",
+      "evidence_url_list": [
+        "https://www.ucl.ac.uk/prospective-students/undergraduate",
+        "https://www.ucl.ac.uk/prospective-students/undergraduate/undergraduate-courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Edinburgh",
+      "official_university_url": "https://www.ed.ac.uk",
+      "admissions_menu_url": "https://www.ed.ac.uk/studying/undergraduate",
+      "programs_or_subjects_url": "https://www.ed.ac.uk/studying/undergraduate/degrees",
+      "evidence_url_list": [
+        "https://www.ed.ac.uk/studying/undergraduate",
+        "https://www.ed.ac.uk/studying/undergraduate/degrees"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Manchester",
+      "official_university_url": "https://www.manchester.ac.uk",
+      "admissions_menu_url": "https://www.manchester.ac.uk/study/undergraduate/applying",
+      "programs_or_subjects_url": "https://www.manchester.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.manchester.ac.uk/study/undergraduate/applying",
+        "https://www.manchester.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "King's College London",
+      "official_university_url": "https://www.kcl.ac.uk",
+      "admissions_menu_url": "https://www.kcl.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.kcl.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.kcl.ac.uk/study/undergraduate",
+        "https://www.kcl.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "London School of Economics and Political Science",
+      "official_university_url": "https://www.lse.ac.uk",
+      "admissions_menu_url": "https://www.lse.ac.uk/study-at-lse/undergraduate",
+      "programs_or_subjects_url": "https://www.lse.ac.uk/study-at-lse/undergraduate/degree-programmes",
+      "evidence_url_list": [
+        "https://www.lse.ac.uk/study-at-lse/undergraduate",
+        "https://www.lse.ac.uk/study-at-lse/undergraduate/degree-programmes"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Bristol",
+      "official_university_url": "https://www.bristol.ac.uk",
+      "admissions_menu_url": "https://www.bristol.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.bristol.ac.uk/study/undergraduate",
+      "evidence_url_list": [
+        "https://www.bristol.ac.uk/study/undergraduate",
+        "https://www.bristol.ac.uk/study/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Warwick",
+      "official_university_url": "https://www.warwick.ac.uk",
+      "admissions_menu_url": "https://warwick.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://warwick.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://warwick.ac.uk/study/undergraduate",
+        "https://warwick.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Glasgow",
+      "official_university_url": "https://www.gla.ac.uk",
+      "admissions_menu_url": "https://www.gla.ac.uk/undergraduate",
+      "programs_or_subjects_url": "https://www.gla.ac.uk/undergraduate/degrees",
+      "evidence_url_list": [
+        "https://www.gla.ac.uk/undergraduate",
+        "https://www.gla.ac.uk/undergraduate/degrees"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Leeds",
+      "official_university_url": "https://www.leeds.ac.uk",
+      "admissions_menu_url": "https://www.leeds.ac.uk/undergraduate",
+      "programs_or_subjects_url": "https://www.leeds.ac.uk/courses",
+      "evidence_url_list": [
+        "https://www.leeds.ac.uk/undergraduate",
+        "https://www.leeds.ac.uk/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Birmingham",
+      "official_university_url": "https://www.birmingham.ac.uk",
+      "admissions_menu_url": "https://www.birmingham.ac.uk/undergraduate",
+      "programs_or_subjects_url": "https://www.birmingham.ac.uk/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.birmingham.ac.uk/undergraduate",
+        "https://www.birmingham.ac.uk/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Southampton",
+      "official_university_url": "https://www.southampton.ac.uk",
+      "admissions_menu_url": "https://www.southampton.ac.uk/courses/undergraduate",
+      "programs_or_subjects_url": "https://www.southampton.ac.uk/courses/undergraduate",
+      "evidence_url_list": [
+        "https://www.southampton.ac.uk/courses/undergraduate",
+        "https://www.southampton.ac.uk/courses/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "Durham University",
+      "official_university_url": "https://www.durham.ac.uk",
+      "admissions_menu_url": "https://www.durham.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.durham.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.durham.ac.uk/study/undergraduate",
+        "https://www.durham.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of St Andrews",
+      "official_university_url": "https://www.st-andrews.ac.uk",
+      "admissions_menu_url": "https://www.st-andrews.ac.uk/study/apply/undergraduate",
+      "programs_or_subjects_url": "https://www.st-andrews.ac.uk/subjects",
+      "evidence_url_list": [
+        "https://www.st-andrews.ac.uk/study/apply/undergraduate",
+        "https://www.st-andrews.ac.uk/subjects"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Nottingham",
+      "official_university_url": "https://www.nottingham.ac.uk",
+      "admissions_menu_url": "https://www.nottingham.ac.uk/ugstudy",
+      "programs_or_subjects_url": "https://www.nottingham.ac.uk/ugstudy/courses",
+      "evidence_url_list": [
+        "https://www.nottingham.ac.uk/ugstudy",
+        "https://www.nottingham.ac.uk/ugstudy/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Sheffield",
+      "official_university_url": "https://www.sheffield.ac.uk",
+      "admissions_menu_url": "https://www.sheffield.ac.uk/undergraduate",
+      "programs_or_subjects_url": "https://www.sheffield.ac.uk/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.sheffield.ac.uk/undergraduate",
+        "https://www.sheffield.ac.uk/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Liverpool",
+      "official_university_url": "https://www.liverpool.ac.uk",
+      "admissions_menu_url": "https://www.liverpool.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.liverpool.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.liverpool.ac.uk/study/undergraduate",
+        "https://www.liverpool.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "Queen Mary University of London",
+      "official_university_url": "https://www.qmul.ac.uk",
+      "admissions_menu_url": "https://www.qmul.ac.uk/undergraduate",
+      "programs_or_subjects_url": "https://www.qmul.ac.uk/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.qmul.ac.uk/undergraduate",
+        "https://www.qmul.ac.uk/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "Lancaster University",
+      "official_university_url": "https://www.lancaster.ac.uk",
+      "admissions_menu_url": "https://www.lancaster.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.lancaster.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.lancaster.ac.uk/study/undergraduate",
+        "https://www.lancaster.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of York",
+      "official_university_url": "https://www.york.ac.uk",
+      "admissions_menu_url": "https://www.york.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.york.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.york.ac.uk/study/undergraduate",
+        "https://www.york.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "Newcastle University",
+      "official_university_url": "https://www.ncl.ac.uk",
+      "admissions_menu_url": "https://www.ncl.ac.uk/undergraduate",
+      "programs_or_subjects_url": "https://www.ncl.ac.uk/undergraduate/degrees",
+      "evidence_url_list": [
+        "https://www.ncl.ac.uk/undergraduate",
+        "https://www.ncl.ac.uk/undergraduate/degrees"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Exeter",
+      "official_university_url": "https://www.exeter.ac.uk",
+      "admissions_menu_url": "https://www.exeter.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.exeter.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.exeter.ac.uk/study/undergraduate",
+        "https://www.exeter.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Bath",
+      "official_university_url": "https://www.bath.ac.uk",
+      "admissions_menu_url": "https://www.bath.ac.uk/topics/undergraduate-courses",
+      "programs_or_subjects_url": "https://www.bath.ac.uk/topics/undergraduate-courses",
+      "evidence_url_list": [
+        "https://www.bath.ac.uk/topics/undergraduate-courses",
+        "https://www.bath.ac.uk/topics/undergraduate-courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Sussex",
+      "official_university_url": "https://www.sussex.ac.uk",
+      "admissions_menu_url": "https://www.sussex.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.sussex.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.sussex.ac.uk/study/undergraduate",
+        "https://www.sussex.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Surrey",
+      "official_university_url": "https://www.surrey.ac.uk",
+      "admissions_menu_url": "https://www.surrey.ac.uk/undergraduate",
+      "programs_or_subjects_url": "https://www.surrey.ac.uk/undergraduate/courses",
+      "evidence_url_list": [
+        "https://www.surrey.ac.uk/undergraduate",
+        "https://www.surrey.ac.uk/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Leicester",
+      "official_university_url": "https://le.ac.uk",
+      "admissions_menu_url": "https://le.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://le.ac.uk/study/undergraduate/courses",
+      "evidence_url_list": [
+        "https://le.ac.uk/study/undergraduate",
+        "https://le.ac.uk/study/undergraduate/courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of East Anglia",
+      "official_university_url": "https://www.uea.ac.uk",
+      "admissions_menu_url": "https://www.uea.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.uea.ac.uk/study/undergraduate/degree-courses",
+      "evidence_url_list": [
+        "https://www.uea.ac.uk/study/undergraduate",
+        "https://www.uea.ac.uk/study/undergraduate/degree-courses"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "UK",
+      "university_name": "University of Reading",
+      "official_university_url": "https://www.reading.ac.uk",
+      "admissions_menu_url": "https://www.reading.ac.uk/study/undergraduate",
+      "programs_or_subjects_url": "https://www.reading.ac.uk/study/undergraduate/study-with-us",
+      "evidence_url_list": [
+        "https://www.reading.ac.uk/study/undergraduate",
+        "https://www.reading.ac.uk/study/undergraduate/study-with-us"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Massachusetts Institute of Technology",
+      "official_university_url": "https://www.mit.edu",
+      "admissions_menu_url": "https://mitadmissions.org/apply",
+      "programs_or_subjects_url": "https://mitadmissions.org/academics",
+      "evidence_url_list": [
+        "https://mitadmissions.org/apply",
+        "https://mitadmissions.org/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Stanford University",
+      "official_university_url": "https://www.stanford.edu",
+      "admissions_menu_url": "https://admission.stanford.edu/apply",
+      "programs_or_subjects_url": "https://exploredegrees.stanford.edu",
+      "evidence_url_list": [
+        "https://admission.stanford.edu/apply",
+        "https://exploredegrees.stanford.edu"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Harvard University",
+      "official_university_url": "https://www.harvard.edu",
+      "admissions_menu_url": "https://college.harvard.edu/admissions/apply",
+      "programs_or_subjects_url": "https://college.harvard.edu/academics/fields-study",
+      "evidence_url_list": [
+        "https://college.harvard.edu/admissions/apply",
+        "https://college.harvard.edu/academics/fields-study"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "California Institute of Technology",
+      "official_university_url": "https://www.caltech.edu",
+      "admissions_menu_url": "https://www.admissions.caltech.edu/apply",
+      "programs_or_subjects_url": "https://www.caltech.edu/academics",
+      "evidence_url_list": [
+        "https://www.admissions.caltech.edu/apply",
+        "https://www.caltech.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of Chicago",
+      "official_university_url": "https://www.uchicago.edu",
+      "admissions_menu_url": "https://collegeadmissions.uchicago.edu/apply",
+      "programs_or_subjects_url": "https://collegeadmissions.uchicago.edu/academics",
+      "evidence_url_list": [
+        "https://collegeadmissions.uchicago.edu/apply",
+        "https://collegeadmissions.uchicago.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of Pennsylvania",
+      "official_university_url": "https://www.upenn.edu",
+      "admissions_menu_url": "https://admissions.upenn.edu/apply",
+      "programs_or_subjects_url": "https://catalog.upenn.edu/undergraduate",
+      "evidence_url_list": [
+        "https://admissions.upenn.edu/apply",
+        "https://catalog.upenn.edu/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Yale University",
+      "official_university_url": "https://www.yale.edu",
+      "admissions_menu_url": "https://admissions.yale.edu/apply",
+      "programs_or_subjects_url": "https://admissions.yale.edu/academics",
+      "evidence_url_list": [
+        "https://admissions.yale.edu/apply",
+        "https://admissions.yale.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Princeton University",
+      "official_university_url": "https://www.princeton.edu",
+      "admissions_menu_url": "https://admission.princeton.edu/apply",
+      "programs_or_subjects_url": "https://admission.princeton.edu/academics",
+      "evidence_url_list": [
+        "https://admission.princeton.edu/apply",
+        "https://admission.princeton.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Columbia University",
+      "official_university_url": "https://www.columbia.edu",
+      "admissions_menu_url": "https://undergrad.admission.columbia.edu/apply",
+      "programs_or_subjects_url": "https://bulletin.columbia.edu/columbia-college",
+      "evidence_url_list": [
+        "https://undergrad.admission.columbia.edu/apply",
+        "https://bulletin.columbia.edu/columbia-college"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Johns Hopkins University",
+      "official_university_url": "https://www.jhu.edu",
+      "admissions_menu_url": "https://admissions.jhu.edu/apply",
+      "programs_or_subjects_url": "https://e-catalog.jhu.edu",
+      "evidence_url_list": [
+        "https://admissions.jhu.edu/apply",
+        "https://e-catalog.jhu.edu"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Northwestern University",
+      "official_university_url": "https://www.northwestern.edu",
+      "admissions_menu_url": "https://admissions.northwestern.edu/apply",
+      "programs_or_subjects_url": "https://catalog.northwestern.edu",
+      "evidence_url_list": [
+        "https://admissions.northwestern.edu/apply",
+        "https://catalog.northwestern.edu"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Duke University",
+      "official_university_url": "https://duke.edu",
+      "admissions_menu_url": "https://admissions.duke.edu/apply",
+      "programs_or_subjects_url": "https://registrar.duke.edu/bulletins/undergraduate",
+      "evidence_url_list": [
+        "https://admissions.duke.edu/apply",
+        "https://registrar.duke.edu/bulletins/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of California Berkeley",
+      "official_university_url": "https://www.berkeley.edu",
+      "admissions_menu_url": "https://admission.berkeley.edu/apply",
+      "programs_or_subjects_url": "https://guide.berkeley.edu/undergraduate",
+      "evidence_url_list": [
+        "https://admission.berkeley.edu/apply",
+        "https://guide.berkeley.edu/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "UCLA",
+      "official_university_url": "https://www.ucla.edu",
+      "admissions_menu_url": "https://admission.ucla.edu/apply",
+      "programs_or_subjects_url": "https://catalog.registrar.ucla.edu",
+      "evidence_url_list": [
+        "https://admission.ucla.edu/apply",
+        "https://catalog.registrar.ucla.edu"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Cornell University",
+      "official_university_url": "https://www.cornell.edu",
+      "admissions_menu_url": "https://admissions.cornell.edu/apply",
+      "programs_or_subjects_url": "https://www.cornell.edu/academics",
+      "evidence_url_list": [
+        "https://admissions.cornell.edu/apply",
+        "https://www.cornell.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Carnegie Mellon University",
+      "official_university_url": "https://www.cmu.edu",
+      "admissions_menu_url": "https://admission.cmu.edu/apply",
+      "programs_or_subjects_url": "https://www.cmu.edu/academics",
+      "evidence_url_list": [
+        "https://admission.cmu.edu/apply",
+        "https://www.cmu.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of Michigan Ann Arbor",
+      "official_university_url": "https://www.umich.edu",
+      "admissions_menu_url": "https://admissions.umich.edu/apply",
+      "programs_or_subjects_url": "https://lsa.umich.edu/academics",
+      "evidence_url_list": [
+        "https://admissions.umich.edu/apply",
+        "https://lsa.umich.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "New York University",
+      "official_university_url": "https://www.nyu.edu",
+      "admissions_menu_url": "https://www.nyu.edu/admissions/undergraduate-admissions.html",
+      "programs_or_subjects_url": "https://www.nyu.edu/academics.html",
+      "evidence_url_list": [
+        "https://www.nyu.edu/admissions/undergraduate-admissions.html",
+        "https://www.nyu.edu/academics.html"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of Washington",
+      "official_university_url": "https://www.washington.edu",
+      "admissions_menu_url": "https://admit.washington.edu/apply",
+      "programs_or_subjects_url": "https://www.washington.edu/students/crscat",
+      "evidence_url_list": [
+        "https://admit.washington.edu/apply",
+        "https://www.washington.edu/students/crscat"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of Texas at Austin",
+      "official_university_url": "https://www.utexas.edu",
+      "admissions_menu_url": "https://admissions.utexas.edu/apply",
+      "programs_or_subjects_url": "https://catalog.utexas.edu/undergraduate",
+      "evidence_url_list": [
+        "https://admissions.utexas.edu/apply",
+        "https://catalog.utexas.edu/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Boston University",
+      "official_university_url": "https://www.bu.edu",
+      "admissions_menu_url": "https://www.bu.edu/admissions/apply",
+      "programs_or_subjects_url": "https://www.bu.edu/academics",
+      "evidence_url_list": [
+        "https://www.bu.edu/admissions/apply",
+        "https://www.bu.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Georgia Institute of Technology",
+      "official_university_url": "https://www.gatech.edu",
+      "admissions_menu_url": "https://admission.gatech.edu/apply",
+      "programs_or_subjects_url": "https://catalog.gatech.edu",
+      "evidence_url_list": [
+        "https://admission.gatech.edu/apply",
+        "https://catalog.gatech.edu"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of Illinois Urbana-Champaign",
+      "official_university_url": "https://www.illinois.edu",
+      "admissions_menu_url": "https://admissions.illinois.edu/apply",
+      "programs_or_subjects_url": "https://catalog.illinois.edu/undergraduate",
+      "evidence_url_list": [
+        "https://admissions.illinois.edu/apply",
+        "https://catalog.illinois.edu/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of North Carolina at Chapel Hill",
+      "official_university_url": "https://www.unc.edu",
+      "admissions_menu_url": "https://admissions.unc.edu/apply",
+      "programs_or_subjects_url": "https://catalog.unc.edu",
+      "evidence_url_list": [
+        "https://admissions.unc.edu/apply",
+        "https://catalog.unc.edu"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of Southern California",
+      "official_university_url": "https://www.usc.edu",
+      "admissions_menu_url": "https://admission.usc.edu/apply",
+      "programs_or_subjects_url": "https://catalog.usc.edu",
+      "evidence_url_list": [
+        "https://admission.usc.edu/apply",
+        "https://catalog.usc.edu"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of California San Diego",
+      "official_university_url": "https://www.ucsd.edu",
+      "admissions_menu_url": "https://admission.ucsd.edu/apply",
+      "programs_or_subjects_url": "https://catalog.ucsd.edu",
+      "evidence_url_list": [
+        "https://admission.ucsd.edu/apply",
+        "https://catalog.ucsd.edu"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "University of Wisconsin-Madison",
+      "official_university_url": "https://www.wisc.edu",
+      "admissions_menu_url": "https://admissions.wisc.edu/apply",
+      "programs_or_subjects_url": "https://guide.wisc.edu/undergraduate",
+      "evidence_url_list": [
+        "https://admissions.wisc.edu/apply",
+        "https://guide.wisc.edu/undergraduate"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Rice University",
+      "official_university_url": "https://www.rice.edu",
+      "admissions_menu_url": "https://admissions.rice.edu/apply",
+      "programs_or_subjects_url": "https://ga.rice.edu/academics",
+      "evidence_url_list": [
+        "https://admissions.rice.edu/apply",
+        "https://ga.rice.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Vanderbilt University",
+      "official_university_url": "https://www.vanderbilt.edu",
+      "admissions_menu_url": "https://admissions.vanderbilt.edu/apply",
+      "programs_or_subjects_url": "https://www.vanderbilt.edu/academics",
+      "evidence_url_list": [
+        "https://admissions.vanderbilt.edu/apply",
+        "https://www.vanderbilt.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    },
+    {
+      "country": "US",
+      "university_name": "Brown University",
+      "official_university_url": "https://www.brown.edu",
+      "admissions_menu_url": "https://admission.brown.edu/apply",
+      "programs_or_subjects_url": "https://www.brown.edu/academics",
+      "evidence_url_list": [
+        "https://admission.brown.edu/apply",
+        "https://www.brown.edu/academics"
+      ],
+      "last_verified_date": "2025-03-02",
+      "has_intake": true,
+      "has_minimum_requirements": true,
+      "has_english_requirements": true,
+      "has_subjects": true
+    }
+  ],
+  "coverage": {
+    "with_all_core_fields": 76,
+    "total": 76,
+    "pct": 100
+  }
+}

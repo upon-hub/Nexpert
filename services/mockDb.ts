@@ -26,7 +26,7 @@ const INITIAL_STUDENTS: StudentProfile[] = [];
 // ============================================================================
 
 const SAMPLE_PARENTS: ParentProfile[] = [
-  { id: "p_demo_1", name: "Demo Family", email: "demo@nexpert.app" }
+  { id: "p_demo_1", name: "Demo Family", email: "demo@nexpert.co.nz" }
 ];
 
 const SAMPLE_STUDENTS: StudentProfile[] = [

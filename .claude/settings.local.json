@@ -5,11 +5,17 @@
       "Bash(dir \"C:\\\\nexpert\")",
       "Bash(git init:*)",
       "Bash(git add:*)",
-      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: Nexpert.app v0.5.0\n\nPremium academic planning SaaS platform for NZ/AU students.\n\nFeatures:\n- Multi-tenant architecture \\(Parent/Student portals\\)\n- AI-powered planning with Google Gemini\n- RIASEC & Tahatu career assessments\n- University matching \\(NZ8 + AU Go8\\) with real rankings\n- GDPR compliance with AES-256 encryption\n- Stripe & PayPal payment integration\n- Tiered referral rewards system\n- Animated onboarding & guided tours\n\nTech Stack:\n- Frontend: React 19, TypeScript, Vite\n- Backend: Node.js, Express, PostgreSQL, Redis\n- AI: Google Gemini API\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
+      "Bash(git commit -m \"$\\(cat <<''EOF''\nInitial commit: nexpert.co.nz v0.5.0\n\nPremium academic planning SaaS platform for NZ/AU students.\n\nFeatures:\n- Multi-tenant architecture \\(Parent/Student portals\\)\n- AI-powered planning with Google Gemini\n- RIASEC & Tahatu career assessments\n- University matching \\(NZ8 + AU Go8\\) with real rankings\n- GDPR compliance with AES-256 encryption\n- Stripe & PayPal payment integration\n- Tiered referral rewards system\n- Animated onboarding & guided tours\n\nTech Stack:\n- Frontend: React 19, TypeScript, Vite\n- Backend: Node.js, Express, PostgreSQL, Redis\n- AI: Google Gemini API\n\nCo-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>\nEOF\n\\)\")",
       "Bash(git remote add:*)",
       "Bash(git branch:*)",
       "Bash(git push:*)",
-      "Bash(ls -la \"C:\\\\nexpert\\\\data\\\\assessments\"\" 2>/dev/null || echo \"Directory check \")"
+      "Bash(ls -la \"C:\\\\nexpert\\\\data\\\\assessments\"\" 2>/dev/null || echo \"Directory check \")",
+      "Bash(grep -r \"useMemo\\\\|useCallback\" /c/nexpert/components/*.tsx)",
+      "Bash(ls -lh /c/nexpert/components/*.tsx)",
+      "Bash(sort -k5 -rh)",
+      "Bash(git checkout:*)",
+      "Bash(ls -la /c/nexpert/docs/cloudflare*)",
+      "Bash(xargs ls:*)"
     ]
   }
 }

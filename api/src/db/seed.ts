@@ -20,7 +20,7 @@ async function seed() {
          VALUES ($1, $2, $3, $4, $5)
          ON CONFLICT (email) DO NOTHING
          RETURNING id`,
-        ['admin@nexpert.app', passwordHash, 'Admin User', 'parent', true]
+        ['admin@nexpert.co.nz', passwordHash, 'Admin User', 'parent', true]
       );
 
       if (adminResult.rows.length > 0) {
@@ -73,6 +73,22 @@ async function seed() {
       );
 
       console.log('Created test coupons');
+
+      // Seed AI providers (for admin UI and optional DB-driven routing)
+      await client.query(
+        `INSERT INTO ai_providers (name, display_name, enabled, default_model)
+         VALUES
+           ('gemini', 'Google Gemini', true, 'gemini-2.0-flash'),
+           ('openai', 'OpenAI (GPT)', true, 'gpt-4o-mini'),
+           ('azure_openai', 'Azure OpenAI', true, 'gpt-4o-mini'),
+           ('claude', 'Anthropic Claude', true, 'claude-3-haiku-20240307')
+         ON CONFLICT (name) DO UPDATE SET
+           display_name = EXCLUDED.display_name,
+           default_model = EXCLUDED.default_model,
+           updated_at = NOW()`
+      );
+
+      console.log('Seeded AI providers');
 
       await client.query('COMMIT');
       console.log('Database seeding completed successfully!');

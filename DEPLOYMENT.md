@@ -1,6 +1,6 @@
-# Nexpert.app Deployment Guide
+# Nexpert Deployment Guide
 
-This guide covers deploying Nexpert.app on a self-hosted VPS with the complete business features (subscriptions, referrals, GDPR compliance, etc.).
+This guide covers deploying Nexpert on a self-hosted VPS with the complete business features (subscriptions, referrals, GDPR compliance, etc.).
 
 ## What's New in This Version
 
@@ -16,7 +16,7 @@ This guide covers deploying Nexpert.app on a self-hosted VPS with the complete b
 ## Prerequisites
 
 - A VPS running Ubuntu 22.04 LTS (Hetzner CX21 recommended, ~$5/month)
-- A domain name (nexpert.app) pointing to your VPS IP
+- A domain name (nexpert.co.nz) pointing to your VPS IP
 - Stripe account with API keys
 - PayPal Developer account (optional, for PayPal payments)
 - Resend account for transactional emails
@@ -52,8 +52,8 @@ This guide covers deploying Nexpert.app on a self-hosted VPS with the complete b
    ```env
    NODE_ENV=production
    PORT=3001
-   API_URL=https://nexpert.app/api
-   FRONTEND_URL=https://nexpert.app
+   API_URL=https://nexpert.co.nz/api
+   FRONTEND_URL=https://nexpert.co.nz
 
    DATABASE_URL=postgresql://nexpert:YOUR_PASSWORD@localhost:5432/nexpert_db
    REDIS_URL=redis://localhost:6379
@@ -68,7 +68,11 @@ This guide covers deploying Nexpert.app on a self-hosted VPS with the complete b
    STRIPE_FAMILY_MONTHLY_PRICE_ID=price_... # Family monthly
 
    RESEND_API_KEY=re_...
-   FROM_EMAIL=noreply@nexpert.app
+   FROM_EMAIL=noreply@nexpert.co.nz
+
+   # OAuth (Google / Apple Sign-In)
+   GOOGLE_CLIENT_ID=your_google_oauth_client_id
+   APPLE_CLIENT_ID=your_apple_service_id
 
    GEMINI_API_KEY=...
    # Optional: GEMINI_STRATEGIC_MODEL, GEMINI_CHAT_MODEL (default: gemini-2.0-flash)
@@ -111,7 +115,7 @@ This guide covers deploying Nexpert.app on a self-hosted VPS with the complete b
 
 6. **Setup SSL**
    ```bash
-   sudo certbot --nginx -d nexpert.app -d www.nexpert.app
+   sudo certbot --nginx -d nexpert.co.nz -d www.nexpert.co.nz
    ```
 
 7. **Configure Stripe Products**
@@ -129,7 +133,7 @@ This guide covers deploying Nexpert.app on a self-hosted VPS with the complete b
    - `STRIPE_FAMILY_PRICE_ID=price_...`
 
    d. Set up Webhook:
-   - Endpoint URL: `https://nexpert.app/api/subscriptions/webhook`
+   - Endpoint URL: `https://nexpert.co.nz/api/subscriptions/webhook`
    - Events to listen for:
      - `checkout.session.completed`
      - `customer.subscription.created`
@@ -156,7 +160,7 @@ This guide covers deploying Nexpert.app on a self-hosted VPS with the complete b
      - `PAYPAL_FAMILY_PLAN_ID=P-...`
 
    c. Set up Webhook:
-   - Endpoint URL: `https://nexpert.app/api/paypal/webhook`
+   - Endpoint URL: `https://nexpert.co.nz/api/paypal/webhook`
    - Events to listen for:
      - `BILLING.SUBSCRIPTION.CREATED`
      - `BILLING.SUBSCRIPTION.ACTIVATED`
@@ -277,10 +281,10 @@ sudo certbot renew --dry-run  # Test renewal
 
 ## GDPR Compliance Configuration
 
-Nexpert includes comprehensive GDPR compliance features:
+Nexpert includes GDPR-oriented features (consent, export, deletion, optional PII encryption). **Verify in production**: set `PII_ENCRYPTION_KEY` (required for encryption); ensure retention and consent flows match your policy.
 
 ### PII Encryption
-All personally identifiable information (PII) is encrypted at rest using AES-256-GCM:
+When `PII_ENCRYPTION_KEY` is set (required in production for encryption), supported PII can be encrypted at rest using AES-256-GCM:
 - Student names and contact details
 - Assessment results
 - Academic records

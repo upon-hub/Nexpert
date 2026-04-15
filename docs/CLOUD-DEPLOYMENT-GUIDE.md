@@ -189,6 +189,9 @@ In Render → **Environment** tab, add:
 |-----|-------|
 | `VITE_API_URL` | `https://nexpert-api.onrender.com/api` |
 | `VITE_GEMINI_API_KEY` | (optional, if used client-side) |
+| `VITE_GOOGLE_CLIENT_ID` | Google OAuth client ID (optional) |
+| `VITE_APPLE_CLIENT_ID` | Apple Service ID (optional) |
+| `VITE_APPLE_REDIRECT_URI` | Apple callback URI (must match Apple config) |
 
 ### Step 5.3: Deploy
 
@@ -209,13 +212,13 @@ In Render → **Environment** tab, add:
 ### Vercel
 
 1. Project → **Settings** → **Domains**
-2. Add `nexpert.app` or `www.nexpert.app`
+2. Add `nexpert.co.nz` or `www.nexpert.co.nz`
 3. Update DNS as instructed
 
 ### Render
 
 1. Web Service → **Settings** → **Custom Domain**
-2. Add `api.nexpert.app`
+2. Add `api.nexpert.co.nz`
 3. Update DNS CNAME
 
 ---
@@ -224,8 +227,8 @@ In Render → **Environment** tab, add:
 
 | What | URL |
 |------|-----|
-| Live app | `https://nexpert-xxx.vercel.app` |
-| API | `https://nexpert-api.onrender.com` |
+| Live app | `https://nexpert.co.nz` |
+| API | `https://api.nexpert.co.nz` |
 | GitHub repo | `https://github.com/upon-hub/Nexpert` |
 
 ---
@@ -281,6 +284,21 @@ In Render → **Environment** tab, add:
 | Production (always-on API) | ~$7 (Render) |
 | With custom domain | +$12/year |
 | Scale (Supabase Pro, etc.) | $25+ |
+
+---
+
+## Related
+
+- [**Cloudflare migration – start here**](./CLOUDFLARE-MIGRATION-START-HERE.md) — plan summary and step-by-step P0→P6.
+- [Cloudflare architecture comparison (Current vs Full Cloudflare vs Hybrid)](./cloudflare-architecture-comparison.md) — pros/cons and migration trade-offs.
+- **Cloudflare migration (phased)**  
+  - [Phase 0 – DNS and edge](./cloudflare-phase-0-dns-edge.md)  
+  - [Phase 1 – Pages (frontend)](./cloudflare-pages-setup.md)  
+  - [Phase 2 – PoC Worker](./cloudflare-phase-2-poc-worker.md)  
+  - [Phase 3 – Data migration design](./cloudflare-phase-3-data-migration.md)  
+  - [Phase 4 – API rewrite in Workers](./cloudflare-phase-4-api-rewrite.md)  
+  - [Phase 5 – Monitoring and email](./cloudflare-phase-5-monitoring-email.md)  
+  - [Phase 6 – Decommission legacy](./cloudflare-phase-6-decommission.md)
 
 ---
 

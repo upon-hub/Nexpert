@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# Nexpert.app VPS Setup Script
+# nexpert.co.nz VPS Setup Script
 # For Ubuntu 22.04 LTS on Hetzner, DigitalOcean, Vultr, or Linode
 
 set -e
 
-echo "=== Nexpert.app VPS Setup ==="
+echo "=== nexpert.co.nz VPS Setup ==="
 echo ""
 
 # Update system
@@ -35,11 +35,13 @@ sudo apt install -y nodejs
 echo "Installing PM2..."
 sudo npm install -g pm2
 
-# Configure PostgreSQL
-echo "Configuring PostgreSQL..."
-sudo -u postgres psql -c "CREATE USER nexpert WITH PASSWORD 'CHANGE_THIS_PASSWORD';"
+# Configure PostgreSQL (generate strong password; do not use a default)
+NEXPERT_DB_PASSWORD="${NEXPERT_DB_PASSWORD:-$(openssl rand -base64 24)}"
+echo "Configuring PostgreSQL (password generated if NEXPERT_DB_PASSWORD not set)..."
+sudo -u postgres psql -c "CREATE USER nexpert WITH PASSWORD '$NEXPERT_DB_PASSWORD';"
 sudo -u postgres psql -c "CREATE DATABASE nexpert_db OWNER nexpert;"
 sudo -u postgres psql -c "GRANT ALL PRIVILEGES ON DATABASE nexpert_db TO nexpert;"
+echo "Save this DB password for api/.env: $NEXPERT_DB_PASSWORD"
 
 # Configure Redis
 echo "Configuring Redis..."
@@ -64,7 +66,7 @@ echo "Creating Nginx configuration..."
 sudo tee /etc/nginx/sites-available/nexpert > /dev/null <<'EOF'
 server {
     listen 80;
-    server_name nexpert.app www.nexpert.app;
+    server_name nexpert.co.nz www.nexpert.co.nz;
 
     # Frontend
     location / {
@@ -118,10 +120,10 @@ echo "2. Copy api/.env.example to api/.env and configure"
 echo "3. Run the database migrations: cd api && npm run db:migrate"
 echo "4. Build the frontend: npm run build"
 echo "5. Start the API with PM2: pm2 start api/dist/index.js --name nexpert-api"
-echo "6. Set up SSL: sudo certbot --nginx -d nexpert.app -d www.nexpert.app"
+echo "6. Set up SSL: sudo certbot --nginx -d nexpert.co.nz -d www.nexpert.co.nz"
 echo ""
 echo "Remember to:"
-echo "- Change the PostgreSQL password in this script"
+echo "- Save the generated PostgreSQL password (or set NEXPERT_DB_PASSWORD before running) and set DATABASE_URL in api/.env"
 echo "- Configure Stripe keys in api/.env"
 echo "- Set up automated backups"
 echo ""

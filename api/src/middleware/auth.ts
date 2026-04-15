@@ -19,6 +19,12 @@ export async function authenticateToken(
   res: Response,
   next: NextFunction
 ) {
+  const jwtSecret = process.env.JWT_SECRET;
+  if (!jwtSecret) {
+    console.error('JWT_SECRET is not configured');
+    return res.status(503).json({ error: 'Authentication service not configured' });
+  }
+
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1];
   const cookieToken = req.cookies?.token;
@@ -30,10 +36,7 @@ export async function authenticateToken(
   }
 
   try {
-    const decoded = jwt.verify(
-      tokenToVerify,
-      process.env.JWT_SECRET || 'fallback-secret'
-    ) as { userId: string };
+    const decoded = jwt.verify(tokenToVerify, jwtSecret) as { userId: string };
 
     // Get user from database
     const result = await query(
@@ -63,12 +66,20 @@ export async function authenticateToken(
   }
 }
 
+// Backward-compatible alias used by existing routes.
+export const authMiddleware = authenticateToken;
+
 // Optional auth - doesn't fail if no token, just doesn't set user
 export async function optionalAuth(
   req: AuthRequest,
   res: Response,
   next: NextFunction
 ) {
+  const jwtSecret = process.env.JWT_SECRET;
+  if (!jwtSecret) {
+    return next();
+  }
+
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1];
   const cookieToken = req.cookies?.token;
@@ -80,10 +91,7 @@ export async function optionalAuth(
   }
 
   try {
-    const decoded = jwt.verify(
-      tokenToVerify,
-      process.env.JWT_SECRET || 'fallback-secret'
-    ) as { userId: string };
+    const decoded = jwt.verify(tokenToVerify, jwtSecret) as { userId: string };
 
     const result = await query(
       `SELECT u.id, u.email, u.name, u.account_type,

@@ -1,41 +1,26 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
-  Sparkles,
-  GraduationCap,
-  Target,
-  Users,
-  BarChart3,
-  ChevronRight,
   ArrowRight,
-  Check,
-  Star,
-  Play,
-  Award,
-  BookOpen,
+  ChevronRight,
   Brain,
-  Globe,
   Shield,
-  Zap,
-  TrendingUp,
-  Clock,
-  Quote,
-  ChevronDown,
   Lock,
-  CreditCard,
-  FileText,
-  Compass,
-  MapPin,
-  Calendar,
-  CheckCircle,
-  Leaf,
-  Heart,
-  Briefcase,
-  HardHat,
-  Cpu,
-  Palette,
+  TrendingUp,
+  BookOpen,
+  Globe,
+  CheckCircle2,
+  Quote,
   Calculator,
+  Compass,
+  FileText,
+  Clock,
+  Menu,
+  X,
 } from 'lucide-react';
 import { RankScoreCalculator } from './RankScoreCalculator';
+import { formatPrice } from '../../utils/currency';
+import { LanguageSwitcher } from '../LanguageSwitcher';
 
 interface LandingPageProps {
   onGetStarted: () => void;
@@ -44,847 +29,452 @@ interface LandingPageProps {
   onViewPricing: () => void;
 }
 
-const UNIVERSITIES = [
-  { name: 'University of Auckland', logo: 'UoA', color: 'bg-blue-600', ranking: 'QS #68' },
-  { name: 'University of Otago', logo: 'UoO', color: 'bg-blue-800', ranking: 'QS #206' },
-  { name: 'Victoria University', logo: 'VUW', color: 'bg-green-700', ranking: 'QS #241' },
-  { name: 'University of Melbourne', logo: 'UoM', color: 'bg-blue-900', ranking: 'QS #14' },
-  { name: 'University of Sydney', logo: 'USyd', color: 'bg-amber-600', ranking: 'QS #19' },
-  { name: 'ANU', logo: 'ANU', color: 'bg-yellow-600', ranking: 'QS #34' },
-  { name: 'University of Queensland', logo: 'UQ', color: 'bg-purple-700', ranking: 'QS #43' },
-  { name: 'UNSW Sydney', logo: 'UNSW', color: 'bg-yellow-500', ranking: 'QS #19' },
+const STATS_KEYS = ['statsSuccess', 'statsUniversities', 'statsQuestions', 'statsStudents'] as const;
+const STATS_VALUES = ['94%', '16', '72', '2,500+'];
+
+const PROCESS_STEP_KEYS = ['diagnose', 'strategize', 'execute'] as const;
+
+const ASSESSMENTS_DATA = [
+  { nameKey: 'riasecName', detailKey: 'riasecDetail', questions: 42, duration: '5-7 min' },
+  { nameKey: 'tahatuName', detailKey: 'tahatuDetail', questions: 30, duration: '5 min' },
+];
+
+const UNIVERSITY_ROWS = [
+  { name: 'University of Auckland', regionKey: 'newZealand', qs: '#68' },
+  { name: 'University of Otago', regionKey: 'newZealand', qs: '#206' },
+  { name: 'University of Melbourne', regionKey: 'australia', qs: '#14' },
+  { name: 'University of Sydney', regionKey: 'australia', qs: '#19' },
+  { name: 'ANU', regionKey: 'australia', qs: '#34' },
 ];
 
 const TESTIMONIALS = [
   {
     name: 'Sarah Chen',
-    role: 'Year 13 Student, Auckland Grammar',
-    image: 'SC',
-    quote: 'The RIASEC assessment revealed I was an "Investigative-Social" type - perfect for medicine! Nexpert mapped out exactly what I needed.',
-    rating: 5,
+    roleKey: 'year13Student',
+    quote: 'I finally understood which subjects mattered most for medicine, and exactly where I was falling short.',
     outcome: 'Accepted to UoA Medicine',
   },
   {
     name: 'Michael Thompson',
-    role: 'Parent of 2 Students',
-    image: 'MT',
-    quote: 'Managing two different pathways for my kids was overwhelming. The family dashboard and Tahatu assessments made it simple.',
-    rating: 5,
+    roleKey: 'parent',
+    quote: 'The plan removed guesswork. We could see what to do each term instead of reacting too late.',
     outcome: 'Both children accepted to Go8 universities',
   },
   {
     name: 'Emma Wilson',
-    role: 'IB Student, Kristin School',
-    image: 'EW',
-    quote: 'I love how it shows real QS and THE rankings for each university. The 10-year career projections helped me choose Data Science.',
-    rating: 5,
+    roleKey: 'ibStudent',
+    quote: 'I used the ranking and career growth data to choose Data Science confidently, not by hype.',
     outcome: 'Scholarship to University of Melbourne',
   },
 ];
 
-const STATS = [
-  { value: '94%', label: 'University Acceptance Rate' },
-  { value: '16', label: 'Top Universities (QS/THE Ranked)' },
-  { value: '72', label: 'Assessment Questions' },
-  { value: '2,500+', label: 'Students Helped' },
+const PRICING_PLAN_KEYS = [
+  { nameKey: 'starter', featuresKeys: ['corePreview', 'basicRankTools', 'limitedBrowse'], ctaKey: 'startFree', price: 0, cadenceKey: 'forever' },
+  { nameKey: 'premium', featuresKeys: ['fullInsights', 'degreeMapping', 'termGuidance'], ctaKey: 'choosePremium', price: 9, cadenceKey: 'perMonth' },
+  { nameKey: 'family', featuresKeys: ['multiProfiles', 'parentDashboard', 'prioritySupport'], ctaKey: 'chooseFamily', price: 15, cadenceKey: 'perMonth' },
 ];
 
-const ASSESSMENT_TYPES = [
-  {
-    name: 'RIASEC / Holland Code',
-    description: 'Discover your career personality type across 6 dimensions',
-    questions: 42,
-    duration: '5-7 min',
-    types: ['Realistic', 'Investigative', 'Artistic', 'Social', 'Enterprising', 'Conventional'],
-    color: 'indigo',
-    icon: Brain,
-  },
-  {
-    name: 'Tahatu NZ Framework',
-    description: 'NZ-specific vocational pathways aligned with labor market',
-    questions: 30,
-    duration: '5 min',
-    types: ['Construction', 'Technology', 'Primary Industries', 'Services', 'Social', 'Creative'],
-    color: 'emerald',
-    icon: Compass,
-  },
-];
-
-const VOCATIONAL_PATHWAYS = [
-  { name: 'Construction & Infrastructure', icon: HardHat, growth: '+15%', color: 'amber' },
-  { name: 'Manufacturing & Technology', icon: Cpu, growth: '+25%', color: 'indigo' },
-  { name: 'Primary Industries', icon: Leaf, growth: '+8%', color: 'green' },
-  { name: 'Services Industries', icon: Users, growth: '+12%', color: 'pink' },
-  { name: 'Social & Community', icon: Heart, growth: '+20%', color: 'purple' },
-  { name: 'Creative Industries', icon: Palette, growth: '+18%', color: 'rose' },
-];
-
-export function LandingPage({ onGetStarted, onLogin, onTakeAssessment, onViewPricing }: LandingPageProps) {
+export function LandingPage({
+  onGetStarted,
+  onLogin,
+  onTakeAssessment,
+  onViewPricing,
+}: LandingPageProps) {
+  const { t } = useTranslation();
   const [activeTestimonial, setActiveTestimonial] = useState(0);
-  const [isVisible, setIsVisible] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    setIsVisible(true);
     const interval = setInterval(() => {
       setActiveTestimonial((prev) => (prev + 1) % TESTIMONIALS.length);
     }, 5000);
     return () => clearInterval(interval);
   }, []);
 
-  return (
-    <div className="min-h-screen bg-white overflow-x-hidden">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            <div className="flex items-center gap-3">
-              <div className="w-11 h-11 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-indigo-200">
-                N
-              </div>
-              <span className="text-2xl font-bold text-slate-900 tracking-tight">
-                Nexpert<span className="text-indigo-600">.app</span>
-              </span>
-            </div>
+  const featuredTestimonial = TESTIMONIALS[activeTestimonial];
 
-            <div className="hidden md:flex items-center gap-8">
-              <a href="#features" className="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">
-                Features
+  return (
+    <div className="min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden">
+      <nav className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-sm">
+        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+          <a href="/" className="flex items-center gap-2.5 shrink-0">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-slate-900 text-sm font-bold text-white">
+              N
+            </div>
+            <span className="text-lg font-bold tracking-tight text-slate-900">{t('appName')}</span>
+          </a>
+
+          {/* Desktop menu */}
+          <div className="hidden items-center gap-1 lg:flex">
+            <a href="#how-it-works" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+              {t('landing.howItWorks')}
+            </a>
+            <a href="#assessments" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+              {t('landing.assessments')}
+            </a>
+            <a href="#university-coverage" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+              {t('landing.universities')}
+            </a>
+            <a href="#rank-score" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+              {t('landing.rankScore')}
+            </a>
+            <button onClick={onViewPricing} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+              {t('landing.pricing')}
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher />
+            <button onClick={onLogin} className="hidden rounded-lg px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:inline-block">
+              {t('signIn')}
+            </button>
+            <button
+              onClick={onGetStarted}
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800"
+            >
+              {t('landing.startNow')}
+              <ArrowRight className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((o) => !o)}
+              className="inline-flex items-center justify-center rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900 lg:hidden"
+              aria-label={mobileMenuOpen ? t('landing.closeMenu') : t('landing.openMenu')}
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu */}
+        {mobileMenuOpen && (
+          <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
+            <div className="flex flex-col gap-1">
+              <a href="#how-it-works" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
+                {t('landing.howItWorks')}
               </a>
-              <a href="#assessments" className="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">
-                Assessments
+              <a href="#assessments" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
+                {t('landing.assessments')}
               </a>
-              <a href="#universities" className="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">
-                Universities
+              <a href="#university-coverage" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
+                {t('landing.universities')}
               </a>
-              <a href="#testimonials" className="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors">
-                Success Stories
+              <a href="#rank-score" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
+                {t('landing.rankScore')}
               </a>
-              <button
-                onClick={onViewPricing}
-                className="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors"
-              >
-                Pricing
+              <button onClick={() => { onViewPricing(); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100">
+                {t('landing.pricing')}
+              </button>
+              <button onClick={() => { onLogin(); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100">
+                {t('signIn')}
               </button>
             </div>
+          </div>
+        )}
+      </nav>
 
-            <div className="flex items-center gap-4">
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-16 lg:grid-cols-12 lg:gap-16 lg:py-24 lg:px-8">
+          <div className="lg:col-span-7">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-4 py-1.5">
+              <Brain className="h-4 w-4 text-sky-700" />
+              <span className="text-sm font-semibold text-slate-700">{t('landing.academicPlanning')}</span>
+            </div>
+
+            <h1 className="max-w-3xl text-5xl font-bold leading-tight tracking-tight text-slate-950 lg:text-6xl">
+              {t('landing.heroTitle')}
+              <span className="block text-sky-700">{t('landing.heroTitleHighlight')}</span>
+            </h1>
+
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
+              {t('landing.heroSubtitle')}
+            </p>
+
+            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <button
-                onClick={onLogin}
-                className="text-sm font-semibold text-slate-600 hover:text-indigo-600 transition-colors"
+                onClick={onTakeAssessment}
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-700 px-7 py-4 text-base font-semibold text-white transition hover:bg-sky-800"
               >
-                Sign In
+                {t('landing.takeAssessment')}
+                <ArrowRight className="h-5 w-5" />
               </button>
               <button
                 onClick={onGetStarted}
-                className="px-5 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-indigo-200 hover:-translate-y-0.5 transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-7 py-4 text-base font-semibold text-slate-900 transition hover:border-slate-900"
               >
-                Start Strategy
+                {t('landing.buildMyPlan')}
               </button>
             </div>
-          </div>
-        </div>
-      </nav>
 
-      {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
-        {/* Background Elements */}
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/50 via-white to-purple-50/50" />
-        <div className="absolute top-40 right-0 w-[600px] h-[600px] bg-gradient-to-br from-indigo-100 to-purple-100 rounded-full blur-3xl opacity-40" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-to-tr from-blue-100 to-indigo-100 rounded-full blur-3xl opacity-40" />
-
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-            {/* Left Content */}
-            <div className={`space-y-8 ${isVisible ? 'animate-fade-in-up' : 'opacity-0'}`}>
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 border border-indigo-100 rounded-full">
-                <Sparkles className="w-4 h-4 text-indigo-600" />
-                <span className="text-sm font-semibold text-indigo-700">
-                  RIASEC & Tahatu Assessments Included
-                </span>
-              </div>
-
-              <h1 className="text-5xl lg:text-6xl xl:text-7xl font-bold text-slate-900 leading-[1.1]">
-                Your Path to
-                <span className="block text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600">
-                  University Success
-                </span>
-              </h1>
-
-              <p className="text-xl text-slate-600 leading-relaxed max-w-lg">
-                AI-powered academic planning with official career assessments. Real university rankings
-                (QS, THE, ARWU) and 10-year career projections for NZ & Australian students.
-              </p>
-
-              <div className="flex flex-col sm:flex-row gap-4">
-                <button
-                  onClick={onTakeAssessment}
-                >
-                  <Brain className="w-5 h-5" />
-                  Start Strategic Diagnostic
-                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </button>
-                <button
-                  onClick={onGetStarted}
-                  className="px-8 py-4 bg-white border-2 border-slate-200 text-slate-900 text-lg font-semibold rounded-2xl hover:border-indigo-300 hover:bg-indigo-50 transition-all flex items-center justify-center gap-3"
-                >
-                  <Play className="w-5 h-5" />
-                  Watch Demo
-                </button>
-              </div>
-
-              {/* Trust Badges */}
-              <div className="flex flex-wrap items-center gap-6 pt-4">
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-green-50 rounded-full">
-                  <Shield className="w-4 h-4 text-green-600" />
-                  <span className="text-sm font-medium text-green-700">GDPR Compliant</span>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-blue-50 rounded-full">
-                  <Lock className="w-4 h-4 text-blue-600" />
-                  <span className="text-sm font-medium text-blue-700">AES-256 Encrypted</span>
-                </div>
-                <div className="flex items-center gap-2 px-3 py-1.5 bg-purple-50 rounded-full">
-                  <CreditCard className="w-4 h-4 text-purple-600" />
-                  <span className="text-sm font-medium text-purple-700">Stripe & PayPal</span>
-                </div>
-              </div>
+            <div className="mt-8 flex flex-wrap items-center gap-5 text-sm text-slate-600">
+              <span className="inline-flex items-center gap-2">
+                <Shield className="h-4 w-4 text-emerald-600" /> {t('landing.gdprCompliant')}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Lock className="h-4 w-4 text-slate-700" /> {t('landing.aesEncrypted')}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <TrendingUp className="h-4 w-4 text-sky-700" /> {t('landing.realRankingData')}
+              </span>
             </div>
+          </div>
 
-            {/* Right Content - Dashboard Preview */}
-            <div className={`relative ${isVisible ? 'animate-fade-in-up animation-delay-200' : 'opacity-0'}`}>
-              <div className="relative">
-                {/* Main Dashboard Card */}
-                <div className="bg-white rounded-3xl shadow-2xl shadow-slate-200/50 border border-slate-100 p-6 transform rotate-1 hover:rotate-0 transition-transform duration-500">
-                  {/* Header */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center text-white font-bold">
-                        S
-                      </div>
-                      <div>
-                        <h4 className="font-bold text-slate-900">Sarah Chen</h4>
-                        <p className="text-xs text-slate-500">Year 13 NCEA Investigative-Social</p>
-                      </div>
-                    </div>
-                    <div className="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">
-                      On Track
-                    </div>
-                  </div>
+          <div className="lg:col-span-5">
+            <div className="rounded-3xl border border-slate-200 bg-slate-900 p-8 text-slate-100 shadow-xl shadow-slate-900/10">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">{t('landing.planPreview')}</p>
+              <h3 className="mt-3 text-2xl font-bold">{t('landing.medicinePathway')}</h3>
+              <p className="mt-2 text-sm text-slate-300">{t('landing.pathwayTimeline')}</p>
 
-                  {/* University Match */}
-                  <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-5 mb-4">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white text-sm font-bold">
-                          UoA
-                        </div>
-                        <div>
-                          <h5 className="font-semibold text-slate-900">Medicine - UoA</h5>
-                          <p className="text-xs text-slate-500">QS Rank #68 THE Rank #123</p>
-                        </div>
-                      </div>
-                      <div className="text-right">
-                        <div className="text-2xl font-bold text-indigo-600">94%</div>
-                        <p className="text-xs text-slate-500">Match Score</p>
-                      </div>
-                    </div>
-                    <div className="h-2 bg-white rounded-full overflow-hidden">
-                      <div className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style={{ width: '94%' }} />
-                    </div>
+              <div className="mt-8 space-y-4">
+                {['confirmSubjects', 'prioritizeChemistry', 'trackRankScore'].map((key) => (
+                  <div key={key} className="flex items-start gap-3">
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+                    <p className="text-sm leading-relaxed text-slate-200">{t(`landing.${key}`)}</p>
                   </div>
+                ))}
+              </div>
 
-                  {/* Assessment Results */}
-                  <div className="grid grid-cols-2 gap-3 mb-4">
-                    <div className="bg-indigo-50 rounded-xl p-3">
-                      <p className="text-xs text-indigo-600 font-medium">RIASEC Type</p>
-                      <p className="text-sm font-bold text-indigo-900">ISA</p>
-                    </div>
-                    <div className="bg-emerald-50 rounded-xl p-3">
-                      <p className="text-xs text-emerald-600 font-medium">Tahatu Pathway</p>
-                      <p className="text-sm font-bold text-emerald-900">Social & Community</p>
-                    </div>
-                  </div>
-
-                  {/* Requirements */}
-                  <div className="space-y-2">
-                    {[
-                      { label: 'NCEA Level 3 Credits', status: 'complete', value: '72/60' },
-                      { label: 'Biology Excellence', status: 'complete', value: '18 credits' },
-                      { label: 'Chemistry Excellence', status: 'progress', value: '14/18 credits' },
-                    ].map((req, i) => (
-                      <div key={i} className="flex items-center justify-between py-2">
-                        <div className="flex items-center gap-2">
-                          <div className={`w-5 h-5 rounded-full flex items-center justify-center ${req.status === 'complete' ? 'bg-green-500' : 'bg-amber-500'
-                            }`}>
-                            <Check className="w-3 h-3 text-white" />
-                          </div>
-                          <span className="text-sm text-slate-700">{req.label}</span>
-                        </div>
-                        <span className="text-sm font-semibold text-slate-900">{req.value}</span>
-                      </div>
-                    ))}
-                  </div>
+              <div className="mt-8 border-t border-slate-700 pt-6">
+                <p className="text-sm text-slate-300">{t('landing.currentReadiness')}</p>
+                <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-700">
+                  <div className="h-full w-[74%] rounded-full bg-emerald-400" />
                 </div>
-
-                {/* Floating Cards */}
-                <div className="absolute -top-8 -right-8 bg-white rounded-2xl shadow-xl p-4 transform rotate-3 animate-float">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-green-400 to-green-500 rounded-xl flex items-center justify-center">
-                      <TrendingUp className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500">Career Growth</p>
-                      <p className="text-lg font-bold text-slate-900">+20%</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-4 transform -rotate-3 animate-float-delayed">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-purple-400 to-purple-500 rounded-xl flex items-center justify-center">
-                      <Award className="w-5 h-5 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-xs text-slate-500">Assessments</p>
-                      <p className="text-lg font-bold text-slate-900">2 Complete</p>
-                    </div>
-                  </div>
-                </div>
+                <p className="mt-2 text-sm font-semibold text-emerald-300">{t('landing.onTrack')}</p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Stats Section */}
-      <section className="py-16 bg-gradient-to-r from-indigo-600 to-purple-600">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {STATS.map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-4xl lg:text-5xl font-bold text-white mb-2">{stat.value}</div>
-                <p className="text-indigo-200 font-medium">{stat.label}</p>
-              </div>
-            ))}
-          </div>
+      <section className="border-b border-slate-200 bg-slate-950 py-12 text-white">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-8 px-6 md:grid-cols-4 lg:px-8">
+          {STATS_KEYS.map((key, i) => (
+            <div key={key}>
+              <p className="text-3xl font-bold tracking-tight lg:text-4xl">{STATS_VALUES[i]}</p>
+              <p className="mt-1 text-sm text-slate-300">{t(`landing.${key}`)}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      {/* Assessment Section */}
-      <section id="assessments" className="py-24 bg-gradient-to-br from-slate-900 to-indigo-900 relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxwYXRoIGQ9Ik0zNiAxOGMtOS45NDEgMC0xOCA4LjA1OS0xOCAxOHM4LjA1OSAxOCAxOCAxOCAxOC04LjA1OSAxOC0xOC04LjA1OS0xOC0xOC0xOHptMCAzMmMtNy43MzIgMC0xNC02LjI2OC0xNC0xNHM2LjI2OC0xNCAxNC0xNCAxNCA2LjI2OCAxNCAxNC02LjI2OCAxNC0xNCAxNHoiIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iLjAyIi8+PC9nPjwvc3ZnPg==')] opacity-30" />
-
-        <div className="relative max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 rounded-full mb-6">
-              <Brain className="w-4 h-4 text-indigo-300" />
-              <span className="text-sm font-semibold text-indigo-200">Official Career Assessments</span>
-            </div>
-
-            <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">
-              Discover Your Perfect Career Path
+      <section id="how-it-works" className="border-b border-slate-200 bg-white py-20">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+          <div className="mb-12">
+            <p className="text-sm font-semibold uppercase tracking-[0.15em] text-sky-700">{t('landing.howItWorksLabel')}</p>
+            <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">
+              {t('landing.oneDirection')}
             </h2>
-            <p className="text-xl text-indigo-200 max-w-2xl mx-auto">
-              Two scientifically validated assessments to uncover your ideal university pathway and career direction.
-            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-12">
-            {ASSESSMENT_TYPES.map((assessment, i) => (
-              <div
-                key={i}
-                className="bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20 hover:bg-white/15 transition-all"
-              >
-                <div className="flex items-start gap-4 mb-6">
-                  <div className={`w-14 h-14 rounded-2xl bg-${assessment.color}-500/20 flex items-center justify-center`}>
-                    <assessment.icon className={`w-7 h-7 text-${assessment.color}-400`} />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-white mb-1">{assessment.name}</h3>
-                    <p className="text-indigo-200">{assessment.description}</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-6 mb-6 text-sm">
-                  <div className="flex items-center gap-2 text-indigo-300">
-                    <FileText className="w-4 h-4" />
-                    <span>{assessment.questions} questions</span>
-                  </div>
-                  <div className="flex items-center gap-2 text-indigo-300">
-                    <Clock className="w-4 h-4" />
-                    <span>{assessment.duration}</span>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {assessment.types.map((type, j) => (
-                    <span
-                      key={j}
-                      className={`px-3 py-1 bg-${assessment.color}-500/20 text-${assessment.color}-300 text-sm rounded-full`}
-                    >
-                      {type}
-                    </span>
-                  ))}
-                </div>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {PROCESS_STEP_KEYS.map((key, index) => (
+              <div key={key} className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">{t('landing.step')} {index + 1}</p>
+                <h3 className="mt-3 text-2xl font-bold text-slate-900">{t(`landing.${key}`)}</h3>
+                <p className="mt-3 text-slate-600">{t(`landing.${key}Desc`)}</p>
               </div>
             ))}
           </div>
+        </div>
+      </section>
 
-          <div className="text-center">
+      <section id="assessments" className="border-b border-slate-200 bg-slate-50 py-20">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+          <div className="mb-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.15em] text-emerald-700">{t('landing.assessmentsLabel')}</p>
+              <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">
+                {t('landing.diagnosticsAction')}
+              </h2>
+            </div>
             <button
               onClick={onTakeAssessment}
-              className="group px-10 py-5 bg-white text-indigo-600 text-lg font-bold rounded-2xl hover:shadow-2xl hover:shadow-indigo-500/30 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
+              className="inline-flex items-center gap-2 rounded-xl bg-emerald-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-emerald-800"
             >
-              <Brain className="w-6 h-6" />
-              Start Free Assessment
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+              {t('landing.startFreeAssessment')}
+              <ChevronRight className="h-4 w-4" />
             </button>
-
-            <p className="mt-6 text-indigo-300 text-sm">
-              No sign-up required to start Get results instantly
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Tahatu Pathways Section */}
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-emerald-50 rounded-full mb-4">
-              <Compass className="w-4 h-4 text-emerald-600" />
-              <span className="text-sm font-semibold text-emerald-700">Tahatu NZ Framework</span>
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-              NZ Vocational Pathways
-            </h2>
-            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-              Aligned with New Zealand's labor market needs. Includes 10-year career growth projections.
-            </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {VOCATIONAL_PATHWAYS.map((pathway, i) => (
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
+            {ASSESSMENTS_DATA.map((assessment, index) => (
               <div
-                key={i}
-                className="group p-6 bg-white rounded-2xl border border-slate-200 hover:border-slate-300 hover:shadow-xl transition-all"
+                key={assessment.nameKey}
+                className={`grid gap-4 px-6 py-6 lg:grid-cols-12 lg:items-center ${index === 0 ? 'border-b border-slate-200' : ''}`}
               >
-                <div className="flex items-center justify-between mb-4">
-                  <div className={`w-12 h-12 rounded-xl bg-${pathway.color}-100 flex items-center justify-center group-hover:scale-110 transition-transform`}>
-                    <pathway.icon className={`w-6 h-6 text-${pathway.color}-600`} />
+                <div className="lg:col-span-7">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+                    <Compass className="h-3.5 w-3.5" />
+                    {t('landing.assessment')}
                   </div>
-                  <span className="px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full">
-                    {pathway.growth} by 2034
-                  </span>
+                  <h3 className="mt-3 text-2xl font-bold text-slate-900">{t(`landing.${assessment.nameKey}`)}</h3>
+                  <p className="mt-1 text-slate-600">{t(`landing.${assessment.detailKey}`)}</p>
                 </div>
-                <h3 className="text-lg font-bold text-slate-900">{pathway.name}</h3>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-12 p-6 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl border border-emerald-200">
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-emerald-100 rounded-xl flex items-center justify-center">
-                  <TrendingUp className="w-6 h-6 text-emerald-600" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-emerald-900">Real NZ Labor Market Data</h4>
-                  <p className="text-emerald-700">Salary ranges, skill shortages, and emerging roles included</p>
-                </div>
-              </div>
-              <button
-                onClick={onTakeAssessment}
-                className="px-6 py-3 bg-emerald-600 text-white font-semibold rounded-xl hover:bg-emerald-700 transition-colors"
-              >
-                Take Tahatu Assessment
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Features Section */}
-      <section id="features" className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 rounded-full mb-4">
-              <Zap className="w-4 h-4 text-indigo-600" />
-              <span className="text-sm font-semibold text-indigo-700">Powerful Features</span>
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-              Everything You Need to Succeed
-            </h2>
-            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-              From career assessments to AI-powered planning, with real data and GDPR compliance.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {[
-              {
-                icon: Brain,
-                title: 'RIASEC & Tahatu Assessments',
-                description: '72 questions across two validated frameworks. Discover your Holland Code and NZ career pathway.',
-                color: 'purple',
-              },
-              {
-                icon: Target,
-                title: 'Real University Rankings',
-                description: 'QS 2024, THE 2024, and ARWU 2023 rankings for all 16 NZ8 and Go8 universities.',
-                color: 'blue',
-              },
-              {
-                icon: TrendingUp,
-                title: '10-Year Career Projections',
-                description: 'Labor market outlook 2024-2034 with salary projections and emerging fields.',
-                color: 'green',
-              },
-              {
-                icon: BookOpen,
-                title: 'NCEA/IB/Cambridge Support',
-                description: 'Complete entry requirements for all three curriculum systems with subject mapping.',
-                color: 'amber',
-              },
-              {
-                icon: Shield,
-                title: 'GDPR Compliant & Secure',
-                description: 'AES-256 encryption, consent management, data export, and deletion rights.',
-                color: 'indigo',
-              },
-              {
-                icon: Users,
-                title: 'Family Management',
-                description: 'Manage multiple student profiles under one account with parent dashboard.',
-                color: 'rose',
-              },
-              {
-                icon: Sparkles,
-                title: 'AI Counselor',
-                description: '24/7 AI-powered guidance using Google Gemini for academic and career questions.',
-                color: 'violet',
-              },
-              {
-                icon: CreditCard,
-                title: 'Flexible Payments',
-                description: 'Stripe and PayPal supported. Tiered referral rewards up to free subscription.',
-                color: 'pink',
-              },
-              {
-                icon: BarChart3,
-                title: 'Progress Tracking',
-                description: 'Visual dashboards tracking your progress towards university requirements.',
-                color: 'cyan',
-              },
-            ].map((feature, i) => (
-              <div
-                key={i}
-                className="group p-8 bg-white rounded-3xl border border-slate-100 hover:border-slate-200 hover:shadow-xl hover:shadow-slate-100 transition-all duration-300"
-              >
-                <div className={`w-14 h-14 rounded-2xl bg-${feature.color}-100 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                  <feature.icon className={`w-7 h-7 text-${feature.color}-600`} />
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 mb-3">{feature.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Universities Section */}
-      <section id="universities" className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 rounded-full mb-4">
-              <Globe className="w-4 h-4 text-indigo-600" />
-              <span className="text-sm font-semibold text-indigo-700">University Network</span>
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-              16 Top Universities with Real Rankings
-            </h2>
-            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-              NZ Top 8 and Australian Group of Eight. QS 2024, THE 2024, and ARWU 2023 rankings.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-            {UNIVERSITIES.map((uni, i) => (
-              <div
-                key={i}
-                className="flex flex-col items-center gap-3 p-6 bg-white rounded-2xl border border-slate-200 hover:shadow-lg hover:-translate-y-1 transition-all cursor-pointer"
-              >
-                <div className={`w-14 h-14 ${uni.color} rounded-xl flex items-center justify-center text-white text-sm font-bold`}>
-                  {uni.logo}
-                </div>
-                <span className="font-semibold text-slate-900 text-center text-sm">{uni.name}</span>
-                <span className="px-2 py-0.5 bg-indigo-100 text-indigo-700 text-xs font-medium rounded-full">
-                  {uni.ranking}
-                </span>
-              </div>
-            ))}
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="p-6 bg-blue-50 rounded-2xl">
-              <h4 className="font-bold text-blue-900 mb-2">QS World Rankings 2024</h4>
-              <p className="text-blue-700 text-sm">Latest global university rankings by subject and overall</p>
-            </div>
-            <div className="p-6 bg-purple-50 rounded-2xl">
-              <h4 className="font-bold text-purple-900 mb-2">THE Rankings 2024</h4>
-              <p className="text-purple-700 text-sm">Times Higher Education rankings for teaching & research</p>
-            </div>
-            <div className="p-6 bg-amber-50 rounded-2xl">
-              <h4 className="font-bold text-amber-900 mb-2">ARWU Rankings 2023</h4>
-              <p className="text-amber-700 text-sm">Academic Ranking of World Universities (Shanghai)</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section id="testimonials" className="py-24 bg-slate-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-50 rounded-full mb-4">
-              <Star className="w-4 h-4 text-amber-600" />
-              <span className="text-sm font-semibold text-amber-700">Success Stories</span>
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-              Loved by Students & Parents
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-8">
-            {TESTIMONIALS.map((testimonial, i) => (
-              <div
-                key={i}
-                className={`p-8 rounded-3xl transition-all duration-500 ${i === activeTestimonial
-                  ? 'bg-gradient-to-br from-indigo-600 to-purple-600 text-white scale-105 shadow-2xl shadow-indigo-200'
-                  : 'bg-white border border-slate-200'
-                  }`}
-              >
-                <div className="flex items-center gap-1 mb-4">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <Star
-                      key={star}
-                      className={`w-5 h-5 ${i === activeTestimonial
-                        ? 'fill-amber-300 text-amber-300'
-                        : 'fill-amber-400 text-amber-400'
-                        }`}
-                    />
-                  ))}
-                </div>
-
-                <Quote className={`w-8 h-8 mb-4 ${i === activeTestimonial ? 'text-indigo-300' : 'text-slate-200'}`} />
-
-                <p className={`text-lg mb-6 leading-relaxed ${i === activeTestimonial ? 'text-white' : 'text-slate-700'}`}>
-                  "{testimonial.quote}"
-                </p>
-
-                <div className="flex items-center gap-4">
-                  <div className={`w-12 h-12 rounded-full flex items-center justify-center text-sm font-bold ${i === activeTestimonial
-                    ? 'bg-white/20 text-white'
-                    : 'bg-indigo-100 text-indigo-600'
-                    }`}>
-                    {testimonial.image}
-                  </div>
-                  <div>
-                    <p className={`font-semibold ${i === activeTestimonial ? 'text-white' : 'text-slate-900'}`}>
-                      {testimonial.name}
-                    </p>
-                    <p className={`text-sm ${i === activeTestimonial ? 'text-indigo-200' : 'text-slate-500'}`}>
-                      {testimonial.role}
-                    </p>
+                <div className="lg:col-span-5">
+                  <div className="flex flex-wrap gap-3 text-sm text-slate-600">
+                    <span className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-3 py-1.5">
+                      <FileText className="h-4 w-4" /> {assessment.questions} {t('landing.questions')}
+                    </span>
+                    <span className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-3 py-1.5">
+                      <Clock className="h-4 w-4" /> {assessment.duration}
+                    </span>
                   </div>
                 </div>
-
-                <div className={`mt-4 pt-4 border-t ${i === activeTestimonial ? 'border-white/20' : 'border-slate-100'}`}>
-                  <p className={`text-sm font-semibold ${i === activeTestimonial ? 'text-green-300' : 'text-green-600'}`}>
-                    {testimonial.outcome}
-                  </p>
-                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Rank Score Calculator Section */}
-      <section className="py-24 bg-white border-t border-slate-100">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-indigo-50 rounded-full mb-4">
-              <Calculator className="w-4 h-4 text-indigo-600" />
-              <span className="text-sm font-semibold text-indigo-700">Interactive Tools</span>
-            </div>
-            <h2 className="text-4xl lg:text-5xl font-bold text-slate-900 mb-4">
-              Calculate Your Rank Score
+      <section id="university-coverage" className="border-b border-slate-200 bg-white py-20">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+          <div className="mb-10">
+            <p className="text-sm font-semibold uppercase tracking-[0.15em] text-sky-700">{t('landing.universityCoverage')}</p>
+            <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">
+              {t('landing.rankingsIntegrated')}
             </h2>
-            <p className="text-xl text-slate-600 max-w-2xl mx-auto">
-              See where you stand for University Entrance with our real-time NCEA calculator.
+            <p className="mt-4 max-w-2xl text-slate-600">
+              {t('landing.rankingsSubtitle')}
+            </p>
+          </div>
+
+          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
+            <div className="grid grid-cols-12 border-b border-slate-200 bg-slate-100 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
+              <div className="col-span-6">{t('landing.university')}</div>
+              <div className="col-span-3">{t('landing.region')}</div>
+              <div className="col-span-3">{t('landing.qsRank')}</div>
+            </div>
+            {UNIVERSITY_ROWS.map((uni) => (
+              <div key={uni.name} className="grid grid-cols-12 border-b border-slate-200 px-6 py-4 last:border-b-0">
+                <div className="col-span-6 font-semibold text-slate-900">{uni.name}</div>
+                <div className="col-span-3 text-slate-600">{t(`landing.${uni.regionKey}`)}</div>
+                <div className="col-span-3 font-medium text-sky-700">{uni.qs}</div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3 text-sm text-slate-600">
+            <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5">
+              <Globe className="h-4 w-4 text-slate-700" /> {t('landing.qsContext')}
+            </span>
+            <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5">
+              <BookOpen className="h-4 w-4 text-slate-700" /> {t('landing.subjectMapping')}
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-slate-200 bg-slate-900 py-20 text-white">
+        <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
+            <p className="text-sm font-semibold uppercase tracking-[0.15em] text-sky-300">{t('landing.studentOutcomes')}</p>
+            <h2 className="mt-3 text-4xl font-bold tracking-tight lg:text-5xl">{t('landing.familiesClear')}</h2>
+            <p className="mt-4 text-slate-300">
+              {t('landing.outcomesDesc')}
+            </p>
+          </div>
+
+          <div className="lg:col-span-7">
+            <div className="rounded-3xl border border-slate-700 bg-slate-800 p-8">
+              <Quote className="h-8 w-8 text-sky-300" />
+              <p className="mt-4 text-xl leading-relaxed text-slate-100">&quot;{featuredTestimonial.quote}&quot;</p>
+              <div className="mt-6 border-t border-slate-700 pt-5">
+                <p className="font-semibold">{featuredTestimonial.name}</p>
+                <p className="text-sm text-slate-300">{t(`landing.${featuredTestimonial.roleKey}`)}</p>
+                <p className="mt-2 text-sm font-semibold text-emerald-300">{featuredTestimonial.outcome}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="rank-score" className="border-b border-slate-200 bg-white py-20">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-1.5">
+              <Calculator className="h-4 w-4 text-sky-700" />
+              <span className="text-sm font-semibold text-slate-700">{t('landing.interactiveTool')}</span>
+            </div>
+            <h2 className="mt-4 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">{t('landing.calculateRankScore')}</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-slate-600">
+              {t('landing.rankScoreSubtitle')}
             </p>
           </div>
           <RankScoreCalculator />
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 bg-gradient-to-br from-indigo-600 via-purple-600 to-indigo-700 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-white/10 rounded-full blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl" />
-        </div>
-
-        <div className="relative max-w-4xl mx-auto px-6 lg:px-8 text-center">
-          <h2 className="text-4xl lg:text-5xl font-bold text-white mb-6">
-            Ready to Architect Your Future?
-          </h2>
-          <p className="text-xl text-indigo-100 mb-10 max-w-2xl mx-auto">
-            Join thousands of students who've mapped their path to success with real data and validated assessments.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <button
-              onClick={onGetStarted}
-              className="px-10 py-5 bg-white text-indigo-600 text-lg font-bold rounded-2xl hover:shadow-2xl hover:-translate-y-1 transition-all inline-flex items-center justify-center gap-3"
-            >
-              Get Started Free
-              <ArrowRight className="w-5 h-5" />
-            </button>
-            <button
-              onClick={onTakeAssessment}
-              className="px-10 py-5 bg-white/10 text-white border border-white/30 text-lg font-bold rounded-2xl hover:bg-white/20 transition-all inline-flex items-center justify-center gap-3"
-            >
-              <Brain className="w-5 h-5" />
-              Take Assessment First
-            </button>
+      <section id="pricing" className="border-b border-slate-200 bg-slate-50 py-20">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
+          <div className="mb-12 text-center">
+            <p className="text-sm font-semibold uppercase tracking-[0.15em] text-emerald-700">{t('landing.pricingLabel')}</p>
+            <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">
+              {t('landing.chooseLevel')}
+            </h2>
           </div>
 
-          <p className="mt-8 text-indigo-200 flex flex-wrap items-center justify-center gap-4 text-sm">
-            <span className="flex items-center gap-2">
-              <Check className="w-4 h-4" /> No credit card required
-            </span>
-            <span className="flex items-center gap-2">
-              <Check className="w-4 h-4" /> GDPR compliant
-            </span>
-            <span className="flex items-center gap-2">
-              <Check className="w-4 h-4" /> Real university data
-            </span>
-          </p>
+          <div className="grid gap-6 lg:grid-cols-3">
+            {PRICING_PLAN_KEYS.map((plan) => (
+              <div key={plan.nameKey} className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-slate-500">{t(`landing.${plan.nameKey}`)}</p>
+                <div className="mt-4 flex items-end gap-1">
+                  <span className="text-4xl font-bold text-slate-950">{plan.price === 0 ? t('landing.free') : formatPrice(plan.price)}</span>
+                  <span className="pb-1 text-sm text-slate-500">{t(`landing.${plan.cadenceKey}`)}</span>
+                </div>
+                <div className="mt-6 space-y-3">
+                  {plan.featuresKeys.map((fk) => (
+                    <div key={fk} className="flex items-start gap-2">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 text-emerald-600" />
+                      <span className="text-sm text-slate-600">{t(`landing.${fk}`)}</span>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  onClick={onGetStarted}
+                  className="mt-8 w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+                >
+                  {t(`landing.${plan.ctaKey}`)}
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="py-16 bg-slate-900">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-12">
-            <div>
-              <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center text-white font-bold">
-                  N
-                </div>
-                <span className="text-xl font-bold text-white">Nexpert.app</span>
-              </div>
-              <p className="text-slate-400 mb-6">
-                AI-powered academic planning with RIASEC, Tahatu, and real university rankings.
-              </p>
-              <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                ))}
-                <span className="ml-2 text-sm text-slate-400">4.9/5 rating</span>
-              </div>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-white mb-4">Product</h4>
-              <ul className="space-y-3 text-slate-400">
-                <li><a href="#features" className="hover:text-white transition-colors">Features</a></li>
-                <li><a href="#assessments" className="hover:text-white transition-colors">Assessments</a></li>
-                <li><a href="#universities" className="hover:text-white transition-colors">Universities</a></li>
-                <li><button onClick={onViewPricing} className="hover:text-white transition-colors">Pricing</button></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-white mb-4">Resources</h4>
-              <ul className="space-y-3 text-slate-400">
-                <li><a href="#" className="hover:text-white transition-colors">RIASEC Guide</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Tahatu Framework</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">NCEA Guide</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">IB Guide</a></li>
-              </ul>
-            </div>
-
-            <div>
-              <h4 className="font-semibold text-white mb-4">Legal</h4>
-              <ul className="space-y-3 text-slate-400">
-                <li><a href="/privacy" className="hover:text-white transition-colors">Privacy Policy</a></li>
-                <li><a href="/terms" className="hover:text-white transition-colors">Terms of Service</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Cookie Policy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">GDPR Rights</a></li>
-              </ul>
-            </div>
+      <section className="bg-slate-950 py-20 text-white">
+        <div className="mx-auto w-full max-w-5xl px-6 text-center lg:px-8">
+          <h2 className="text-4xl font-bold tracking-tight lg:text-5xl">{t('landing.makeDecisionCount')}</h2>
+          <p className="mx-auto mt-5 max-w-2xl text-slate-300">
+            {t('landing.ctaSubtitle')}
+          </p>
+          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+            <button
+              onClick={onGetStarted}
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-8 py-4 text-base font-semibold text-slate-900 transition hover:bg-slate-100"
+            >
+              {t('landing.buildMyPlan')}
+              <ArrowRight className="h-5 w-5" />
+            </button>
+            <button
+              onClick={onTakeAssessment}
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-600 px-8 py-4 text-base font-semibold text-white transition hover:border-slate-400"
+            >
+              {t('landing.takeAssessmentFirst')}
+            </button>
           </div>
-
-          <div className="mt-12 pt-8 border-t border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
-            <p className="text-slate-500 text-sm">
-              2025 Nexpert.app. All rights reserved.
-            </p>
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-2">
-                <Shield className="w-5 h-5 text-green-500" />
-                <span className="text-sm text-slate-400">GDPR Compliant</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <Lock className="w-5 h-5 text-blue-500" />
-                <span className="text-sm text-slate-400">AES-256 Encrypted</span>
-              </div>
-            </div>
+          <div className="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400">
+            <span className="font-medium text-slate-300">Nexpert.co.nz</span>
+            <span className="mx-2 sm:mx-3 text-slate-600">|</span>
+            <a href="/about" className="hover:text-white transition-colors">{t('landing.about')}</a>
+            <span className="mx-2 sm:mx-3 text-slate-600">|</span>
+            <a href="/contact" className="hover:text-white transition-colors">{t('landing.contact')}</a>
+            <span className="mx-2 sm:mx-3 text-slate-600">|</span>
+            <a href="/privacy" className="hover:text-white transition-colors">{t('landing.privacy')}</a>
+            <span className="mx-2 sm:mx-3 text-slate-600">|</span>
+            <a href="/terms" className="hover:text-white transition-colors">{t('landing.terms')}</a>
           </div>
         </div>
-      </footer>
-
-      {/* CSS for animations */}
-      <style>{`
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-
-        @keyframes float {
-          0%, 100% { transform: translateY(0) rotate(3deg); }
-          50% { transform: translateY(-10px) rotate(3deg); }
-        }
-
-        @keyframes float-delayed {
-          0%, 100% { transform: translateY(0) rotate(-3deg); }
-          50% { transform: translateY(-10px) rotate(-3deg); }
-        }
-
-        .animate-fade-in-up {
-          animation: fade-in-up 0.8s ease-out forwards;
-        }
-
-        .animation-delay-200 {
-          animation-delay: 0.2s;
-        }
-
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-
-        .animate-float-delayed {
-          animation: float-delayed 3s ease-in-out infinite;
-          animation-delay: 1.5s;
-        }
-      `}</style>
+      </section>
     </div>
   );
 }

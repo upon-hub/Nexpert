@@ -1,9 +1,52 @@
 # Changelog
 
-All notable changes to the Nexpert.app project will be documented in this file.
+All notable changes to the Nexpert project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+---
+
+## [0.6.0] - 2026-04-15
+
+### Added
+- **All-Cloud Deployment Setup**: Vercel (frontend) + Render (backend) + Supabase (DB) — $0/month on free tiers
+- **CLAUDE.md**: Project documentation for Claude Code portability on any device
+- **Frontend .env.example**: Environment variable template for frontend config
+- **Multi-provider AI orchestrator**: Gemini Flash primary with OpenAI/Claude fallback chain and circuit breaker
+- **AI config admin panel**: Admin routes and UI for AI provider/model management
+- **School report AI parsing service**: Server-side report parsing via Gemini
+- **Edu AI orchestrator**: Centralized AI routing with token tracking and cost estimation
+- **Language switcher component**: i18n support with English + Te Reo Maori
+- **Legal pages**: About, Contact, Terms & Conditions pages
+- **Admin panel**: AI configuration and system management UI
+- **Cloudflare migration docs**: 6-phase migration plan with architecture comparison (for future use)
+- **OAuth setup guide**: Google + Apple sign-in configuration docs
+- **Security verification docs**: Comprehensive security audit documentation
+- **University dataset**: AU/NZ/US/UK universities canonical data (CSV + JSON)
+
+### Changed
+- **Landing page**: Redesigned and streamlined
+- **Login form**: Enhanced with OAuth social login buttons
+- **Dashboard**: Simplified layout
+- **Auth context**: Improved token handling and session management
+- **AI services**: All AI calls now proxy through backend only — no client-side API keys
+- **Privacy policy**: Updated with comprehensive data handling details
+- **Billing dashboard**: UI improvements
+- **Database schema**: Added AI usage tracking, chat sessions, SMTP settings, webhook events, email queue tables
+- **Rate limiting**: Tiered limits (Free: 5 AI req/day, Premium/Family: 100/day)
+- **PayPal config**: Production-ready sandbox/live toggle
+
+### Fixed
+- **Security**: Removed GEMINI_API_KEY exposure from frontend Vite bundle
+- **Render deployment**: Added health check path for proper service monitoring
+
+### Infrastructure
+- render.yaml: Health check, Singapore region, production env vars
+- vercel.json: SPA rewrites, Vite framework config
+- Supabase: Full PostgreSQL schema with migrations
+- Upstash Redis: Cache and rate limiting
+- Cloudflare: DNS/CDN/Email routing
 
 ---
 

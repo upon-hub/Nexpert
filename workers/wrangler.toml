@@ -1,0 +1,22 @@
+# Nexpert API Worker – Phase 4 full API structure
+# Deploy: npm run deploy (from workers/)
+name = "nexpert-api"
+main = "src/index.ts"
+compatibility_date = "2024-01-01"
+
+# D1: uncomment and set database_id after: npx wrangler d1 create nexpert-db
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "nexpert-db"
+# database_id = "<YOUR_D1_DATABASE_ID>"
+
+# KV for rate limit / cache (optional): wrangler kv:namespace create "CACHE"
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = "<YOUR_KV_NAMESPACE_ID>"
+
+[vars]
+ENVIRONMENT = "production"
+
+# Secrets (set via wrangler secret put JWT_SECRET):
+# JWT_SECRET, FRONTEND_URL

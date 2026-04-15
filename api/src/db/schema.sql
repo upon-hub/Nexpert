@@ -1,4 +1,4 @@
--- Nexpert.app Database Schema
+-- nexpert.co.nz Database Schema
 -- PostgreSQL 14+
 
 -- Enable UUID extension
@@ -238,7 +238,7 @@ CREATE TABLE ai_usage (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     user_id UUID REFERENCES users(id) ON DELETE CASCADE,
     request_type VARCHAR(50) NOT NULL, -- 'chat', 'planning', 'assessment'
-    model VARCHAR(20) NOT NULL,
+    model VARCHAR(100) NOT NULL,
     tokens_input INTEGER,
     tokens_output INTEGER,
     cost_estimate DECIMAL(10,6),
@@ -247,6 +247,87 @@ CREATE TABLE ai_usage (
 
 CREATE INDEX idx_ai_usage_user ON ai_usage(user_id);
 CREATE INDEX idx_ai_usage_date ON ai_usage(created_at);
+
+-- Aggregated AI usage by subscription period
+CREATE TABLE ai_usage_records (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    subscription_id UUID REFERENCES subscriptions(id) ON DELETE CASCADE,
+    period_start TIMESTAMPTZ NOT NULL,
+    period_end TIMESTAMPTZ NOT NULL,
+    tokens_used INTEGER DEFAULT 0,
+    cost_estimate DECIMAL(10,6),
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_ai_usage_records_subscription ON ai_usage_records(subscription_id);
+CREATE INDEX idx_ai_usage_records_period ON ai_usage_records(period_start, period_end);
+
+-- AI Providers configuration (keys remain in environment variables; this controls routing)
+CREATE TABLE ai_providers (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(50) UNIQUE NOT NULL, -- 'gemini', 'openai', 'azure_openai', 'claude'
+    display_name VARCHAR(100) NOT NULL,
+    enabled BOOLEAN DEFAULT true,
+    default_model VARCHAR(100),
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_ai_providers_enabled ON ai_providers(enabled);
+
+-- AI models metadata
+CREATE TABLE ai_models (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    provider_name VARCHAR(50) NOT NULL REFERENCES ai_providers(name) ON DELETE CASCADE,
+    model_name VARCHAR(100) NOT NULL,
+    cost_tier VARCHAR(20) NOT NULL DEFAULT 'BASIC', -- 'BASIC', 'PREMIUM'
+    max_context_tokens INTEGER,
+    enabled BOOLEAN DEFAULT true,
+    capabilities JSONB, -- e.g. { "supportsJson": true, "supportsVision": false }
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+    CONSTRAINT unique_provider_model UNIQUE (provider_name, model_name)
+);
+
+CREATE INDEX idx_ai_models_provider ON ai_models(provider_name);
+CREATE INDEX idx_ai_models_enabled ON ai_models(enabled);
+CREATE INDEX idx_ai_models_cost_tier ON ai_models(cost_tier);
+
+-- AI routing policies per feature
+CREATE TABLE ai_routing_policies (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    feature VARCHAR(100) NOT NULL, -- e.g. 'chat', 'strategic_plan'
+    primary_provider VARCHAR(50) NOT NULL, -- references ai_providers(name)
+    primary_model VARCHAR(100) NOT NULL,
+    fallback_providers TEXT[],
+    max_tokens INTEGER,
+    temperature NUMERIC(3,2),
+    cost_tier VARCHAR(20) NOT NULL DEFAULT 'BASIC',
+    enabled BOOLEAN DEFAULT true,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+    CONSTRAINT unique_feature_policy UNIQUE (feature)
+);
+
+CREATE INDEX idx_ai_routing_policies_enabled ON ai_routing_policies(enabled);
+
+-- SMTP configuration (for future migration from Resend)
+CREATE TABLE smtp_settings (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    provider VARCHAR(50) NOT NULL, -- e.g. 'resend', 'custom_smtp'
+    host VARCHAR(255),
+    port INTEGER,
+    use_tls BOOLEAN DEFAULT true,
+    username VARCHAR(255),
+    encrypted_password TEXT,
+    from_email VARCHAR(255),
+    is_default BOOLEAN DEFAULT false,
+    is_active BOOLEAN DEFAULT true,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_smtp_settings_active ON smtp_settings(is_active);
 
 -- Webhook Events (for Stripe event processing)
 CREATE TABLE webhook_events (

@@ -1,0 +1,165 @@
+/**
+ * Server-side school report parsing. Uses Gemini only on the backend; no keys in frontend.
+ */
+import { GoogleGenAI } from '@google/genai';
+
+export type CurriculumType = 'NCEA' | 'IB' | 'Cambridge';
+
+export interface SubjectResult {
+  subjectName: string;
+  level: string;
+  grade?: string;
+  credits?: number;
+  assessmentType?: string;
+}
+
+export interface SchoolReportPayload {
+  studentId: string;
+  schoolId: string;
+  reportDate: string;
+  yearLevel: number;
+  curriculum: CurriculumType;
+  subjects: SubjectResult[];
+  overallPerformance?: {
+    nceaRankScore?: number;
+    ibPoints?: number;
+    cambridgeGrades?: string[];
+    ucasPoints?: number;
+  };
+  rawText?: string;
+  parsedAt: string;
+}
+
+const NCEA_GRADE_MULT: Record<string, number> = { Excellence: 4, Merit: 3, Achieved: 2 };
+const UCAS_A_LEVEL: Record<string, number> = { 'A*': 56, A: 48, B: 40, C: 32, D: 24, E: 16 };
+const UCAS_AS_LEVEL: Record<string, number> = { 'A*': 28, A: 24, B: 20, C: 16, D: 12, E: 8 };
+
+function detectCurriculum(reportText: string): CurriculumType | null {
+  const t = reportText.toLowerCase();
+  if ((t.includes('ib') || t.includes('international baccalaureate') || t.includes('theory of knowledge') || (t.includes('hl') && t.includes('sl')))) return 'IB';
+  if ((t.includes('cambridge') || t.includes('cie') || t.includes('a-level') || t.includes('ucas') || t.includes('a*'))) return 'Cambridge';
+  if ((t.includes('ncea') || t.includes('level 1') || t.includes('level 2') || t.includes('level 3') || t.includes('achievement standard') || t.includes('credits'))) return 'NCEA';
+  return null;
+}
+
+function calculateUCAS(subjects: { level: string; grade: string }[]): number {
+  let total = 0;
+  for (const s of subjects) {
+    const isA = /a-level|a level/i.test(s.level);
+    const map = isA ? UCAS_A_LEVEL : UCAS_AS_LEVEL;
+    total += map[s.grade] ?? 0;
+  }
+  return total;
+}
+
+export async function parseSchoolReportServer(
+  reportText: string,
+  schoolId?: string,
+  studentId?: string,
+  yearLevel?: number
+): Promise<SchoolReportPayload> {
+  const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY or API_KEY not configured');
+  }
+
+  const detectedCurriculum = detectCurriculum(reportText) || 'NCEA';
+
+  const genAI = new GoogleGenAI({ apiKey });
+  const modelId = process.env.GEMINI_CHAT_MODEL || 'gemini-2.0-flash';
+
+  const prompt = `You are a school report parser. Extract structured data from the following school report.
+
+REPORT TEXT:
+${reportText.slice(0, 30000)}
+
+Return ONLY a valid JSON object (no markdown, no code blocks) with this shape:
+{
+  "curriculum": "${detectedCurriculum}",
+  "yearLevel": ${yearLevel ?? 'null'},
+  "subjects": [
+    {
+      "subjectName": "string",
+      "level": "Level 1/2/3 or HL/SL or A-Level/AS-Level",
+      "grade": "Excellence/Merit/Achieved or 1-7 or A*-U",
+      "credits": 0,
+      "assessmentType": "Internal/External/Coursework/Exam"
+    }
+  ],
+  "overallPerformance": {
+    "nceaRankScore": 0,
+    "ibPoints": 0,
+    "cambridgeGrades": [],
+    "ucasPoints": 0
+  }
+}
+
+Rules: NCEA use Level 1/2/3 and Excellence/Merit/Achieved. IB use HL/SL and 1-7. Cambridge use A-Level/AS-Level and A*-U. Return only the JSON.`;
+
+  try {
+    const response = await genAI.models.generateContent({
+      model: modelId,
+      contents: prompt,
+    });
+    const rawText = (response as { text?: () => string; text?: string }).text?.() ?? (response as { text?: string }).text ?? '';
+    const cleaned = rawText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
+    const parsed = JSON.parse(cleaned) as {
+      curriculum: string;
+      yearLevel?: number;
+      subjects: SubjectResult[];
+      overallPerformance?: Record<string, number | string[]>;
+    };
+
+    let overall = parsed.overallPerformance || {};
+    const subjects = parsed.subjects || [];
+
+    if (detectedCurriculum === 'NCEA' && subjects.length) {
+      let rankScore = 0;
+      for (const s of subjects) {
+        if (s.level === 'Level 3' && s.credits) {
+          const mult = NCEA_GRADE_MULT[s.grade || ''] ?? 0;
+          rankScore += s.credits * mult;
+        }
+      }
+      (overall as Record<string, number>).nceaRankScore = Math.min(320, rankScore);
+    }
+    if (detectedCurriculum === 'IB' && subjects.length) {
+      let pts = 0;
+      for (const s of subjects) {
+        const n = parseInt(String(s.grade), 10);
+        if (n >= 1 && n <= 7) pts += n;
+      }
+      (overall as Record<string, number>).ibPoints = Math.min(45, pts);
+    }
+    if (detectedCurriculum === 'Cambridge' && subjects.length) {
+      (overall as Record<string, number>).ucasPoints = calculateUCAS(
+        subjects.map((s) => ({ level: s.level, grade: s.grade || '' }))
+      );
+      (overall as Record<string, string[]>).cambridgeGrades = subjects.map((s) => s.grade || '');
+    }
+
+    return {
+      studentId: studentId || 'unknown',
+      schoolId: schoolId || 'unknown',
+      reportDate: new Date().toISOString(),
+      yearLevel: parsed.yearLevel ?? yearLevel ?? 11,
+      curriculum: (parsed.curriculum as CurriculumType) || detectedCurriculum,
+      subjects,
+      overallPerformance: overall as SchoolReportPayload['overallPerformance'],
+      rawText: reportText,
+      parsedAt: new Date().toISOString(),
+    };
+  } catch (err) {
+    console.error('Report parse error:', err);
+    return {
+      studentId: studentId || 'unknown',
+      schoolId: schoolId || 'unknown',
+      reportDate: new Date().toISOString(),
+      yearLevel: yearLevel ?? 11,
+      curriculum: detectedCurriculum,
+      subjects: [],
+      rawText: reportText,
+      parsedAt: new Date().toISOString(),
+    };
+  }
+}

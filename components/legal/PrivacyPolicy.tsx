@@ -11,6 +11,7 @@ import {
   Clock,
   Mail,
   ChevronRight,
+  ArrowLeft,
 } from 'lucide-react';
 
 interface PrivacyPolicyProps {
@@ -18,18 +19,27 @@ interface PrivacyPolicyProps {
 }
 
 export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
-  const lastUpdated = '15 January 2024';
-  const version = '1.0.0';
+  const lastUpdated = '26 March 2026';
+  const version = '2.1.0';
 
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Header */}
       <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-16">
         <div className="max-w-4xl mx-auto px-6">
+          {onBack && (
+            <button
+              onClick={onBack}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-white/90 hover:text-white mb-6"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              Back to home
+            </button>
+          )}
           <div className="flex items-center gap-3 mb-4">
             <Shield className="w-8 h-8" />
             <span className="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">
-              GDPR Compliant
+              AU/NZ Privacy Ready
             </span>
           </div>
           <h1 className="text-4xl font-bold mb-4">Privacy Policy</h1>
@@ -100,8 +110,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
               { id: 'data-collection', label: '1. Data We Collect' },
               { id: 'data-use', label: '2. How We Use Your Data' },
               { id: 'data-sharing', label: '3. Data Sharing' },
+              { id: 'google-oauth', label: '3.5. Google Sign-In Data' },
               { id: 'data-storage', label: '4. Data Storage & Security' },
-              { id: 'your-rights', label: '5. Your Rights (GDPR)' },
+              { id: 'your-rights', label: '5. Your Rights (AU/NZ Privacy Laws)' },
               { id: 'cookies', label: '6. Cookies & Tracking' },
               { id: 'children', label: '7. Children\'s Privacy' },
               { id: 'retention', label: '8. Data Retention' },
@@ -134,6 +145,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
                 <h3 className="font-semibold text-slate-900 mb-2">Information You Provide</h3>
                 <ul className="list-disc list-inside text-slate-600 space-y-1">
                   <li>Account information (name, email, password)</li>
+                  <li>When signing in with Google: your Google email address, display name, and profile picture URL (provided by Google OAuth — see Section 3.5)</li>
                   <li>Student profile data (name, age, school, curriculum)</li>
                   <li>Assessment responses and results</li>
                   <li>University preferences and goals</li>
@@ -189,12 +201,12 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
             </div>
 
             <div className="mt-6 bg-slate-50 rounded-lg p-4">
-              <h4 className="font-semibold text-slate-900 mb-2">Legal Basis for Processing (GDPR Article 6)</h4>
+                <h4 className="font-semibold text-slate-900 mb-2">Lawful Basis for Processing</h4>
               <ul className="text-sm text-slate-600 space-y-1">
-                <li><strong>Consent:</strong> Marketing, AI training, analytics</li>
-                <li><strong>Contract:</strong> Service delivery, account management</li>
-                <li><strong>Legitimate Interest:</strong> Security, fraud prevention</li>
-                <li><strong>Legal Obligation:</strong> Tax records, regulatory compliance</li>
+                <li><strong>Consent:</strong> Marketing, optional analytics, optional AI features</li>
+                <li><strong>Contract:</strong> Service delivery, account management, support</li>
+                <li><strong>Legitimate Interests:</strong> Security, platform integrity, fraud prevention</li>
+                <li><strong>Legal Obligation:</strong> Tax, financial, and regulatory compliance</li>
               </ul>
             </div>
           </section>
@@ -223,7 +235,8 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
                 <div>
                   <h3 className="font-semibold text-slate-900">International Transfers</h3>
                   <p className="text-sm text-slate-600">
-                    Data may be processed in countries outside NZ/AU. We use Standard Contractual Clauses for protection.
+                    Data may be processed outside NZ/AU using contractual and technical safeguards designed to meet
+                    applicable privacy obligations.
                   </p>
                 </div>
               </div>
@@ -233,6 +246,94 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
               <h4 className="font-semibold text-green-800 mb-1">We Never Sell Your Data</h4>
               <p className="text-sm text-green-700">
                 Your personal information is never sold to third parties for marketing purposes.
+              </p>
+            </div>
+          </section>
+
+          {/* Section 3.5: Google Sign-In & Third-Party OAuth Data */}
+          <section id="google-oauth" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+            <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold text-sm">3.5</span>
+              Google Sign-In &amp; Third-Party OAuth Data
+            </h2>
+            <p className="text-sm text-slate-500 mb-6">
+              This section specifically addresses Nexpert's use of Google user data in compliance with the{' '}
+              <strong>Google API Services User Data Policy</strong>.
+            </p>
+
+            <div className="space-y-6">
+              <div className="border-l-4 border-blue-500 pl-4">
+                <h3 className="font-semibold text-slate-900 mb-1">Data Accessed from Google</h3>
+                <p className="text-sm text-slate-600 mb-2">
+                  When you choose "Sign in with Google", we receive the following data from Google via OAuth 2.0 /
+                  OpenID Connect:
+                </p>
+                <ul className="list-disc list-inside text-sm text-slate-600 space-y-1">
+                  <li><strong>Email address</strong> — used as your account identifier</li>
+                  <li><strong>Display name</strong> — used to personalise your Nexpert profile</li>
+                  <li><strong>Profile picture URL</strong> — used as your avatar in the app</li>
+                </ul>
+                <p className="text-sm text-slate-500 mt-2">
+                  We request only the minimum OAuth scopes required: <code className="bg-slate-100 px-1 rounded">email</code> and{' '}
+                  <code className="bg-slate-100 px-1 rounded">profile</code>. We do not access Google Drive, Gmail,
+                  Calendar, or any other Google services.
+                </p>
+              </div>
+
+              <div className="border-l-4 border-green-500 pl-4">
+                <h3 className="font-semibold text-slate-900 mb-1">Data Usage</h3>
+                <p className="text-sm text-slate-600">
+                  Google user data is used <strong>exclusively</strong> to:
+                </p>
+                <ul className="list-disc list-inside text-sm text-slate-600 space-y-1 mt-1">
+                  <li>Create or identify your Nexpert account (authentication only)</li>
+                  <li>Pre-fill your profile name and avatar</li>
+                </ul>
+                <p className="text-sm text-slate-600 mt-2">
+                  We do <strong>not</strong> use Google user data for advertising, behavioural profiling, training AI
+                  models, or any purpose beyond account authentication and profile display.
+                </p>
+              </div>
+
+              <div className="border-l-4 border-purple-500 pl-4">
+                <h3 className="font-semibold text-slate-900 mb-1">Data Sharing</h3>
+                <p className="text-sm text-slate-600">
+                  Google user data obtained through OAuth is <strong>not shared with any third party</strong>. It is
+                  stored solely within Nexpert's own database. Our other service providers (e.g. payment processors,
+                  email providers) do not receive your Google-sourced data.
+                </p>
+              </div>
+
+              <div className="border-l-4 border-amber-500 pl-4">
+                <h3 className="font-semibold text-slate-900 mb-1">Data Storage &amp; Protection</h3>
+                <p className="text-sm text-slate-600">
+                  Your Google email, display name, and profile picture URL are stored in our encrypted database
+                  (AES-256 at rest, TLS 1.3 in transit) subject to the same security controls described in Section 4.
+                  Access is restricted to authorised Nexpert systems only.
+                </p>
+              </div>
+
+              <div className="border-l-4 border-red-500 pl-4">
+                <h3 className="font-semibold text-slate-900 mb-1">Data Retention &amp; Deletion</h3>
+                <p className="text-sm text-slate-600">
+                  Google-provided data is retained as part of your account profile for as long as your account is
+                  active. To request deletion:
+                </p>
+                <ul className="list-disc list-inside text-sm text-slate-600 space-y-1 mt-1">
+                  <li>In-app: <strong>Settings → Privacy → Delete Account</strong></li>
+                  <li>By email: <strong>privacy@nexpert.co.nz</strong> with subject "Delete my account"</li>
+                </ul>
+                <p className="text-sm text-slate-600 mt-2">
+                  Upon deletion, all Google-provided fields are permanently and irreversibly removed from our systems
+                  within <strong>30 days</strong>.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+              <p className="text-sm text-blue-700">
+                Nexpert's use of information received from Google APIs adheres to the{' '}
+                <strong>Google API Services User Data Policy</strong>, including the Limited Use requirements.
               </p>
             </div>
           </section>
@@ -270,7 +371,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
                 <Bell className="w-6 h-6 text-indigo-600 mb-2" />
                 <h3 className="font-semibold text-slate-900">Breach Response</h3>
                 <p className="text-sm text-slate-600">
-                  72-hour notification as per GDPR Article 33/34
+                  Notifiable privacy incident response under applicable AU/NZ legal requirements
                 </p>
               </div>
             </div>
@@ -280,18 +381,17 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           <section id="your-rights" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
             <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
               <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">5</span>
-              Your Rights (GDPR)
+              Your Rights (AU/NZ Privacy Laws)
             </h2>
 
             <div className="space-y-4">
               {[
-                { title: 'Right of Access (Art. 15)', desc: 'Request a copy of all data we hold about you' },
-                { title: 'Right to Rectification (Art. 16)', desc: 'Correct inaccurate personal data' },
-                { title: 'Right to Erasure (Art. 17)', desc: 'Request deletion of your data ("right to be forgotten")' },
-                { title: 'Right to Restrict Processing (Art. 18)', desc: 'Limit how we use your data' },
-                { title: 'Right to Data Portability (Art. 20)', desc: 'Receive your data in a structured, machine-readable format' },
-                { title: 'Right to Object (Art. 21)', desc: 'Object to processing based on legitimate interests' },
-                { title: 'Right to Withdraw Consent (Art. 7)', desc: 'Withdraw consent at any time where processing is based on consent' },
+                { title: 'Right to Access', desc: 'Request details of the personal information we hold about you' },
+                { title: 'Right to Correction', desc: 'Ask us to correct inaccurate, out-of-date, or incomplete data' },
+                { title: 'Right to Deletion (where applicable)', desc: 'Request deletion where legal retention is not required' },
+                { title: 'Right to Withdraw Consent', desc: 'Withdraw consent for optional processing at any time' },
+                { title: 'Right to Complain', desc: 'Raise a complaint with us and, if unresolved, with a regulator' },
+                { title: 'Right to Data Export', desc: 'Request a machine-readable copy of supported account data' },
               ].map((right, i) => (
                 <div key={i} className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
                   <div className="w-6 h-6 bg-indigo-600 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
@@ -307,8 +407,8 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
 
             <div className="mt-6 p-4 bg-indigo-50 rounded-lg">
               <p className="text-sm text-indigo-700">
-                To exercise any of these rights, go to Settings Privacy or contact us at privacy@nexpert.app.
-                We will respond within 30 days as required by GDPR.
+                To exercise any of these rights, go to Settings Privacy or contact us at privacy@nexpert.co.nz.
+                We aim to respond promptly and within applicable legal timeframes.
               </p>
             </div>
           </section>
@@ -356,7 +456,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
             </h2>
 
             <p className="text-slate-600 mb-4">
-              Nexpert is designed for students aged 13 and above. For users under 16:
+              Nexpert is designed for students aged 13 and above. For users under 16 (or older where local law requires):
             </p>
             <ul className="list-disc list-inside text-slate-600 space-y-2">
               <li>Parent or guardian consent is required for account creation</li>
@@ -440,7 +540,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
                 <Mail className="w-5 h-5 text-indigo-600 mt-1" />
                 <div>
                   <h3 className="font-semibold text-slate-900">Data Protection Officer</h3>
-                  <p className="text-slate-600">privacy@nexpert.app</p>
+                  <p className="text-slate-600">privacy@nexpert.co.nz</p>
                 </div>
               </div>
               <div className="flex items-start gap-3">
@@ -448,7 +548,8 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
                 <div>
                   <h3 className="font-semibold text-slate-900">Supervisory Authority</h3>
                   <p className="text-slate-600">
-                    Office of the Privacy Commissioner (NZ) - privacy.org.nz
+                    NZ Office of the Privacy Commissioner (privacy.org.nz) or Australian Information Commissioner
+                    (oaic.gov.au)
                   </p>
                 </div>
               </div>
@@ -459,8 +560,8 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
         {/* Footer */}
         <div className="mt-12 text-center text-sm text-slate-500">
           <p>
-            This Privacy Policy complies with the NZ Privacy Act 2020, Australian Privacy Act 1988,
-            and the EU General Data Protection Regulation (GDPR).
+            This Privacy Policy is designed to align with the NZ Privacy Act 2020 and the Australian Privacy Act 1988
+            (including Australian Privacy Principles), with GDPR concepts applied where relevant.
           </p>
           <p className="mt-2">
             Document ID: PP-{version}-{lastUpdated.replace(/\s/g, '')}

@@ -14,6 +14,7 @@ export const subscriptionsRouter = Router();
 
 // Get subscription plans/products
 subscriptionsRouter.get('/plans', (req: Request, res: Response) => {
+  try {
   res.json({
     plans: [
       {
@@ -65,6 +66,10 @@ subscriptionsRouter.get('/plans', (req: Request, res: Response) => {
       },
     ],
   });
+  } catch (error) {
+    console.error('Get plans error:', error);
+    res.status(500).json({ error: 'Failed to get subscription plans' });
+  }
 });
 
 // Get current subscription status

@@ -1,8 +1,8 @@
-# Nexpert.app Infrastructure Documentation
+# Nexpert Infrastructure Documentation
 
 ## Overview
 
-This document describes the infrastructure architecture, deployment options, and backend configuration for Nexpert.app.
+This document describes the infrastructure architecture, deployment options, and backend configuration for Nexpert.
 
 ---
 
@@ -438,6 +438,8 @@ function selectAIProvider(user: User, preference: string): string {
 
 ### Option 3: Docker Compose (Self-Hosted)
 
+**WARNING: Do not use weak or example passwords in production.** Set `POSTGRES_PASSWORD` and `DATABASE_URL` from a secret manager or strong random values.
+
 ```yaml
 # docker-compose.yml
 version: '3.8'
@@ -457,7 +459,7 @@ services:
     ports:
       - "4000:4000"
     environment:
-      - DATABASE_URL=postgresql://postgres:password@db:5432/nexpert
+      - DATABASE_URL=postgresql://postgres:${POSTGRES_PASSWORD}@db:5432/nexpert
       - REDIS_URL=redis://redis:6379
       - JWT_SECRET=${JWT_SECRET}
     depends_on:
@@ -470,7 +472,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
     environment:
       - POSTGRES_DB=nexpert
-      - POSTGRES_PASSWORD=password
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
 
   redis:
     image: redis:7-alpine
@@ -481,6 +483,13 @@ volumes:
   postgres_data:
   redis_data:
 ```
+
+### Option 4: Cloudflare (Pages + Workers + D1)
+
+Frontend on **Cloudflare Pages**, API on **Workers**, database on **D1**, cache/files on **KV** and **R2**. See the phased migration docs:
+
+- [docs/cloudflare-phase-0-dns-edge.md](docs/cloudflare-phase-0-dns-edge.md) through [docs/cloudflare-phase-6-decommission.md](docs/cloudflare-phase-6-decommission.md)
+- [docs/cloudflare-architecture-comparison.md](docs/cloudflare-architecture-comparison.md) for Current vs Full Cloudflare vs Hybrid (Supabase) comparison.
 
 ---
 

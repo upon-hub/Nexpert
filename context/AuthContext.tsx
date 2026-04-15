@@ -8,6 +8,8 @@ interface AuthContextType {
   isAuthenticated: boolean;
   subscriptionTier: SubscriptionTier;
   login: (credentials: LoginCredentials) => Promise<void>;
+  loginWithGoogle: (idToken: string, rememberMe?: boolean) => Promise<void>;
+  loginWithApple: (idToken: string, name?: string, rememberMe?: boolean) => Promise<void>;
   register: (data: RegisterData) => Promise<void>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;
@@ -21,18 +23,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   const loadUser = useCallback(async () => {
-    const token = localStorage.getItem('auth_token');
-    if (!token) {
-      setIsLoading(false);
-      return;
-    }
-
     try {
       const userData = await authApi.getCurrentUser();
       setUser(userData);
     } catch (error) {
       console.error('Failed to load user:', error);
-      localStorage.removeItem('auth_token');
     } finally {
       setIsLoading(false);
     }
@@ -44,6 +39,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = async (credentials: LoginCredentials) => {
     const response = await authApi.login(credentials);
+    setUser(response.user);
+  };
+
+  const loginWithGoogle = async (idToken: string, rememberMe: boolean = false) => {
+    const response = await authApi.loginWithGoogle(idToken, rememberMe);
+    setUser(response.user);
+  };
+
+  const loginWithApple = async (idToken: string, name?: string, rememberMe: boolean = false) => {
+    const response = await authApi.loginWithApple(idToken, name, rememberMe);
     setUser(response.user);
   };
 
@@ -81,6 +86,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     isAuthenticated: !!user,
     subscriptionTier: user?.subscriptionTier || 'free',
     login,
+    loginWithGoogle,
+    loginWithApple,
     register,
     logout,
     refreshUser,
@@ -108,7 +115,7 @@ export function useRequireAuth() {
   useEffect(() => {
     if (!auth.isLoading && !auth.isAuthenticated) {
       // Redirect to login or show login modal
-      window.location.href = '/#login';
+      window.location.href = '/login';
     }
   }, [auth.isLoading, auth.isAuthenticated]);
 

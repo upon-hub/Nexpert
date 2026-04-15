@@ -45,8 +45,8 @@ const PathSelector: React.FC<PathSelectorProps> = ({
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
           <h2 className="text-3xl font-serif font-bold text-indigo-950">
             {language === 'en' ? 'Choose Your Learning Path' : '选择您的学习路径'}
           </h2>
@@ -83,7 +83,7 @@ const PathSelector: React.FC<PathSelectorProps> = ({
       </div>
 
       {/* Path Options Grid */}
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
         {pathOptions.map((path) => {
           const isSelected = selectedPath === path.id;
           
@@ -101,7 +101,7 @@ const PathSelector: React.FC<PathSelectorProps> = ({
             <button
               key={path.id}
               onClick={() => setSelectedPath(path.id)}
-              className={`p-6 rounded-2xl border-2 transition-all text-left relative ${
+              className={`p-5 sm:p-6 rounded-2xl border-2 transition-all text-left relative ${
                 isSelected
                   ? `${colors.border} ${colors.bg} shadow-lg scale-105`
                   : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50'
@@ -147,7 +147,7 @@ const PathSelector: React.FC<PathSelectorProps> = ({
         const textColor = textColorMap[selectedPathDetails.color] || 'text-indigo-600';
         
         return (
-        <div className={`${colors.bg} rounded-[2.5rem] p-8 border-2 ${colors.border} animate-in slide-in-from-bottom-4 duration-500`}>
+        <div className={`${colors.bg} rounded-[2.5rem] p-5 sm:p-8 border-2 ${colors.border} animate-in slide-in-from-bottom-4 duration-500`}>
           <div className="flex items-start gap-4 mb-6">
             <div className={`w-12 h-12 rounded-xl ${colors.iconBg} flex items-center justify-center text-white`}>
               {getIcon(selectedPathDetails.icon)}
@@ -162,7 +162,7 @@ const PathSelector: React.FC<PathSelectorProps> = ({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {/* Features */}
             <div>
               <h4 className="font-bold text-indigo-950 mb-3 flex items-center gap-2">
@@ -228,21 +228,21 @@ const PathSelector: React.FC<PathSelectorProps> = ({
       })()}
 
       {/* Footer Actions */}
-      <div className="flex justify-between items-center pt-6 border-t border-slate-100">
+      <div className="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-center gap-3 pt-6 border-t border-slate-100">
         {onBack && (
           <button
             onClick={onBack}
-            className="px-8 py-4 border border-slate-200 text-slate-600 rounded-2xl font-bold hover:bg-slate-50 transition-all flex items-center gap-2"
+            className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border border-slate-200 text-slate-600 rounded-2xl font-bold hover:bg-slate-50 transition-all flex items-center justify-center gap-2"
           >
             <ArrowLeft className="w-5 h-5" />
             {language === 'en' ? 'Back' : '返回'}
           </button>
         )}
-        <div className="flex-1" />
+        <div className="hidden sm:block flex-1" />
         <button
           onClick={handleConfirm}
           disabled={!selectedPath}
-          className="px-12 py-5 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+          className="w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {language === 'en' ? 'Continue' : '继续'}
           <ArrowRight className="w-5 h-5" />

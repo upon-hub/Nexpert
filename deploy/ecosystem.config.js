@@ -1,4 +1,4 @@
-// PM2 Ecosystem Configuration for Nexpert.app
+// PM2 Ecosystem Configuration for nexpert.co.nz
 
 module.exports = {
   apps: [
@@ -6,8 +6,8 @@ module.exports = {
       name: 'nexpert-api',
       script: './api/dist/index.js',
       cwd: '/var/www/nexpert',
-      instances: 'max',
-      exec_mode: 'cluster',
+      instances: 1,
+      exec_mode: 'fork',
       autorestart: true,
       watch: false,
       max_memory_restart: '500M',

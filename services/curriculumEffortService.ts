@@ -198,7 +198,7 @@ export const curriculumEffortService = {
     preferExternalExams?: boolean;
     wantResearchProject?: boolean;
     targetUniversities?: string[];
-  }): CurriculumType {
+  }): CurriculumType => {
     const comparison = curriculumEffortService.compareAll();
     
     // If preference for workload specified

@@ -35,6 +35,17 @@ export interface University {
   logoInitials: string;
   degrees: Degree[];
   strengths: string[];
+  scholarships?: {
+    name: string;
+    value: string;
+    eligibility: string;
+  }[];
+  openDay?: {
+    url: string;
+    note?: string;
+  };
+  lastVerified?: string;
+  sourceUrl?: string;
 }
 
 // Helper function to create CurriculumRequirement
@@ -76,6 +87,44 @@ const createRequirement = (
     cambridge: effortCambridge
   }
 });
+
+const UNIVERSITY_LAST_VERIFIED = '2026-03-01';
+const UNIVERSITY_SOURCE_URL_BY_ID: Record<string, string> = {
+  uoa: 'https://www.auckland.ac.nz',
+  otago: 'https://www.otago.ac.nz',
+  vuw: 'https://www.wgtn.ac.nz',
+  canterbury: 'https://www.canterbury.ac.nz',
+  massey: 'https://www.massey.ac.nz',
+  waikato: 'https://www.waikato.ac.nz',
+  aut: 'https://www.aut.ac.nz',
+  lincoln: 'https://www.lincoln.ac.nz',
+  melbourne: 'https://www.unimelb.edu.au',
+  anu: 'https://www.anu.edu.au',
+  sydney: 'https://www.sydney.edu.au',
+  uq: 'https://www.uq.edu.au',
+  unsw: 'https://www.unsw.edu.au',
+  monash: 'https://www.monash.edu',
+  uwa: 'https://www.uwa.edu.au',
+  adelaide: 'https://www.adelaide.edu.au',
+};
+const UNIVERSITY_OPEN_DAY_BY_ID: Record<string, string> = {
+  uoa: 'https://www.auckland.ac.nz/en/study/open-day.html',
+  otago: 'https://www.otago.ac.nz/open-days',
+  vuw: 'https://www.wgtn.ac.nz/explore/open-day',
+  canterbury: 'https://www.canterbury.ac.nz/study/getting-started/events/open-day',
+  massey: 'https://www.massey.ac.nz/study/visit-massey/open-days/',
+  waikato: 'https://www.waikato.ac.nz/study/visit/open-day/',
+  aut: 'https://www.aut.ac.nz/events/open-day',
+  lincoln: 'https://www.lincoln.ac.nz/events/open-days/',
+  melbourne: 'https://study.unimelb.edu.au/connect-with-us/events/open-day',
+  anu: 'https://www.anu.edu.au/study/events/open-day',
+  sydney: 'https://www.sydney.edu.au/study/events/open-day.html',
+  uq: 'https://study.uq.edu.au/events/open-day',
+  unsw: 'https://www.unsw.edu.au/study/events/open-day',
+  monash: 'https://www.monash.edu/open-day',
+  uwa: 'https://www.uwa.edu.au/study/open-day',
+  adelaide: 'https://www.adelaide.edu.au/openday/',
+};
 
 export const UNIVERSITY_DB: University[] = [
   // ========== NEW ZEALAND TOP 8 UNIVERSITIES ==========
@@ -560,6 +609,10 @@ export const UNIVERSITY_DB: University[] = [
           }
         ]
       }
+    ],
+    scholarships: [
+      { name: 'University of Auckland Top Achiever Scholarship', value: 'Up to NZD 20,000', eligibility: 'Outstanding school leavers with high academic achievement' },
+      { name: 'University of Auckland Academic Potential Scholarship', value: 'Up to NZD 20,000', eligibility: 'School leavers with strong potential and all-round profile' }
     ]
   },
 
@@ -776,6 +829,10 @@ export const UNIVERSITY_DB: University[] = [
           }
         ]
       }
+    ],
+    scholarships: [
+      { name: 'University of Otago Leaders of Tomorrow Entrance Scholarship', value: 'Typically NZD 7,000 (one year)', eligibility: 'Strong academic achievement with leadership potential' },
+      { name: 'University of Otago Academic Excellence Entrance Scholarship', value: 'Varies by award round', eligibility: 'High-achieving domestic school leavers' }
     ]
   },
 
@@ -910,6 +967,10 @@ export const UNIVERSITY_DB: University[] = [
           }
         ]
       }
+    ],
+    scholarships: [
+      { name: 'Tangiwai Scholarship', value: 'NZD 5,000 to NZD 10,000', eligibility: 'High-achieving first-year school leavers' },
+      { name: 'Kahotea Outstanding Achievement Scholarship', value: 'NZD 5,000', eligibility: 'Outstanding achievement and contribution profile' }
     ]
   },
 
@@ -984,6 +1045,10 @@ export const UNIVERSITY_DB: University[] = [
           }
         ]
       }
+    ],
+    scholarships: [
+      { name: 'University of Canterbury Undergraduate Entrance Scholarship', value: 'Varies by scholarship round', eligibility: 'Strong academic achievement for incoming first-year students' },
+      { name: 'University of Canterbury General Scholarships (Incoming First Year)', value: 'Varies by scholarship', eligibility: 'First-year students meeting each scholarship criteria' }
     ]
   },
 
@@ -1078,6 +1143,10 @@ export const UNIVERSITY_DB: University[] = [
           }
         ]
       }
+    ],
+    scholarships: [
+      { name: 'Massey University Undergraduate First Year Scholarship – School Leavers', value: 'NZD 3,000', eligibility: 'Final-year or recent school leavers with strong results' },
+      { name: 'Massey University Accommodation Scholarship', value: 'NZD 5,000', eligibility: 'First-year students planning to live in Massey accommodation' }
     ]
   },
 
@@ -1172,6 +1241,10 @@ export const UNIVERSITY_DB: University[] = [
           }
         ]
       }
+    ],
+    scholarships: [
+      { name: 'University of Waikato Te Paewai o te Rangi Scholarship', value: 'Up to NZD 15,000', eligibility: 'Outstanding school leavers with strong academics' },
+      { name: 'University of Waikato Ko Te Tangata School Leaver Scholarship', value: 'Varies by scholarship terms', eligibility: 'School leavers with strong achievement and leadership profile' }
     ]
   },
 
@@ -1286,6 +1359,10 @@ export const UNIVERSITY_DB: University[] = [
           }
         ]
       }
+    ],
+    scholarships: [
+      { name: 'AUT School Leaver Scholarship (Academic Excellence)', value: 'NZD 6,500', eligibility: 'School leavers with strong academic performance' },
+      { name: 'AUT School Leaver Scholarship (Significant Student/Kiwa/New Horizons categories)', value: 'NZD 6,500', eligibility: 'School leavers with leadership, service, or equity-category eligibility' }
     ]
   },
 
@@ -1380,6 +1457,10 @@ export const UNIVERSITY_DB: University[] = [
           }
         ]
       }
+    ],
+    scholarships: [
+      { name: 'Lincoln University Future Leader Scholarship', value: 'Varies by scholarship terms', eligibility: 'School leavers demonstrating leadership and academic potential' },
+      { name: 'Lincoln University International School Leavers Scholarship', value: 'Up to NZD 10,000', eligibility: 'Eligible international school leavers entering undergraduate study' }
     ]
   },
 
@@ -2283,4 +2364,12 @@ export const UNIVERSITY_DB: University[] = [
       }
     ]
   }
-];
+].map((university) => ({
+  ...university,
+  openDay: {
+    url: UNIVERSITY_OPEN_DAY_BY_ID[university.id] || UNIVERSITY_SOURCE_URL_BY_ID[university.id] || 'https://www.studywithnewzealand.govt.nz',
+    note: 'Check upcoming open days, tours, and admission events.',
+  },
+  lastVerified: UNIVERSITY_LAST_VERIFIED,
+  sourceUrl: UNIVERSITY_SOURCE_URL_BY_ID[university.id] || 'https://www.studywithnewzealand.govt.nz',
+}));

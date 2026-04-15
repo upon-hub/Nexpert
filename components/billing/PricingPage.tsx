@@ -3,6 +3,7 @@ import { Check, Sparkles, Users, Loader2, Tag, X, CreditCard, Building2 } from '
 import { subscriptionsApi, couponsApi, paypalApi } from '../../services/apiClient';
 import { useAuth } from '../../context/AuthContext';
 import type { SubscriptionPlan, CouponValidation } from '../../types';
+import { formatPrice } from '../../utils/currency';
 
 interface PricingPageProps {
   onClose?: () => void;
@@ -69,7 +70,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
 
   const handleStripeCheckout = async (planId: string) => {
     if (!isAuthenticated) {
-      window.location.href = '/#register';
+      window.location.href = '/register';
       return;
     }
 
@@ -89,7 +90,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
 
   const handlePayPalCheckout = async (planId: string) => {
     if (!isAuthenticated) {
-      window.location.href = '/#register';
+      window.location.href = '/register';
       return;
     }
 
@@ -279,12 +280,12 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
                 <div className="mt-4">
                   {hasDiscount && !isFree && (
                     <div className="text-lg text-gray-400 line-through">
-                      ${plan.price.toFixed(2)}
+                      {formatPrice(plan.price)}
                     </div>
                   )}
                   <div className="flex items-baseline justify-center gap-1">
                     <span className="text-4xl font-bold text-gray-900">
-                      ${finalPrice.toFixed(2)}
+                      {formatPrice(finalPrice)}
                     </span>
                     {!isFree && (
                       <span className="text-gray-500">/{plan.interval}</span>
@@ -292,7 +293,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
                   </div>
                   {hasDiscount && !isFree && (
                     <div className="mt-1 text-green-600 font-medium">
-                      Save ${(plan.price - finalPrice).toFixed(2)}!
+                      Save {formatPrice(plan.price - finalPrice)}!
                     </div>
                   )}
                 </div>

@@ -1,0 +1,1370 @@
+[
+  {
+    "country": "NZ",
+    "university_name": "University of Auckland",
+    "ranking_source": "QS 2024",
+    "ranking_position": 68,
+    "official_university_url": "https://www.auckland.ac.nz",
+    "admissions_menu_url": "https://www.auckland.ac.nz/study/apply",
+    "programs_or_subjects_url": "https://www.auckland.ac.nz/study/study-options",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "NCEA Rank Score 180-280 by programme; IB 26-36; see programme pages",
+    "english_language_requirements": "IELTS 6.0-7.0 by programme; TOEFL iBT 80-100",
+    "subjects_available_summary": "Medicine, Engineering, Business, Law, Arts, Science, Education",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.auckland.ac.nz/study/apply",
+      "https://www.auckland.ac.nz/study/study-options"
+    ]
+  },
+  {
+    "country": "NZ",
+    "university_name": "University of Otago",
+    "ranking_source": "QS 2024",
+    "ranking_position": 206,
+    "official_university_url": "https://www.otago.ac.nz",
+    "admissions_menu_url": "https://www.otago.ac.nz/study/apply",
+    "programs_or_subjects_url": "https://www.otago.ac.nz/study/courses",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "NCEA Rank Score varies; IB 24+; see course pages",
+    "english_language_requirements": "IELTS 6.0 (no band below 5.5); TOEFL iBT 80",
+    "subjects_available_summary": "Health Sciences, Sciences, Humanities, Dentistry, Commerce",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.otago.ac.nz/study/apply",
+      "https://www.otago.ac.nz/study/courses"
+    ]
+  },
+  {
+    "country": "NZ",
+    "university_name": "Victoria University of Wellington",
+    "ranking_source": "QS 2024",
+    "ranking_position": 241,
+    "official_university_url": "https://www.wgtn.ac.nz",
+    "admissions_menu_url": "https://www.wgtn.ac.nz/study/apply",
+    "programs_or_subjects_url": "https://www.wgtn.ac.nz/study/subjects",
+    "intake_or_open_dates": "Trimester 1 (Feb), Trimester 2 (Jul), Trimester 3 (Nov)",
+    "minimum_entry_requirements": "NCEA Rank Score 180-220+; IB 26-30; programme-specific",
+    "english_language_requirements": "IELTS 6.0-6.5; TOEFL iBT 80-90; Duolingo 110",
+    "subjects_available_summary": "Law, Humanities, Government, Architecture, Design, Science",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.wgtn.ac.nz/study/apply",
+      "https://www.wgtn.ac.nz/study/subjects"
+    ]
+  },
+  {
+    "country": "NZ",
+    "university_name": "University of Canterbury",
+    "ranking_source": "QS 2024",
+    "ranking_position": 256,
+    "official_university_url": "https://www.canterbury.ac.nz",
+    "admissions_menu_url": "https://www.canterbury.ac.nz/study/apply",
+    "programs_or_subjects_url": "https://www.canterbury.ac.nz/study/courses",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "NCEA UE; IB 24+; see programme pages",
+    "english_language_requirements": "IELTS 6.0 (no band below 5.5); TOEFL iBT 80",
+    "subjects_available_summary": "Engineering, Science, Forestry, Education, Arts, Business",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.canterbury.ac.nz/study/apply",
+      "https://www.canterbury.ac.nz/study/courses"
+    ]
+  },
+  {
+    "country": "NZ",
+    "university_name": "University of Waikato",
+    "ranking_source": "QS 2024",
+    "ranking_position": 331,
+    "official_university_url": "https://www.waikato.ac.nz",
+    "admissions_menu_url": "https://www.waikato.ac.nz/study/apply",
+    "programs_or_subjects_url": "https://www.waikato.ac.nz/study/subjects",
+    "intake_or_open_dates": "Semester A (Feb), Semester B (Jul)",
+    "minimum_entry_requirements": "NCEA UE or equivalent; IB 24+; see course pages",
+    "english_language_requirements": "IELTS 6.0 (no band below 5.5); TOEFL iBT 80",
+    "subjects_available_summary": "Management, Maori Studies, Computer Science, Education, Law, Science",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.waikato.ac.nz/study/apply",
+      "https://www.waikato.ac.nz/study/subjects"
+    ]
+  },
+  {
+    "country": "NZ",
+    "university_name": "Massey University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 239,
+    "official_university_url": "https://www.massey.ac.nz",
+    "admissions_menu_url": "https://www.massey.ac.nz/study/apply",
+    "programs_or_subjects_url": "https://www.massey.ac.nz/study/courses",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul); some Nov intake",
+    "minimum_entry_requirements": "NCEA UE or equivalent; IB 24+; programme-specific",
+    "english_language_requirements": "IELTS 6.0 (no band below 5.5); TOEFL iBT 80",
+    "subjects_available_summary": "Veterinary Science, Agriculture, Aviation, Creative Arts, Business, Health",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.massey.ac.nz/study/apply",
+      "https://www.massey.ac.nz/study/courses"
+    ]
+  },
+  {
+    "country": "NZ",
+    "university_name": "Lincoln University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 362,
+    "official_university_url": "https://www.lincoln.ac.nz",
+    "admissions_menu_url": "https://www.lincoln.ac.nz/study/apply",
+    "programs_or_subjects_url": "https://www.lincoln.ac.nz/study/courses",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "NCEA UE or equivalent; IB 24+; see programme pages",
+    "english_language_requirements": "IELTS 6.0 (no band below 5.5); TOEFL iBT 80",
+    "subjects_available_summary": "Agriculture, Food Science, Viticulture, Environmental Management, Commerce",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.lincoln.ac.nz/study/apply",
+      "https://www.lincoln.ac.nz/study/courses"
+    ]
+  },
+  {
+    "country": "NZ",
+    "university_name": "Auckland University of Technology",
+    "ranking_source": "QS 2024",
+    "ranking_position": 407,
+    "official_university_url": "https://www.aut.ac.nz",
+    "admissions_menu_url": "https://www.aut.ac.nz/study/apply",
+    "programs_or_subjects_url": "https://www.aut.ac.nz/study/courses",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "NCEA UE or equivalent; IB 24+; programme-specific",
+    "english_language_requirements": "IELTS 6.0 (no band below 5.5); TOEFL iBT 80",
+    "subjects_available_summary": "Sport, Health, Engineering, Business, Communications, Design",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.aut.ac.nz/study/apply",
+      "https://www.aut.ac.nz/study/courses"
+    ]
+  },
+  {
+    "country": "AU",
+    "university_name": "University of Melbourne",
+    "ranking_source": "QS 2024",
+    "ranking_position": 14,
+    "official_university_url": "https://www.unimelb.edu.au",
+    "admissions_menu_url": "https://study.unimelb.edu.au/how-to-apply/",
+    "programs_or_subjects_url": "https://study.unimelb.edu.au/find/",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul); some mid-year",
+    "minimum_entry_requirements": "ATAR/IB equivalent; see course pages; graduate entry for Medicine",
+    "english_language_requirements": "IELTS 6.5-7.0; TOEFL iBT 79-94; PTE 58-65",
+    "subjects_available_summary": "Medicine, Law, Engineering, Business, Arts, Science, Biomedicine",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://study.unimelb.edu.au/how-to-apply/",
+      "https://study.unimelb.edu.au/find/"
+    ]
+  },
+  {
+    "country": "AU",
+    "university_name": "University of Sydney",
+    "ranking_source": "QS 2024",
+    "ranking_position": 19,
+    "official_university_url": "https://www.sydney.edu.au",
+    "admissions_menu_url": "https://www.sydney.edu.au/study/how-to-apply.html",
+    "programs_or_subjects_url": "https://www.sydney.edu.au/courses.html",
+    "intake_or_open_dates": "Semester 1 (Mar), Semester 2 (Jul)",
+    "minimum_entry_requirements": "ATAR/IB equivalent; see course pages",
+    "english_language_requirements": "IELTS 6.5-7.0; TOEFL iBT 85-96",
+    "subjects_available_summary": "Medicine, Law, Engineering, Arts, Business, Science, Health",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.sydney.edu.au/study/how-to-apply.html",
+      "https://www.sydney.edu.au/courses.html"
+    ]
+  },
+  {
+    "country": "AU",
+    "university_name": "University of New South Wales",
+    "ranking_source": "QS 2024",
+    "ranking_position": 19,
+    "official_university_url": "https://www.unsw.edu.au",
+    "admissions_menu_url": "https://www.unsw.edu.au/study/how-to-apply",
+    "programs_or_subjects_url": "https://www.unsw.edu.au/study/undergraduate",
+    "intake_or_open_dates": "Term 1 (Feb), Term 2 (Jun), Term 3 (Sep)",
+    "minimum_entry_requirements": "ATAR/IB equivalent; see programme pages",
+    "english_language_requirements": "IELTS 6.5-7.0; TOEFL iBT 90-94",
+    "subjects_available_summary": "Engineering, Business, Law, Medicine, Built Environment, Science",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.unsw.edu.au/study/how-to-apply",
+      "https://www.unsw.edu.au/study/undergraduate"
+    ]
+  },
+  {
+    "country": "AU",
+    "university_name": "Australian National University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 34,
+    "official_university_url": "https://www.anu.edu.au",
+    "admissions_menu_url": "https://www.anu.edu.au/study/apply",
+    "programs_or_subjects_url": "https://www.anu.edu.au/study",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "ATAR/IB equivalent; programme-specific; see ANU admission",
+    "english_language_requirements": "IELTS 6.5-7.0; TOEFL iBT 80-100",
+    "subjects_available_summary": "Politics, International Relations, Science, Law, Engineering, Arts",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.anu.edu.au/study/apply",
+      "https://www.anu.edu.au/study"
+    ]
+  },
+  {
+    "country": "AU",
+    "university_name": "Monash University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 42,
+    "official_university_url": "https://www.monash.edu",
+    "admissions_menu_url": "https://www.monash.edu/study/apply",
+    "programs_or_subjects_url": "https://www.monash.edu/study/courses",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "ATAR/IB equivalent; see course pages",
+    "english_language_requirements": "IELTS 6.5-7.0; TOEFL iBT 79-94",
+    "subjects_available_summary": "Pharmacy, Engineering, Medicine, Business, Education, Law, IT",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.monash.edu/study/apply",
+      "https://www.monash.edu/study/courses"
+    ]
+  },
+  {
+    "country": "AU",
+    "university_name": "University of Queensland",
+    "ranking_source": "QS 2024",
+    "ranking_position": 43,
+    "official_university_url": "https://www.uq.edu.au",
+    "admissions_menu_url": "https://study.uq.edu.au/apply",
+    "programs_or_subjects_url": "https://study.uq.edu.au/study-areas",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "ATAR/IB equivalent; see programme pages",
+    "english_language_requirements": "IELTS 6.5-7.0; TOEFL iBT 87-100",
+    "subjects_available_summary": "Bioengineering, Environmental Science, Mining, Agriculture, Business, Health",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://study.uq.edu.au/apply",
+      "https://study.uq.edu.au/study-areas"
+    ]
+  },
+  {
+    "country": "AU",
+    "university_name": "University of Western Australia",
+    "ranking_source": "QS 2024",
+    "ranking_position": 72,
+    "official_university_url": "https://www.uwa.edu.au",
+    "admissions_menu_url": "https://www.uwa.edu.au/study/apply",
+    "programs_or_subjects_url": "https://www.uwa.edu.au/study/courses",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "ATAR/IB equivalent; see course pages",
+    "english_language_requirements": "IELTS 6.5-7.0; TOEFL iBT 82-94",
+    "subjects_available_summary": "Mining, Agriculture, Medicine, Marine Science, Engineering, Arts",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.uwa.edu.au/study/apply",
+      "https://www.uwa.edu.au/study/courses"
+    ]
+  },
+  {
+    "country": "AU",
+    "university_name": "University of Adelaide",
+    "ranking_source": "QS 2024",
+    "ranking_position": 89,
+    "official_university_url": "https://www.adelaide.edu.au",
+    "admissions_menu_url": "https://www.adelaide.edu.au/degree-finder/apply",
+    "programs_or_subjects_url": "https://www.adelaide.edu.au/degree-finder",
+    "intake_or_open_dates": "Semester 1 (Feb), Semester 2 (Jul)",
+    "minimum_entry_requirements": "ATAR/IB equivalent; see degree finder",
+    "english_language_requirements": "IELTS 6.5-7.0; TOEFL iBT 79-94",
+    "subjects_available_summary": "Wine, Health, Engineering, Agriculture, Music, Law, Business",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.adelaide.edu.au/degree-finder/apply",
+      "https://www.adelaide.edu.au/degree-finder"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Cambridge",
+    "ranking_source": "QS 2024",
+    "ranking_position": 2,
+    "official_university_url": "https://www.cam.ac.uk",
+    "admissions_menu_url": "https://www.undergraduate.study.cam.ac.uk/apply",
+    "programs_or_subjects_url": "https://www.undergraduate.study.cam.ac.uk/courses",
+    "intake_or_open_dates": "October (Michaelmas); UCAS deadline Oct (Y13)",
+    "minimum_entry_requirements": "A*A*A–A*AA typical; IB 40–42; subject-specific",
+    "english_language_requirements": "IELTS 7.5 (7.0 each); TOEFL iBT 110",
+    "subjects_available_summary": "All major disciplines; Natural Sciences, Engineering, Law, Medicine, PPE",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.undergraduate.study.cam.ac.uk/apply",
+      "https://www.undergraduate.study.cam.ac.uk/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Oxford",
+    "ranking_source": "QS 2024",
+    "ranking_position": 3,
+    "official_university_url": "https://www.ox.ac.uk",
+    "admissions_menu_url": "https://www.ox.ac.uk/admissions/undergraduate",
+    "programs_or_subjects_url": "https://www.ox.ac.uk/admissions/undergraduate/courses",
+    "intake_or_open_dates": "October; UCAS deadline 15 Oct (Y13)",
+    "minimum_entry_requirements": "A*A*A–AAA typical; IB 38–40; course-specific",
+    "english_language_requirements": "IELTS 7.0 (6.5 each); TOEFL iBT 100",
+    "subjects_available_summary": "All major disciplines; PPE, Law, Medicine, Sciences, Humanities",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.ox.ac.uk/admissions/undergraduate",
+      "https://www.ox.ac.uk/admissions/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "Imperial College London",
+    "ranking_source": "QS 2024",
+    "ranking_position": 6,
+    "official_university_url": "https://www.imperial.ac.uk",
+    "admissions_menu_url": "https://www.imperial.ac.uk/study/apply/undergraduate",
+    "programs_or_subjects_url": "https://www.imperial.ac.uk/study/courses/undergraduate",
+    "intake_or_open_dates": "October; UCAS Jan deadline for most",
+    "minimum_entry_requirements": "A*A*A–AAA; IB 38–40; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.0 (6.0 each); TOEFL iBT 92–100",
+    "subjects_available_summary": "Engineering, Medicine, Business, Natural Sciences, Computing",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.imperial.ac.uk/study/apply/undergraduate",
+      "https://www.imperial.ac.uk/study/courses/undergraduate"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "UCL",
+    "ranking_source": "QS 2024",
+    "ranking_position": 9,
+    "official_university_url": "https://www.ucl.ac.uk",
+    "admissions_menu_url": "https://www.ucl.ac.uk/prospective-students/undergraduate",
+    "programs_or_subjects_url": "https://www.ucl.ac.uk/prospective-students/undergraduate/undergraduate-courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "A*A*A–ABB; IB 34–40; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.5; TOEFL iBT 92–109",
+    "subjects_available_summary": "Arts, Sciences, Engineering, Law, Medicine, Built Environment, IOE",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.ucl.ac.uk/prospective-students/undergraduate",
+      "https://www.ucl.ac.uk/prospective-students/undergraduate/undergraduate-courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Edinburgh",
+    "ranking_source": "QS 2024",
+    "ranking_position": 22,
+    "official_university_url": "https://www.ed.ac.uk",
+    "admissions_menu_url": "https://www.ed.ac.uk/studying/undergraduate",
+    "programs_or_subjects_url": "https://www.ed.ac.uk/studying/undergraduate/degrees",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–BBB (SQA/ A-level); IB 32–37; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.0; TOEFL iBT 92–100",
+    "subjects_available_summary": "Arts, Law, Medicine, Science, Engineering, Business, Informatics",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.ed.ac.uk/studying/undergraduate",
+      "https://www.ed.ac.uk/studying/undergraduate/degrees"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Manchester",
+    "ranking_source": "QS 2024",
+    "ranking_position": 32,
+    "official_university_url": "https://www.manchester.ac.uk",
+    "admissions_menu_url": "https://www.manchester.ac.uk/study/undergraduate/applying",
+    "programs_or_subjects_url": "https://www.manchester.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–37; course-specific",
+    "english_language_requirements": "IELTS 6.0–7.0; TOEFL iBT 80–100",
+    "subjects_available_summary": "Engineering, Business, Law, Medicine, Sciences, Humanities, Life Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.manchester.ac.uk/study/undergraduate/applying",
+      "https://www.manchester.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "King's College London",
+    "ranking_source": "QS 2024",
+    "ranking_position": 40,
+    "official_university_url": "https://www.kcl.ac.uk",
+    "admissions_menu_url": "https://www.kcl.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.kcl.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "A*AA–ABB; IB 35–32; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.5; TOEFL iBT 92–109",
+    "subjects_available_summary": "Law, Medicine, Humanities, Social Science, Nursing, Business",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.kcl.ac.uk/study/undergraduate",
+      "https://www.kcl.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "London School of Economics and Political Science",
+    "ranking_source": "QS 2024",
+    "ranking_position": 45,
+    "official_university_url": "https://www.lse.ac.uk",
+    "admissions_menu_url": "https://www.lse.ac.uk/study-at-lse/undergraduate",
+    "programs_or_subjects_url": "https://www.lse.ac.uk/study-at-lse/undergraduate/degree-programmes",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "A*AA–AAB; IB 37–38; strong maths for many",
+    "english_language_requirements": "IELTS 7.0 (7.0 L/R, 6.5 W/S); TOEFL iBT 100",
+    "subjects_available_summary": "Economics, Law, Politics, International Relations, Management, Social Policy",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.lse.ac.uk/study-at-lse/undergraduate",
+      "https://www.lse.ac.uk/study-at-lse/undergraduate/degree-programmes"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Bristol",
+    "ranking_source": "QS 2024",
+    "ranking_position": 55,
+    "official_university_url": "https://www.bristol.ac.uk",
+    "admissions_menu_url": "https://www.bristol.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.bristol.ac.uk/study/undergraduate",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "A*AA–ABB; IB 34–36; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.0; TOEFL iBT 88–95",
+    "subjects_available_summary": "Engineering, Science, Arts, Law, Medicine, Social Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.bristol.ac.uk/study/undergraduate",
+      "https://www.bristol.ac.uk/study/undergraduate"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Warwick",
+    "ranking_source": "QS 2024",
+    "ranking_position": 69,
+    "official_university_url": "https://www.warwick.ac.uk",
+    "admissions_menu_url": "https://warwick.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://warwick.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 36–34; course-specific",
+    "english_language_requirements": "IELTS 6.0–7.0; TOEFL iBT 87–100",
+    "subjects_available_summary": "Business, Economics, Engineering, Law, Maths, Science, Arts",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://warwick.ac.uk/study/undergraduate",
+      "https://warwick.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Glasgow",
+    "ranking_source": "QS 2024",
+    "ranking_position": 76,
+    "official_university_url": "https://www.gla.ac.uk",
+    "admissions_menu_url": "https://www.gla.ac.uk/undergraduate",
+    "programs_or_subjects_url": "https://www.gla.ac.uk/undergraduate/degrees",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–BBB (SQA/A-level); IB 32–38; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.0; TOEFL iBT 90–100",
+    "subjects_available_summary": "Arts, Law, Medicine, Science, Engineering, Social Sciences, Business",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.gla.ac.uk/undergraduate",
+      "https://www.gla.ac.uk/undergraduate/degrees"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Leeds",
+    "ranking_source": "QS 2024",
+    "ranking_position": 75,
+    "official_university_url": "https://www.leeds.ac.uk",
+    "admissions_menu_url": "https://www.leeds.ac.uk/undergraduate",
+    "programs_or_subjects_url": "https://www.leeds.ac.uk/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–35; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 87–92",
+    "subjects_available_summary": "Engineering, Business, Law, Medicine, Arts, Sciences, Environment",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.leeds.ac.uk/undergraduate",
+      "https://www.leeds.ac.uk/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Birmingham",
+    "ranking_source": "QS 2024",
+    "ranking_position": 84,
+    "official_university_url": "https://www.birmingham.ac.uk",
+    "admissions_menu_url": "https://www.birmingham.ac.uk/undergraduate",
+    "programs_or_subjects_url": "https://www.birmingham.ac.uk/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 32–36; course-specific",
+    "english_language_requirements": "IELTS 6.0–7.0; TOEFL iBT 80–95",
+    "subjects_available_summary": "Engineering, Medicine, Law, Business, Arts, Sciences, Social Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.birmingham.ac.uk/undergraduate",
+      "https://www.birmingham.ac.uk/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Southampton",
+    "ranking_source": "QS 2024",
+    "ranking_position": 81,
+    "official_university_url": "https://www.southampton.ac.uk",
+    "admissions_menu_url": "https://www.southampton.ac.uk/courses/undergraduate",
+    "programs_or_subjects_url": "https://www.southampton.ac.uk/courses/undergraduate",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–36; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.0; TOEFL iBT 92–100",
+    "subjects_available_summary": "Engineering, Computer Science, Medicine, Law, Business, Oceanography",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.southampton.ac.uk/courses/undergraduate",
+      "https://www.southampton.ac.uk/courses/undergraduate"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "Durham University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 78,
+    "official_university_url": "https://www.durham.ac.uk",
+    "admissions_menu_url": "https://www.durham.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.durham.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "October; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "A*AA–AAB; IB 36–38; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.0; TOEFL iBT 92–102",
+    "subjects_available_summary": "Arts, Sciences, Social Sciences, Law, Business, Engineering",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.durham.ac.uk/study/undergraduate",
+      "https://www.durham.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of St Andrews",
+    "ranking_source": "QS 2024",
+    "ranking_position": 95,
+    "official_university_url": "https://www.st-andrews.ac.uk",
+    "admissions_menu_url": "https://www.st-andrews.ac.uk/study/apply/undergraduate",
+    "programs_or_subjects_url": "https://www.st-andrews.ac.uk/subjects",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–AAB (SQA/A-level); IB 36–38; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.0; TOEFL iBT 92–100",
+    "subjects_available_summary": "Arts, Sciences, Medicine, Divinity, International Relations",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.st-andrews.ac.uk/study/apply/undergraduate",
+      "https://www.st-andrews.ac.uk/subjects"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Nottingham",
+    "ranking_source": "QS 2024",
+    "ranking_position": 100,
+    "official_university_url": "https://www.nottingham.ac.uk",
+    "admissions_menu_url": "https://www.nottingham.ac.uk/ugstudy",
+    "programs_or_subjects_url": "https://www.nottingham.ac.uk/ugstudy/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–36; course-specific",
+    "english_language_requirements": "IELTS 6.0–7.0; TOEFL iBT 79–100",
+    "subjects_available_summary": "Engineering, Medicine, Law, Business, Sciences, Arts, Social Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.nottingham.ac.uk/ugstudy",
+      "https://www.nottingham.ac.uk/ugstudy/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Sheffield",
+    "ranking_source": "QS 2024",
+    "ranking_position": 104,
+    "official_university_url": "https://www.sheffield.ac.uk",
+    "admissions_menu_url": "https://www.sheffield.ac.uk/undergraduate",
+    "programs_or_subjects_url": "https://www.sheffield.ac.uk/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–36; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 80–88",
+    "subjects_available_summary": "Engineering, Medicine, Law, Science, Arts, Social Sciences, Management",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.sheffield.ac.uk/undergraduate",
+      "https://www.sheffield.ac.uk/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Liverpool",
+    "ranking_source": "QS 2024",
+    "ranking_position": 176,
+    "official_university_url": "https://www.liverpool.ac.uk",
+    "admissions_menu_url": "https://www.liverpool.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.liverpool.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 33–35; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 88–92",
+    "subjects_available_summary": "Medicine, Engineering, Law, Business, Sciences, Arts, Veterinary",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.liverpool.ac.uk/study/undergraduate",
+      "https://www.liverpool.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "Queen Mary University of London",
+    "ranking_source": "QS 2024",
+    "ranking_position": 114,
+    "official_university_url": "https://www.qmul.ac.uk",
+    "admissions_menu_url": "https://www.qmul.ac.uk/undergraduate",
+    "programs_or_subjects_url": "https://www.qmul.ac.uk/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–36; course-specific",
+    "english_language_requirements": "IELTS 6.0–7.0; TOEFL iBT 92–100",
+    "subjects_available_summary": "Medicine, Law, Engineering, Humanities, Science, Business, Economics",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.qmul.ac.uk/undergraduate",
+      "https://www.qmul.ac.uk/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "Lancaster University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 122,
+    "official_university_url": "https://www.lancaster.ac.uk",
+    "admissions_menu_url": "https://www.lancaster.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.lancaster.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "October; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–36; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 87–92",
+    "subjects_available_summary": "Management, Science, Arts, Engineering, Law, Social Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.lancaster.ac.uk/study/undergraduate",
+      "https://www.lancaster.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of York",
+    "ranking_source": "QS 2024",
+    "ranking_position": 167,
+    "official_university_url": "https://www.york.ac.uk",
+    "admissions_menu_url": "https://www.york.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.york.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "October; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–36; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 87–92",
+    "subjects_available_summary": "Arts, Sciences, Social Sciences, Law, Engineering, Business",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.york.ac.uk/study/undergraduate",
+      "https://www.york.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "Newcastle University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 110,
+    "official_university_url": "https://www.ncl.ac.uk",
+    "admissions_menu_url": "https://www.ncl.ac.uk/undergraduate",
+    "programs_or_subjects_url": "https://www.ncl.ac.uk/undergraduate/degrees",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–36; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 87–92",
+    "subjects_available_summary": "Medicine, Engineering, Business, Law, Science, Arts, Agriculture",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.ncl.ac.uk/undergraduate",
+      "https://www.ncl.ac.uk/undergraduate/degrees"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Exeter",
+    "ranking_source": "QS 2024",
+    "ranking_position": 153,
+    "official_university_url": "https://www.exeter.ac.uk",
+    "admissions_menu_url": "https://www.exeter.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.exeter.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–36; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 87–90",
+    "subjects_available_summary": "Business, Science, Arts, Engineering, Law, Humanities, Medicine",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.exeter.ac.uk/study/undergraduate",
+      "https://www.exeter.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Bath",
+    "ranking_source": "QS 2024",
+    "ranking_position": 148,
+    "official_university_url": "https://www.bath.ac.uk",
+    "admissions_menu_url": "https://www.bath.ac.uk/topics/undergraduate-courses",
+    "programs_or_subjects_url": "https://www.bath.ac.uk/topics/undergraduate-courses",
+    "intake_or_open_dates": "October; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–AAB; IB 36–35; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.0; TOEFL iBT 90–100",
+    "subjects_available_summary": "Engineering, Management, Science, Social Sciences, Humanities",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.bath.ac.uk/topics/undergraduate-courses",
+      "https://www.bath.ac.uk/topics/undergraduate-courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Sussex",
+    "ranking_source": "QS 2024",
+    "ranking_position": 218,
+    "official_university_url": "https://www.sussex.ac.uk",
+    "admissions_menu_url": "https://www.sussex.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.sussex.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–BBB; IB 32–34; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 80–88",
+    "subjects_available_summary": "Arts, Sciences, Social Sciences, Business, Engineering, Law",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.sussex.ac.uk/study/undergraduate",
+      "https://www.sussex.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Surrey",
+    "ranking_source": "QS 2024",
+    "ranking_position": 244,
+    "official_university_url": "https://www.surrey.ac.uk",
+    "admissions_menu_url": "https://www.surrey.ac.uk/undergraduate",
+    "programs_or_subjects_url": "https://www.surrey.ac.uk/undergraduate/courses",
+    "intake_or_open_dates": "October; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 34–35; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 88–92",
+    "subjects_available_summary": "Engineering, Business, Health, Science, Arts, Hospitality",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.surrey.ac.uk/undergraduate",
+      "https://www.surrey.ac.uk/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Leicester",
+    "ranking_source": "QS 2024",
+    "ranking_position": 272,
+    "official_university_url": "https://le.ac.uk",
+    "admissions_menu_url": "https://le.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://le.ac.uk/study/undergraduate/courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 32–34; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 80–88",
+    "subjects_available_summary": "Science, Arts, Law, Medicine, Engineering, Business, Social Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://le.ac.uk/study/undergraduate",
+      "https://le.ac.uk/study/undergraduate/courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of East Anglia",
+    "ranking_source": "QS 2024",
+    "ranking_position": 295,
+    "official_university_url": "https://www.uea.ac.uk",
+    "admissions_menu_url": "https://www.uea.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.uea.ac.uk/study/undergraduate/degree-courses",
+    "intake_or_open_dates": "September; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–BBB; IB 32–34; course-specific",
+    "english_language_requirements": "IELTS 6.0–6.5; TOEFL iBT 79–88",
+    "subjects_available_summary": "Arts, Sciences, Social Sciences, Medicine, Business, Law",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.uea.ac.uk/study/undergraduate",
+      "https://www.uea.ac.uk/study/undergraduate/degree-courses"
+    ]
+  },
+  {
+    "country": "UK",
+    "university_name": "University of Reading",
+    "ranking_source": "QS 2024",
+    "ranking_position": 229,
+    "official_university_url": "https://www.reading.ac.uk",
+    "admissions_menu_url": "https://www.reading.ac.uk/study/undergraduate",
+    "programs_or_subjects_url": "https://www.reading.ac.uk/study/undergraduate/study-with-us",
+    "intake_or_open_dates": "October; UCAS 31 Jan (equal consideration)",
+    "minimum_entry_requirements": "AAA–ABB; IB 32–35; course-specific",
+    "english_language_requirements": "IELTS 6.5–7.0; TOEFL iBT 88–100",
+    "subjects_available_summary": "Business, Law, Science, Arts, Agriculture, Built Environment",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.reading.ac.uk/study/undergraduate",
+      "https://www.reading.ac.uk/study/undergraduate/study-with-us"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Massachusetts Institute of Technology",
+    "ranking_source": "QS 2024",
+    "ranking_position": 1,
+    "official_university_url": "https://www.mit.edu",
+    "admissions_menu_url": "https://mitadmissions.org/apply",
+    "programs_or_subjects_url": "https://mitadmissions.org/academics",
+    "intake_or_open_dates": "Fall only; EA Nov 1, RA Jan 2",
+    "minimum_entry_requirements": "Highly selective; SAT/ACT optional; strong STEM/academics",
+    "english_language_requirements": "TOEFL 90+; IELTS 7.0+; Duolingo 120+",
+    "subjects_available_summary": "Engineering, Science, Architecture, Management, Humanities",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://mitadmissions.org/apply",
+      "https://mitadmissions.org/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Stanford University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 5,
+    "official_university_url": "https://www.stanford.edu",
+    "admissions_menu_url": "https://admission.stanford.edu/apply",
+    "programs_or_subjects_url": "https://exploredegrees.stanford.edu",
+    "intake_or_open_dates": "Fall only; REA Nov 1, RD Jan 2",
+    "minimum_entry_requirements": "Highly selective; test-optional; holistic review",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Engineering, Business, Law, Medicine, Humanities, Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admission.stanford.edu/apply",
+      "https://exploredegrees.stanford.edu"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Harvard University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 4,
+    "official_university_url": "https://www.harvard.edu",
+    "admissions_menu_url": "https://college.harvard.edu/admissions/apply",
+    "programs_or_subjects_url": "https://college.harvard.edu/academics/fields-study",
+    "intake_or_open_dates": "Fall only; REA Nov 1, RD Jan 1",
+    "minimum_entry_requirements": "Highly selective; test-optional; holistic review",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "All major disciplines; Liberal Arts, Sciences, Engineering",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://college.harvard.edu/admissions/apply",
+      "https://college.harvard.edu/academics/fields-study"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "California Institute of Technology",
+    "ranking_source": "QS 2024",
+    "ranking_position": 15,
+    "official_university_url": "https://www.caltech.edu",
+    "admissions_menu_url": "https://www.admissions.caltech.edu/apply",
+    "programs_or_subjects_url": "https://www.caltech.edu/academics",
+    "intake_or_open_dates": "Fall only; EA Nov 1, RD Jan 3",
+    "minimum_entry_requirements": "Highly selective; strong STEM; test-optional",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Engineering, Science, Mathematics, Physics, Chemistry, Biology",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.admissions.caltech.edu/apply",
+      "https://www.caltech.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of Chicago",
+    "ranking_source": "QS 2024",
+    "ranking_position": 11,
+    "official_university_url": "https://www.uchicago.edu",
+    "admissions_menu_url": "https://collegeadmissions.uchicago.edu/apply",
+    "programs_or_subjects_url": "https://collegeadmissions.uchicago.edu/academics",
+    "intake_or_open_dates": "Fall only; EA Nov 1, ED I/II, RD Jan 2",
+    "minimum_entry_requirements": "Highly selective; test-optional; Core curriculum",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Liberal Arts, Economics, Law, Business, Sciences, Humanities",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://collegeadmissions.uchicago.edu/apply",
+      "https://collegeadmissions.uchicago.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of Pennsylvania",
+    "ranking_source": "QS 2024",
+    "ranking_position": 12,
+    "official_university_url": "https://www.upenn.edu",
+    "admissions_menu_url": "https://admissions.upenn.edu/apply",
+    "programs_or_subjects_url": "https://catalog.upenn.edu/undergraduate",
+    "intake_or_open_dates": "Fall only; ED Nov 1, RD Jan 5",
+    "minimum_entry_requirements": "Highly selective; test-optional; Wharton, Engineering, CAS, etc.",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Business, Law, Medicine, Engineering, Arts, Nursing",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.upenn.edu/apply",
+      "https://catalog.upenn.edu/undergraduate"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Yale University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 16,
+    "official_university_url": "https://www.yale.edu",
+    "admissions_menu_url": "https://admissions.yale.edu/apply",
+    "programs_or_subjects_url": "https://admissions.yale.edu/academics",
+    "intake_or_open_dates": "Fall only; SCEA Nov 1, RD Jan 2",
+    "minimum_entry_requirements": "Highly selective; test-optional; holistic review",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Liberal Arts, Drama, Music, Engineering, Law, Medicine",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.yale.edu/apply",
+      "https://admissions.yale.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Princeton University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 17,
+    "official_university_url": "https://www.princeton.edu",
+    "admissions_menu_url": "https://admission.princeton.edu/apply",
+    "programs_or_subjects_url": "https://admission.princeton.edu/academics",
+    "intake_or_open_dates": "Fall only; SCEA Nov 1, RD Jan 1",
+    "minimum_entry_requirements": "Highly selective; test-optional",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Liberal Arts, Engineering, Public Policy, Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admission.princeton.edu/apply",
+      "https://admission.princeton.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Columbia University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 23,
+    "official_university_url": "https://www.columbia.edu",
+    "admissions_menu_url": "https://undergrad.admission.columbia.edu/apply",
+    "programs_or_subjects_url": "https://bulletin.columbia.edu/columbia-college",
+    "intake_or_open_dates": "Fall only; ED Nov 1, RD Jan 1",
+    "minimum_entry_requirements": "Highly selective; Core curriculum; test-optional",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Liberal Arts, Engineering, Business, Law, Medicine, Journalism",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://undergrad.admission.columbia.edu/apply",
+      "https://bulletin.columbia.edu/columbia-college"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Johns Hopkins University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 28,
+    "official_university_url": "https://www.jhu.edu",
+    "admissions_menu_url": "https://admissions.jhu.edu/apply",
+    "programs_or_subjects_url": "https://e-catalog.jhu.edu",
+    "intake_or_open_dates": "Fall only; ED Nov 1, RD Jan 2",
+    "minimum_entry_requirements": "Highly selective; strong in Medicine, Engineering; test-optional",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Medicine, Public Health, Engineering, Arts, Sciences, Business",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.jhu.edu/apply",
+      "https://e-catalog.jhu.edu"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Northwestern University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 30,
+    "official_university_url": "https://www.northwestern.edu",
+    "admissions_menu_url": "https://admissions.northwestern.edu/apply",
+    "programs_or_subjects_url": "https://catalog.northwestern.edu",
+    "intake_or_open_dates": "Fall only; ED Nov 1, RD Jan 2",
+    "minimum_entry_requirements": "Highly selective; test-optional",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Engineering, Journalism, Business, Law, Medicine, Arts, Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.northwestern.edu/apply",
+      "https://catalog.northwestern.edu"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Duke University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 57,
+    "official_university_url": "https://duke.edu",
+    "admissions_menu_url": "https://admissions.duke.edu/apply",
+    "programs_or_subjects_url": "https://registrar.duke.edu/bulletins/undergraduate",
+    "intake_or_open_dates": "Fall only; ED Nov 1, RD Jan 2",
+    "minimum_entry_requirements": "Highly selective; test-optional",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Liberal Arts, Engineering, Law, Medicine, Business, Environment",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.duke.edu/apply",
+      "https://registrar.duke.edu/bulletins/undergraduate"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of California Berkeley",
+    "ranking_source": "QS 2024",
+    "ranking_position": 10,
+    "official_university_url": "https://www.berkeley.edu",
+    "admissions_menu_url": "https://admission.berkeley.edu/apply",
+    "programs_or_subjects_url": "https://guide.berkeley.edu/undergraduate",
+    "intake_or_open_dates": "Fall only; Nov 30 deadline",
+    "minimum_entry_requirements": "Highly selective; GPA, coursework, test-optional",
+    "english_language_requirements": "TOEFL 80+; IELTS 6.5+",
+    "subjects_available_summary": "Engineering, Business, Law, Sciences, Arts, Public Health",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admission.berkeley.edu/apply",
+      "https://guide.berkeley.edu/undergraduate"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "UCLA",
+    "ranking_source": "QS 2024",
+    "ranking_position": 29,
+    "official_university_url": "https://www.ucla.edu",
+    "admissions_menu_url": "https://admission.ucla.edu/apply",
+    "programs_or_subjects_url": "https://catalog.registrar.ucla.edu",
+    "intake_or_open_dates": "Fall only; Nov 30 deadline",
+    "minimum_entry_requirements": "Highly selective; GPA, coursework; test-free",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Arts, Engineering, Business, Law, Medicine, Sciences, Film",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admission.ucla.edu/apply",
+      "https://catalog.registrar.ucla.edu"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Cornell University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 13,
+    "official_university_url": "https://www.cornell.edu",
+    "admissions_menu_url": "https://admissions.cornell.edu/apply",
+    "programs_or_subjects_url": "https://www.cornell.edu/academics",
+    "intake_or_open_dates": "Fall only; ED Nov 1, RD Jan 2",
+    "minimum_entry_requirements": "Highly selective; test-optional; 7 colleges",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Engineering, Hotel Admin, Agriculture, Arts, Business, Law, Vet",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.cornell.edu/apply",
+      "https://www.cornell.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Carnegie Mellon University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 52,
+    "official_university_url": "https://www.cmu.edu",
+    "admissions_menu_url": "https://admission.cmu.edu/apply",
+    "programs_or_subjects_url": "https://www.cmu.edu/academics",
+    "intake_or_open_dates": "Fall only; ED Nov 1, RD Jan 3",
+    "minimum_entry_requirements": "Highly selective; strong STEM/CS; test-optional",
+    "english_language_requirements": "TOEFL 102+; IELTS 7.5+",
+    "subjects_available_summary": "Computer Science, Engineering, Drama, Business, Arts, Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admission.cmu.edu/apply",
+      "https://www.cmu.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of Michigan Ann Arbor",
+    "ranking_source": "QS 2024",
+    "ranking_position": 33,
+    "official_university_url": "https://www.umich.edu",
+    "admissions_menu_url": "https://admissions.umich.edu/apply",
+    "programs_or_subjects_url": "https://lsa.umich.edu/academics",
+    "intake_or_open_dates": "Fall, Winter; EA Nov 1, RD Feb 1",
+    "minimum_entry_requirements": "Highly selective; test-optional; GPA, rigor",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Engineering, Business, Law, Medicine, Arts, Sciences, Music",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.umich.edu/apply",
+      "https://lsa.umich.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "New York University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 38,
+    "official_university_url": "https://www.nyu.edu",
+    "admissions_menu_url": "https://www.nyu.edu/admissions/undergraduate-admissions.html",
+    "programs_or_subjects_url": "https://www.nyu.edu/academics.html",
+    "intake_or_open_dates": "Fall, Spring; ED I Nov 1, ED II Jan 1, RD Jan 5",
+    "minimum_entry_requirements": "Highly selective; test-optional; global campuses",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Arts, Business, Law, Medicine, Engineering, Liberal Arts, Tisch",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.nyu.edu/admissions/undergraduate-admissions.html",
+      "https://www.nyu.edu/academics.html"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of Washington",
+    "ranking_source": "QS 2024",
+    "ranking_position": 63,
+    "official_university_url": "https://www.washington.edu",
+    "admissions_menu_url": "https://admit.washington.edu/apply",
+    "programs_or_subjects_url": "https://www.washington.edu/students/crscat",
+    "intake_or_open_dates": "Fall, Winter, Spring; Nov 15 (priority), Jan 15",
+    "minimum_entry_requirements": "Selective; GPA, coursework; test-optional",
+    "english_language_requirements": "TOEFL 92+; IELTS 6.5+",
+    "subjects_available_summary": "Engineering, Medicine, Business, Computer Science, Arts, Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admit.washington.edu/apply",
+      "https://www.washington.edu/students/crscat"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of Texas at Austin",
+    "ranking_source": "QS 2024",
+    "ranking_position": 58,
+    "official_university_url": "https://www.utexas.edu",
+    "admissions_menu_url": "https://admissions.utexas.edu/apply",
+    "programs_or_subjects_url": "https://catalog.utexas.edu/undergraduate",
+    "intake_or_open_dates": "Fall, Spring; Dec 1 (priority), Jan 15",
+    "minimum_entry_requirements": "Top 6% auto-admit (TX); holistic for others; test-optional",
+    "english_language_requirements": "TOEFL 79+; IELTS 6.5+",
+    "subjects_available_summary": "Engineering, Business, Liberal Arts, Law, Medicine, Communications",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.utexas.edu/apply",
+      "https://catalog.utexas.edu/undergraduate"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Boston University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 93,
+    "official_university_url": "https://www.bu.edu",
+    "admissions_menu_url": "https://www.bu.edu/admissions/apply",
+    "programs_or_subjects_url": "https://www.bu.edu/academics",
+    "intake_or_open_dates": "Fall, Spring; ED Nov 1, RD Jan 4",
+    "minimum_entry_requirements": "Selective; test-optional",
+    "english_language_requirements": "TOEFL 90+; IELTS 7.0+",
+    "subjects_available_summary": "Engineering, Business, Law, Medicine, Arts, Sciences, Communications",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://www.bu.edu/admissions/apply",
+      "https://www.bu.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Georgia Institute of Technology",
+    "ranking_source": "QS 2024",
+    "ranking_position": 97,
+    "official_university_url": "https://www.gatech.edu",
+    "admissions_menu_url": "https://admission.gatech.edu/apply",
+    "programs_or_subjects_url": "https://catalog.gatech.edu",
+    "intake_or_open_dates": "Fall only; EA Oct 15, RD Jan 4",
+    "minimum_entry_requirements": "Selective; strong STEM; test-required (SAT/ACT)",
+    "english_language_requirements": "TOEFL 90+; IELTS 7.0+",
+    "subjects_available_summary": "Engineering, Computing, Business, Sciences, Design",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admission.gatech.edu/apply",
+      "https://catalog.gatech.edu"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of Illinois Urbana-Champaign",
+    "ranking_source": "QS 2024",
+    "ranking_position": 64,
+    "official_university_url": "https://www.illinois.edu",
+    "admissions_menu_url": "https://admissions.illinois.edu/apply",
+    "programs_or_subjects_url": "https://catalog.illinois.edu/undergraduate",
+    "intake_or_open_dates": "Fall, Spring; EA Nov 1, RD Jan 5",
+    "minimum_entry_requirements": "Selective; test-optional; engineering very competitive",
+    "english_language_requirements": "TOEFL 79+; IELTS 6.5+",
+    "subjects_available_summary": "Engineering, Business, Law, Agriculture, Liberal Arts, Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.illinois.edu/apply",
+      "https://catalog.illinois.edu/undergraduate"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of North Carolina at Chapel Hill",
+    "ranking_source": "QS 2024",
+    "ranking_position": 69,
+    "official_university_url": "https://www.unc.edu",
+    "admissions_menu_url": "https://admissions.unc.edu/apply",
+    "programs_or_subjects_url": "https://catalog.unc.edu",
+    "intake_or_open_dates": "Fall only; EA Oct 15, RD Jan 15",
+    "minimum_entry_requirements": "Selective; test-optional; in-state preference",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Business, Medicine, Law, Journalism, Arts, Sciences, Public Health",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.unc.edu/apply",
+      "https://catalog.unc.edu"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of Southern California",
+    "ranking_source": "QS 2024",
+    "ranking_position": 116,
+    "official_university_url": "https://www.usc.edu",
+    "admissions_menu_url": "https://admission.usc.edu/apply",
+    "programs_or_subjects_url": "https://catalog.usc.edu",
+    "intake_or_open_dates": "Fall only; Dec 1 (merit), Jan 15 (final)",
+    "minimum_entry_requirements": "Selective; test-optional; film, business competitive",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Film, Business, Engineering, Law, Medicine, Arts, Communications",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admission.usc.edu/apply",
+      "https://catalog.usc.edu"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of California San Diego",
+    "ranking_source": "QS 2024",
+    "ranking_position": 53,
+    "official_university_url": "https://www.ucsd.edu",
+    "admissions_menu_url": "https://admission.ucsd.edu/apply",
+    "programs_or_subjects_url": "https://catalog.ucsd.edu",
+    "intake_or_open_dates": "Fall only; Nov 30 deadline",
+    "minimum_entry_requirements": "Selective; GPA, coursework; test-free",
+    "english_language_requirements": "TOEFL 83+; IELTS 7.0+",
+    "subjects_available_summary": "Engineering, Sciences, Medicine, Social Sciences, Arts",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admission.ucsd.edu/apply",
+      "https://catalog.ucsd.edu"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "University of Wisconsin-Madison",
+    "ranking_source": "QS 2024",
+    "ranking_position": 102,
+    "official_university_url": "https://www.wisc.edu",
+    "admissions_menu_url": "https://admissions.wisc.edu/apply",
+    "programs_or_subjects_url": "https://guide.wisc.edu/undergraduate",
+    "intake_or_open_dates": "Fall, Spring; EA Nov 1, RD Feb 1",
+    "minimum_entry_requirements": "Selective; test-optional",
+    "english_language_requirements": "TOEFL 80+; IELTS 6.5+",
+    "subjects_available_summary": "Engineering, Business, Law, Medicine, Agriculture, Arts, Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.wisc.edu/apply",
+      "https://guide.wisc.edu/undergraduate"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Rice University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 145,
+    "official_university_url": "https://www.rice.edu",
+    "admissions_menu_url": "https://admissions.rice.edu/apply",
+    "programs_or_subjects_url": "https://ga.rice.edu/academics",
+    "intake_or_open_dates": "Fall only; ED Nov 1, RD Jan 4",
+    "minimum_entry_requirements": "Highly selective; test-optional",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Engineering, Architecture, Business, Sciences, Music, Humanities",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.rice.edu/apply",
+      "https://ga.rice.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Vanderbilt University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 261,
+    "official_university_url": "https://www.vanderbilt.edu",
+    "admissions_menu_url": "https://admissions.vanderbilt.edu/apply",
+    "programs_or_subjects_url": "https://www.vanderbilt.edu/academics",
+    "intake_or_open_dates": "Fall only; ED I Nov 1, ED II Jan 1, RD Jan 1",
+    "minimum_entry_requirements": "Highly selective; test-optional",
+    "english_language_requirements": "TOEFL 100+; IELTS 7.0+",
+    "subjects_available_summary": "Liberal Arts, Engineering, Law, Medicine, Business, Education",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admissions.vanderbilt.edu/apply",
+      "https://www.vanderbilt.edu/academics"
+    ]
+  },
+  {
+    "country": "US",
+    "university_name": "Brown University",
+    "ranking_source": "QS 2024",
+    "ranking_position": 73,
+    "official_university_url": "https://www.brown.edu",
+    "admissions_menu_url": "https://admission.brown.edu/apply",
+    "programs_or_subjects_url": "https://www.brown.edu/academics",
+    "intake_or_open_dates": "Fall only; ED Nov 1, RD Jan 3",
+    "minimum_entry_requirements": "Highly selective; test-optional; Open Curriculum",
+    "english_language_requirements": "TOEFL 100+; IELTS 8.0+",
+    "subjects_available_summary": "Liberal Arts, Engineering, Medicine, Public Health, Sciences",
+    "last_verified_date": "2025-03-02",
+    "evidence_url_list": [
+      "https://admission.brown.edu/apply",
+      "https://www.brown.edu/academics"
+    ]
+  }
+]

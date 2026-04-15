@@ -1,6 +1,6 @@
 <div align="center">
 
-# Nexpert.app
+# Nexpert
 
 ### Future-Ready Learning Platform
 
@@ -65,6 +65,7 @@ Nexpert is a future-ready learning platform designed to help students discover t
 - **Stripe**: Credit/debit card payments with subscription management
 - **PayPal**: Alternative payment option for worldwide accessibility
 - **Referral System**: Tiered rewards (Starter, Advocate, Champion, Ambassador)
+- **Price display**: All user-facing prices use `utils/currency.ts` `formatPrice()` so amounts show with a leading `$` (e.g. $9, $9.99). Use this helper for any new pricing UI.
 
 ### Academic Planning
 - **Smart Wizard**: 4-step survey for comprehensive profile creation
@@ -73,7 +74,7 @@ Nexpert is a future-ready learning platform designed to help students discover t
 - **Weekly Scheduling**: 7-day routine synchronization
 
 ### University Database
-- **16 Universities**: NZ Top 8 + Australian Group of Eight
+- **Top 100 Universities**: Global coverage across NZ, AU, UK, and US institutions
 - **Degree Requirements**: Complete NCEA, IB, and Cambridge entry requirements
 - **Major Exploration**: Career pathways and specializations
 - **Multiple Rankings**: QS 2024, THE 2024, ARWU 2023 rankings
@@ -142,6 +143,55 @@ Nexpert is a future-ready learning platform designed to help students discover t
    ```
    http://localhost:3000
    ```
+
+### Testing login and use in dev
+
+To test login and full app flow locally you need both the **API** and the **frontend** running, plus a **database**.
+
+1. **Backend (API)**  
+   - From repo root: `cd api`  
+   - Copy env: `cp .env.example .env` (or create `api/.env`)  
+   - Set at least: `DATABASE_URL`, `JWT_SECRET`. Optional for login: `REDIS_URL`, `RESEND_API_KEY` (emails are no-op in dev if unset).  
+   - Create DB and run migrations:
+     ```bash
+     # Create DB (e.g. PostgreSQL): createdb nexpert_db
+     npm run db:migrate
+     npm run db:seed
+     ```
+   - Start API: `npm run dev` → API at **http://localhost:3001**
+
+2. **Frontend**  
+   - From repo root: `npm install` then `npm run dev`  
+   - Ensure the app can reach the API. Default: `VITE_API_URL` is `http://localhost:3001/api` (see `vite.config.ts`). Create `.env.local` and set `VITE_API_URL=http://localhost:3001/api` if you use a different port.
+
+3. **Test login**  
+   - Open **http://localhost:3000**  
+   - **Seeded test user** (after `npm run db:seed` in `api/`):
+     - Email: `admin@nexpert.co.nz`  
+     - Password: `TestPassword123`  
+   - Or **register** a new account from the UI (no real email needed if `RESEND_API_KEY` is unset).
+
+4. **After login**  
+   - Use the app as normal (dashboard, profiles, assessments, etc.).  
+   - Auth: JWT is stored in `localStorage` as `auth_token` and sent as `Authorization: Bearer <token>`; the API also sets an httpOnly cookie.  
+   - If the API is on another host/port, keep `VITE_API_URL` and the API’s `FRONTEND_URL` (and CORS) consistent to avoid cookie/auth issues.
+
+### Fix "ECONNREFUSED" on port 5432 (database not running)
+
+If `npm run db:migrate` or `npm run db:seed` fails with `ECONNREFUSED` on port 5432, PostgreSQL is not running or not installed.
+
+**Option A – PostgreSQL on your machine (Windows)**  
+1. Install [PostgreSQL for Windows](https://www.postgresql.org/download/windows/) (or Chocolatey: `choco install postgresql`).  
+2. Start the service (Services → postgresql-x64 → Start), or `pg_ctl -D "C:\Program Files\PostgreSQL\16\data" start`.  
+3. Create DB and user (psql or pgAdmin): `CREATE USER nexpert WITH PASSWORD 'nexpert_password';` then `CREATE DATABASE nexpert_db OWNER nexpert;`  
+4. In `api/.env`: `DATABASE_URL=postgresql://nexpert:nexpert_password@localhost:5432/nexpert_db`  
+5. From `api/`: `npm run db:migrate` then `npm run db:seed`.
+
+**Option B – Use Supabase (no local Postgres)**  
+1. Create a free project at [supabase.com](https://supabase.com).  
+2. Project Settings → Database → copy Connection string (URI), replace password, add `?sslmode=require` at the end.  
+3. In `api/.env` set `DATABASE_URL` to that URI.  
+4. From `api/`: `npm run db:migrate` then `npm run db:seed`.
 
 ### Build for Production
 
@@ -213,6 +263,8 @@ nexpert/
 │   ├── apiClient.ts            # Backend API client
 │   ├── geminiService.ts        # Google Gemini integration
 │   └── authService.ts          # Auth utilities
+├── utils/                      # Shared utilities
+│   └── currency.ts             # formatPrice() — use for all user-facing prices (displays $ prefix)
 ├── styles/                     # CSS styles
 │   └── animations.css          # Animation keyframes
 ├── context/                    # React context
@@ -318,6 +370,9 @@ The platform uses two Gemini models:
 |----------|-------------|----------|
 | `VITE_GEMINI_API_KEY` | Google Gemini API key | Yes |
 | `VITE_API_URL` | Backend API URL | Yes |
+| `VITE_GOOGLE_CLIENT_ID` | Google OAuth client ID for Sign-In | Optional |
+| `VITE_APPLE_CLIENT_ID` | Apple Service ID for Sign-In | Optional |
+| `VITE_APPLE_REDIRECT_URI` | Apple OAuth redirect URI (must match Apple config) | Optional |
 | `VITE_STRIPE_PUBLIC_KEY` | Stripe publishable key | Yes |
 | `VITE_PAYPAL_CLIENT_ID` | PayPal client ID | Optional |
 
@@ -331,6 +386,8 @@ The platform uses two Gemini models:
 | `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret | Yes |
 | `PAYPAL_CLIENT_ID` | PayPal client ID | Optional |
 | `PAYPAL_CLIENT_SECRET` | PayPal client secret | Optional |
+| `GOOGLE_CLIENT_ID` | Google OAuth client ID (token verification audience) | Optional |
+| `APPLE_CLIENT_ID` | Apple Service ID (token verification audience) | Optional |
 | `RESEND_API_KEY` | Resend email API key | Yes |
 | `ENCRYPTION_KEY` | 64-char hex key for AES-256 | Yes |
 | `GEMINI_API_KEY` | Google Gemini API key | Yes |
@@ -455,6 +512,7 @@ Premium users have access to:
 ## Documentation
 
 - [**Cloud Deployment Guide**](./docs/CLOUD-DEPLOYMENT-GUIDE.md) – Step-by-step: Vercel + Render + Supabase + Upstash
+- [**Cloudflare architecture comparison**](./docs/cloudflare-architecture-comparison.md) – Current vs Full Cloudflare vs Hybrid (Cloudflare + Supabase)
 - [Architecture Documentation](./architecture.md)
 - [Infrastructure Guide](./INFRASTRUCTURE.md)
 - [Changelog](./CHANGELOG.md)

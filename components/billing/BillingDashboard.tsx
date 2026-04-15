@@ -8,16 +8,19 @@ import {
   AlertCircle,
   Check,
   Clock,
+  Settings,
 } from 'lucide-react';
 import { subscriptionsApi } from '../../services/apiClient';
 import type { SubscriptionStatus, Invoice } from '../../types';
 import { useAuth } from '../../context/AuthContext';
+import { formatPrice } from '../../utils/currency';
 
 interface BillingDashboardProps {
   onUpgrade?: () => void;
+  onAdminAi?: () => void;
 }
 
-export function BillingDashboard({ onUpgrade }: BillingDashboardProps) {
+export function BillingDashboard({ onUpgrade, onAdminAi }: BillingDashboardProps) {
   const { user } = useAuth();
   const [subscription, setSubscription] = useState<SubscriptionStatus | null>(null);
   const [invoices, setInvoices] = useState<Invoice[]>([]);
@@ -81,9 +84,9 @@ export function BillingDashboard({ onUpgrade }: BillingDashboardProps) {
   const getTierDisplay = (tier: string) => {
     switch (tier) {
       case 'family':
-        return { name: 'Family Plan', price: '$199/year', color: 'purple' };
+        return { name: 'Family Plan', price: `${formatPrice(199)}/year`, color: 'purple' };
       case 'premium':
-        return { name: 'Premium Plan', price: '$99.99/year', color: 'indigo' };
+        return { name: 'Premium Plan', price: `${formatPrice(99.99)}/year`, color: 'indigo' };
       default:
         return { name: 'Free Plan', price: 'Free', color: 'gray' };
     }
@@ -103,14 +106,25 @@ export function BillingDashboard({ onUpgrade }: BillingDashboardProps) {
   return (
     <div className="max-w-4xl mx-auto p-6">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
-          <CreditCard className="w-8 h-8 text-indigo-600" />
-          Billing & Subscription
-        </h1>
-        <p className="mt-1 text-gray-600">
-          Manage your subscription and billing information
-        </p>
+      <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+            <CreditCard className="w-8 h-8 text-indigo-600" />
+            Billing & Subscription
+          </h1>
+          <p className="mt-1 text-gray-600">
+            Manage your subscription and billing information
+          </p>
+        </div>
+        {onAdminAi && (
+          <button
+            onClick={onAdminAi}
+            className="inline-flex items-center gap-2 px-3 py-2 text-sm text-slate-600 hover:text-indigo-600 border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors"
+          >
+            <Settings className="w-4 h-4" />
+            AI & SMTP config
+          </button>
+        )}
       </div>
 
       {/* Current Plan Card */}

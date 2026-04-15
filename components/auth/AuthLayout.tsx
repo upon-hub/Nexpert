@@ -7,57 +7,54 @@ interface AuthLayoutProps {
 
 export function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex">
-      {/* Left Panel - Branding */}
-      <div className="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-indigo-600 to-purple-700 p-12 flex-col justify-between">
+    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-indigo-50 flex">
+      <div className="hidden xl:flex xl:w-5/12 bg-slate-900 p-10 flex-col justify-between">
         <div>
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+            <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
               <Sparkles className="w-7 h-7 text-white" />
             </div>
             <span className="text-2xl font-bold text-white">Nexpert</span>
           </div>
         </div>
 
-        <div className="space-y-8">
-          <h1 className="text-4xl font-bold text-white leading-tight">
+        <div className="space-y-6">
+          <h1 className="text-3xl font-bold text-white leading-tight">
             Your academic journey,<br />
             expertly planned.
           </h1>
-          <p className="text-xl text-indigo-100">
+          <p className="text-base text-slate-300">
             Join thousands of students and parents who use Nexpert to navigate the path to top universities.
           </p>
 
-          <div className="grid grid-cols-3 gap-6 pt-8">
+          <div className="grid grid-cols-3 gap-4 pt-6">
             <div className="text-center">
-              <div className="text-4xl font-bold text-white">16</div>
-              <div className="text-sm text-indigo-200">Universities</div>
+              <div className="text-3xl font-bold text-white">100</div>
+              <div className="text-xs text-slate-300">Top Universities</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-white">3</div>
-              <div className="text-sm text-indigo-200">Curriculums</div>
+              <div className="text-3xl font-bold text-white">3</div>
+              <div className="text-xs text-slate-300">Curriculums</div>
             </div>
             <div className="text-center">
-              <div className="text-4xl font-bold text-white">AI</div>
-              <div className="text-sm text-indigo-200">Powered</div>
+              <div className="text-3xl font-bold text-white">AI</div>
+              <div className="text-xs text-slate-300">Powered</div>
             </div>
           </div>
         </div>
 
-        <div className="text-indigo-200 text-sm">
+        <div className="text-slate-400 text-xs">
           Trusted by schools across New Zealand
         </div>
       </div>
 
-      {/* Right Panel - Auth Form */}
-      <div className="flex-1 flex items-center justify-center p-8">
-        <div className="w-full max-w-lg">
-          {/* Mobile Logo */}
-          <div className="lg:hidden flex items-center justify-center gap-3 mb-8">
-            <div className="w-10 h-10 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl flex items-center justify-center">
+      <div className="flex-1 flex items-center justify-center p-5 sm:p-8">
+        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+          <div className="xl:hidden flex items-center justify-center gap-3 mb-6">
+            <div className="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center">
               <Sparkles className="w-6 h-6 text-white" />
             </div>
-            <span className="text-2xl font-bold text-gray-900">Nexpert</span>
+            <span className="text-xl font-bold text-gray-900">Nexpert</span>
           </div>
 
           {children}

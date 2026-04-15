@@ -5,9 +5,14 @@ dotenv.config();
 
 const { Pool } = pg;
 
+const DATABASE_URL = process.env.DATABASE_URL;
+if (!DATABASE_URL) {
+  throw new Error('DATABASE_URL environment variable is required. Refusing to start without a database connection string.');
+}
+
 export const pool = new Pool({
-  connectionString: process.env.DATABASE_URL || 'postgresql://nexpert:nexpert_password@localhost:5432/nexpert_db',
-  max: 20,
+  connectionString: DATABASE_URL,
+  max: 5,
   idleTimeoutMillis: 30000,
   connectionTimeoutMillis: 2000,
 });
@@ -47,7 +52,9 @@ export async function query(text: string, params?: any[]) {
   const duration = Date.now() - start;
 
   if (process.env.NODE_ENV === 'development') {
-    console.log('Executed query', { text: text.substring(0, 100), duration, rows: result.rowCount });
+    // Log operation type only; avoid logging query text that might contain PII
+    const op = text.trim().split(/\s+/)[0].toUpperCase();
+    console.log('Executed query', { op, duration, rows: result.rowCount });
   }
 
   return result;

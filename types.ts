@@ -273,6 +273,12 @@ export interface School {
   strengths?: string[]; // e.g., ['STEM', 'Arts', 'Sports']
   website?: string;
   notes?: string; // Additional info about curriculum offerings
+  openDay?: {
+    url: string;
+    note?: string;
+  };
+  lastVerified?: string; // ISO date string, e.g. "2026-03-01"
+  sourceUrl?: string; // Primary verification URL
 }
 
 export interface SubjectResult {
@@ -723,6 +729,12 @@ export interface EnhancedUniversity {
     value: string;
     eligibility: string;
   }[];
+  openDay?: {
+    url: string;
+    note?: string;
+  };
+  lastVerified?: string; // ISO date string, e.g. "2026-03-01"
+  sourceUrl?: string; // Primary verification URL
   applicationDeadlines: {
     domestic: string;
     international: string;

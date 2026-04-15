@@ -4,7 +4,7 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const fromEmail = process.env.FROM_EMAIL || 'noreply@nexpert.app';
+const fromEmail = process.env.FROM_EMAIL || 'noreply@nexpert.co.nz';
 const fromName = 'Nexpert';
 
 interface EmailOptions {
@@ -16,7 +16,12 @@ interface EmailOptions {
 
 async function sendEmail(options: EmailOptions) {
   if (!process.env.RESEND_API_KEY) {
-    console.log('Email would be sent (dev mode):', options);
+    // Redact PII in dev logs: do not log recipient or full body
+    console.log('Email would be sent (dev mode):', {
+      to: options.to ? `${options.to.slice(0, 3)}***@***` : undefined,
+      subject: options.subject,
+      bodyLength: options.html?.length ?? 0,
+    });
     return { success: true, dev: true };
   }
 

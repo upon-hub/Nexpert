@@ -1,8 +1,8 @@
-# Nexpert.app Project Status
+# Nexpert Project Status
 
 ## Current Status Overview
 
-Nexpert.app is in **active development** with comprehensive features implemented across 6 phases. The platform provides a complete user journey from landing page through AI-powered strategic planning, with a working multi-tenant architecture, university matching system, career assessments, GDPR compliance, and payment integration.
+Nexpert is in **active development** with comprehensive features implemented across 6 phases. The platform provides a complete user journey from landing page through AI-powered strategic planning, with a working multi-tenant architecture, university matching system, career assessments, GDPR compliance, and payment integration.
 
 **Last Updated**: January 2026
 **Version**: 0.5.0

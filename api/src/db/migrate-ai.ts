@@ -20,8 +20,13 @@ async function migrateAi() {
 
     const client = await pool.connect();
     try {
+      await client.query('BEGIN');
       await client.query(sql);
+      await client.query('COMMIT');
       console.log('AI config migration completed successfully.');
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
     } finally {
       client.release();
     }

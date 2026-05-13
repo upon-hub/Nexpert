@@ -2,6 +2,8 @@ import { Router, Request, Response } from 'express';
 import { z } from 'zod';
 import { query } from '../config/database.js';
 import { authenticateToken, AuthRequest, requireTier } from '../middleware/auth.js';
+import { applyDynamicUpdate } from '../db/queries.js';
+import { COUPONS_UPDATE_FIELD_MAP } from '../db/fieldMaps.js';
 
 export const couponsRouter = Router();
 
@@ -194,37 +196,19 @@ couponsRouter.patch('/:id', authenticateToken, requireTier('family'), async (req
 
     const data = updateSchema.parse(req.body);
 
-    const updates: string[] = [];
-    const values: any[] = [];
-    let paramIndex = 1;
+    const result = await applyDynamicUpdate({
+      table: 'coupons',
+      fields: data,
+      fieldMap: COUPONS_UPDATE_FIELD_MAP,
+      whereSql: 'id = ?',
+      whereValues: [id],
+      // coupons table has no updated_at column.
+      setUpdatedAt: false,
+    });
 
-    if (data.description !== undefined) {
-      updates.push(`description = $${paramIndex++}`);
-      values.push(data.description);
-    }
-    if (data.maxRedemptions !== undefined) {
-      updates.push(`max_redemptions = $${paramIndex++}`);
-      values.push(data.maxRedemptions);
-    }
-    if (data.validUntil !== undefined) {
-      updates.push(`valid_until = $${paramIndex++}`);
-      values.push(data.validUntil);
-    }
-    if (data.isActive !== undefined) {
-      updates.push(`is_active = $${paramIndex++}`);
-      values.push(data.isActive);
-    }
-
-    if (updates.length === 0) {
+    if (!result) {
       return res.status(400).json({ error: 'No updates provided' });
     }
-
-    values.push(id);
-
-    const result = await query(
-      `UPDATE coupons SET ${updates.join(', ')} WHERE id = $${paramIndex} RETURNING *`,
-      values
-    );
 
     if (result.rows.length === 0) {
       return res.status(404).json({ error: 'Coupon not found' });

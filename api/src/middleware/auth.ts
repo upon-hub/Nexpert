@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import { query } from '../config/database.js';
+import { JWT_SECRET } from '../config/secrets.js';
+import { getUserWithSubscription } from '../db/queries.js';
 
 export interface AuthUser {
   id: string;
@@ -19,12 +20,6 @@ export async function authenticateToken(
   res: Response,
   next: NextFunction
 ) {
-  const jwtSecret = process.env.JWT_SECRET;
-  if (!jwtSecret) {
-    console.error('JWT_SECRET is not configured');
-    return res.status(503).json({ error: 'Authentication service not configured' });
-  }
-
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1];
   const cookieToken = req.cookies?.token;
@@ -36,28 +31,19 @@ export async function authenticateToken(
   }
 
   try {
-    const decoded = jwt.verify(tokenToVerify, jwtSecret) as { userId: string };
+    const decoded = jwt.verify(tokenToVerify, JWT_SECRET) as { userId: string };
+    const user = await getUserWithSubscription(decoded.userId, { activeOnly: true });
 
-    // Get user from database
-    const result = await query(
-      `SELECT u.id, u.email, u.name, u.account_type,
-              COALESCE(s.tier, 'free') as subscription_tier
-       FROM users u
-       LEFT JOIN subscriptions s ON u.id = s.user_id AND s.status = 'active'
-       WHERE u.id = $1 AND u.is_active = true`,
-      [decoded.userId]
-    );
-
-    if (result.rows.length === 0) {
+    if (!user) {
       return res.status(401).json({ error: 'User not found or inactive' });
     }
 
     req.user = {
-      id: result.rows[0].id,
-      email: result.rows[0].email,
-      name: result.rows[0].name,
-      accountType: result.rows[0].account_type,
-      subscriptionTier: result.rows[0].subscription_tier,
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      accountType: user.account_type,
+      subscriptionTier: user.subscription_tier,
     };
 
     next();
@@ -75,11 +61,6 @@ export async function optionalAuth(
   res: Response,
   next: NextFunction
 ) {
-  const jwtSecret = process.env.JWT_SECRET;
-  if (!jwtSecret) {
-    return next();
-  }
-
   const authHeader = req.headers['authorization'];
   const token = authHeader && authHeader.split(' ')[1];
   const cookieToken = req.cookies?.token;
@@ -91,24 +72,16 @@ export async function optionalAuth(
   }
 
   try {
-    const decoded = jwt.verify(tokenToVerify, jwtSecret) as { userId: string };
+    const decoded = jwt.verify(tokenToVerify, JWT_SECRET) as { userId: string };
+    const user = await getUserWithSubscription(decoded.userId, { activeOnly: true });
 
-    const result = await query(
-      `SELECT u.id, u.email, u.name, u.account_type,
-              COALESCE(s.tier, 'free') as subscription_tier
-       FROM users u
-       LEFT JOIN subscriptions s ON u.id = s.user_id AND s.status = 'active'
-       WHERE u.id = $1 AND u.is_active = true`,
-      [decoded.userId]
-    );
-
-    if (result.rows.length > 0) {
+    if (user) {
       req.user = {
-        id: result.rows[0].id,
-        email: result.rows[0].email,
-        name: result.rows[0].name,
-        accountType: result.rows[0].account_type,
-        subscriptionTier: result.rows[0].subscription_tier,
+        id: user.id,
+        email: user.email,
+        name: user.name,
+        accountType: user.account_type,
+        subscriptionTier: user.subscription_tier,
       };
     }
   } catch (error) {

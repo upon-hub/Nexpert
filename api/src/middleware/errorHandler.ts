@@ -1,23 +1,18 @@
 import { Request, Response, NextFunction } from 'express';
+import { ZodError } from 'zod';
+import { ApiError } from '../lib/apiError.js';
 
-export class AppError extends Error {
-  statusCode: number;
-  isOperational: boolean;
-
-  constructor(message: string, statusCode: number = 500) {
-    super(message);
-    this.statusCode = statusCode;
-    this.isOperational = true;
-
-    Error.captureStackTrace(this, this.constructor);
-  }
-}
+/**
+ * @deprecated Use `ApiError` from `lib/apiError.ts`. Kept as an alias so any
+ * existing callers / external imports don't break.
+ */
+export const AppError = ApiError;
 
 export function errorHandler(
-  err: Error | AppError,
+  err: Error | ApiError,
   req: Request,
   res: Response,
-  next: NextFunction
+  _next: NextFunction
 ) {
   console.error('Error:', {
     message: err.message,
@@ -26,14 +21,20 @@ export function errorHandler(
     method: req.method,
   });
 
-  // Handle known operational errors
-  if (err instanceof AppError) {
+  if (err instanceof ApiError) {
     return res.status(err.statusCode).json({
       error: err.message,
+      ...(err.details !== undefined ? { details: err.details } : {}),
     });
   }
 
-  // Handle Stripe errors
+  if (err instanceof ZodError) {
+    return res.status(400).json({
+      error: 'Validation failed',
+      details: err.errors,
+    });
+  }
+
   if (err.name === 'StripeError' || (err as any).type?.startsWith('Stripe')) {
     const stripeErr = err as any;
     return res.status(stripeErr.statusCode || 500).json({
@@ -42,43 +43,25 @@ export function errorHandler(
     });
   }
 
-  // Handle JWT errors
   if (err.name === 'JsonWebTokenError') {
-    return res.status(401).json({
-      error: 'Invalid token',
-    });
+    return res.status(401).json({ error: 'Invalid token' });
   }
 
   if (err.name === 'TokenExpiredError') {
-    return res.status(401).json({
-      error: 'Token expired',
-    });
+    return res.status(401).json({ error: 'Token expired' });
   }
 
-  // Handle validation errors
-  if (err.name === 'ZodError') {
-    return res.status(400).json({
-      error: 'Validation error',
-      details: (err as any).errors,
-    });
-  }
-
-  // Handle database errors
-  if ((err as any).code?.startsWith('23')) {
-    // PostgreSQL constraint violations
-    if ((err as any).code === '23505') {
-      return res.status(409).json({
-        error: 'Resource already exists',
-      });
+  // PostgreSQL constraint violations.
+  const pgCode = (err as any).code;
+  if (typeof pgCode === 'string' && pgCode.startsWith('23')) {
+    if (pgCode === '23505') {
+      return res.status(409).json({ error: 'Resource already exists' });
     }
-    if ((err as any).code === '23503') {
-      return res.status(400).json({
-        error: 'Referenced resource not found',
-      });
+    if (pgCode === '23503') {
+      return res.status(400).json({ error: 'Referenced resource not found' });
     }
   }
 
-  // Generic server error
   return res.status(500).json({
     error: 'Internal server error',
     details: process.env.NODE_ENV === 'development' ? err.message : undefined,

@@ -395,7 +395,11 @@ export interface UserSettings {
 
   // Display Settings
   theme: 'light' | 'dark' | 'system';
-  language: 'en' | 'mi'; // English or Te Reo Māori
+  // 'en' = English (default); 'mi' = Te Reo Māori. NOTE: 'mi' is type-only as
+  // of 2026-05; locales/mi.json does not yet exist, so selecting it falls back
+  // to English at runtime. Do not remove the value — the DB enum accepts it
+  // and existing rows may carry it; ship the locale before exposing in UI.
+  language: 'en' | 'mi';
 
   // Subscription
   subscriptionTier: 'free' | 'premium' | 'family';

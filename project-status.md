@@ -163,7 +163,7 @@ Nexpert is in **active development** with comprehensive features implemented acr
 ## In Progress 🚧
 
 ### Phase 7: School Database & Report Parsing System
-*See `docs/school-database-plan.md` and `docs/master-implementation-plan.md`*
+*See `docs/archive/school-database-plan.md` and `docs/archive/master-implementation-plan.md`*
 
 **Status**: In Progress
 
@@ -187,7 +187,7 @@ Nexpert is in **active development** with comprehensive features implemented acr
 - Changes reflected in school data and parsing
 
 ### Phase 8: Advanced Subject Recommendations
-*See `docs/comprehensive-university-plan.md` and `docs/master-implementation-plan.md`*
+*See `docs/archive/comprehensive-university-plan.md` and `docs/archive/master-implementation-plan.md`*
 
 **Status**: Planning Complete - Ready for Implementation
 
@@ -199,7 +199,7 @@ Nexpert is in **active development** with comprehensive features implemented acr
 - Subject planning tools
 
 ### Phase 9: Future Learning Framework - AI-Driven Apprenticeship (STRATEGIC PRIORITY)
-*See `docs/future-learning-framework.md` and `docs/master-implementation-plan.md`*
+*See `docs/future-learning-framework.md` and `docs/archive/master-implementation-plan.md`*
 
 **Status**: Strategic Framework Complete - Ready for Implementation
 
@@ -293,7 +293,7 @@ Nexpert is in **active development** with comprehensive features implemented acr
    - [ ] Accessibility improvements (ARIA labels, keyboard navigation)
 
 #### Phase 2: School Database & Report Parsing (HIGH PRIORITY - PLANNED)
-**See `docs/school-database-plan.md` for full details**
+**See `docs/archive/school-database-plan.md` for full details**
 
 1. **School Database**
    - [ ] Top 50 NZ Schools database with curriculum offerings
@@ -312,7 +312,7 @@ Nexpert is in **active development** with comprehensive features implemented acr
    - [ ] Curriculum comparison component
 
 #### Phase 3: Comprehensive University Database & Subject Recommendations (HIGH PRIORITY - PLANNED)
-**See `docs/comprehensive-university-plan.md` for full details**
+**See `docs/archive/comprehensive-university-plan.md` for full details**
 
 1. **University Database Expansion**
    - [ ] All degrees and majors for NZ Top 8
@@ -444,7 +444,7 @@ Nexpert is in **active development** with comprehensive features implemented acr
 
 #### Recommended Deployment Strategy
 1. **Static Hosting** (Recommended for MVP)
-   - Vercel, Netlify, or GitHub Pages
+   - Cloudflare Pages (decided — see `docs/CLOUDFLARE-MIGRATION-START-HERE.md`)
    - Environment variables configuration
    - Custom domain setup
    - SSL certificate
@@ -564,9 +564,11 @@ Nexpert is in **active development** with comprehensive features implemented acr
 - `architecture.md`: Comprehensive system design
 - `changelog.md`: Change history and version tracking
 - `project-status.md`: This file - current status and continuation guide
-- `docs/master-implementation-plan.md`: Consolidated master plan for all phases
-- `docs/school-database-plan.md`: Detailed plan for Phase 2
-- `docs/comprehensive-university-plan.md`: Detailed plan for Phase 3
+- `docs/CLOUDFLARE-MIGRATION-START-HERE.md`: Active full-cloud migration plan (P0 → P6)
+- `docs/ACCOUNTS.md`: External accounts & env vars checklist
+- `docs/archive/master-implementation-plan.md`: Legacy consolidated roadmap (archived)
+- `docs/archive/school-database-plan.md`: Legacy Phase 2 plan (archived)
+- `docs/archive/comprehensive-university-plan.md`: Legacy Phase 3 plan (archived)
 
 ### External Resources
 - [React Documentation](https://react.dev)

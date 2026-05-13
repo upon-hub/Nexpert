@@ -17,6 +17,23 @@ export default defineConfig(({ mode }) => {
         alias: {
           '@': path.resolve(__dirname, '.'),
         }
-      }
+      },
+      build: {
+        // Split heavy third-party libs and big static datasets into their own
+        // chunks so they cache independently and don't bloat the entry bundle.
+        // Combined with React.lazy() at the route level (see App.tsx), the
+        // initial download for first paint stays well under the 500 kB warning.
+        rollupOptions: {
+          output: {
+            manualChunks: {
+              'vendor-react': ['react', 'react-dom'],
+              'vendor-charts': ['recharts'],
+              'vendor-icons': ['lucide-react'],
+              'data-tahatu': ['./data/assessments/tahatu-framework.ts'],
+              'data-schools': ['./services/schoolData.ts'],
+            },
+          },
+        },
+      },
     };
 });

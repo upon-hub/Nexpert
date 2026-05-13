@@ -680,7 +680,7 @@ GEMINI_API_KEY=your_api_key_here
 ## Planned Enhancements
 
 ### Phase 7: School Database & Report Parsing System
-*See `docs/school-database-plan.md` for detailed plan*
+*See `docs/archive/school-database-plan.md` for detailed plan*
 
 **New Services:**
 - `services/schoolData.ts` - Top 50 NZ Schools database with curriculum offerings
@@ -700,7 +700,7 @@ GEMINI_API_KEY=your_api_key_here
 - Enhanced wizard with school selection
 
 ### Phase 8: Advanced Subject Recommendations
-*See `docs/comprehensive-university-plan.md` for detailed plan*
+*See `docs/archive/comprehensive-university-plan.md` for detailed plan*
 
 **New Services:**
 - `services/curriculumEffortService.ts` - Effort level calculations

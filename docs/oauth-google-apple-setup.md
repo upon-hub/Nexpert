@@ -89,9 +89,9 @@ Critical rule: `GOOGLE_CLIENT_ID` must equal `VITE_GOOGLE_CLIENT_ID`, and `APPLE
 
 ## 5) Deployment Checklist
 
-1. Update frontend environment variables in Vercel (or equivalent).
-2. Update backend environment variables in Render/VPS.
-3. Redeploy backend first, then frontend.
+1. Update frontend environment variables in Cloudflare Pages (project → Settings → Environment variables).
+2. Update backend secrets in the Cloudflare Worker (`cd workers && npx wrangler secret put <NAME>`).
+3. Redeploy the Worker first (`npm run deploy` in `workers/`), then the Pages project (git push triggers rebuild).
 4. Verify production sign-in on:
    - `https://nexpert.co.nz`
    - mobile browser Safari + Chrome

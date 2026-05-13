@@ -40,8 +40,8 @@
 
 ### 5. Update documentation
 
-- [ ] **CLOUD-DEPLOYMENT-GUIDE.md**: Replace Vercel + Render + Supabase + Upstash with Cloudflare (Pages + Workers + D1 + KV + R2). Keep a short “Legacy” section if useful for reference.
-- [ ] **INFRASTRUCTURE.md**: Update architecture diagrams and “Target Production Architecture” to Cloudflare; remove or mark Render/Supabase/Upstash as deprecated.
+- [x] **CLOUD-DEPLOYMENT-GUIDE.md**: Archived to `docs/archive/` — the Cloudflare phase docs are now the sole source of truth for deployment.
+- [x] **INFRASTRUCTURE.md**: Old content archived as `docs/archive/INFRASTRUCTURE-legacy.md`; root `INFRASTRUCTURE.md` is now a stub pointing at `CLOUDFLARE-MIGRATION-START-HERE.md`.
 - [ ] **README.md**: Update “Tech Stack” and “Quick Start” to point to Cloudflare deployment and `workers/` for API.
 - [ ] **docs/cloudflare-architecture-comparison.md**: No change needed; it already describes Current vs Full Cloudflare vs Hybrid.
 - [ ] Remove or update any `.env.example` / deployment scripts that reference Render, Supabase, or Upstash.

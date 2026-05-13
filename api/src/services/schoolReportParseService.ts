@@ -101,7 +101,10 @@ Rules: NCEA use Level 1/2/3 and Excellence/Merit/Achieved. IB use HL/SL and 1-7.
       model: modelId,
       contents: prompt,
     });
-    const rawText = (response as { text?: () => string; text?: string }).text?.() ?? (response as { text?: string }).text ?? '';
+    const respWithText = response as { text?: string | (() => string) };
+    const rawText = typeof respWithText.text === 'function'
+      ? respWithText.text()
+      : respWithText.text ?? '';
     const cleaned = rawText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
     const parsed = JSON.parse(cleaned) as {
       curriculum: string;

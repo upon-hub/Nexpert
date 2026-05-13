@@ -14,24 +14,12 @@ async function migrate() {
     const schemaPath = join(__dirname, 'schema.sql');
     const schema = readFileSync(schemaPath, 'utf-8');
 
-    // Split by semicolons and execute each statement
-    const statements = schema
-      .split(';')
-      .map(s => s.trim())
-      .filter(s => s.length > 0 && !s.startsWith('--'));
-
     const client = await pool.connect();
 
     try {
       await client.query('BEGIN');
-
-      for (const statement of statements) {
-        if (statement.trim()) {
-          console.log('Executing:', statement.substring(0, 80) + '...');
-          await client.query(statement);
-        }
-      }
-
+      console.log('Executing schema...');
+      await client.query(schema);
       await client.query('COMMIT');
       console.log('Migration completed successfully!');
     } catch (error) {

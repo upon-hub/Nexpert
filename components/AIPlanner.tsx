@@ -4,6 +4,7 @@ import { StudentProfile, AIResponse } from '../types';
 import Dashboard from './Dashboard';
 import { SystemGuide } from './SystemGuide';
 import { Sparkles, Loader2, Calendar, Send, Activity, Clock, Zap, Flag, Award, BookOpen, RefreshCw, ChevronRight } from 'lucide-react';
+import { Card, CardHeader, CardBody, CardFooter } from './ui/Card';
 
 interface AIPlannerProps {
   student: StudentProfile;
@@ -119,14 +120,15 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                         </div>
                       </div>
                    </div>
-                   <div className="p-8 grid md:grid-cols-2 gap-8">
+                   <div className="p-6 grid md:grid-cols-2 2xl:grid-cols-3 gap-6">
                       {(termViewYear === student.currentYearLevel ? plan.termPlan : (plan.year12TermPlan || [])).map((term, idx) => (
-                         <div key={idx} className="bg-slate-50/50 border border-slate-100 rounded-[2rem] p-8 hover:bg-white hover:shadow-xl transition-all group flex flex-col h-full">
-                            <div className="flex justify-between items-center mb-6">
-                               <span className="text-2xl font-serif font-bold text-[#00204E]">Term {term.term}</span>
-                               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest px-3 py-1 bg-white rounded-full">Quarter {term.term}</span>
-                            </div>
-                            <div className="flex-1 space-y-6">
+                         <Card key={idx} variant="subtle" size="md">
+                            <CardHeader
+                               eyebrow={`Quarter ${term.term}`}
+                               title={`Term ${term.term}`}
+                               titleAs="h3"
+                            />
+                            <CardBody>
                                <div className="relative pl-5 border-l-2 border-blue-600/20">
                                   <h4 className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-1.5">Academic Focus</h4>
                                   <p className="text-xs text-slate-700 leading-relaxed font-semibold">{term.academicFocus}</p>
@@ -135,8 +137,8 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                                   <h4 className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1.5">Growth & Routine</h4>
                                   <p className="text-xs text-slate-700 leading-relaxed font-semibold">{term.sportFocus}</p>
                                </div>
-                            </div>
-                            <div className="mt-8 pt-6 border-t border-slate-200">
+                            </CardBody>
+                            <CardFooter>
                                <h5 className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-3">Key Milestones</h5>
                                <div className="space-y-2">
                                   {term.keyDates.map((date, i) => (
@@ -146,8 +148,8 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                                      </div>
                                   ))}
                                </div>
-                            </div>
-                         </div>
+                            </CardFooter>
+                         </Card>
                       ))}
                    </div>
                 </div>
@@ -175,18 +177,24 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                             </div>
                             <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                                {day.items.map((item, i) => (
-                                  <div key={i} className={`p-4 rounded-xl border flex flex-col justify-between h-full transition-all hover:scale-[1.03] ${
-                                      item.type === 'Sport' ? 'bg-orange-50/50 border-orange-100' :
-                                      item.type === 'Academic' ? 'bg-blue-50/50 border-blue-100' :
-                                      item.type === 'Recovery' ? 'bg-emerald-50/50 border-emerald-100' : 'bg-white border-slate-100'
-                                  }`}>
+                                  <Card
+                                     key={i}
+                                     as="div"
+                                     size="sm"
+                                     variant="subtle"
+                                     className={`justify-between transition-transform hover:scale-[1.03] ${
+                                         item.type === 'Sport' ? 'bg-orange-50/50 border-orange-100' :
+                                         item.type === 'Academic' ? 'bg-blue-50/50 border-blue-100' :
+                                         item.type === 'Recovery' ? 'bg-emerald-50/50 border-emerald-100' : 'bg-white border-slate-100'
+                                     }`}
+                                  >
                                      <div className="text-[8px] font-bold text-slate-400 uppercase mb-1">{item.time}</div>
                                      <div className="text-[11px] font-bold text-[#00204E] mb-2 leading-tight">{item.activity}</div>
                                      <div className={`text-[8px] self-start px-2 py-0.5 rounded-full font-bold uppercase tracking-widest ${
                                          item.intensity === 'High' ? 'bg-red-100 text-red-700' :
                                          item.intensity === 'Medium' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
                                      }`}>{item.intensity}</div>
-                                  </div>
+                                  </Card>
                                ))}
                             </div>
                          </div>

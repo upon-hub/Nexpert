@@ -435,7 +435,7 @@ Nexpert must support **both** traditional and emerging paths:
 - **Satisfaction by Path**: Measure satisfaction for each path
 - **Market Adaptability**: How quickly we adapt to market changes
 
-**See `docs/value-proposition-risk-balance.md` for comprehensive risk balance strategy.**
+**See `docs/archive/value-proposition-risk-balance.md` for comprehensive risk balance strategy.**
 
 ---
 

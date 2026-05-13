@@ -2,6 +2,8 @@ import { Router, Response } from 'express';
 import { z } from 'zod';
 import { query } from '../config/database.js';
 import { authenticateToken, AuthRequest } from '../middleware/auth.js';
+import { applyDynamicUpdate } from '../db/queries.js';
+import { USERS_FIELD_MAP, USER_SETTINGS_FIELD_MAP } from '../db/fieldMaps.js';
 
 export const usersRouter = Router();
 
@@ -18,30 +20,18 @@ usersRouter.patch('/profile', async (req: AuthRequest, res: Response) => {
 
     const data = updateSchema.parse(req.body);
 
-    const updates: string[] = [];
-    const values: any[] = [];
-    let paramIndex = 1;
+    const result = await applyDynamicUpdate({
+      table: 'users',
+      fields: data,
+      fieldMap: USERS_FIELD_MAP,
+      whereSql: 'id = ?',
+      whereValues: [req.user!.id],
+      returning: 'id, email, name, avatar_url',
+    });
 
-    if (data.name !== undefined) {
-      updates.push(`name = $${paramIndex++}`);
-      values.push(data.name);
-    }
-    if (data.avatarUrl !== undefined) {
-      updates.push(`avatar_url = $${paramIndex++}`);
-      values.push(data.avatarUrl);
-    }
-
-    if (updates.length === 0) {
+    if (!result) {
       return res.status(400).json({ error: 'No updates provided' });
     }
-
-    updates.push('updated_at = NOW()');
-    values.push(req.user!.id);
-
-    const result = await query(
-      `UPDATE users SET ${updates.join(', ')} WHERE id = $${paramIndex} RETURNING id, email, name, avatar_url`,
-      values
-    );
 
     res.json(result.rows[0]);
   } catch (error) {
@@ -94,44 +84,20 @@ usersRouter.patch('/settings', async (req: AuthRequest, res: Response) => {
 
     const data = settingsSchema.parse(req.body);
 
-    const updates: string[] = [];
-    const values: any[] = [];
-    let paramIndex = 1;
+    const result = await applyDynamicUpdate({
+      table: 'user_settings',
+      fields: data,
+      fieldMap: USER_SETTINGS_FIELD_MAP,
+      whereSql: 'user_id = ?',
+      whereValues: [req.user!.id],
+    });
 
-    const fieldMap: Record<string, string> = {
-      emailNotifications: 'email_notifications',
-      pushNotifications: 'push_notifications',
-      weeklyDigest: 'weekly_digest',
-      profileVisibility: 'profile_visibility',
-      shareAssessmentResults: 'share_assessment_results',
-      aiChatEnabled: 'ai_chat_enabled',
-      preferredAiModel: 'preferred_ai_model',
-      theme: 'theme',
-      language: 'language',
-    };
-
-    for (const [key, value] of Object.entries(data)) {
-      if (value !== undefined && fieldMap[key]) {
-        updates.push(`${fieldMap[key]} = $${paramIndex++}`);
-        values.push(value);
-      }
-    }
-
-    if (updates.length === 0) {
+    if (!result) {
       return res.status(400).json({ error: 'No updates provided' });
     }
 
-    updates.push('updated_at = NOW()');
-    values.push(req.user!.id);
-
-    const result = await query(
-      `UPDATE user_settings SET ${updates.join(', ')} WHERE user_id = $${paramIndex} RETURNING *`,
-      values
-    );
-
     if (result.rows.length === 0) {
-      // Settings don't exist, create them
-      values.pop(); // Remove userId from end
+      // Settings row didn't exist; create defaults so the next PATCH succeeds.
       const insertResult = await query(
         `INSERT INTO user_settings (user_id) VALUES ($1) RETURNING *`,
         [req.user!.id]

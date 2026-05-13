@@ -22,11 +22,8 @@ import { pool } from './config/database.js';
 
 dotenv.config();
 
-// Fail fast if required secrets are missing (no fallback secrets in production)
-const JWT_SECRET = process.env.JWT_SECRET;
-if (!JWT_SECRET || JWT_SECRET.length < 32) {
-  throw new Error('JWT_SECRET must be set and at least 32 characters. Refusing to start without a secure secret.');
-}
+// Importing secrets validates required env vars at startup; no fallbacks anywhere.
+import './config/secrets.js';
 
 const app = express();
 const PORT = process.env.PORT || 3001;
@@ -57,8 +54,12 @@ app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 app.use('/api/auth/forgot-password', authLimiter);
 
-// PayPal webhook needs raw body for signature verification (must be before json)
+// Webhook routes need the raw request body for signature verification, so they
+// must be mounted BEFORE express.json() — otherwise the body is already parsed
+// and the signature check will always fail.
 app.use('/api/paypal/webhook', express.raw({ type: 'application/json' }));
+app.use('/api/webhooks/stripe', express.raw({ type: 'application/json' }));
+
 // Body parsing
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -89,9 +90,6 @@ app.use('/api/ai', aiRouter);
 app.use('/api/admin', aiConfigRouter);
 app.use('/api/paypal', paypalRouter);
 app.use('/api/gdpr', gdprRouter);
-
-// Stripe webhook needs raw body (before json parsing in route)
-app.use('/api/webhooks/stripe', express.raw({ type: 'application/json' }));
 
 // Error handling
 app.use(errorHandler);

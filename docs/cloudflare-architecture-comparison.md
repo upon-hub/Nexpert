@@ -21,9 +21,9 @@ This document compares three deployment options for Nexpert to support the decis
 
 ---
 
-## 2. Current architecture (Vercel + Render + Supabase + Upstash)
+## 2. Legacy architecture — NOT DEPLOYED (Vercel + Render + Supabase + Upstash)
 
-**What you have today** (see [CLOUD-DEPLOYMENT-GUIDE.md](./CLOUD-DEPLOYMENT-GUIDE.md))
+**Historical context only.** Nexpert evaluated this stack in early-stage planning but never deployed to it; the current decision (2026-04-20) is to go direct to Cloudflare-first. Kept here so the comparison table below is readable. See [archive/CLOUD-DEPLOYMENT-GUIDE.md](./archive/CLOUD-DEPLOYMENT-GUIDE.md) for the legacy setup guide.
 
 - **Frontend**: Vite/React on Vercel, `dist/` deploy, env: `VITE_API_URL`, etc.
 - **Backend**: Node.js + Express in `api/`, deployed on Render (root: `api/`).
@@ -170,4 +170,4 @@ For premium chat and scaling from 1 → 100 → 1K → 100K users: both Full Clo
 
 ---
 
-*See also: [CLOUD-DEPLOYMENT-GUIDE.md](./CLOUD-DEPLOYMENT-GUIDE.md) (current stack), [.cursor/plans/cloudflare-migration-nexpert_1bf5239c.plan.md](../.cursor/plans/cloudflare-migration-nexpert_1bf5239c.plan.md) (Cloudflare migration phases).*
+*See also: [archive/CLOUD-DEPLOYMENT-GUIDE.md](./archive/CLOUD-DEPLOYMENT-GUIDE.md) (legacy stack), [CLOUDFLARE-MIGRATION-START-HERE.md](./CLOUDFLARE-MIGRATION-START-HERE.md) (active migration phases).*

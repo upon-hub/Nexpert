@@ -7,6 +7,69 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Frontend
+- **`Card` UI primitive** (`components/ui/Card.tsx`). Composable `Card` + `CardHeader` + `CardBody` + `CardFooter` family with `variant` (surface/subtle/outline), `size` (sm/md/lg), `tone` (neutral/brand/success/warning/danger), opt-in `interactive` keyboard/focus behavior, and built-in `isLoading` / `isEmpty` states. Replaces drift across dashboards.
+- **AIPlanner Term view layout fix** (`components/AIPlanner.tsx`). Term cards retrofitted onto the new `Card` primitive: padding `p-8` → `p-5`, radius `rounded-[2rem]` → `rounded-2xl`, removed `h-full` stretching, grid gap `gap-8` → `gap-6`, added `2xl:grid-cols-3`. Cards no longer overstretch on wide screens.
+- **AIPlanner Weekly tiles** (`components/AIPlanner.tsx`). Activity tiles also moved onto `Card size="sm"`; dropped `h-full`.
+
+---
+
+## [0.7.0] - 2026-05-02
+
+Senior-engineer audit + multi-phase refactor (Phases A-D). Backend `tsc` and frontend `vite build` both green. 35 files modified, 14 new files. Follow-up tasks tracked in `docs/REFACTOR-FOLLOWUPS.md`.
+
+### Security & Correctness (Phase A — hot fixes)
+- **JWT fallback secret removed** (`api/src/routes/auth.ts:85`, `:155`). New `api/src/config/secrets.ts` validates `JWT_SECRET` (min 32 chars) at startup; `middleware/auth.ts` and routes import the validated constant — no more `process.env.JWT_SECRET || 'fallback-secret'` anywhere.
+- **Stripe webhook signature verification fixed** (`api/src/index.ts`). Moved `express.raw()` for `/api/webhooks/stripe` ahead of route mounting so the raw body reaches the route (previously parsed by `express.json()` first, making signature checks always fail).
+- **Migrations now transactional** (`api/src/db/migrate-ai.ts`, `migrate-doors.ts`). Wrapped in `BEGIN/COMMIT/ROLLBACK` so partial failures roll back instead of leaving the DB half-migrated.
+- **REDIS_URL required in production** (`api/src/config/redis.ts`). Refuses to start with `NODE_ENV=production` if `REDIS_URL` is missing — closes a silent rate-limit-disabled foot-gun.
+- **D1 migration 0001 added** (`workers/migrations/0001_ai_doors.sql`). Mirrors Postgres `0001_ai_config.sql` + `0002_doors.sql`: `ai_providers`, `ai_models`, `ai_routing_policies`, `ai_usage_records`, `smtp_settings`, `door_definitions`, `atar_conversion`, `admission_tests`, `concept_coverage`, `door_status_snapshots`, plus `student_profiles.target_doors / excluded_doors` columns.
+
+### Backend Structure (Phase B)
+- **Shared DB query helpers** (`api/src/db/queries.ts`, `db/fieldMaps.ts`). `getUserWithSubscription()` replaces 3 duplicated SELECTs in middleware/auth + routes/auth. `applyDynamicUpdate()` replaces 4 hand-rolled `updates[]/values[]/paramIndex` builders in users / profiles / coupons / gdpr.
+- **AI orchestrator split** (`api/src/services/ai/`). The 618-line `eduAiOrchestrator.ts` is now a thin compat shim re-exporting from:
+  - `ai/orchestrator.ts` — entry + fallback loop
+  - `ai/circuitBreaker.ts` — Redis-backed (in-memory fallback)
+  - `ai/tokenUsage.ts` — extraction + DB log + cost estimate
+  - `ai/pricing.ts` — per-provider × per-model unit prices
+  - `ai/promptContext.ts` — student-context snippet builder
+  - `ai/providerSelection.ts` — primary + fallback ordering
+  - `ai/providers/{gemini,openai,azure,claude,index}.ts` — one file per provider, ≤ 80 lines each
+- **Centralized error handling** (`api/src/lib/apiError.ts`). New `ApiError` class + named factories (`badRequest`, `unauthorized`, `forbidden`, `notFound`, `conflict`, `tooManyRequests`) + `asyncHandler()`. `errorHandler.ts` formats `ApiError` and `ZodError` uniformly. `routes/auth.ts` migrated as the exemplar — 8 handlers, all `try/catch` removed, ~100 lines saved. `AppError` kept as deprecated alias.
+- **Constants module** (`api/src/config/constants.ts`). JWT expiries, cookie maxAges, circuit-breaker thresholds, AI message limits, rate-limit windows, password reset TTLs — all centralized. Magic numbers in `routes/auth.ts` already replaced; remaining inline literals queued in follow-ups.
+
+### Frontend Structure (Phase C)
+- **react-router-dom v7 replaces hand-rolled hash router** (`AppWrapper.tsx`). New `BrowserRouter` + `Routes` + `RequireAuth` outlet. All 8 route components are `React.lazy()`-wrapped — auth/billing/referral chunks now stream in on demand (each < 12 kB).
+- **Shared UI primitives**:
+  - `components/ui/FormField.tsx` (+ `FormTextarea`) — labelled input with hint/error, replaces ~15 hand-rolled snippets, accessibility-correct.
+  - `components/ui/AsyncBoundary.tsx` — Suspense + ErrorBoundary in one wrapper.
+  - `components/ui/DataTable.tsx` — paginated table for admin/log lists.
+  - `components/ErrorBoundary.tsx` — crash isolation for risky subtrees.
+  - `hooks/useApi.ts` — generic loading/error/abort wrapper for any backend call.
+  - `hooks/useSchoolReportProcessing.ts` — exemplar split: extracts the parsing state machine out of `SchoolReportUpload.tsx` (god component decomposition pattern).
+- **Bundle splitting** (`vite.config.ts`). `manualChunks` for `vendor-react`, `vendor-charts`, `vendor-icons`, `data-tahatu`, `data-schools`. Combined with route-level lazy loading: main chunk dropped from 700 kB → 606 kB; 8 lazy-loaded chunks ≤ 12 kB each.
+
+### Reliability & Cost (Phase D)
+- **Circuit breaker now Redis-backed** (`api/src/services/ai/circuitBreaker.ts`). Per-provider `ai:cb:fail:<p>` (rolling count) + `ai:cb:open:<p>` (open marker, 5-min TTL) keys; multi-instance deployments share state, restarts no longer reset the failure window. Falls back to in-memory map if Redis is unreachable so an outage doesn't take the AI path down.
+- **AI cost calculation implemented** (`api/src/services/ai/pricing.ts`). Per-provider × per-model USD-per-million-token rates for Gemini, OpenAI, Azure, Anthropic. `ai_usage.cost_estimate` is now populated instead of always `null`.
+- **Claude moved to official SDK with prompt caching** (`api/src/services/ai/providers/claude.ts`). Replaced raw `fetch` with `@anthropic-ai/sdk`. System prompt marked `cache_control: { type: 'ephemeral' }` — multi-turn chats within the 5-minute cache window pay ~10 % of headline input rate for the cached portion (large win on the long Nexpert system prompt).
+
+### Changed (developer-visible)
+- `types.ts` — `language: 'en' | 'mi'` retained with explanatory comment ('mi' is type-only; `locales/mi.json` still missing as of 2026-05).
+- `api/src/services/schoolReportParseService.ts:104` — fixed pre-existing duplicate-identifier compile error in Gemini text-accessor cast.
+- `api/src/middleware/errorHandler.ts` — `AppError` is now `export const AppError = ApiError` (alias kept for back-compat); `_next` parameter prefix marks it as deliberately unused.
+
+### Dependencies
+- Added: `@anthropic-ai/sdk` (api/), `react-router-dom` (root), `i18next`, `react-i18next`, `i18next-browser-languagedetector` (root — were previously imported but absent from `package.json`).
+
+### Build Status
+- `cd api && npm run build` — clean (zero `tsc` errors).
+- `npm run build` — clean (1797 modules, 606 kB main + chunks).
+
+---
+
 ## [0.6.0] - 2026-04-15
 
 ### Added

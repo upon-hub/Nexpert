@@ -10,6 +10,8 @@ import gdprService, {
   DATA_RETENTION_POLICIES,
 } from '../services/gdprService.js';
 import { pool } from '../config/database.js';
+import { applyDynamicUpdate } from '../db/queries.js';
+import { PRIVACY_SETTINGS_FIELD_MAP } from '../db/fieldMaps.js';
 import { emailService } from '../services/emailService.js';
 
 const router = Router();
@@ -375,44 +377,17 @@ router.patch('/privacy-settings', authMiddleware, async (req: AuthRequest, res: 
     const settings = privacySettingsSchema.parse(req.body);
     const userId = req.user!.id;
 
-    // Build dynamic update query
-    const updates: string[] = [];
-    const values: any[] = [];
-    let paramIndex = 1;
+    const result = await applyDynamicUpdate({
+      table: 'privacy_settings',
+      fields: settings,
+      fieldMap: PRIVACY_SETTINGS_FIELD_MAP,
+      whereSql: 'user_id = ?',
+      whereValues: [userId],
+    });
 
-    const fieldMap: Record<string, string> = {
-      profileVisibility: 'profile_visibility',
-      showAssessmentResults: 'show_assessment_results',
-      showUniversityMatches: 'show_university_matches',
-      emailNotifications: 'email_notifications',
-      marketingEmails: 'marketing_emails',
-      productUpdates: 'product_updates',
-      shareAnonymousAnalytics: 'share_anonymous_analytics',
-      allowAiTraining: 'allow_ai_training',
-      twoFactorEnabled: 'two_factor_enabled',
-      loginNotifications: 'login_notifications',
-    };
-
-    for (const [key, value] of Object.entries(settings)) {
-      if (value !== undefined && fieldMap[key]) {
-        updates.push(`${fieldMap[key]} = $${paramIndex}`);
-        values.push(value);
-        paramIndex++;
-      }
-    }
-
-    if (updates.length === 0) {
+    if (!result) {
       return res.status(400).json({ error: 'No settings to update' });
     }
-
-    values.push(userId);
-
-    const result = await pool.query(
-      `UPDATE privacy_settings SET ${updates.join(', ')}, updated_at = NOW()
-       WHERE user_id = $${paramIndex}
-       RETURNING *`,
-      values
-    );
 
     // Log settings change
     await gdprService.logDataAccess(userId, 'privacy_settings_update', settings);

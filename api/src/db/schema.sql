@@ -53,12 +53,10 @@ CREATE TABLE subscriptions (
     trial_start TIMESTAMPTZ,
     trial_end TIMESTAMPTZ,
     created_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_at TIMESTAMPTZ DEFAULT NOW(),
-
-    CONSTRAINT unique_active_subscription UNIQUE (user_id, status)
-        WHERE status = 'active'
+    updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+CREATE UNIQUE INDEX unique_active_subscription ON subscriptions(user_id) WHERE status = 'active';
 CREATE INDEX idx_subscriptions_user ON subscriptions(user_id);
 CREATE INDEX idx_subscriptions_stripe ON subscriptions(stripe_subscription_id);
 
@@ -267,7 +265,7 @@ CREATE TABLE ai_usage_records (
 CREATE INDEX idx_ai_usage_records_subscription ON ai_usage_records(subscription_id);
 CREATE INDEX idx_ai_usage_records_period ON ai_usage_records(period_start, period_end);
 
--- AI Providers configuration (keys remain in environment variables; this controls routing)
+-- AI Providers configuration (keys remain in environment variables — controls routing)
 CREATE TABLE ai_providers (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(50) UNIQUE NOT NULL, -- 'gemini', 'openai', 'azure_openai', 'claude'
@@ -395,7 +393,7 @@ CREATE TABLE door_definitions (
 CREATE INDEX idx_door_definitions_country ON door_definitions(country);
 CREATE INDEX idx_door_definitions_test ON door_definitions(admission_test);
 
--- ATAR conversion tables (per AU university; NULL target_university = generic Go8 average)
+-- ATAR conversion tables (per AU university — NULL target_university = generic Go8 average)
 CREATE TABLE atar_conversion (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     target_university VARCHAR(64),

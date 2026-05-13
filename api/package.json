@@ -16,6 +16,7 @@
     "verify:doors": "tsx scripts/verify-doors-engine.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.92.0",
     "@google/genai": "^1.43.0",
     "@paypal/checkout-server-sdk": "^1.0.3",
     "bcrypt": "^5.1.1",

@@ -3,6 +3,12 @@ import dotenv from 'dotenv';
 
 dotenv.config();
 
+// In production, refuse to fall back to localhost — a missing REDIS_URL there
+// silently disables rate limiting (and any other Redis-backed protection).
+if (process.env.NODE_ENV === 'production' && !process.env.REDIS_URL) {
+  throw new Error('REDIS_URL must be set in production. Refusing to start without a real Redis instance.');
+}
+
 export const redis = createClient({
   url: process.env.REDIS_URL || 'redis://localhost:6379',
 });

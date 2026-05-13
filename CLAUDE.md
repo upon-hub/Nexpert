@@ -57,17 +57,17 @@ npm run db:seed            # Seed initial data
 - All API keys are server-side only — frontend proxies through `/api/ai/*`
 - Rate limiting: Free 5 AI req/day, Premium/Family 100/day
 
-## Cloud Deployment
+## Cloud Deployment (target: Cloudflare-first)
 
 | Service | Provider | Config File |
 |---------|----------|-------------|
-| Frontend | Vercel | `vercel.json` |
-| Backend API | Render | `render.yaml` |
-| Database | Supabase PostgreSQL | `api/src/db/schema.sql` |
-| Cache | Upstash Redis | env: `REDIS_URL` |
+| Frontend | Cloudflare Pages | (Pages dashboard; no repo file yet) |
+| Backend API | Cloudflare Workers | `workers/wrangler.toml` |
+| Database | Cloudflare D1 (interim: Supabase Postgres at P3) | `workers/migrations/0000_initial.sql` |
+| Cache / KV | Cloudflare KV | `workers/wrangler.toml` binding |
 | DNS/CDN | Cloudflare | — |
 
-See `docs/CLOUD-DEPLOYMENT-GUIDE.md` for full setup instructions.
+See `docs/CLOUDFLARE-MIGRATION-START-HERE.md` for the active Cloudflare-first migration plan, and `docs/ACCOUNTS.md` for the accounts/env checklist. The legacy Vercel+Render+Supabase guide is archived at `docs/archive/CLOUD-DEPLOYMENT-GUIDE.md`.
 
 ## Tech Stack
 

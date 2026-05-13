@@ -271,7 +271,6 @@ nexpert/
 │   └── AuthContext.tsx         # Auth state management
 ├── App.tsx                     # Main application
 ├── types.ts                    # TypeScript definitions
-├── DEPLOYMENT.md               # Deployment guide
 └── README.md                   # This file
 ```
 
@@ -511,7 +510,8 @@ Premium users have access to:
 
 ## Documentation
 
-- [**Cloud Deployment Guide**](./docs/CLOUD-DEPLOYMENT-GUIDE.md) – Step-by-step: Vercel + Render + Supabase + Upstash
+- [**Cloudflare Migration — Start Here**](./docs/CLOUDFLARE-MIGRATION-START-HERE.md) – Active migration plan (P0 → P6) for the Cloudflare-first full-cloud stack
+- [**Accounts & Secrets Checklist**](./docs/ACCOUNTS.md) – Every external account and env var needed before starting P0
 - [**Cloudflare architecture comparison**](./docs/cloudflare-architecture-comparison.md) – Current vs Full Cloudflare vs Hybrid (Cloudflare + Supabase)
 - [Architecture Documentation](./architecture.md)
 - [Infrastructure Guide](./INFRASTRUCTURE.md)

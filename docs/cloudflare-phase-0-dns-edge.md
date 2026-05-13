@@ -1,6 +1,6 @@
 # Phase 0 – DNS and Edge Protection (Low Risk)
 
-**Goal**: Move domain, DNS, SSL, and basic WAF to Cloudflare while keeping Vercel/Render/Supabase/Upstash as origins. No application code changes required.
+**Goal**: Move domain, DNS, SSL, and basic WAF to Cloudflare. No existing frontend/API deployments — DNS for `www` and `api` gets wired up during P1 (Pages) and P2 (Worker). No application code changes required at P0.
 
 ---
 
@@ -27,24 +27,20 @@
 3. Wait for propagation (often 5–60 minutes; up to 24–48 hours in rare cases).
 4. In Cloudflare, use **DNS** → **Verify** until status shows “Active”.
 
-### 3. DNS records (origin unchanged)
+### 3. DNS records (to be added during P1 / P2)
 
-Keep your app and API pointing to current hosts:
+There is no existing frontend or API deployed — so at P0 the DNS zone just has the Cloudflare defaults (MX, verification records, etc.). `www` and `api` records are added automatically when:
 
-| Type  | Name   | Content                          | Proxy status | Purpose                    |
-|-------|--------|----------------------------------|--------------|----------------------------|
-| CNAME | www    | cname.vercel-dns.com (or similar)| —            | Frontend (Vercel)          |
-| CNAME | api    | nexpert-api.onrender.com         | —            | API (Render)               |
+- **P1** creates the Cloudflare Pages project and you add `www.nexpert.co.nz` as a custom domain → Pages wires the CNAME for you.
+- **P2** deploys the Worker and you add `api.nexpert.co.nz` as a custom domain under **Workers & Pages** → your worker → **Settings** → **Domains**.
 
-- If you use **Vercel** for the frontend, keep the CNAME to Vercel as per their docs (or use A/AAAA records they provide).
-- For **Render**, keep the API subdomain pointing to your Render service URL.
-- **Proxy status**: You can enable the orange cloud (proxy) for `www` and `api` to get DDoS protection and caching; ensure Render allows requests from Cloudflare IPs if you proxy the API.
+No manual CNAME entry is needed at P0.
 
 ### 4. SSL/TLS
 
 1. In Cloudflare: **SSL/TLS** → **Overview**.
 2. Set encryption mode to **Full** or **Full (strict)** so traffic Cloudflare ↔ origin is encrypted.
-3. For **Full (strict)**, ensure your origin (Vercel, Render) has a valid certificate (they usually do).
+3. For **Full (strict)**, Cloudflare Pages and Workers both provide valid origin certificates automatically — no action needed at P0 or later phases.
 
 ### 5. Basic WAF (optional but recommended)
 
@@ -54,23 +50,23 @@ Keep your app and API pointing to current hosts:
    - **Bot Fight Mode**: On (Free plan) to reduce simple bots.
 3. **Scrape Shield** or similar: enable as desired (e.g. hotlink protection).
 
-### 6. CORS and API (if proxying API through Cloudflare)
+### 6. CORS and API
 
-- If `api.nexpert.co.nz` is proxied through Cloudflare to Render, confirm Render’s `FRONTEND_URL` and CORS allow your frontend origin (e.g. `https://www.nexpert.co.nz` or `https://nexpert.co.nz`).
-- No change to Render env vars if you only switch DNS to Cloudflare; only if you change the frontend origin (e.g. later move to Pages).
+- No API is deployed at P0. CORS configuration happens at P2 when the Worker ships — set `FRONTEND_URL` as a Worker secret to match your Pages origin (e.g. `https://www.nexpert.co.nz`).
 
 ### 7. Verify
 
-- [ ] Visit `https://yourdomain` and confirm the app loads.
-- [ ] Call `https://api.yourdomain/health` (or your API health URL) and confirm 200 and expected body.
-- [ ] In Cloudflare **Analytics** → **Traffic**, confirm requests are visible after some traffic.
+- [ ] `dig NS nexpert.co.nz` returns the two Cloudflare nameservers.
+- [ ] Cloudflare dashboard shows the zone as **Active**.
+- [ ] Visiting `https://nexpert.co.nz` shows a Cloudflare "no origin" placeholder page (expected — no app deployed yet; P1 fixes this).
 
 ---
 
 ## Outcome
 
 - DNS, SSL, and optional WAF are handled by Cloudflare.
-- Frontend and API still run on Vercel and Render; no code or deploy changes.
+- DNS, SSL, and optional WAF are handled by Cloudflare.
+- No frontend or API deployed yet — P1 ships the frontend to Pages, P2 ships the API to Workers.
 - You can proceed to **Phase 1** (Frontend to Cloudflare Pages) when ready.
 
 ---

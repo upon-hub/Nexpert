@@ -3,6 +3,8 @@ import { z } from 'zod';
 import { query } from '../config/database.js';
 import { authenticateToken, AuthRequest, requireTier } from '../middleware/auth.js';
 import { TIER_LIMITS } from '../config/stripe.js';
+import { applyDynamicUpdate } from '../db/queries.js';
+import { STUDENT_PROFILES_FIELD_MAP, STUDENT_PROFILE_JSON_FIELDS } from '../db/fieldMaps.js';
 
 export const profilesRouter = Router();
 
@@ -168,62 +170,29 @@ profilesRouter.patch('/:id', async (req: AuthRequest, res: Response) => {
 
     const data = updateSchema.parse(req.body);
 
-    // Build update query
-    const updates: string[] = [];
-    const values: any[] = [];
-    let paramIndex = 1;
-
-    const fieldMap: Record<string, string> = {
-      name: 'name',
-      age: 'age',
-      school: 'school',
-      schoolId: 'school_id',
-      curriculum: 'curriculum',
-      currentYearLevel: 'current_year_level',
-      targetYearLevel: 'target_year_level',
-      sports: 'sports',
-      interests: 'interests',
-      degreeTarget: 'degree_target',
-      majorTarget: 'major_target',
-      acceleratedSubjects: 'accelerated_subjects',
-      profileColor: 'profile_color',
-      targetUniversities: 'target_universities',
-      schoolReportSummary: 'school_report_summary',
-      schoolReport: 'school_report',
-      assessmentProfile: 'assessment_profile',
-      assessmentCompleted: 'assessment_completed',
-      performanceMetrics: 'performance_metrics',
-    };
-
+    // Compute the change-set for the revision history before issuing the update.
     const changes: { field: string; oldValue: any; newValue: any }[] = [];
-
     for (const [key, value] of Object.entries(data)) {
-      if (value !== undefined && fieldMap[key]) {
-        updates.push(`${fieldMap[key]} = $${paramIndex++}`);
-        values.push(key.includes('Report') || key.includes('Profile') || key.includes('Metrics')
-          ? JSON.stringify(value)
-          : value
-        );
-
-        // Track changes for history
-        const oldValue = existing[fieldMap[key].replace(/_([a-z])/g, (g) => g[1].toUpperCase())];
-        if (JSON.stringify(oldValue) !== JSON.stringify(value)) {
-          changes.push({ field: key, oldValue, newValue: value });
-        }
+      if (value === undefined || !STUDENT_PROFILES_FIELD_MAP[key]) continue;
+      const column = STUDENT_PROFILES_FIELD_MAP[key];
+      const oldValue = existing[column.replace(/_([a-z])/g, (g) => g[1].toUpperCase())];
+      if (JSON.stringify(oldValue) !== JSON.stringify(value)) {
+        changes.push({ field: key, oldValue, newValue: value });
       }
     }
 
-    if (updates.length === 0) {
+    const result = await applyDynamicUpdate({
+      table: 'student_profiles',
+      fields: data,
+      fieldMap: STUDENT_PROFILES_FIELD_MAP,
+      jsonFields: STUDENT_PROFILE_JSON_FIELDS,
+      whereSql: 'id = ?',
+      whereValues: [id],
+    });
+
+    if (!result) {
       return res.status(400).json({ error: 'No updates provided' });
     }
-
-    updates.push('updated_at = NOW()');
-    values.push(id);
-
-    const result = await query(
-      `UPDATE student_profiles SET ${updates.join(', ')} WHERE id = $${paramIndex} RETURNING *`,
-      values
-    );
 
     // Create revision if there were changes
     if (changes.length > 0) {

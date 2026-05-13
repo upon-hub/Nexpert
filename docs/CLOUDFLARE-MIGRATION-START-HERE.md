@@ -2,13 +2,15 @@
 
 **Plan summary and how to run each phase.** All code and docs are already in this repo; follow the steps below to execute P0 → P6.
 
+> **Before you start:** see [`ACCOUNTS.md`](ACCOUNTS.md) for the full accounts & secrets checklist (what to sign up for, what env vars go where).
+
 ---
 
 ## What’s the plan?
 
 | Phase | What it is | Outcome |
 |-------|------------|---------|
-| **P0** | DNS and edge on Cloudflare only | Domain, DNS, SSL, WAF on Cloudflare; app still on Vercel/Render. |
+| **P0** | DNS and edge on Cloudflare only | Domain, DNS, SSL, WAF on Cloudflare. Nothing deployed yet — start directly on Cloudflare at P1/P2. |
 | **P1** | Frontend on Cloudflare Pages | React app on Pages + CDN; API still on Render. |
 | **P2** | PoC Worker (health + universities) | One Worker with `/health` and `/api/universities`; validate Workers runtime. |
 | **P3** | Data migration design | D1 schema and migration strategy; optional D1 DB + migration SQL. |
@@ -39,7 +41,7 @@ You can start P0 immediately (no code changes). P1 is config-only. P2–P4 use t
 1. Add your site in [Cloudflare Dashboard](https://dash.cloudflare.com) (e.g. `nexpert.co.nz`).
 2. At your domain registrar, switch nameservers to the two Cloudflare nameservers.
 3. In Cloudflare: **SSL/TLS** → Full or Full (strict); **Security** → enable WAF/Bot Fight Mode if desired.
-4. Keep existing DNS records (e.g. `www` → Vercel, `api` → Render) or point them after P1/P2.
+4. No existing frontend/API deployments — DNS records for `www` and `api` will be added during P1 (Pages) and P2 (Worker).
 5. Verify: open your site and `https://api.yourdomain/health` (or current API URL).
 
 No repo changes required.
@@ -52,10 +54,9 @@ No repo changes required.
 
 1. In Cloudflare: **Workers & Pages** → **Create** → **Pages** → **Connect to Git** → select your repo.
 2. Build: **Build command** = `npm run build`, **Build output directory** = `dist`, **Root** = (blank).
-3. Add env vars: `VITE_API_URL` = your Render API URL (e.g. `https://nexpert-api.onrender.com/api`), plus any other `VITE_*` from your app.
+3. Add env vars: `VITE_API_URL` = your Worker URL once P2 ships (e.g. `https://api.nexpert.co.nz`), plus any other `VITE_*` from your app. For the initial P1 deploy, leave `VITE_API_URL` pointing at the temporary local/dev API URL until P2.
 4. Deploy; then add custom domain (e.g. `www.nexpert.co.nz`) under **Custom domains**.
-5. In Render, set `FRONTEND_URL` to your new Pages URL so CORS works.
-6. Optional: stop using Vercel for the frontend and point DNS `www` to Pages.
+5. Update `FRONTEND_URL` in the Worker's secrets once P2 is live so CORS works.
 
 ---
 
@@ -119,7 +120,7 @@ The Worker code is already there; you only configure D1 and secrets.
    - Stop or delete the Render service.
    - If fully on D1: export Supabase, then remove Supabase project.
    - If you used Upstash: remove Redis usage and delete the Upstash DB.
-2. Update [CLOUD-DEPLOYMENT-GUIDE.md](CLOUD-DEPLOYMENT-GUIDE.md) and [INFRASTRUCTURE.md](../INFRASTRUCTURE.md) to describe the Cloudflare stack as the primary deployment.
+2. Legacy deployment docs are already archived under [archive/](archive/) — `CLOUD-DEPLOYMENT-GUIDE.md`, `INFRASTRUCTURE-legacy.md`, `DEPLOYMENT-legacy.md`. Update `README.md`, `CLAUDE.md`, and the current `INFRASTRUCTURE.md` stub if any Render/Supabase/Upstash references remain.
 
 ---
 

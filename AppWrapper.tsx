@@ -1,207 +1,221 @@
-import React, { useState, useEffect } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
+import {
+  BrowserRouter,
+  Navigate,
+  Outlet,
+  Route,
+  Routes,
+  useNavigate,
+  useParams,
+} from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import App from './App';
 
-// New Components
-import { AuthLayout } from './components/auth/AuthLayout';
-import { LoginForm } from './components/auth/LoginForm';
-import { SignupWizard } from './components/auth/SignupWizard';
-import { ForgotPassword } from './components/auth/ForgotPassword';
-import { ReferralLanding } from './components/referral/ReferralLanding';
-import { ReferralDashboard } from './components/referral/ReferralDashboard';
-import { PricingPage } from './components/billing/PricingPage';
-import { BillingDashboard } from './components/billing/BillingDashboard';
-import { ParentDashboard } from './components/dashboard/ParentDashboard';
-import { IndividualDashboard } from './components/dashboard/IndividualDashboard';
+// Lazy-load heavy auth/billing/dashboard chunks so they don't bloat the
+// initial bundle (each comes in only when the user navigates to that route).
+const AuthLayout = lazy(() => import('./components/auth/AuthLayout').then((m) => ({ default: m.AuthLayout })));
+const LoginForm = lazy(() => import('./components/auth/LoginForm').then((m) => ({ default: m.LoginForm })));
+const SignupWizard = lazy(() => import('./components/auth/SignupWizard').then((m) => ({ default: m.SignupWizard })));
+const ForgotPassword = lazy(() => import('./components/auth/ForgotPassword').then((m) => ({ default: m.ForgotPassword })));
+const ReferralLanding = lazy(() => import('./components/referral/ReferralLanding').then((m) => ({ default: m.ReferralLanding })));
+const ReferralDashboard = lazy(() => import('./components/referral/ReferralDashboard').then((m) => ({ default: m.ReferralDashboard })));
+const PricingPage = lazy(() => import('./components/billing/PricingPage').then((m) => ({ default: m.PricingPage })));
+const BillingDashboard = lazy(() => import('./components/billing/BillingDashboard').then((m) => ({ default: m.BillingDashboard })));
 
-type RouteView =
-  | 'app'
-  | 'login'
-  | 'register'
-  | 'forgot-password'
-  | 'referral-landing'
-  | 'referrals'
-  | 'pricing'
-  | 'billing';
+function FullPageSpinner() {
+  return (
+    <div
+      className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center"
+      role="status"
+      aria-label="Loading"
+    >
+      <div className="animate-spin w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full" />
+    </div>
+  );
+}
 
-function AppContent() {
-  const { isAuthenticated, isLoading, user } = useAuth();
-  const [currentView, setCurrentView] = useState<RouteView>('app');
-  const [referralCode, setReferralCode] = useState<string | null>(null);
-  const [referralDiscount, setReferralDiscount] = useState<number | null>(null);
+/**
+ * Centralized referral-code state. The code arrives via /r/:code (public link),
+ * is persisted in localStorage so it survives navigation through auth/pricing,
+ * and is consumed by SignupWizard + PricingPage.
+ */
+function useReferralCode(): {
+  code: string | null;
+  discount: number | null;
+  setReferral: (code: string, discount: number | null) => void;
+} {
+  const [code, setCode] = useState<string | null>(() => localStorage.getItem('referral_code'));
+  const [discount, setDiscount] = useState<number | null>(() => {
+    const v = localStorage.getItem('referral_discount');
+    return v ? parseInt(v, 10) : null;
+  });
 
-  // Handle URL-based routing
-  useEffect(() => {
-    const handleRouting = () => {
-      const hash = window.location.hash.slice(1);
-      const path = window.location.pathname;
-
-      // Check for referral links
-      if (path.startsWith('/r/')) {
-        const code = path.slice(3);
-        if (code) {
-          setReferralCode(code);
-          setCurrentView('referral-landing');
-          return;
-        }
-      }
-
-      // Check for stored referral from landing
-      const storedCode = localStorage.getItem('referral_code');
-      const storedDiscount = localStorage.getItem('referral_discount');
-      if (storedCode) {
-        setReferralCode(storedCode);
-        if (storedDiscount) {
-          setReferralDiscount(parseInt(storedDiscount, 10));
-        }
-      }
-
-      // Handle hash-based routing
-      switch (hash) {
-        case 'login':
-          setCurrentView('login');
-          break;
-        case 'register':
-          setCurrentView('register');
-          break;
-        case 'forgot-password':
-          setCurrentView('forgot-password');
-          break;
-        case 'referrals':
-          setCurrentView('referrals');
-          break;
-        case 'pricing':
-          setCurrentView('pricing');
-          break;
-        case 'billing':
-          setCurrentView('billing');
-          break;
-        default:
-          setCurrentView('app');
-      }
-    };
-
-    handleRouting();
-    window.addEventListener('hashchange', handleRouting);
-    return () => window.removeEventListener('hashchange', handleRouting);
-  }, []);
-
-  const navigateTo = (view: RouteView) => {
-    if (view === 'app') {
-      window.location.hash = '';
-    } else {
-      window.location.hash = view;
+  const setReferral = (newCode: string, newDiscount: number | null) => {
+    localStorage.setItem('referral_code', newCode);
+    if (newDiscount != null) {
+      localStorage.setItem('referral_discount', String(newDiscount));
     }
-    setCurrentView(view);
+    setCode(newCode);
+    setDiscount(newDiscount);
   };
 
-  // Loading state
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 flex items-center justify-center">
-        <div className="animate-spin w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full"></div>
-      </div>
-    );
-  }
+  return { code, discount, setReferral };
+}
 
-  // Referral landing page (public)
-  if (currentView === 'referral-landing' && referralCode) {
-    return (
-      <ReferralLanding
-        referralCode={referralCode}
-        onContinue={(code, discount) => {
-          setReferralCode(code);
-          setReferralDiscount(discount);
-          navigateTo(isAuthenticated ? 'pricing' : 'register');
-        }}
+function ReferralLandingRoute({
+  setReferral,
+}: {
+  setReferral: (code: string, discount: number | null) => void;
+}) {
+  const { code } = useParams<{ code: string }>();
+  const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
+
+  if (!code) return <Navigate to="/" replace />;
+
+  return (
+    <ReferralLanding
+      referralCode={code}
+      onContinue={(c, discount) => {
+        setReferral(c, discount);
+        navigate(isAuthenticated ? '/pricing' : '/register');
+      }}
+    />
+  );
+}
+
+function LoginRoute() {
+  const navigate = useNavigate();
+  return (
+    <AuthLayout>
+      <LoginForm
+        onSuccess={() => navigate('/')}
+        onSwitchToRegister={() => navigate('/register')}
+        onForgotPassword={() => navigate('/forgot-password')}
       />
-    );
-  }
+    </AuthLayout>
+  );
+}
 
-  // Auth pages (public)
-  if (!isAuthenticated) {
-    switch (currentView) {
-      case 'login':
-        return (
-          <AuthLayout>
-            <LoginForm
-              onSuccess={() => navigateTo('app')}
-              onSwitchToRegister={() => navigateTo('register')}
-              onForgotPassword={() => navigateTo('forgot-password')}
+function RegisterRoute({ initialReferralCode }: { initialReferralCode?: string }) {
+  const navigate = useNavigate();
+  return (
+    <AuthLayout>
+      <SignupWizard
+        onSuccess={() => navigate('/')}
+        onSwitchToLogin={() => navigate('/login')}
+        initialReferralCode={initialReferralCode}
+      />
+    </AuthLayout>
+  );
+}
+
+function ForgotPasswordRoute() {
+  const navigate = useNavigate();
+  return (
+    <AuthLayout>
+      <ForgotPassword onBack={() => navigate('/login')} />
+    </AuthLayout>
+  );
+}
+
+function PricingRoute({
+  referralCode,
+  referralDiscount,
+}: {
+  referralCode?: string;
+  referralDiscount?: number;
+}) {
+  const navigate = useNavigate();
+  return (
+    <PricingPage
+      referralCode={referralCode}
+      referralDiscount={referralDiscount ?? undefined}
+      onClose={() => navigate('/')}
+    />
+  );
+}
+
+function BillingRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <BillingDashboard onUpgrade={() => navigate('/pricing')} />
+    </div>
+  );
+}
+
+function ReferralsRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <ReferralDashboard onBack={() => navigate('/')} />
+    </div>
+  );
+}
+
+function RequireAuth() {
+  const { isAuthenticated, isLoading } = useAuth();
+  if (isLoading) return <FullPageSpinner />;
+  if (!isAuthenticated) return <Navigate to="/login" replace />;
+  return <Outlet />;
+}
+
+function RouteTree() {
+  const { isLoading } = useAuth();
+  const { code, discount, setReferral } = useReferralCode();
+
+  // Capture /r/:code referral arrivals before AuthContext resolves so the
+  // landing handoff is preserved through any redirects.
+  useEffect(() => {
+    // No-op: useReferralCode reads localStorage on mount, which is enough for
+    // direct navigations. The /r/:code route below handles fresh arrivals.
+  }, []);
+
+  if (isLoading) return <FullPageSpinner />;
+
+  return (
+    <Suspense fallback={<FullPageSpinner />}>
+      <Routes>
+        {/* Public referral entry point: /r/<code> */}
+        <Route path="/r/:code" element={<ReferralLandingRoute setReferral={setReferral} />} />
+
+        {/* Public auth pages */}
+        <Route path="/login" element={<LoginRoute />} />
+        <Route path="/register" element={<RegisterRoute initialReferralCode={code ?? undefined} />} />
+        <Route path="/forgot-password" element={<ForgotPasswordRoute />} />
+        <Route
+          path="/pricing"
+          element={
+            <PricingRoute
+              referralCode={code ?? undefined}
+              referralDiscount={discount ?? undefined}
             />
-          </AuthLayout>
-        );
-
-      case 'register':
-        return (
-          <AuthLayout>
-            <SignupWizard
-              onSuccess={() => navigateTo('app')}
-              onSwitchToLogin={() => navigateTo('login')}
-              initialReferralCode={referralCode || undefined}
-            />
-          </AuthLayout>
-        );
-
-      case 'forgot-password':
-        return (
-          <AuthLayout>
-            <ForgotPassword
-              onBack={() => navigateTo('login')}
-            />
-          </AuthLayout>
-        );
-
-      case 'pricing':
-        return (
-          <PricingPage
-            referralCode={referralCode || undefined}
-            referralDiscount={referralDiscount || undefined}
-            onClose={() => navigateTo('app')}
-          />
-        );
-
-      default:
-        // Continue to main App for landing page
-        return <App />;
-    }
-  }
-
-  // Authenticated routes
-  switch (currentView) {
-    case 'referrals':
-      return (
-        <div className="min-h-screen bg-gray-50">
-          <ReferralDashboard onBack={() => navigateTo('app')} />
-        </div>
-      );
-
-    case 'pricing':
-      return (
-        <PricingPage
-          referralCode={referralCode || undefined}
-          referralDiscount={referralDiscount || undefined}
-          onClose={() => navigateTo('app')}
+          }
         />
-      );
 
-    case 'billing':
-      return (
-        <div className="min-h-screen bg-gray-50">
-          <BillingDashboard onUpgrade={() => navigateTo('pricing')} />
-        </div>
-      );
+        {/* Authenticated-only routes */}
+        <Route element={<RequireAuth />}>
+          <Route path="/billing" element={<BillingRoute />} />
+          <Route path="/referrals" element={<ReferralsRoute />} />
+        </Route>
 
-    default:
-      // Main app
-      return <App />;
-  }
+        {/* Default: main app (handles its own auth/landing internally for now) */}
+        <Route path="*" element={<App />} />
+      </Routes>
+    </Suspense>
+  );
 }
 
 export default function AppWrapper() {
   return (
-    <AuthProvider>
-      <AppContent />
-    </AuthProvider>
+    <BrowserRouter>
+      <AuthProvider>
+        <ErrorBoundary>
+          <RouteTree />
+        </ErrorBoundary>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }

@@ -21,8 +21,13 @@ async function migrateDoors() {
 
     const client = await pool.connect();
     try {
+      await client.query('BEGIN');
       await client.query(sql);
+      await client.query('COMMIT');
       console.log('Doors migration completed successfully.');
+    } catch (error) {
+      await client.query('ROLLBACK');
+      throw error;
     } finally {
       client.release();
     }

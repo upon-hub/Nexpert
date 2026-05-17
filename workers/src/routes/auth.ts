@@ -5,7 +5,7 @@ import { Hono } from "hono";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import type { Bindings } from "../types.js";
-import { signToken, getTokenFromRequest, verifyToken, getUserFromD1 } from "../lib/auth.js";
+import { signToken } from "../lib/auth.js";
 import { randomId, generateSecureToken, generateReferralCode } from "../lib/utils.js";
 import { checkAuthRateLimit, getClientIp } from "../lib/rateLimit.js";
 

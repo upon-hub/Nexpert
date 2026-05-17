@@ -33,3 +33,7 @@ api/.env.*
 # Cloudflare Wrangler cache
 .wrangler/
 workers/.wrangler/
+workers/.dev.vars
+
+# Claude Code — local (machine-specific) settings
+.claude/settings.local.json

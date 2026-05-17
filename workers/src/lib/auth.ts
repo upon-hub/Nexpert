@@ -3,6 +3,7 @@
  */
 import { SignJWT, jwtVerify } from "jose";
 import type { Context } from "hono";
+import { getCookie } from "hono/cookie";
 import type { Bindings } from "../types.js";
 
 export interface AuthUser {
@@ -50,11 +51,11 @@ export async function signToken(
   return jwt;
 }
 
-export function getTokenFromRequest(c: Context<{ Bindings: Bindings }>): string | null {
+export function getTokenFromRequest<E extends { Bindings: Bindings }>(c: Context<E>): string | null {
   const authHeader = c.req.header("Authorization");
   const bearer = authHeader?.startsWith("Bearer ") ? authHeader.slice(7) : null;
   if (bearer) return bearer;
-  return c.req.cookie("token") ?? null;
+  return getCookie(c, "token") ?? null;
 }
 
 export async function getUserFromD1(

@@ -16,6 +16,7 @@ import { aiRouter } from './routes/ai.js';
 import { aiConfigRouter } from './routes/aiConfig.js';
 import paypalRouter from './routes/paypal.js';
 import gdprRouter from './routes/gdpr.js';
+import { counsellorRouter } from './routes/counsellor.js';
 import { errorHandler } from './middleware/errorHandler.js';
 import { requestLogger } from './middleware/requestLogger.js';
 import { pool } from './config/database.js';
@@ -90,6 +91,7 @@ app.use('/api/ai', aiRouter);
 app.use('/api/admin', aiConfigRouter);
 app.use('/api/paypal', paypalRouter);
 app.use('/api/gdpr', gdprRouter);
+app.use('/api/counsellor', counsellorRouter);
 
 // Error handling
 app.use(errorHandler);

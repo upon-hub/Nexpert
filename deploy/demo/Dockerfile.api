@@ -1,0 +1,33 @@
+# Backend API container for Nexpert counsellor MVP demo.
+# Builds from /api workspace. Includes the doors engine seed step.
+FROM node:20-slim AS build
+WORKDIR /app
+
+# Install OS deps for bcrypt
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY api/package.json api/package-lock.json* ./
+RUN npm install --no-audit --no-fund
+
+COPY api/tsconfig.json ./
+COPY api/src ./src
+COPY api/scripts ./scripts
+RUN npm run build
+
+# ---- runtime ----
+FROM node:20-slim AS runtime
+WORKDIR /app
+RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist ./dist
+COPY --from=build /app/src ./src
+COPY --from=build /app/package.json ./package.json
+COPY --from=build /app/scripts ./scripts
+# tsx is needed for the migration/seed scripts (tsx in devDeps was installed above)
+
+EXPOSE 3001
+ENV NODE_ENV=production
+CMD ["node", "dist/index.js"]

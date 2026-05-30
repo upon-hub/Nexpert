@@ -22,6 +22,7 @@ const ReferralLanding = lazy(() => import('./components/referral/ReferralLanding
 const ReferralDashboard = lazy(() => import('./components/referral/ReferralDashboard').then((m) => ({ default: m.ReferralDashboard })));
 const PricingPage = lazy(() => import('./components/billing/PricingPage').then((m) => ({ default: m.PricingPage })));
 const BillingDashboard = lazy(() => import('./components/billing/BillingDashboard').then((m) => ({ default: m.BillingDashboard })));
+const CounsellorApp = lazy(() => import('./components/counsellor/CounsellorApp'));
 
 function FullPageSpinner() {
   return (
@@ -200,6 +201,9 @@ function RouteTree() {
           <Route path="/billing" element={<BillingRoute />} />
           <Route path="/referrals" element={<ReferralsRoute />} />
         </Route>
+
+        {/* Counsellor MVP — uses its own session token, independent of consumer AuthContext */}
+        <Route path="/counsellor/*" element={<CounsellorApp />} />
 
         {/* Default: main app (handles its own auth/landing internally for now) */}
         <Route path="*" element={<App />} />

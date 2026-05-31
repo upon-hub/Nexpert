@@ -29,39 +29,45 @@ The platform follows a **"Premium SaaS"** design philosophy, providing data-driv
 - **Color System**: Deep Indigo (#00204E) primary, with vibrant accents (Blue, Rose, Emerald) for profile differentiation
 
 ### AI & Intelligence
-- **Google Gemini API** (`@google/genai` v1.33.0):
-  - `gemini-3-pro-preview`: Complex reasoning for strategic plan generation
-  - `gemini-3-flash-preview`: Real-time counseling and chat interactions
-- **Structured Output**: JSON schema validation for type-safe AI responses
+- **Multi-provider orchestrator** (`api/src/services/ai/orchestrator.ts`) with circuit breaker:
+  - **Google Gemini** (`@google/genai`) — `gemini-2.5-flash` primary for cost
+  - **OpenAI** (`gpt-4o-mini` / `gpt-4o`) — fallback
+  - **Anthropic Claude** (`claude-haiku-4-5` / `claude-sonnet-4-6`) — fallback
+- **Structured output**: JSON schema validation for type-safe AI responses
+- **Token usage**: tracked per user per subscription period in `ai_usage_records`
 
 ### UI Components & Icons
 - **Lucide React** (v0.561.0): Modern icon library
-- **Recharts** (v3.5.1): Data visualization for performance metrics
+- **Recharts** (v3.5.1): Data visualization for performance metrics and door-status timelines
 
 ### Data Layer
-- **LocalStorage**: Mock database implementation for client-side persistence
-- **Static University Repository**: Pre-loaded database of 16 top-tier universities (NZ & AU)
-- **PostgreSQL**: Production database with Redis caching (via backend API)
+- **PostgreSQL** (Supabase in cloud, local Postgres in dev): all persistent state. There is no client-side mock database in the current architecture.
+- **University dataset** (`data/universities_canonical.json`): 76 verified institutions across NZ, AU, UK, US with curriculum-specific entry requirements and rankings.
+- **Door definitions** (`api/src/db/seed/door_definitions.ts`): 12 admission pathways with thresholds per curriculum.
+- **Redis** (Upstash): rate-limit counters, session cache (optional in dev).
 
 ### Backend Stack
-- **Node.js + Express**: Backend API server
-- **PostgreSQL**: Relational database for user data
-- **Redis**: Session and cache storage
-- **JWT**: Authentication tokens
+- **Node.js 20 + Express 4 (ESM)**: HTTP API server
+- **TypeScript 5**: strict mode
+- **PostgreSQL 16**: relational database
+- **Redis 7**: rate limiting and cache
+- **JWT** (`jose` + `jsonwebtoken`): consumer auth tokens
+- **Opaque session tokens** in `counsellor_sessions`: counsellor auth (separate from consumer JWT)
 
 ### Payment Integration
-- **Stripe**: Credit/debit card subscriptions
-- **PayPal**: Alternative payment method
+- **Stripe**: subscriptions (primary), webhook signatures verified via raw body middleware
+- **PayPal**: alternative payment method
 
 ### Security & Compliance
 - **AES-256-GCM**: PII encryption at rest
-- **GDPR Compliance**: Articles 15-21 implementation
-- **Bcrypt**: Password hashing
+- **GDPR**: Articles 15-21 implementation in `api/src/routes/gdpr.ts`
+- **bcrypt**: password hashing
+- **Startup secret validation**: `JWT_SECRET` rejected if < 32 chars (`api/src/config/secrets.ts`)
 
 ### Development Tools
+- **tsx**: TypeScript ESM runner with watch mode
 - **@vitejs/plugin-react**: React plugin for Vite
-- **@types/node**: Node.js type definitions
-- **PM2**: Process management (production)
+- **@types/node, @types/express, @types/pg, @types/bcrypt**: type definitions
 
 ---
 
@@ -84,9 +90,10 @@ React functional components with hooks-based state management:
 
 ### Service Layer Pattern
 Separation of concerns with dedicated service modules:
-- **AI Service**: `services/geminiService.ts` - Handles all Gemini API interactions
-- **Data Service**: `services/mockDb.ts` - Abstracts LocalStorage operations
-- **Repository Service**: `services/universityData.ts` - Static university data source
+- **Consumer API client**: `services/apiClient.ts` - JWT-authenticated requests to the consumer endpoints
+- **Counsellor API client**: `services/counsellorApi.ts` - opaque-token-authenticated requests to `/api/counsellor/*`
+- **AI proxy**: `services/geminiService.ts` (legacy) and `api/src/routes/ai.ts` (current) - all AI calls go through the backend proxy
+- **Static data**: `services/schoolData.ts` and `data/universities.ts` - shipped reference data
 
 ---
 
@@ -133,9 +140,25 @@ App.tsx (Root Container)
 ├── Referrals
 │   ├── ReferralDashboard.tsx
 │   └── ReferralLanding.tsx
-└── Legal
-    └── PrivacyPolicy.tsx
+├── Legal
+│   └── PrivacyPolicy.tsx
+└── Counsellor (B2B2C MVP — accessed at /counsellor)
+    ├── CounsellorApp.tsx          (shell + auth gate)
+    ├── CounsellorLogin.tsx
+    ├── CohortDashboard.tsx        (4 status cards + filterable student table)
+    ├── StudentDetailView.tsx      (12 doors + 26-week timeline chart)
+    └── ParentBriefModal.tsx       (AI-generated meeting brief)
 ```
+
+### Counsellor product architecture
+
+The counsellor product shares the doors engine, university dataset, and AI orchestrator with the family product, but runs on its own auth + routes + UI tree:
+
+- **Routes**: `api/src/routes/counsellor.ts` — login, me/schools, cohort, student detail, parent brief
+- **Auth**: `api/src/middleware/counsellorAuth.ts` — opaque session tokens (not JWT), separate from consumer
+- **Schema additions**: `schools`, `counsellor_users`, `counsellor_school_assignments`, `counsellor_sessions` (migration `0003_counsellor_mvp.sql`)
+- **Data isolation**: every counsellor endpoint joins through `counsellor_school_assignments` to verify the counsellor is assigned to the school containing the requested student
+- **Demo cohort**: `api/src/db/seed-demo-cohort.ts` — 187 realistic students × 12 doors × 26 weekly snapshots, fully populated for demo screensharing
 
 ### Component Responsibilities
 
@@ -274,66 +297,56 @@ The application uses React's built-in state management with hooks:
 ```
 
 ### Data Persistence
-- **LocalStorage**: Student and parent profiles persisted in browser storage
-- **Keys**: 
-  - `sfp_parents`: ParentProfile[]
-  - `sfp_students`: StudentProfile[]
-- **Initialization**: Mock data loaded if LocalStorage is empty
+All persistent state lives in **PostgreSQL** behind the API. There is no client-side database. Frontend caches lightweight UI state (active profile id, language preference) in `localStorage`, but every read and write of student / parent / chat / assessment data is an API call.
 
 ---
 
 ## Service Layer
 
-### `services/geminiService.ts`
+### Backend AI (`api/src/services/ai/`)
 
-#### `generateStrategicPlan(profile: StudentProfile): Promise<AIResponse>`
-- **Model**: `gemini-3-pro-preview`
-- **Purpose**: Generate comprehensive 2-year strategic roadmap
-- **Input**: Student profile with curriculum, targets, interests
-- **Output**: Structured JSON with university goals, pathways, term plans, weekly schedules
-- **Features**:
-  - Curriculum-specific prompt engineering (NCEA/IB/Cambridge)
-  - University database grounding for accurate requirements
-  - JSON schema validation for type safety
-  - Error handling with fallback response
+The frontend never calls AI providers directly. All AI traffic flows through `POST /api/ai/*` routes, which delegate to the orchestrator.
 
-#### `chatWithCounselor(history, message): Promise<string>`
-- **Model**: `gemini-3-flash-preview`
-- **Purpose**: Real-time conversational counseling
-- **Input**: Conversation history and user message
-- **Output**: AI response text
-- **Features**:
-  - Context-aware responses based on student profile
-  - Fast response times for interactive chat
+#### `orchestrator.ts`
+Multi-provider AI dispatcher with a circuit breaker. Tries providers in cost-then-reliability order, opens the circuit on repeated failures, falls through to the next provider.
 
-### `services/universityData.ts`
+Default fallback chain: **Gemini 2.5 Flash → OpenAI gpt-4o-mini → Claude Haiku 4.5**.
 
-#### Static University Repository
-- **Structure**: Array of `University` objects
-- **Content**: 16 universities (8 NZ + 8 AU)
-- **Data Includes**:
-  - University metadata (name, location, QS rank, logo)
-  - Degree programs with requirements
-  - Prerequisites by curriculum (NCEA/IB/ATAR)
-  - Major specializations
-- **Usage**: Referenced by AI service for grounding and by UI for display
+Per-feature model selection (chat vs strategic plan) is governed by `ai_routing_policies` in the database (see `api/src/routes/aiConfig.ts`).
 
-### `services/mockDb.ts`
+#### Per-provider modules
+- `providers/gemini.ts` — Google Generative AI SDK
+- `providers/openai.ts` — OpenAI SDK
+- `providers/claude.ts` — Anthropic SDK
+- `providers/azure.ts` — Azure OpenAI
 
-#### Database Interface
-```typescript
-db = {
-  getParents(): ParentProfile[]
-  getStudents(parentId?: string): StudentProfile[]
-  saveParent(parent: ParentProfile): void
-  saveStudent(student: StudentProfile): void
-  deleteStudent(id: string): void
-}
-```
+#### Usage tracking
+Every request is recorded in `ai_usage` (per-call) and aggregated into `ai_usage_records` (per subscription period) for billing and rate limiting.
 
-- **Storage**: Browser LocalStorage
-- **Isolation**: Students filtered by `parentId` for multi-tenant security
-- **Initialization**: Pre-populated with sample data if empty
+### Counsellor services (`api/src/services/`)
+
+#### `doorsStatusEngine.ts`
+Pure deterministic engine. Given a `StudentInput` and a list of `DoorDefinition`s, returns `DoorStatusResult[]` with status (OPEN / NARROWING / CLOSED / EFFECTIVELY_CLOSED), trajectory (STABLE / IMPROVING / AT_RISK / BEHIND), rationale text, and gap summary. No I/O. Unit-testable.
+
+#### `cohortService.ts`
+Loads all students for a school, runs the doors engine across each, and aggregates into a cohort summary with status buckets. Filters out curriculum-ineligible and unreachable doors so the triage signal is actionable rather than noise.
+
+#### `parentBriefService.ts`
+Generates a counsellor-facing parent-meeting brief. Calls Gemini 2.5 Flash for the live version; falls back to a deterministic brief built from engine output when no API key is configured.
+
+### Frontend service layer (`/services/`)
+
+- `apiClient.ts` — consumer JWT-authenticated client for the family product
+- `counsellorApi.ts` — opaque-token client for `/api/counsellor/*`
+- `schoolData.ts` — static NZ school directory (autocomplete)
+- `geminiService.ts` — legacy frontend helper, retained for components that haven't migrated to the proxy yet; all new code should call the backend
+
+### Static datasets (`/data/`)
+
+- `universities_canonical.json` — 76 universities (NZ 8, AU 8, UK 30, US 30) with curriculum-specific entry requirements and rankings
+- `assessments/riasec-official.ts` — 42 official RIASEC questions
+- `assessments/tahatu-framework.ts` — 6 NZ vocational pathways with 2024–2034 labour market data
+- `evidence_log.json` — source URL audit log for every university entry requirement
 
 ### `data/assessments/riasec-official.ts`
 
@@ -622,9 +635,11 @@ GEMINI_API_KEY=your_api_key_here
 - **XSS Prevention**: React's built-in escaping
 
 ### Data Privacy
-- **LocalStorage**: Client-side only, no server transmission
-- **No Authentication**: Currently mock (production would require backend)
-- **Student Data**: Isolated by parent account boundaries
+- **PostgreSQL only**: All persistent data lives on the backend; the browser holds session tokens and lightweight UI preferences only
+- **JWT + bcrypt auth**: Real authentication via `api/src/routes/auth.ts` — no mock auth path remains in production code
+- **Student data isolation**: Enforced at the API layer by `parent_id` filtering on every consumer query; counsellor queries verify school assignment before returning student data
+- **GDPR compliance**: Articles 15–21 implemented in `api/src/routes/gdpr.ts` (export, deletion, audit log)
+- **PII encryption at rest**: AES-256-GCM for sensitive fields
 
 ---
 

@@ -1,0 +1,86 @@
+# Nexpert counsellor MVP — full demo stack.
+# Run from project root:
+#   cp deploy/demo/.env.demo.example deploy/demo/.env.demo
+#   (edit .env.demo if you want a real Gemini key)
+#   docker compose -f deploy/demo/docker-compose.demo.yml --env-file deploy/demo/.env.demo up -d
+#   docker compose -f deploy/demo/docker-compose.demo.yml --env-file deploy/demo/.env.demo exec api npm run demo:reset
+#
+# Access: http://localhost:8080/counsellor
+# Login: demo@nexpert.nz / demo
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nexpert}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexpert_demo_password}
+      POSTGRES_DB: ${POSTGRES_DB:-nexpert_demo}
+    volumes:
+      - demo_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nexpert} -d ${POSTGRES_DB:-nexpert_demo}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/demo/Dockerfile.api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nexpert}:${POSTGRES_PASSWORD:-nexpert_demo_password}@db:5432/${POSTGRES_DB:-nexpert_demo}
+      JWT_SECRET: ${JWT_SECRET:-demo-jwt-secret-not-for-production-use-please-rotate-32chars}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+      # Demo data sizing (optional overrides)
+      DEMO_SCHOOL_NAME: ${DEMO_SCHOOL_NAME:-Westlake Demo High School}
+      DEMO_COHORT_SIZE: ${DEMO_COHORT_SIZE:-187}
+      DEMO_WEEKS_HISTORY: ${DEMO_WEEKS_HISTORY:-26}
+      # AI key (optional — if unset, parent-brief falls back to deterministic engine output)
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      # Disable unused secret validation for the demo
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_demo_unused}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-whsec_demo_unused}
+      STRIPE_PREMIUM_PRICE_ID: price_demo
+      STRIPE_PREMIUM_MONTHLY_PRICE_ID: price_demo
+      STRIPE_FAMILY_PRICE_ID: price_demo
+      STRIPE_FAMILY_MONTHLY_PRICE_ID: price_demo
+      RESEND_API_KEY: ${RESEND_API_KEY:-re_demo_unused}
+      FROM_EMAIL: ${FROM_EMAIL:-demo@nexpert.local}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-demo@nexpert.nz}
+      PAYPAL_CLIENT_ID: demo
+      PAYPAL_CLIENT_SECRET: demo
+      PAYPAL_WEBHOOK_ID: demo
+      PAYPAL_PREMIUM_PLAN_ID: demo
+      PAYPAL_FAMILY_PLAN_ID: demo
+    ports:
+      - "${API_PORT:-3001}:3001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/demo/Dockerfile.web
+      args:
+        # Browser hits /api directly via nginx proxy — no host needed
+        VITE_API_URL: /api
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  demo_db_data:

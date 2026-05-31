@@ -9,10 +9,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation cleanup
+- **README.md rewritten** (539 → ~180 lines). Removed stale "Phase 7/8 Planned" roadmap (the CHANGELOG is now the authoritative change history). Quick Start corrected to include backend setup, not just `GEMINI_API_KEY`. Added counsellor demo section and counsellor-product context. Buried "Testing login" content promoted to the main Quick Start.
+- **CLAUDE.md rewritten**. Now reflects the two-product reality (family + counsellor MVP), references the deterministic Doors engine as the moat, documents the demo deployment stack, and lists important conventions (TypeScript ESM `.js` imports, transactional migrations, no fallback JWT secret, no mock DB).
+- **INFRASTRUCTURE.md rewritten** (7 lines → useful). Three deployment paths clearly laid out: local dev, counsellor demo stack, Cloudflare production target. Links to phase docs and account checklist.
+- **architecture.md spot-fixed**. Replaced wrong model names (`gemini-3-pro-preview`, `gemini-3-flash-preview` — never existed) with the actual multi-provider orchestrator (Gemini 2.5 Flash → OpenAI gpt-4o-mini → Claude Haiku 4.5). Removed obsolete "mockDb / LocalStorage as primary store" claims (Postgres has been authoritative since 0.5+). Added Counsellor product subsection to the component tree.
+- **`project-status.md` archived** (`docs/archive/project-status-2026-01.md`). Stale roadmap dated January 2026 / version 0.5.0 contradicting the CHANGELOG. CHANGELOG.md is the single source of truth for project state.
+- **Legacy VPS deploy scripts archived** (`deploy/archive/`). `setup-vps.sh`, `ecosystem.config.js`, and `backup.sh` belonged to the retired single-VPS architecture (PM2 + on-host Postgres at `/var/www/nexpert`). Replaced by `deploy/demo/` for the demo stack and the Cloudflare migration plan for production.
+
 ### Frontend
 - **`Card` UI primitive** (`components/ui/Card.tsx`). Composable `Card` + `CardHeader` + `CardBody` + `CardFooter` family with `variant` (surface/subtle/outline), `size` (sm/md/lg), `tone` (neutral/brand/success/warning/danger), opt-in `interactive` keyboard/focus behavior, and built-in `isLoading` / `isEmpty` states. Replaces drift across dashboards.
 - **AIPlanner Term view layout fix** (`components/AIPlanner.tsx`). Term cards retrofitted onto the new `Card` primitive: padding `p-8` → `p-5`, radius `rounded-[2rem]` → `rounded-2xl`, removed `h-full` stretching, grid gap `gap-8` → `gap-6`, added `2xl:grid-cols-3`. Cards no longer overstretch on wide screens.
 - **AIPlanner Weekly tiles** (`components/AIPlanner.tsx`). Activity tiles also moved onto `Card size="sm"`; dropped `h-full`.
+
+### Counsellor MVP (B2B2C wedge)
+- **Counsellor product surface** (`components/counsellor/`). New `/counsellor` route — login, cohort triage dashboard with status filters, student detail with 26-week door-status timeline, AI parent-meeting brief modal. Opaque-token auth, separate from consumer JWT.
+- **Counsellor backend** (`api/src/routes/counsellor.ts`, `services/cohortService.ts`, `services/parentBriefService.ts`, `middleware/counsellorAuth.ts`, `db/migrations/0003_counsellor_mvp.sql`, `db/seed-demo-cohort.ts`). Cohort service runs the existing deterministic Doors engine across a whole school in <30ms for 187 students × 12 doors. Parent-brief service uses Gemini 2.5 Flash with a deterministic fallback so the demo works without an API key.
+- **Demo deployment stack** (`deploy/demo/`). One-command Docker Compose stack: Postgres + Express API + nginx-served frontend. `./deploy/demo/setup-demo.sh` brings it up end-to-end with 187 seeded students and 26 weeks of door history pre-populated. Works on any Ubuntu / VPS / Azure VM / Oracle Cloud Always Free / Cloudflare Pages + remote API. Falls back gracefully to native non-Docker run for environments where Docker Hub is blocked.
 
 ---
 

@@ -29,6 +29,7 @@ export interface CohortStudent {
   open_count: number;
   at_risk_count: number;
   closed_count: number;
+  relevant_count: number;
 }
 
 export interface CohortSummary {
@@ -121,10 +122,26 @@ export async function getCohortForSchool(schoolId: string): Promise<CohortSummar
 
     const doorResults = computeAllDoorStatuses(doors, studentInput);
 
+    // For cohort aggregation, only consider doors that are:
+    //   (a) eligible by curriculum, and
+    //   (b) realistically reachable (within 80% of threshold) — otherwise a
+    //       generic-uni-bound student appears AT_RISK against Medicine, which
+    //       isn't actionable counsellor information.
+    const relevantResults = doorResults.filter(d => {
+      const def = doors.find(x => x.id === d.door_id);
+      if (!def || !def.eligible_credentials.includes(studentInput.curriculum)) return false;
+      const ratio = d.gap_summary?.credential_ratio;
+      // Include if door is OPEN/STABLE (track success), or close enough to reach
+      // (ratio >= 0.8) so the at-risk signal is actionable.
+      if (d.status === 'OPEN') return true;
+      if (ratio !== null && ratio !== undefined && ratio >= 0.8) return true;
+      return false;
+    });
+
     let worstStatus: any = 'OPEN';
     let worstTraj: any = 'STABLE';
     let openCount = 0, atRiskCount = 0, closedCount = 0;
-    for (const d of doorResults) {
+    for (const d of relevantResults) {
       if (statusRank(d.status) > statusRank(worstStatus)) worstStatus = d.status;
       if (trajRank(d.trajectory) > trajRank(worstTraj)) worstTraj = d.trajectory;
       if (d.status === 'OPEN') openCount++;
@@ -146,17 +163,24 @@ export async function getCohortForSchool(schoolId: string): Promise<CohortSummar
       open_count: openCount,
       at_risk_count: atRiskCount,
       closed_count: closedCount,
+      relevant_count: relevantResults.length,
     };
   });
 
-  // 5. Aggregate counts
+  // 5. Aggregate counts. Use the ratio of at-risk doors to total relevant doors
+  // so a "good" student with one weak door is STABLE, not AT_RISK.
   const by_status = { AT_RISK: 0, NARROWING: 0, STABLE: 0, EFFECTIVELY_CLOSED: 0 };
   for (const s of cohortStudents) {
-    if (s.worst_status === 'EFFECTIVELY_CLOSED') by_status.EFFECTIVELY_CLOSED++;
-    else if (s.worst_trajectory === 'BEHIND' || s.worst_trajectory === 'AT_RISK') {
-      if (s.worst_status === 'NARROWING') by_status.NARROWING++;
-      else by_status.AT_RISK++;
-    } else by_status.STABLE++;
+    if (s.open_count === 0) {
+      by_status.EFFECTIVELY_CLOSED++;
+    } else if (s.open_count >= 3 && s.open_count > s.at_risk_count) {
+      // Has multiple solid OPEN pathways and isn't dominated by at-risk: STABLE.
+      by_status.STABLE++;
+    } else if (s.open_count >= 1 && s.at_risk_count >= 2 && s.worst_trajectory === 'BEHIND') {
+      by_status.AT_RISK++;
+    } else {
+      by_status.NARROWING++;
+    }
   }
 
   return {

@@ -100,27 +100,28 @@ function generateSubjects(curriculum: Curriculum, yearLevel: number): { current:
 }
 
 function generateProjectedScores(curriculum: Curriculum, yearLevel: number) {
-  // Means tuned so ~25-30% of cohort end up AT_RISK / BEHIND across realistic doors
+  // Means tuned for a decile-9 school. Distribution gives a realistic mix of
+  // STABLE / NARROWING / AT_RISK in the cohort summary.
   const yearProgress = Math.min((yearLevel - 10) / 3, 1);
   if (curriculum === 'NCEA') {
-    const base = 180 + 60 * yearProgress;
+    const base = 215 + 50 * yearProgress; // Y11≈232, Y13≈265
     return {
-      ncea: clamp(Math.round(normalSample(base, 45)), 0, 320),
+      ncea: clamp(Math.round(normalSample(base, 38)), 0, 320),
       ib: null, cie: null,
     };
   }
   if (curriculum === 'IB') {
-    const base = 28 + 6 * yearProgress;
+    const base = 32 + 5 * yearProgress;
     return {
       ncea: null,
-      ib: clamp(Math.round(normalSample(base, 5)), 24, 45),
+      ib: clamp(Math.round(normalSample(base, 4)), 24, 45),
       cie: null,
     };
   }
-  const base = 90 + 30 * yearProgress;
+  const base = 110 + 25 * yearProgress;
   return {
     ncea: null, ib: null,
-    cie: clamp(Math.round(normalSample(base, 25)), 0, 168),
+    cie: clamp(Math.round(normalSample(base, 22)), 0, 168),
   };
 }
 

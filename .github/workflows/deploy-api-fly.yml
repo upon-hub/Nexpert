@@ -37,6 +37,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Preflight — confirm required secret is set
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+        run: |
+          if [ -z "$FLY_API_TOKEN" ]; then
+            echo "::error title=FLY_API_TOKEN missing::This workflow needs FLY_API_TOKEN to deploy. Add it under Settings → Secrets and variables → Actions → New repository secret. See docs/DEPLOY-HANDOFF.md section A+B for how to generate one via 'fly tokens create deploy'."
+            exit 1
+          fi
+          echo "FLY_API_TOKEN is set ✓"
+
       - name: Install Fly CLI
         uses: superfly/flyctl-actions/setup-flyctl@master
 

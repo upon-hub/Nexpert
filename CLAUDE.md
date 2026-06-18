@@ -91,7 +91,8 @@ npm run demo:reset               # all of the above in order
 | Target | When | How |
 |---|---|---|
 | Local dev | Day-to-day | `npm run dev` per Quick Start above |
-| Counsellor demo | Screensharing to a counsellor, or a pilot URL | `./deploy/demo/setup-demo.sh` ([details](deploy/demo/README.md)) |
+| Counsellor demo — cloud | Public demo URL with auto-deploy CI/CD | Fly.io (syd) API + Cloudflare Pages frontend — see [`docs/DEPLOY-HANDOFF.md`](docs/DEPLOY-HANDOFF.md). GitHub Actions workflows in `.github/workflows/`. |
+| Counsellor demo — local Docker | Screensharing, single-VPS pilot | `./deploy/demo/setup-demo.sh` ([details](deploy/demo/README.md)) |
 | Production (target) | Public launch | Cloudflare Pages + Workers + D1 + KV per [`docs/CLOUDFLARE-MIGRATION-START-HERE.md`](docs/CLOUDFLARE-MIGRATION-START-HERE.md) |
 
 Current production database is Postgres (Supabase) and Redis (Upstash) — these stay until the Cloudflare migration reaches P3. The `workers/` directory already contains the Hono-based Worker app and D1 migrations ready for that switch.

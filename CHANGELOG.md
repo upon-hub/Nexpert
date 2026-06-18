@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Cloud deployment — auto-deploy stack
+- **Fly.io API config** (`fly.toml`). Sydney region, shared-cpu 512MB machine, auto-stop when idle (cost: ~$0 for an unused demo). `release_command` runs all migrations + door definitions seed before every deploy; demo cohort seeding is manual to prevent accidental wipes.
+- **GitHub Actions: `deploy-api-fly.yml`**. Push to main / deploy branch with API-relevant changes triggers `flyctl deploy --remote-only`, then a 10×5s health-check loop against `/health`. Single token (`FLY_API_TOKEN`).
+- **GitHub Actions: `deploy-web-pages.yml`**. Push triggers `npm run build` with `VITE_API_URL` from a GitHub Variable, then `wrangler pages deploy dist`. Path filters skip rebuilds when only API/docs/workers change.
+- **`.dockerignore`** added — keeps Fly remote-build payload small (skips `node_modules`, `dist`, `.git`, `docs`, local env files, `workers/`).
+- **`docs/DEPLOY-HANDOFF.md`** — single source of truth for the cloud setup. One-time setup checklist (Fly app, GitHub secrets/variables, Cloudflare token), day-to-day ops (deploy, watch, rollback, secret rotation, demo re-seed, school-name customization), cost table, troubleshooting. Linked from `README.md`, `CLAUDE.md`, `INFRASTRUCTURE.md`.
+
 ### Documentation cleanup
 - **README.md rewritten** (539 → ~180 lines). Removed stale "Phase 7/8 Planned" roadmap (the CHANGELOG is now the authoritative change history). Quick Start corrected to include backend setup, not just `GEMINI_API_KEY`. Added counsellor demo section and counsellor-product context. Buried "Testing login" content promoted to the main Quick Start.
 - **CLAUDE.md rewritten**. Now reflects the two-product reality (family + counsellor MVP), references the deterministic Doors engine as the moat, documents the demo deployment stack, and lists important conventions (TypeScript ESM `.js` imports, transactional migrations, no fallback JWT secret, no mock DB).

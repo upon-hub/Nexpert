@@ -1,0 +1,68 @@
+# fly.toml — Nexpert counsellor MVP API (Sydney region).
+# Deployed via GitHub Actions on every push to the deploy branch
+# (see .github/workflows/deploy-api-fly.yml).
+#
+# Manual one-time setup before the first auto-deploy:
+#   1. fly auth login
+#   2. fly launch --copy-config --name nexpert-demo-api --region syd --no-deploy
+#      (when prompted: yes to Postgres dev tier; no to Redis)
+#   3. fly secrets set JWT_SECRET=$(openssl rand -hex 32)
+#      fly secrets set GEMINI_API_KEY=<your_key_or_placeholder>
+#      fly secrets set STRIPE_SECRET_KEY=sk_test_stub
+#      fly secrets set STRIPE_WEBHOOK_SECRET=whsec_stub
+#      fly secrets set RESEND_API_KEY=re_stub
+#      fly secrets set ADMIN_EMAILS=demo@nexpert.nz
+#      fly secrets set FRONTEND_URL=https://nexpert.pages.dev
+#   4. fly auth token  # copy this into GitHub Secrets as FLY_API_TOKEN
+#   5. After first GH-Actions deploy: seed the demo cohort once:
+#      fly ssh console -C "npm run db:seed:demo"
+
+app = "nexpert-demo-api"
+primary_region = "syd"
+
+[build]
+  dockerfile = "deploy/demo/Dockerfile.api"
+
+# Runs in an ephemeral release VM BEFORE swapping to the new version.
+# Idempotent: every migration script uses IF NOT EXISTS / ON CONFLICT.
+# Demo cohort seeding is intentionally NOT here — seed manually once via
+# `fly ssh console -C "npm run db:seed:demo"` so deploys don't wipe data.
+[deploy]
+  release_command = "/bin/sh -c 'npm run db:migrate && npm run db:migrate:ai && npm run db:migrate:doors && npm run db:migrate:counsellor && npm run db:seed:doors'"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3001"
+  # Non-secret stubs for unused-but-required-at-startup env vars.
+  STRIPE_PREMIUM_PRICE_ID = "price_demo"
+  STRIPE_PREMIUM_MONTHLY_PRICE_ID = "price_demo"
+  STRIPE_FAMILY_PRICE_ID = "price_demo"
+  STRIPE_FAMILY_MONTHLY_PRICE_ID = "price_demo"
+  FROM_EMAIL = "demo@nexpert.local"
+  PAYPAL_CLIENT_ID = "demo"
+  PAYPAL_CLIENT_SECRET = "demo"
+  PAYPAL_WEBHOOK_ID = "demo"
+  PAYPAL_PREMIUM_PLAN_ID = "demo"
+  PAYPAL_FAMILY_PLAN_ID = "demo"
+
+[http_service]
+  internal_port = 3001
+  force_https = true
+  # Demo-grade autoscale: spin down when idle, spin up on request.
+  # Cuts cost to ~$0 when no one is using it.
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "5s"
+  grace_period = "20s"
+  method = "GET"
+  path = "/health"
+
+[[vm]]
+  cpu_kind = "shared"
+  cpus = 1
+  memory_mb = 512

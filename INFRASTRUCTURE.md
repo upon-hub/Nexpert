@@ -5,7 +5,8 @@ Three deployment paths exist depending on what you're shipping. Pick one — non
 | Path | Purpose | Status | How to run |
 |---|---|---|---|
 | **Local dev** | Development | Current | `npm run dev` in `api/` and project root (see [README](README.md#quick-start-local-development)) |
-| **Counsellor demo stack** | Screensharing to counsellors; pilot URLs | Current | `./deploy/demo/setup-demo.sh` (Docker compose: Postgres + API + nginx) |
+| **Counsellor demo — cloud (Fly + Pages, auto-deploy)** | Public demo URL, handoff to a team, CI/CD | Current | Full handoff guide: [`docs/DEPLOY-HANDOFF.md`](docs/DEPLOY-HANDOFF.md) |
+| **Counsellor demo — local Docker** | Screensharing from a laptop, pilot URLs on your own VPS | Current | `./deploy/demo/setup-demo.sh` (Docker compose: Postgres + API + nginx) |
 | **Cloudflare production** | Public launch | In migration (P0 → P6) | See [`docs/CLOUDFLARE-MIGRATION-START-HERE.md`](docs/CLOUDFLARE-MIGRATION-START-HERE.md) |
 
 The legacy single-VPS architecture (Hetzner / DigitalOcean Ubuntu + nginx + PM2 + on-host Postgres + Cloudflare Tunnel) is retired. Its scripts are archived at [`deploy/archive/`](deploy/archive/) and its notes at [`docs/archive/INFRASTRUCTURE-legacy.md`](docs/archive/INFRASTRUCTURE-legacy.md).

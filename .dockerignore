@@ -1,0 +1,40 @@
+# Speeds up `fly deploy` by not uploading these to the remote builder.
+node_modules
+**/node_modules
+dist
+**/dist
+.git
+.github
+.vscode
+.idea
+.DS_Store
+
+# Local env files (use Fly secrets / Pages env vars instead)
+.env
+.env.*
+!.env.example
+api/.env
+api/.env.*
+!api/.env.example
+
+# Docs and tests not needed in image
+docs
+**/*.md
+!api/README.md
+tests
+**/__tests__
+
+# Worker (separate deploy target)
+workers
+
+# Frontend build artifacts (frontend deploys to Cloudflare Pages, not Fly)
+public
+
+# Local logs
+*.log
+logs
+
+# Temp / OS
+tmp
+.tmp
+*.tsbuildinfo

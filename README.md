@@ -114,8 +114,9 @@ Three paths exist depending on what you're shipping:
 | Path | When | How |
 |---|---|---|
 | **Local dev** | Day-to-day development | `npm run dev` in `api/` and root — see Quick start above |
-| **Counsellor demo** | Screensharing to a counsellor or hosting a pilot URL | `./deploy/demo/setup-demo.sh` ([details](deploy/demo/README.md)) |
-| **Cloudflare production** | Public launch — Pages + Workers + D1 + KV | Phased migration plan in [`docs/CLOUDFLARE-MIGRATION-START-HERE.md`](docs/CLOUDFLARE-MIGRATION-START-HERE.md) |
+| **Counsellor demo (cloud, auto-deploy)** | Public demo URL, hand off to a team | Fly.io API + Cloudflare Pages with GitHub Actions CI/CD — see [`docs/DEPLOY-HANDOFF.md`](docs/DEPLOY-HANDOFF.md) |
+| **Counsellor demo (local Docker)** | Screensharing from your laptop | `./deploy/demo/setup-demo.sh` ([details](deploy/demo/README.md)) |
+| **Cloudflare production (long-term)** | Public launch, full Workers + D1 stack | Phased migration plan in [`docs/CLOUDFLARE-MIGRATION-START-HERE.md`](docs/CLOUDFLARE-MIGRATION-START-HERE.md) |
 
 For accounts and secrets needed across all three: [`docs/ACCOUNTS.md`](docs/ACCOUNTS.md).
 

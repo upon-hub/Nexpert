@@ -1,0 +1,71 @@
+name: Deploy API to Fly.io
+
+# Triggers:
+#   - Push to main or the active deploy branch (only when API-relevant files change)
+#   - Manual run from the Actions tab (workflow_dispatch)
+
+on:
+  push:
+    branches:
+      - main
+      - claude/project-value-viability-0FcMj
+    paths:
+      - 'api/**'
+      - 'deploy/demo/Dockerfile.api'
+      - 'fly.toml'
+      - '.dockerignore'
+      - '.github/workflows/deploy-api-fly.yml'
+  workflow_dispatch:
+    inputs:
+      reason:
+        description: 'Reason for manual deploy (logged to the run)'
+        required: false
+        default: 'Manual redeploy'
+
+# One deploy at a time per branch — newer pushes cancel queued/older deploys.
+concurrency:
+  group: deploy-api-fly-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy API to Fly (syd region)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Fly CLI
+        uses: superfly/flyctl-actions/setup-flyctl@master
+
+      - name: Print app + region (sanity)
+        run: |
+          echo "Deploying $(grep '^app' fly.toml | head -1) to $(grep '^primary_region' fly.toml | head -1)"
+          echo "Trigger: ${{ github.event_name }} on ${{ github.ref_name }} by ${{ github.actor }}"
+
+      - name: Deploy (remote build)
+        run: flyctl deploy --remote-only --wait-timeout 600
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
+
+      - name: Health check
+        run: |
+          APP=$(grep '^app' fly.toml | head -1 | cut -d'"' -f2)
+          URL="https://${APP}.fly.dev/health"
+          echo "Checking $URL ..."
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            if curl -sf "$URL" > /dev/null; then
+              echo "Healthy ✓"
+              curl -s "$URL"
+              exit 0
+            fi
+            echo "Attempt $i/10 — not yet healthy, waiting 5s ..."
+            sleep 5
+          done
+          echo "FAILED: $URL did not return 200 within 50s"
+          flyctl logs --app "$APP" | tail -50
+          exit 1
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}

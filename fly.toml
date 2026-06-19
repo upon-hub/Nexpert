@@ -4,7 +4,7 @@
 #
 # Manual one-time setup before the first auto-deploy:
 #   1. fly auth login
-#   2. fly launch --copy-config --name nexpert-demo-api --region syd --no-deploy
+#   2. fly launch --copy-config --name nexpert-api --region syd --no-deploy
 #      (when prompted: yes to Postgres dev tier; no to Redis)
 #   3. fly secrets set JWT_SECRET=$(openssl rand -hex 32)
 #      fly secrets set GEMINI_API_KEY=<your_key_or_placeholder>
@@ -17,7 +17,7 @@
 #   5. After first GH-Actions deploy: seed the demo cohort once:
 #      fly ssh console -C "npm run db:seed:demo"
 
-app = "nexpert-demo-api"
+app = "nexpert-api"
 primary_region = "syd"
 
 [build]

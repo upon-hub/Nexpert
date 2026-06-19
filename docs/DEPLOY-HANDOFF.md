@@ -32,7 +32,7 @@ curl -L https://fly.io/install.sh | sh
 fly auth signup    # or `fly auth login` if you already have an account
 
 # From repo root, create the app using fly.toml in this repo
-fly launch --copy-config --name nexpert-demo-api --region syd --no-deploy
+fly launch --copy-config --name nexpert-api --region syd --no-deploy
 # When prompted:
 #   - "Would you like to set up a Postgres database now?"  → Yes (Development tier, free)
 #   - "Would you like to set up an Upstash Redis database?" → No
@@ -71,7 +71,7 @@ In the repo on github.com → **Settings** → **Secrets and variables** → **A
 | Variable | Example value | Used by |
 |---|---|---|
 | `PAGES_PROJECT_NAME` | `nexpert` | Pages workflow |
-| `API_URL` | `https://nexpert-demo-api.fly.dev/api` | Pages workflow (becomes `VITE_API_URL`) |
+| `API_URL` | `https://nexpert-api.fly.dev/api` | Pages workflow (becomes `VITE_API_URL`) |
 
 ### C. Cloudflare — create Pages project + API token
 
@@ -101,7 +101,7 @@ Watch in **Actions** tab. Both should go green in ~5 minutes.
 After the first successful API deploy, seed the 187-student demo cohort. **Don't put this in the release_command** — every deploy would wipe and re-seed.
 
 ```bash
-fly ssh console --app nexpert-demo-api -C "npm run db:seed:demo"
+fly ssh console --app nexpert-api -C "npm run db:seed:demo"
 ```
 
 Now log in at `https://<project>.pages.dev/counsellor` with `demo@nexpert.nz / demo`. Done.
@@ -119,13 +119,13 @@ Workflows are independent — frontend can deploy while API stays put, and vice 
 
 ### Watching deploys
 - GitHub: **Actions** tab → click the running workflow
-- Fly: `fly logs --app nexpert-demo-api` (live tail) or `fly status`
+- Fly: `fly logs --app nexpert-api` (live tail) or `fly status`
 - Pages: Cloudflare dashboard → your project → **Deployments**
 
 ### Updating secrets
 ```bash
 # API secret
-fly secrets set GEMINI_API_KEY="real-key-here" --app nexpert-demo-api
+fly secrets set GEMINI_API_KEY="real-key-here" --app nexpert-api
 # Triggers a deploy automatically
 
 # Pages env var (e.g. switching API URL)
@@ -135,8 +135,8 @@ fly secrets set GEMINI_API_KEY="real-key-here" --app nexpert-demo-api
 ### Rolling back
 ```bash
 # API: roll back to a prior release
-fly releases --app nexpert-demo-api
-fly deploy --image registry.fly.io/nexpert-demo-api:deployment-XXXX --app nexpert-demo-api
+fly releases --app nexpert-api
+fly deploy --image registry.fly.io/nexpert-api:deployment-XXXX --app nexpert-api
 
 # Pages: previous deployments are retained — promote one from
 # Cloudflare dashboard → your project → Deployments → Rollback
@@ -144,25 +144,25 @@ fly deploy --image registry.fly.io/nexpert-demo-api:deployment-XXXX --app nexper
 
 ### Connecting to the database
 ```bash
-fly postgres connect --app nexpert-demo-api-db
+fly postgres connect --app nexpert-api-db
 # Drops you into a psql shell
 ```
 
 ### Manually running migrations (rarely needed)
 The `release_command` in `fly.toml` runs migrations on every deploy. To run them outside a deploy:
 ```bash
-fly ssh console --app nexpert-demo-api -C "npm run db:migrate"
+fly ssh console --app nexpert-api -C "npm run db:migrate"
 ```
 
 ### Re-seeding the demo cohort
 ```bash
-fly ssh console --app nexpert-demo-api -C "npm run db:seed:demo"
+fly ssh console --app nexpert-api -C "npm run db:seed:demo"
 ```
 
 ### Customizing the demo school name before a sales meeting
 ```bash
-fly secrets set DEMO_SCHOOL_NAME="Auckland Grammar School" --app nexpert-demo-api
-fly ssh console --app nexpert-demo-api -C "npm run db:seed:demo"
+fly secrets set DEMO_SCHOOL_NAME="Auckland Grammar School" --app nexpert-api
+fly ssh console --app nexpert-api -C "npm run db:seed:demo"
 # Demo cohort is now rebranded for that school in ~30 sec
 ```
 

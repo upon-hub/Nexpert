@@ -11,7 +11,7 @@ name: Deploy frontend to Cloudflare Pages
 #
 # Required GitHub Variables (Settings → Secrets and variables → Actions → Variables):
 #   PAGES_PROJECT_NAME    — e.g. "nexpert" (creates nexpert.pages.dev)
-#   API_URL               — e.g. "https://nexpert-demo-api.fly.dev/api"
+#   API_URL               — e.g. "https://nexpert-api.fly.dev/api"
 
 on:
   push:
@@ -52,7 +52,7 @@ jobs:
           [ -z "$CLOUDFLARE_API_TOKEN" ] && missing="$missing\n  - SECRET CLOUDFLARE_API_TOKEN"
           [ -z "$CLOUDFLARE_ACCOUNT_ID" ] && missing="$missing\n  - SECRET CLOUDFLARE_ACCOUNT_ID"
           [ -z "$PAGES_PROJECT_NAME"   ] && missing="$missing\n  - VARIABLE PAGES_PROJECT_NAME (e.g. 'nexpert')"
-          [ -z "$API_URL"              ] && missing="$missing\n  - VARIABLE API_URL (e.g. 'https://nexpert-demo-api.fly.dev/api')"
+          [ -z "$API_URL"              ] && missing="$missing\n  - VARIABLE API_URL (e.g. 'https://nexpert-api.fly.dev/api')"
           if [ -n "$missing" ]; then
             echo "::error title=Cloudflare Pages config missing::This workflow cannot deploy until the following are set under Settings → Secrets and variables → Actions: $(printf "$missing")"
             echo ""

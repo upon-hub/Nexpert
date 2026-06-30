@@ -64,6 +64,9 @@ async function request<T>(
   return data;
 }
 
+// Export the request function for other modules that need raw API access
+export { request };
+
 // Auth API
 export const authApi = {
   async register(data: RegisterData): Promise<AuthResponse> {

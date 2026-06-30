@@ -43,13 +43,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   const loginWithGoogle = async (idToken: string, rememberMe: boolean = false) => {
-    const response = await authApi.loginWithGoogle(idToken, rememberMe);
-    setUser(response.user);
+    throw new Error('OAuth login coming soon');
   };
 
   const loginWithApple = async (idToken: string, name?: string, rememberMe: boolean = false) => {
-    const response = await authApi.loginWithApple(idToken, name, rememberMe);
-    setUser(response.user);
+    throw new Error('OAuth login coming soon');
   };
 
   const register = async (data: RegisterData) => {

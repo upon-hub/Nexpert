@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { StudentProfile, CurriculumType } from '../types';
 import { db } from '../services/mockDb';
-import { authService } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 import { profileHistoryService } from '../services/profileHistoryService';
 import { UNIVERSITY_DB } from '../services/universityData';
 import { 
@@ -16,6 +16,7 @@ interface ProfileReviewProps {
 }
 
 const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave }) => {
+  const { user } = useAuth();
   const [profile, setProfile] = useState<StudentProfile | null>(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState<Partial<StudentProfile>>({});
@@ -34,7 +35,6 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
     if (!profile) return;
 
     setSaving(true);
-    const user = authService.getCurrentUser();
     if (!user) {
       setSaving(false);
       return;

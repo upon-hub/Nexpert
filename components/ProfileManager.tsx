@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { StudentProfile } from '../types';
 import { db } from '../services/mockDb';
-import { authService } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 import { profileHistoryService } from '../services/profileHistoryService';
 import { 
   PlusCircle, Edit2, Trash2, Eye, Copy, Calendar, CheckCircle, 
@@ -15,6 +15,7 @@ interface ProfileManagerProps {
 }
 
 const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEditProfile, onAddNew }) => {
+  const { user } = useAuth();
   const [profiles, setProfiles] = useState<StudentProfile[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -23,7 +24,6 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
   }, []);
 
   const loadProfiles = () => {
-    const user = authService.getCurrentUser();
     if (!user) return;
 
     let userProfiles: StudentProfile[] = [];
@@ -116,8 +116,6 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
       </div>
     );
   }
-
-  const user = authService.getCurrentUser();
 
   return (
     <div className="space-y-8">

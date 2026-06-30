@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { ProfileRevision } from '../types';
 import { profileHistoryService } from '../services/profileHistoryService';
-import { authService } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 import { Clock, User, ArrowLeft, GitCompare, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface ProfileHistoryProps {
@@ -11,6 +11,7 @@ interface ProfileHistoryProps {
 }
 
 const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRestore }) => {
+  const { user } = useAuth();
   const [revisions, setRevisions] = useState<ProfileRevision[]>(profileHistoryService.getRevisions(studentId));
   const [selectedRevisions, setSelectedRevisions] = useState<[string | null, string | null]>([null, null]);
   const [expandedRevision, setExpandedRevision] = useState<string | null>(null);
@@ -20,7 +21,6 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
   };
 
   const handleRestore = (revisionId: string) => {
-    const user = authService.getCurrentUser();
     if (!user) return;
 
     if (window.confirm('Are you sure you want to restore this profile version? This will create a new revision.')) {
@@ -53,8 +53,10 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
   };
 
   const getChangedBy = (userId: string): string => {
-    const user = authService.getAccountById(userId);
-    return user?.name || 'Unknown User';
+    if (user && user.id === userId) {
+      return user.name || 'Unknown User';
+    }
+    return 'Unknown User';
   };
 
   return (

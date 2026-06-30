@@ -4,7 +4,8 @@ import { StudentProfile, ParentProfile, CurriculumType, AssessmentProfile, Learn
 import AchievementManager from './components/AchievementManager';
 import { db } from './services/mockDb';
 import { UNIVERSITY_DB } from './services/universityData';
-import { authService } from './services/authService';
+import { useAuth } from './context/AuthContext';
+import { authApi } from './services/apiClient';
 import AIPlanner from './components/AIPlanner';
 import Registration from './components/Registration';
 import { LandingPage } from './components/landing/LandingPage';
@@ -26,6 +27,7 @@ import { LanguageSwitcher } from './components/LanguageSwitcher';
 
 function App() {
   const { t } = useTranslation();
+  const { user, login: authLogin, logout: authLogout } = useAuth();
   const [authState, setAuthState] = useState<'landing' | 'login' | 'register' | 'portal-select' | 'active'>('landing');
   const [parents, setParents] = useState<ParentProfile[]>([]);
   const [activeParentId, setActiveParentId] = useState<string | null>(null);
@@ -82,21 +84,17 @@ function App() {
   useEffect(() => {
     setParents(db.getParents());
 
-    // Check for existing session on mount
-    const session = authService.getCurrentSession();
-    if (session) {
-      const user = authService.getCurrentUser();
-      if (user) {
-        if (user.accountType === 'parent') {
-          setActiveParentId(user.id);
-          setPortalType('parent');
-        } else {
-          setPortalType('student');
-        }
-        setAuthState('portal-select');
+    // AuthProvider restores the existing session automatically via useAuth().
+    if (user) {
+      if (user.accountType === 'parent') {
+        setActiveParentId(user.id);
+        setPortalType('parent');
+      } else {
+        setPortalType('student');
       }
+      setAuthState('portal-select');
     }
-  }, []);
+  }, [user]);
 
   const activeParent = parents.find(p => p.id === activeParentId);
   const students = db.getStudents(
@@ -109,7 +107,6 @@ function App() {
 
   const handleSaveStudent = () => {
     const original = students.find(s => s.id === editingStudentId);
-    const user = authService.getCurrentUser();
 
     const updated: StudentProfile = {
       ...(original || {
@@ -153,30 +150,21 @@ function App() {
     setCurrentView('profiles');
   };
 
-  const handleLogin = (e?: React.FormEvent) => {
+  const handleLogin = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
     setLoginError('');
 
     try {
-      const session = authService.login(loginEmail, loginPassword, rememberMe);
-      const user = authService.getCurrentUser();
-
-      if (user) {
-        if (user.accountType === 'parent') {
-          setActiveParentId(user.id);
-          setPortalType('parent');
-        } else {
-          setPortalType('student');
-        }
-        setAuthState('portal-select');
-      }
+      await authLogin({ email: loginEmail, password: loginPassword, rememberMe });
+      // The useEffect watching `user` will transition to portal-select once the
+      // AuthProvider state updates and triggers a re-render.
     } catch (error: any) {
       setLoginError(error.message || t('loginFailed'));
     }
   };
 
-  const handleLogout = () => {
-    authService.logout();
+  const handleLogout = async () => {
+    await authLogout();
     setAuthState('landing');
     setActiveParentId(null);
     setActiveStudentId(null);
@@ -226,14 +214,8 @@ function App() {
     return (
       <Registration
         onSuccess={() => {
-          const user = authService.getCurrentUser();
-          if (user?.accountType === 'parent') {
-            setActiveParentId(user.id);
-            setPortalType('parent');
-          } else {
-            setPortalType('student');
-          }
-          setAuthState('portal-select');
+          // The useEffect watching `user` will transition to portal-select
+          // once the AuthProvider reflects the newly registered/logged-in user.
         }}
         onBack={() => setAuthState('login')}
       />
@@ -305,7 +287,7 @@ function App() {
                 onClick={() => {
                   // Password reset functionality
                   if (loginEmail) {
-                    authService.requestPasswordReset(loginEmail);
+                    authApi.forgotPassword(loginEmail).catch(() => {});
                     alert('Password reset instructions sent to your email (mock implementation)');
                   } else {
                     alert('Please enter your email address first');

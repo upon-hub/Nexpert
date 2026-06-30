@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { User, Mail, Lock, ArrowLeft, CheckCircle, X } from 'lucide-react';
-import { authService } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 
 interface RegistrationProps {
   onSuccess: () => void;
@@ -8,6 +8,7 @@ interface RegistrationProps {
 }
 
 const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
+  const { register, login } = useAuth();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -85,15 +86,15 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
     setIsSubmitting(true);
 
     try {
-      authService.register(
-        formData.email,
-        formData.password,
-        formData.name,
-        formData.accountType
-      );
+      await register({
+        email: formData.email,
+        password: formData.password,
+        name: formData.name,
+        accountType: formData.accountType,
+      });
       
       // Auto-login after registration
-      authService.login(formData.email, formData.password);
+      await login({ email: formData.email, password: formData.password });
       onSuccess();
     } catch (error: any) {
       setSubmitError(error.message || 'Registration failed. Please try again.');

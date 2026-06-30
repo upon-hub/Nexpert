@@ -1,4 +1,4 @@
-import { apiClient } from './apiClient';
+import { request } from './apiClient';
 
 export interface AiProviderConfig {
   id: string;
@@ -51,8 +51,7 @@ export interface AiAdminConfigResponse {
 
 export const aiConfigClient = {
   async getConfig(): Promise<AiAdminConfigResponse> {
-    const response = await apiClient.get<AiAdminConfigResponse>('/admin/ai-config');
-    return response.data;
+    return request<AiAdminConfigResponse>('/admin/ai-config');
   },
 
   async saveRoutingPolicy(policy: {
@@ -65,8 +64,11 @@ export const aiConfigClient = {
     costTier?: 'BASIC' | 'PREMIUM';
     enabled?: boolean;
   }): Promise<AiRoutingPolicy> {
-    const response = await apiClient.post<{ policy: AiRoutingPolicy }>('/admin/ai-config/routing', policy);
-    return response.data.policy;
+    const response = await request<{ policy: AiRoutingPolicy }>('/admin/ai-config/routing', {
+      method: 'POST',
+      body: JSON.stringify(policy),
+    });
+    return response.policy;
   },
 
   async saveSmtpSetting(setting: {
@@ -80,8 +82,10 @@ export const aiConfigClient = {
     isDefault?: boolean;
     isActive?: boolean;
   }): Promise<SmtpSetting> {
-    const response = await apiClient.post<{ smtp: SmtpSetting }>('/admin/smtp-settings', setting);
-    return response.data.smtp;
+    const response = await request<{ smtp: SmtpSetting }>('/admin/smtp-settings', {
+      method: 'POST',
+      body: JSON.stringify(setting),
+    });
+    return response.smtp;
   },
 };
-

@@ -1,108 +1,127 @@
-import { UserAccount, UserSession } from '../types';
+/**
+ * Legacy auth service shim — delegates to the modern JWT-based auth system.
+ *
+ * This file wraps the server-side JWT auth (stored in localStorage as
+ * 'auth_token' by apiClient.ts) so that legacy components (App.tsx,
+ * ProfileHistory.tsx) continue to work without rewriting their authService.*
+ * call sites. All actual auth happens server-side via the Express API.
+ *
+ * Eventually App.tsx should be decomposed to use useAuth() directly and this
+ * file can be deleted.
+ */
 
-const SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+import { authApi } from './apiClient';
 
-// Simple password hashing (in production, use bcrypt or similar)
-const hashPassword = (password: string): string => {
-  // Simple hash for demo - in production use proper hashing
-  return btoa(password).split('').reverse().join('');
-};
+// Re-export types for backward compatibility
+import type { UserAccount, UserSession } from '../types';
 
-const verifyPassword = (password: string, hash: string): boolean => {
-  return hashPassword(password) === hash;
-};
+const TOKEN_KEY = 'auth_token';
+
+// Cache the decoded user so we don't parse JWT on every call
+let cachedUser: UserAccount | null = null;
+
+function decodeJwt(token: string): Record<string, any> | null {
+  try {
+    const payload = token.split('.')[1];
+    return JSON.parse(atob(payload));
+  } catch {
+    return null;
+  }
+}
+
+function userFromToken(token: string): UserAccount | null {
+  const claims = decodeJwt(token);
+  if (!claims) return null;
+  return {
+    id: claims.sub || claims.userId || '',
+    email: claims.email || '',
+    name: claims.name || claims.email?.split('@')[0] || '',
+    passwordHash: '', // not available client-side (good!)
+    accountType: claims.accountType || claims.role || 'student',
+    createdAt: claims.iat ? new Date(claims.iat * 1000).toISOString() : new Date().toISOString(),
+    isActive: true,
+  };
+}
+
+function getToken(): string | null {
+  return localStorage.getItem(TOKEN_KEY);
+}
 
 export const authService = {
-  // Register a new user
-  register: (email: string, password: string, name: string, accountType: 'parent' | 'student'): UserAccount => {
-    const accounts = authService.getAllAccounts();
-    
-    // Check if email already exists
-    if (accounts.find(a => a.email === email)) {
-      throw new Error('Email already registered');
-    }
+  // Register via the real API
+  register: async (email: string, password: string, name: string, accountType: 'parent' | 'student'): Promise<UserAccount> => {
+    const response = await authApi.register({ email, password, name, accountType });
+    const user = response.user;
+    cachedUser = {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      passwordHash: '',
+      accountType: user.accountType as 'parent' | 'student',
+      createdAt: user.createdAt || new Date().toISOString(),
+      isActive: true,
+    };
+    return cachedUser;
+  },
 
-    const newAccount: UserAccount = {
-      id: `user_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-      email: email.toLowerCase().trim(),
-      name,
-      passwordHash: hashPassword(password),
-      accountType,
+  // Login via the real API
+  login: async (email: string, password: string, _rememberMe: boolean = false): Promise<UserSession> => {
+    const response = await authApi.login({ email, password });
+    const user = response.user;
+    cachedUser = {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      passwordHash: '',
+      accountType: user.accountType as 'parent' | 'student',
+      createdAt: user.createdAt || new Date().toISOString(),
+      isActive: true,
+    };
+    // Return a session object for backward compatibility
+    return {
+      userId: response.user.id,
+      accountType: response.user.accountType as 'parent' | 'student',
+      parentId: response.user.accountType === 'parent' ? response.user.id : undefined,
+      expiresAt: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
       createdAt: new Date().toISOString(),
-      isActive: true
     };
-
-    accounts.push(newAccount);
-    localStorage.setItem('nexpert_accounts', JSON.stringify(accounts));
-    
-    return newAccount;
   },
 
-  // Login user
-  login: (email: string, password: string, rememberMe: boolean = false): UserSession => {
-    const accounts = authService.getAllAccounts();
-    const account = accounts.find(a => a.email === email.toLowerCase().trim() && a.isActive);
-
-    if (!account) {
-      throw new Error('Invalid email or password');
-    }
-
-    if (!verifyPassword(password, account.passwordHash)) {
-      throw new Error('Invalid email or password');
-    }
-
-    // Update last login
-    account.lastLoginAt = new Date().toISOString();
-    const accountIndex = accounts.findIndex(a => a.id === account.id);
-    accounts[accountIndex] = account;
-    localStorage.setItem('nexpert_accounts', JSON.stringify(accounts));
-
-    // Create session
-    const expiresAt = new Date(Date.now() + (rememberMe ? SESSION_DURATION_MS * 2 : SESSION_DURATION_MS));
-    const session: UserSession = {
-      userId: account.id,
-      accountType: account.accountType,
-      parentId: account.accountType === 'parent' ? account.id : undefined,
-      expiresAt: expiresAt.toISOString(),
-      createdAt: new Date().toISOString()
-    };
-
-    authService.saveSession(session);
-    return session;
-  },
-
-  // Logout user
+  // Logout: clear the JWT token
   logout: (): void => {
-    localStorage.removeItem('nexpert_session');
+    localStorage.removeItem(TOKEN_KEY);
+    cachedUser = null;
+    // Best-effort server logout (fire and forget)
+    authApi.logout().catch(() => {});
   },
 
-  // Get current session
+  // Get current session (from JWT token)
   getCurrentSession: (): UserSession | null => {
-    const sessionStr = localStorage.getItem('nexpert_session');
-    if (!sessionStr) return null;
-
-    try {
-      const session: UserSession = JSON.parse(sessionStr);
-      
-      // Check if session expired
-      if (new Date(session.expiresAt) < new Date()) {
-        authService.logout();
-        return null;
-      }
-
-      return session;
-    } catch {
+    const token = getToken();
+    if (!token) return null;
+    const claims = decodeJwt(token);
+    if (!claims) return null;
+    // Check expiry
+    if (claims.exp && claims.exp * 1000 < Date.now()) {
+      localStorage.removeItem(TOKEN_KEY);
       return null;
     }
+    return {
+      userId: claims.sub || claims.userId || '',
+      accountType: claims.accountType || claims.role || 'student',
+      parentId: claims.accountType === 'parent' ? claims.sub : undefined,
+      expiresAt: claims.exp ? new Date(claims.exp * 1000).toISOString() : new Date(Date.now() + 86400000).toISOString(),
+      createdAt: claims.iat ? new Date(claims.iat * 1000).toISOString() : new Date().toISOString(),
+    };
   },
 
-  // Get current user account
+  // Get current user (from JWT token)
   getCurrentUser: (): UserAccount | null => {
-    const session = authService.getCurrentSession();
-    if (!session) return null;
-
-    const accounts = authService.getAllAccounts();
-    return accounts.find(a => a.id === session.userId) || null;
+    if (cachedUser) return cachedUser;
+    const token = getToken();
+    if (!token) return null;
+    cachedUser = userFromToken(token);
+    return cachedUser;
   },
 
   // Check if user is authenticated
@@ -110,66 +129,41 @@ export const authService = {
     return authService.getCurrentSession() !== null;
   },
 
-  // Save session
-  saveSession: (session: UserSession): void => {
-    localStorage.setItem('nexpert_session', JSON.stringify(session));
+  // Save session — no-op (JWT is managed by apiClient)
+  saveSession: (_session: UserSession): void => {
+    // No-op: the JWT token is already stored by apiClient
   },
 
-  // Get all accounts (for admin/debugging - in production, this would be server-side only)
+  // Get all accounts — returns empty (admin via API only)
   getAllAccounts: (): UserAccount[] => {
-    const saved = localStorage.getItem('nexpert_accounts');
-    return saved ? JSON.parse(saved) : [];
+    return [];
   },
 
-  // Get account by ID
+  // Get account by ID — returns cached user or null
   getAccountById: (id: string): UserAccount | null => {
-    const accounts = authService.getAllAccounts();
-    return accounts.find(a => a.id === id) || null;
+    const user = authService.getCurrentUser();
+    if (user && user.id === id) return user;
+    return null;
   },
 
-  // Update account
-  updateAccount: (accountId: string, updates: Partial<UserAccount>): UserAccount => {
-    const accounts = authService.getAllAccounts();
-    const index = accounts.findIndex(a => a.id === accountId);
-    
-    if (index === -1) {
-      throw new Error('Account not found');
-    }
-
-    accounts[index] = { ...accounts[index], ...updates };
-    localStorage.setItem('nexpert_accounts', JSON.stringify(accounts));
-    
-    return accounts[index];
+  // Update account — delegates to API
+  updateAccount: async (_accountId: string, _updates: Partial<UserAccount>): Promise<UserAccount> => {
+    throw new Error('Use the API to update account');
   },
 
-  // Request password reset (mock implementation)
+  // Request password reset via API
   requestPasswordReset: (email: string): void => {
-    const accounts = authService.getAllAccounts();
-    const account = accounts.find(a => a.email === email.toLowerCase().trim());
-    
-    if (!account) {
-      // Don't reveal if email exists for security
-      return;
-    }
-
-    // In production, send email with reset token
-    // For now, just log (in production, this would be handled server-side)
-    console.log(`Password reset requested for ${email}`);
+    authApi.forgotPassword(email).catch(() => {
+      // Silent fail — don't reveal if email exists
+    });
   },
 
-  // Reset password
-  resetPassword: (email: string, newPassword: string, resetToken?: string): void => {
-    const accounts = authService.getAllAccounts();
-    const account = accounts.find(a => a.email === email.toLowerCase().trim());
-    
-    if (!account) {
-      throw new Error('Account not found');
+  // Reset password via API
+  resetPassword: async (email: string, newPassword: string, resetToken?: string): Promise<void> => {
+    if (resetToken) {
+      await authApi.resetPassword(resetToken, newPassword);
+    } else {
+      throw new Error('Reset token required');
     }
-
-    // In production, verify reset token
-    account.passwordHash = hashPassword(newPassword);
-    const index = accounts.findIndex(a => a.id === account.id);
-    accounts[index] = account;
-    localStorage.setItem('nexpert_accounts', JSON.stringify(accounts));
-  }
+  },
 };

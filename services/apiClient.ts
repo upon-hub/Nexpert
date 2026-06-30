@@ -344,6 +344,35 @@ export const profilesApi = {
   },
 };
 
+// Assessments API (server-side persistence for assessment results + history)
+export interface AssessmentSaveResponse {
+  success: boolean;
+  assessmentProfile: any;
+  assessmentCompleted: boolean;
+  profile: StudentProfile;
+}
+export interface AssessmentGetResponse {
+  assessmentProfile: any;
+  assessmentCompleted: boolean;
+  assessmentDate: string | null;
+}
+export const assessmentsApi = {
+  async saveAssessment(profileId: string, results: any): Promise<AssessmentSaveResponse> {
+    return request(`/profiles/${profileId}/assessment`, {
+      method: 'POST',
+      body: JSON.stringify(results),
+    });
+  },
+
+  async getAssessment(profileId: string): Promise<AssessmentGetResponse> {
+    return request(`/profiles/${profileId}/assessment`);
+  },
+
+  async getAssessmentHistory(profileId: string): Promise<any[]> {
+    return request(`/profiles/${profileId}/assessment/history`);
+  },
+};
+
 // AI API (server-side proxy with filtering and token tracking)
 export const aiApi = {
   async generateStrategicPlan(profile: Record<string, any>): Promise<{
@@ -375,6 +404,7 @@ export const api = {
   referrals: referralsApi,
   coupons: couponsApi,
   profiles: profilesApi,
+  assessments: assessmentsApi,
   paypal: paypalApi,
   ai: aiApi,
 };

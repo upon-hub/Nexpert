@@ -3,19 +3,52 @@ import RIASECAssessment from './RIASECAssessment';
 import TahatuAssessment from './TahatuAssessment';
 import { assessmentService } from '../services/assessmentService';
 import { recommendationService } from '../services/recommendationService';
+import { assessmentsApi } from '../services/apiClient';
 import { AssessmentProfile } from '../types';
 import { Sparkles, CheckCircle, ArrowRight, X } from 'lucide-react';
 
 interface AssessmentWizardProps {
   onComplete: (profile: AssessmentProfile) => void;
   onSkip: () => void;
+  /**
+   * Optional server-side student profile id. When provided, the wizard will
+   * persist assessment results to the API via `assessmentsApi.saveAssessment`
+   * instead of keeping them in local state only. When omitted (e.g. during the
+   * mock-DB "add new student" flow where no server profile exists yet), the
+   * wizard falls back to local-state-only behavior.
+   */
+  profileId?: string;
 }
 
-const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip }) => {
+const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip, profileId }) => {
   const [step, setStep] = useState<'select' | 'riasec' | 'tahatu' | 'results'>('select');
   const [riasecAnswers, setRiasecAnswers] = useState<Record<number, number>>({});
   const [tahatuAnswers, setTahatuAnswers] = useState<Record<number, number>>({});
   const [results, setResults] = useState<AssessmentProfile | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+
+  /**
+   * Persist the processed assessment profile to the server when a profileId is
+   * available. Non-fatal: failures are surfaced via `saveError` but do not
+   * block the user from viewing their results locally.
+   */
+  const persistAssessment = async (
+    profile: AssessmentProfile,
+    payload: { riasecAnswers?: Record<number, number>; tahatuAnswers?: Record<number, number>; results: AssessmentProfile },
+  ) => {
+    if (!profileId) return; // No server profile to persist to (mock-DB flow).
+    setSaving(true);
+    setSaveError(null);
+    try {
+      await assessmentsApi.saveAssessment(profileId, payload);
+    } catch (err: any) {
+      console.error('Failed to persist assessment to server:', err);
+      setSaveError(err?.message || 'Failed to save assessment to server');
+    } finally {
+      setSaving(false);
+    }
+  };
 
   const handleRIASECComplete = (answers: Record<number, number>) => {
     setRiasecAnswers(answers);
@@ -34,6 +67,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
       };
       setResults(profile);
       setStep('results');
+      void persistAssessment(profile, { riasecAnswers: answers, results: profile });
     } else {
       // Process both
       const tahatuResults = assessmentService.processTahatu(tahatuAnswers);
@@ -49,6 +83,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
       };
       setResults(profile);
       setStep('results');
+      void persistAssessment(profile, { riasecAnswers: answers, tahatuAnswers, results: profile });
     }
   };
 
@@ -69,6 +104,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
       };
       setResults(profile);
       setStep('results');
+      void persistAssessment(profile, { tahatuAnswers: answers, results: profile });
     } else {
       // Process both
       const riasecResults = assessmentService.processRIASEC(riasecAnswers);
@@ -84,6 +120,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
       };
       setResults(profile);
       setStep('results');
+      void persistAssessment(profile, { riasecAnswers, tahatuAnswers: answers, results: profile });
     }
   };
 
@@ -234,12 +271,18 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip 
         <div className="flex justify-center">
           <button
             onClick={() => onComplete(results)}
-            className="w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-indigo-600 text-white rounded-3xl font-bold text-base sm:text-lg shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-3"
+            disabled={saving}
+            className="w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-indigo-600 text-white rounded-3xl font-bold text-base sm:text-lg shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:hover:scale-100"
           >
-            Continue to Profile Setup
-            <ArrowRight className="w-6 h-6" />
+            {saving ? 'Saving assessment…' : 'Continue to Profile Setup'}
+            {!saving && <ArrowRight className="w-6 h-6" />}
           </button>
         </div>
+        {saveError && (
+          <p className="text-center text-sm text-amber-700">
+            {saveError} — your results are saved locally and can be retried later.
+          </p>
+        )}
       </div>
     );
   }

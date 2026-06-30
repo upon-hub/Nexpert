@@ -12,6 +12,7 @@ import { subscriptionsRouter } from './routes/subscriptions.js';
 import { referralsRouter } from './routes/referrals.js';
 import { couponsRouter } from './routes/coupons.js';
 import { profilesRouter } from './routes/profiles.js';
+import { assessmentsRouter } from './routes/assessments.js';
 import { aiRouter } from './routes/ai.js';
 import { aiConfigRouter } from './routes/aiConfig.js';
 import paypalRouter from './routes/paypal.js';
@@ -87,6 +88,8 @@ app.use('/api/subscriptions', subscriptionsRouter);
 app.use('/api/referrals', referralsRouter);
 app.use('/api/coupons', couponsRouter);
 app.use('/api/profiles', profilesRouter);
+// Assessment sub-resource: POST/GET /api/profiles/:profileId/assessment[...]
+app.use('/api/profiles', assessmentsRouter);
 app.use('/api/ai', aiRouter);
 app.use('/api/admin', aiConfigRouter);
 app.use('/api/paypal', paypalRouter);

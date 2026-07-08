@@ -9,6 +9,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Deployment — 2026-07-08
+- **Live at https://nexpert.co.nz** — deployed on forecast-vm (192.168.129.8) via Docker demo stack (web:8080, api:3001, db:5433, redis)
+- **Cloudflare Tunnel** configured for HTTPS termination (tunnel ID: 4c99da51)
+- **Caddy reverse proxy** routes by hostname (nexpert.co.nz → localhost:8080)
+- **Demo data seeded** — 187 students, 60,588 door-status snapshots, 26 weeks of history. Login: `demo@nexpert.nz / demo`
+
+### Added — 2026-06-30
+- **Assessment API routes with server persistence** (commit 499a3f3) — `POST /api/profiles/:profileId/assessment` saves assessment results (validates answers against canonical questions, stores in `student_profiles.assessment_profile` JSONB), `GET /api/profiles/:profileId/assessment` retrieves latest results, `GET /api/profiles/:profileId/assessment/history` gets assessment history via profile_revisions table. All routes require `authenticateToken` middleware. AssessmentWizard wired to call new API instead of keeping results in local state only.
+
+### Fixed — 2026-06-30
+- **Auth consolidation** (commit aa58eb7) — consolidated dual auth systems to JWT-backed `authService` shim, fixed `aiConfigClient.ts` broken import (`apiClient` → `api`), removed legacy localStorage auth with base64 "hashing". 5 files updated to use `useAuth()` from AuthContext instead of legacy `authService`.
+
+
 ### Documentation cleanup
 - **README.md rewritten** (539 → ~180 lines). Removed stale "Phase 7/8 Planned" roadmap (the CHANGELOG is now the authoritative change history). Quick Start corrected to include backend setup, not just `GEMINI_API_KEY`. Added counsellor demo section and counsellor-product context. Buried "Testing login" content promoted to the main Quick Start.
 - **CLAUDE.md rewritten**. Now reflects the two-product reality (family + counsellor MVP), references the deterministic Doors engine as the moat, documents the demo deployment stack, and lists important conventions (TypeScript ESM `.js` imports, transactional migrations, no fallback JWT secret, no mock DB).
@@ -127,6 +140,19 @@ Senior-engineer audit + multi-phase refactor (Phases A-D). Backend `tsc` and fro
 ---
 
 ## [Unreleased]
+
+### Deployment — 2026-07-08
+- **Live at https://nexpert.co.nz** — deployed on forecast-vm (192.168.129.8) via Docker demo stack (web:8080, api:3001, db:5433, redis)
+- **Cloudflare Tunnel** configured for HTTPS termination (tunnel ID: 4c99da51)
+- **Caddy reverse proxy** routes by hostname (nexpert.co.nz → localhost:8080)
+- **Demo data seeded** — 187 students, 60,588 door-status snapshots, 26 weeks of history. Login: `demo@nexpert.nz / demo`
+
+### Added — 2026-06-30
+- **Assessment API routes with server persistence** (commit 499a3f3) — `POST /api/profiles/:profileId/assessment` saves assessment results (validates answers against canonical questions, stores in `student_profiles.assessment_profile` JSONB), `GET /api/profiles/:profileId/assessment` retrieves latest results, `GET /api/profiles/:profileId/assessment/history` gets assessment history via profile_revisions table. All routes require `authenticateToken` middleware. AssessmentWizard wired to call new API instead of keeping results in local state only.
+
+### Fixed — 2026-06-30
+- **Auth consolidation** (commit aa58eb7) — consolidated dual auth systems to JWT-backed `authService` shim, fixed `aiConfigClient.ts` broken import (`apiClient` → `api`), removed legacy localStorage auth with base64 "hashing". 5 files updated to use `useAuth()` from AuthContext instead of legacy `authService`.
+
 
 ### Phase 7: School Database UI (In Progress)
 - IB Diploma Programme comprehensive guide with interactive calculators

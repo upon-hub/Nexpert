@@ -1,53 +1,72 @@
 import {
   AI_DEFAULT_MAX_TOKENS,
   AI_DEFAULT_TEMPERATURE,
-} from '../../../config/constants.js';
+} from "../../../config/constants.js";
 import type {
   EduProviderName,
   ProviderCallResult,
   ProviderConfig,
-} from '../types.js';
-import { callGeminiText } from './gemini.js';
-import { callOpenAI } from './openai.js';
-import { callAzureOpenAI } from './azure.js';
-import { callClaude } from './claude.js';
+} from "../types.js";
+import { callGeminiText } from "./gemini.js";
+import { callOpenAI } from "./openai.js";
+import { callAzureOpenAI } from "./azure.js";
+import { callAzureVision } from "./azureVision.js";
+import { callClaude } from "./claude.js";
+
+export const VISION_MODEL = process.env.AZURE_FOUNDRY_VISION_MODEL || "gpt-5-nano";
 
 export const PROVIDERS: Record<EduProviderName, ProviderConfig> = {
   gemini: {
-    name: 'gemini',
-    model: process.env.GEMINI_CHAT_MODEL || 'gemini-2.0-flash',
+    name: "gemini",
+    model: process.env.GEMINI_CHAT_MODEL || "gemini-2.0-flash",
     maxTokens: AI_DEFAULT_MAX_TOKENS,
     temperature: AI_DEFAULT_TEMPERATURE,
     supportsJson: true,
   },
   openai: {
-    name: 'openai',
-    model: process.env.OPENAI_CHAT_MODEL || 'gpt-4o-mini',
+    name: "openai",
+    model: process.env.OPENAI_CHAT_MODEL || "gpt-4o-mini",
     maxTokens: AI_DEFAULT_MAX_TOKENS,
     temperature: AI_DEFAULT_TEMPERATURE,
     supportsJson: true,
   },
   azure_openai: {
-    name: 'azure_openai',
-    model: process.env.AZURE_OPENAI_DEPLOYMENT || 'gpt-4o-mini',
+    name: "azure_openai",
+    model: process.env.AZURE_OPENAI_DEPLOYMENT || "gpt-4o-mini",
     maxTokens: AI_DEFAULT_MAX_TOKENS,
     temperature: AI_DEFAULT_TEMPERATURE,
     supportsJson: true,
   },
   claude: {
-    name: 'claude',
-    model: process.env.CLAUDE_MODEL || 'claude-haiku-4-5-20251001',
+    name: "claude",
+    model: process.env.CLAUDE_MODEL || "claude-haiku-4-5-20251001",
     maxTokens: AI_DEFAULT_MAX_TOKENS,
     temperature: AI_DEFAULT_TEMPERATURE,
     supportsJson: true,
   },
 };
 
+const VISION_PROVIDER_CONFIG: ProviderConfig = {
+  name: "azure_openai",
+  model: VISION_MODEL,
+  maxTokens: AI_DEFAULT_MAX_TOKENS,
+  temperature: AI_DEFAULT_TEMPERATURE,
+  supportsJson: false,
+};
+
 export interface DispatchInput {
   provider: EduProviderName;
   systemPrompt: string;
   message: string;
-  history: { role: 'user' | 'assistant'; text: string }[];
+  history: { role: "user" | "assistant"; text: string }[];
+}
+
+export async function callVision(
+  systemPrompt: string,
+  userPrompt: string,
+  imageBase64: string,
+): Promise<ProviderCallResult> {
+  return callAzureVision(VISION_PROVIDER_CONFIG, systemPrompt, userPrompt, imageBase64);
 }
 
 export async function dispatchToProvider(
@@ -55,13 +74,14 @@ export async function dispatchToProvider(
 ): Promise<ProviderCallResult> {
   const cfg = PROVIDERS[input.provider];
   switch (input.provider) {
-    case 'gemini':
+    case "gemini":
       return callGeminiText(cfg, input.systemPrompt, input.message, input.history);
-    case 'openai':
+    case "openai":
       return callOpenAI(cfg, input.systemPrompt, input.message, input.history);
-    case 'azure_openai':
+    case "azure_openai":
       return callAzureOpenAI(cfg, input.systemPrompt, input.message, input.history);
-    case 'claude':
+    case "claude":
       return callClaude(cfg, input.systemPrompt, input.message, input.history);
   }
 }
+

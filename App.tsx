@@ -329,30 +329,41 @@ function App() {
   // 4. PORTAL SELECTOR
   if (authState === 'portal-select') {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-6">
-        <div className="absolute top-6 right-6"><LanguageSwitcher /></div>
-        <div className="max-w-2xl w-full">
-          <div className="text-center mb-10 sm:mb-16">
-            <h1 className="text-3xl sm:text-5xl font-serif font-black text-indigo-950 mb-3">{t('identityAccess')}</h1>
-            <p className="text-slate-500 font-medium text-lg">{t('selectWorkspace')}</p>
+      <div className="min-h-screen bg-[#F8FAFC] flex flex-col items-center justify-center p-4 sm:p-6">
+        <div className="absolute top-4 right-4 sm:top-6 sm:right-6"><LanguageSwitcher /></div>
+        <div className="max-w-3xl w-full">
+          <div className="text-center mb-6 sm:mb-8">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-blue-700 mb-4">
+              Start here
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-950 mb-3">Who is making the next decision?</h1>
+            <p className="text-slate-600 font-medium text-base sm:text-lg max-w-2xl mx-auto">
+              Parent = protect options and compare universities. Student = find fit and build a plan. You can switch later.
+            </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <button onClick={() => { setPortalType('parent'); setAuthState('active'); }} className="group bg-white p-8 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] border border-slate-200 shadow-sm hover:shadow-2xl hover:border-indigo-300 transition-all flex flex-col items-center gap-8 relative overflow-hidden">
-              <div className="w-24 h-24 rounded-3xl bg-indigo-600 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"><Users className="w-12 h-12" /></div>
-              <div className="text-center">
-                <h3 className="text-3xl font-bold text-indigo-950">{t('familyPortal')}</h3>
-                <p className="text-sm text-slate-400 mt-2 leading-relaxed font-medium">{t('familyPortalDesc')}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <button onClick={() => { setPortalType('parent'); setActiveStudentId(null); setCurrentView('profiles'); setAuthState('active'); }} className="nx-focus group bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all text-left">
+              <div className="flex items-start gap-4">
+                <div className="w-14 h-14 rounded-2xl bg-blue-700 text-white flex items-center justify-center shadow-sm"><Users className="w-7 h-7" /></div>
+                <div>
+                  <h3 className="text-2xl font-extrabold text-slate-950">Parent / Family</h3>
+                  <p className="text-sm text-slate-600 mt-2 leading-relaxed font-medium">Choose this to manage children, prerequisites, ranked university options, and next actions.</p>
+                  <div className="mt-4 text-sm font-bold text-blue-700">Open family workspace →</div>
+                </div>
               </div>
             </button>
-            <button onClick={() => { setPortalType('student'); setAuthState('active'); setActiveStudentId('s-standalone'); }} className="group bg-white p-8 sm:p-12 rounded-[2rem] sm:rounded-[2.5rem] border border-slate-200 shadow-sm hover:shadow-2xl hover:border-emerald-300 transition-all flex flex-col items-center gap-8 relative overflow-hidden">
-              <div className="w-24 h-24 rounded-3xl bg-indigo-950 text-white flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform"><User className="w-12 h-12" /></div>
-              <div className="text-center">
-                <h3 className="text-3xl font-bold text-indigo-950">{t('independent')}</h3>
-                <p className="text-sm text-slate-400 mt-2 leading-relaxed font-medium">{t('independentDesc')}</p>
+            <button onClick={() => { setPortalType('student'); setActiveStudentId(null); setCurrentView('profiles'); setAuthState('active'); }} className="nx-focus group bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all text-left">
+              <div className="flex items-start gap-4">
+                <div className="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-sm"><User className="w-7 h-7" /></div>
+                <div>
+                  <h3 className="text-2xl font-extrabold text-slate-950">Student</h3>
+                  <p className="text-sm text-slate-600 mt-2 leading-relaxed font-medium">Choose this to explore interests, skills, subjects, and a realistic study routine.</p>
+                  <div className="mt-4 text-sm font-bold text-slate-900">Open student workspace →</div>
+                </div>
               </div>
             </button>
           </div>
-          <button onClick={() => setAuthState('login')} className="mt-12 mx-auto block text-slate-400 font-bold hover:text-indigo-600 transition-colors uppercase tracking-widest text-xs">{t('switchUser')}</button>
+          <button onClick={() => setAuthState('login')} className="mt-8 mx-auto block text-slate-500 font-bold hover:text-blue-700 transition-colors uppercase tracking-widest text-xs">{t('switchUser')}</button>
         </div>
       </div>
     );
@@ -362,6 +373,7 @@ function App() {
   if (authState === 'active' && !activeStudentId && currentView !== 'review' && currentView !== 'history') {
     return (
       <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-8 lg:p-12">
+        {currentView !== 'profiles' && (
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center mb-10 sm:mb-16">
             <div>
@@ -393,6 +405,7 @@ function App() {
             ))}
           </div>
         </div>
+        )}
 
         {/* Profile Manager View */}
         {currentView === 'profiles' && (
@@ -407,20 +420,20 @@ function App() {
             }}
             onAddNew={() => {
               setIsAddingNew(true);
-              setWizardStep(1);
+              setWizardStep(-1);
             }}
           />
         )}
 
         {/* SMART WIZARD / SURVEY MODAL */}
         {(editingStudentId || isAddingNew) && (
-          <div className="fixed inset-0 bg-indigo-950/40 backdrop-blur-xl z-[100] flex items-start sm:items-center justify-center p-3 sm:p-6 overflow-y-auto">
-            <div className="bg-white rounded-[2rem] sm:rounded-[3rem] w-full max-w-4xl p-4 sm:p-10 lg:p-16 shadow-2xl animate-in zoom-in-95 duration-300 relative my-auto max-h-[calc(100vh-1.5rem)] sm:max-h-[90vh] overflow-y-auto">
+          <div className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-[100] flex items-center justify-center p-2 sm:p-4 overflow-hidden">
+            <div className="nx-modal-shell bg-white rounded-2xl w-full max-w-3xl shadow-2xl animate-in zoom-in-95 duration-300 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-3 bg-slate-50 rounded-t-full overflow-hidden">
                 <div className="h-full bg-indigo-600 transition-all duration-700 ease-out" style={{ width: `${wizardStep === -1 ? 0 : wizardStep === 0 ? 0 : ((wizardStep) / 5) * 100}%` }}></div>
               </div>
 
-              <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-start mb-8 sm:mb-16">
+              <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start px-4 sm:px-6 pt-6 sm:pt-8 pb-4 border-b border-slate-100">
                 <div className="flex items-start sm:items-center gap-4 sm:gap-6 min-w-0">
                   <div className="w-12 h-12 sm:w-16 sm:h-16 bg-indigo-50 rounded-[1rem] sm:rounded-[1.25rem] flex items-center justify-center text-indigo-600 shrink-0">
                     {wizardStep === -1 && <Target className="w-6 h-6 sm:w-8 sm:h-8" />}
@@ -431,7 +444,7 @@ function App() {
                     {wizardStep === 5 && <Award className="w-6 h-6 sm:w-8 sm:h-8" />}
                   </div>
                   <div className="min-w-0">
-                    <h2 className="text-2xl sm:text-4xl leading-tight font-serif font-black text-indigo-950 break-words">
+                    <h2 className="text-xl sm:text-2xl leading-tight font-extrabold text-slate-950 break-words">
                       {wizardStep === -1 && t('chooseLearningPath')}
                       {wizardStep === 1 && t('scholarlyIdentity')}
                       {wizardStep === 2 && t('academicFramework')}
@@ -451,7 +464,7 @@ function App() {
               </div>
 
               {/* Wizard Steps Content */}
-              <div className="min-h-[350px]">
+              <div className="nx-modal-body px-4 sm:px-6 py-5">
                 {wizardStep === -1 && (
                   <PathSelector
                     currentPath={selectedLearningPath}
@@ -682,7 +695,7 @@ function App() {
 
               {/* Wizard Footer Controls */}
               {wizardStep > 0 && (
-                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mt-8 sm:mt-16 pt-6 sm:pt-10 border-t border-slate-50">
+                <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3 px-4 sm:px-6 py-4 border-t border-slate-200 bg-white">
                   <button onClick={() => setWizardStep(prev => Math.max(0, prev - 1))} disabled={wizardStep === 0} className="w-full sm:w-auto px-6 sm:px-10 py-3 sm:py-4 text-center font-black text-slate-400 hover:text-indigo-600 disabled:opacity-0 transition-all uppercase tracking-widest text-xs">{t('previous')}</button>
                   {wizardStep < 5 ? (
                     <div className="flex flex-col sm:flex-row gap-3 w-full sm:w-auto">
@@ -772,24 +785,24 @@ function App() {
           </button>
         </div>
       </div>
-      <aside className="w-80 bg-white border-r border-slate-200 hidden md:flex flex-col sticky top-0 h-screen">
-        <div className="p-12 flex items-center gap-4">
-          <div className="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center text-white font-serif font-bold text-2xl shadow-xl">N</div>
-          <span className="text-2xl font-serif font-black text-indigo-950 tracking-tighter">{t('appName')}</span>
+      <aside className="w-72 bg-white border-r border-slate-200 hidden md:flex flex-col sticky top-0 h-screen">
+        <div className="p-6 flex items-center gap-3">
+          <div className="w-10 h-10 bg-blue-700 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-sm">N</div>
+          <span className="text-xl font-extrabold text-slate-950 tracking-tight">{t('appName')}</span>
         </div>
-        <nav className="flex-1 p-6 space-y-3">
+        <nav className="flex-1 p-4 space-y-2">
           {dashboardNavItems.map(item => (
             <button key={item.id} onClick={() => {
               if (item.id === 'profiles' && activeStudentId) {
                 setActiveStudentId(null);
               }
               setCurrentView(item.id as any);
-            }} className={`w-full flex items-center gap-5 px-8 py-5 rounded-[1.5rem] font-black text-xs uppercase tracking-widest transition-all ${currentView === item.id ? 'bg-indigo-950 text-white shadow-2xl' : 'text-slate-400 hover:bg-slate-50 hover:text-indigo-950'}`}>
-              <item.icon className={`w-5 h-5 ${currentView === item.id ? 'text-indigo-400' : 'text-slate-300'}`} /> {t(item.labelKey)}
+            }} className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wide transition-all ${currentView === item.id ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-950'}`}>
+              <item.icon className={`w-4 h-4 ${currentView === item.id ? 'text-blue-300' : 'text-slate-400'}`} /> {t(item.labelKey)}
             </button>
           ))}
         </nav>
-        <div className="p-8 border-t border-slate-50">
+        <div className="p-5 border-t border-slate-100">
           {activeStudent && (
             <>
               <button onClick={() => setActiveStudentId(null)} className="w-full flex items-center gap-4 p-5 rounded-3xl bg-slate-50 hover:bg-white border border-transparent hover:border-slate-100 transition-all group mb-3">
@@ -812,7 +825,7 @@ function App() {
           <button onClick={handleLogout} className="w-full py-4 rounded-2xl border border-slate-100 text-slate-400 font-bold text-xs uppercase tracking-widest hover:bg-red-50 hover:text-red-600 transition-all">{t('signOut')}</button>
         </div>
       </aside>
-      <main className="flex-1 min-w-0 p-4 sm:p-8 lg:p-16 pb-24 md:pb-16 overflow-y-auto">
+      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 overflow-y-auto">
         {activeStudent ? (
           <AIPlanner key={activeStudentId} student={activeStudent} activeView={currentView} />
         ) : currentView === 'profiles' ? (
@@ -827,7 +840,7 @@ function App() {
             }}
             onAddNew={() => {
               setIsAddingNew(true);
-              setWizardStep(1);
+              setWizardStep(-1);
             }}
           />
         ) : null}

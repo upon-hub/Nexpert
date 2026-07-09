@@ -1,10 +1,16 @@
 import React, { useState } from 'react';
 import { LearningPath } from '../types';
-import { getPathOptions, getPathDetails, PathOption } from '../services/pathService';
-import { 
-  GraduationCap, Zap, Target, Sparkles, 
-  CheckCircle, AlertCircle, ArrowRight, ArrowLeft,
-  Info
+import { getPathOptions, getPathDetails } from '../services/pathService';
+import {
+  GraduationCap,
+  Zap,
+  Target,
+  Sparkles,
+  CheckCircle,
+  AlertCircle,
+  ArrowRight,
+  ArrowLeft,
+  Info,
 } from 'lucide-react';
 
 interface PathSelectorProps {
@@ -14,242 +20,151 @@ interface PathSelectorProps {
   showBilingual?: boolean;
 }
 
-const PathSelector: React.FC<PathSelectorProps> = ({ 
-  currentPath, 
-  onSelect, 
+const PathSelector: React.FC<PathSelectorProps> = ({
+  currentPath,
+  onSelect,
   onBack,
-  showBilingual = true 
+  showBilingual = true,
 }) => {
   const [selectedPath, setSelectedPath] = useState<LearningPath | null>(currentPath || null);
   const [language, setLanguage] = useState<'en' | 'cn'>('en');
   const pathOptions = getPathOptions();
 
-  const getIcon = (iconName: string) => {
+  const getIcon = (iconName: string, className = 'w-6 h-6') => {
     const iconMap: Record<string, React.ReactNode> = {
-      GraduationCap: <GraduationCap className="w-8 h-8" />,
-      Zap: <Zap className="w-8 h-8" />,
-      Target: <Target className="w-8 h-8" />,
-      Sparkles: <Sparkles className="w-8 h-8" />
+      GraduationCap: <GraduationCap className={className} />,
+      Zap: <Zap className={className} />,
+      Target: <Target className={className} />,
+      Sparkles: <Sparkles className={className} />,
     };
-    return iconMap[iconName] || <Info className="w-8 h-8" />;
+    return iconMap[iconName] || <Info className={className} />;
   };
 
   const selectedPathDetails = selectedPath ? getPathDetails(selectedPath) : null;
+  const isCN = language === 'cn';
 
   const handleConfirm = () => {
-    if (selectedPath) {
-      onSelect(selectedPath);
-    }
+    if (selectedPath) onSelect(selectedPath);
   };
 
   return (
-    <div className="space-y-8">
-      {/* Header */}
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0">
-          <h2 className="text-3xl font-serif font-bold text-indigo-950">
-            {language === 'en' ? 'Choose Your Learning Path' : '选择您的学习路径'}
-          </h2>
-          <p className="text-slate-400 text-sm font-semibold mt-2">
-            {language === 'en' 
-              ? 'Select the path that best aligns with your goals and values'
-              : '选择最符合您目标和价值观的路径'}
-          </p>
-        </div>
-        {showBilingual && (
-          <div className="flex gap-2">
-            <button
-              onClick={() => setLanguage('en')}
-              className={`px-4 py-2 rounded-xl font-bold text-sm transition-all ${
-                language === 'en'
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
-            >
-              EN
-            </button>
-            <button
-              onClick={() => setLanguage('cn')}
-              className={`px-4 py-2 rounded-xl font-bold text-sm transition-all ${
-                language === 'cn'
-                  ? 'bg-indigo-600 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
-              }`}
-            >
-              中文
-            </button>
+    <div className="space-y-5">
+      <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div className="min-w-0">
+            <div className="text-xs font-extrabold uppercase tracking-widest text-blue-700">First choice, not final choice</div>
+            <h2 className="mt-1 text-2xl font-extrabold text-slate-950">
+              {isCN ? '先选一个使用场景' : 'Choose the starting use case'}
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-slate-600">
+              {isCN
+                ? '家长通常先保住大学门，学生通常先看兴趣和技能。后面可以改，不要在这里迷路。'
+                : 'Parents usually start by protecting university doors; students usually start by discovering fit. You can change it later.'}
+            </p>
           </div>
-        )}
+          {showBilingual && (
+            <div className="flex shrink-0 gap-2">
+              <button type="button" onClick={() => setLanguage('en')} className={`nx-focus px-3 py-2 rounded-xl font-bold text-sm ${language === 'en' ? 'bg-blue-700 text-white' : 'bg-white text-slate-600 border border-slate-200'}`}>EN</button>
+              <button type="button" onClick={() => setLanguage('cn')} className={`nx-focus px-3 py-2 rounded-xl font-bold text-sm ${language === 'cn' ? 'bg-blue-700 text-white' : 'bg-white text-slate-600 border border-slate-200'}`}>中文</button>
+            </div>
+          )}
+        </div>
       </div>
 
-      {/* Path Options Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
         {pathOptions.map((path) => {
           const isSelected = selectedPath === path.id;
-          
-          // Map colors to Tailwind classes
-          const colorMap: Record<string, { border: string; bg: string; text: string }> = {
-            indigo: { border: 'border-indigo-600', bg: 'bg-indigo-50', text: 'text-indigo-600' },
-            emerald: { border: 'border-emerald-600', bg: 'bg-emerald-50', text: 'text-emerald-600' },
-            purple: { border: 'border-purple-600', bg: 'bg-purple-50', text: 'text-purple-600' },
-            amber: { border: 'border-amber-600', bg: 'bg-amber-50', text: 'text-amber-600' }
+          const colorMap: Record<string, { border: string; bg: string; text: string; iconBg: string }> = {
+            indigo: { border: 'border-blue-600', bg: 'bg-blue-50', text: 'text-blue-700', iconBg: 'bg-blue-700' },
+            emerald: { border: 'border-emerald-600', bg: 'bg-emerald-50', text: 'text-emerald-700', iconBg: 'bg-emerald-600' },
+            purple: { border: 'border-purple-600', bg: 'bg-purple-50', text: 'text-purple-700', iconBg: 'bg-purple-600' },
+            amber: { border: 'border-amber-600', bg: 'bg-amber-50', text: 'text-amber-700', iconBg: 'bg-amber-600' },
           };
-          
           const colors = colorMap[path.color] || colorMap.indigo;
-          
           return (
             <button
               key={path.id}
+              type="button"
               onClick={() => setSelectedPath(path.id)}
-              className={`p-5 sm:p-6 rounded-2xl border-2 transition-all text-left relative ${
-                isSelected
-                  ? `${colors.border} ${colors.bg} shadow-lg scale-105`
-                  : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50'
-              }`}
+              className={`nx-focus text-left rounded-2xl border p-4 transition-all ${isSelected ? `${colors.border} ${colors.bg} shadow-md` : 'border-slate-200 bg-white hover:border-blue-300 hover:bg-slate-50'}`}
             >
-              {isSelected && (
-                <div className={`absolute top-4 right-4 ${colors.text}`}>
-                  <CheckCircle className="w-6 h-6" />
+              <div className="flex items-start gap-3">
+                <div className={`shrink-0 w-11 h-11 rounded-xl flex items-center justify-center ${isSelected ? `${colors.iconBg} text-white` : 'bg-slate-100 text-slate-500'}`}>
+                  {getIcon(path.icon)}
                 </div>
-              )}
-              
-              <div className={`w-16 h-16 rounded-2xl ${colors.bg} ${colors.border} border-2 flex items-center justify-center mb-4 ${colors.text}`}>
-                {getIcon(path.icon)}
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-lg font-extrabold text-slate-950 leading-snug">{isCN ? path.titleCN : path.title}</h3>
+                    {isSelected && <CheckCircle className={`w-5 h-5 shrink-0 ${colors.text}`} />}
+                  </div>
+                  <p className="mt-1 text-sm text-slate-600 leading-relaxed">{isCN ? path.descriptionCN : path.description}</p>
+                </div>
               </div>
-              
-              <h3 className="text-xl font-bold text-indigo-950 mb-2">
-                {language === 'en' ? path.title : path.titleCN}
-              </h3>
-              
-              <p className="text-sm text-slate-600 leading-relaxed">
-                {language === 'en' ? path.description : path.descriptionCN}
-              </p>
             </button>
           );
         })}
       </div>
 
-      {/* Selected Path Details */}
       {selectedPathDetails && (() => {
-        const colorMap: Record<string, { bg: string; border: string; iconBg: string }> = {
-          indigo: { bg: 'bg-indigo-50', border: 'border-indigo-200', iconBg: 'bg-indigo-600' },
-          emerald: { bg: 'bg-emerald-50', border: 'border-emerald-200', iconBg: 'bg-emerald-600' },
-          purple: { bg: 'bg-purple-50', border: 'border-purple-200', iconBg: 'bg-purple-600' },
-          amber: { bg: 'bg-amber-50', border: 'border-amber-200', iconBg: 'bg-amber-600' }
-        };
-        const colors = colorMap[selectedPathDetails.color] || colorMap.indigo;
         const textColorMap: Record<string, string> = {
-          indigo: 'text-indigo-600',
-          emerald: 'text-emerald-600',
-          purple: 'text-purple-600',
-          amber: 'text-amber-600'
+          indigo: 'text-blue-700',
+          emerald: 'text-emerald-700',
+          purple: 'text-purple-700',
+          amber: 'text-amber-700',
         };
-        const textColor = textColorMap[selectedPathDetails.color] || 'text-indigo-600';
-        
+        const textColor = textColorMap[selectedPathDetails.color] || 'text-blue-700';
+        const features = (isCN ? selectedPathDetails.featuresCN : selectedPathDetails.features).slice(0, 3);
+        const benefits = (isCN ? selectedPathDetails.benefitsCN : selectedPathDetails.benefits).slice(0, 2);
+        const risks = (isCN ? selectedPathDetails.risksCN : selectedPathDetails.risks).slice(0, 2);
+
         return (
-        <div className={`${colors.bg} rounded-[2.5rem] p-5 sm:p-8 border-2 ${colors.border} animate-in slide-in-from-bottom-4 duration-500`}>
-          <div className="flex items-start gap-4 mb-6">
-            <div className={`w-12 h-12 rounded-xl ${colors.iconBg} flex items-center justify-center text-white`}>
-              {getIcon(selectedPathDetails.icon)}
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 animate-in slide-in-from-bottom-4 duration-300">
+            <div className="flex items-start gap-3">
+              <div className={`shrink-0 ${textColor}`}>{getIcon(selectedPathDetails.icon, 'w-6 h-6')}</div>
+              <div className="min-w-0">
+                <h3 className="text-lg font-extrabold text-slate-950">{isCN ? selectedPathDetails.titleCN : selectedPathDetails.title}</h3>
+                <p className="mt-1 text-sm text-slate-600 leading-relaxed">{isCN ? selectedPathDetails.targetAudienceCN : selectedPathDetails.targetAudience}</p>
+              </div>
             </div>
-            <div className="flex-1">
-              <h3 className="text-2xl font-bold text-indigo-950 mb-2">
-                {language === 'en' ? selectedPathDetails.title : selectedPathDetails.titleCN}
-              </h3>
-              <p className="text-slate-600 leading-relaxed">
-                {language === 'en' ? selectedPathDetails.description : selectedPathDetails.descriptionCN}
-              </p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-            {/* Features */}
-            <div>
-              <h4 className="font-bold text-indigo-950 mb-3 flex items-center gap-2">
-                <CheckCircle className={`w-5 h-5 ${textColor}`} />
-                {language === 'en' ? 'Features' : '功能'}
-              </h4>
-              <ul className="space-y-2">
-                {(language === 'en' ? selectedPathDetails.features : selectedPathDetails.featuresCN).slice(0, 3).map((feature, idx) => (
-                  <li key={idx} className="text-sm text-slate-700 flex items-start gap-2">
-                    <span className={`${textColor} mt-1`}>•</span>
-                    <span>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Benefits */}
-            <div>
-              <h4 className="font-bold text-indigo-950 mb-3 flex items-center gap-2">
-                <Sparkles className={`w-5 h-5 ${textColor}`} />
-                {language === 'en' ? 'Benefits' : '优势'}
-              </h4>
-              <ul className="space-y-2">
-                {(language === 'en' ? selectedPathDetails.benefits : selectedPathDetails.benefitsCN).slice(0, 3).map((benefit, idx) => (
-                  <li key={idx} className="text-sm text-slate-700 flex items-start gap-2">
-                    <span className={`${textColor} mt-1`}>•</span>
-                    <span>{benefit}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* Risks */}
-            <div>
-              <h4 className="font-bold text-indigo-950 mb-3 flex items-center gap-2">
-                <AlertCircle className={`w-5 h-5 ${textColor}`} />
-                {language === 'en' ? 'Considerations' : '注意事项'}
-              </h4>
-              <ul className="space-y-2">
-                {(language === 'en' ? selectedPathDetails.risks : selectedPathDetails.risksCN).slice(0, 3).map((risk, idx) => (
-                  <li key={idx} className="text-sm text-slate-700 flex items-start gap-2">
-                    <span className={`${textColor} mt-1`}>•</span>
-                    <span>{risk}</span>
-                  </li>
-                ))}
-              </ul>
+            <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+              <DetailList title={isCN ? '你会得到' : 'What you get'} icon={<CheckCircle className={`w-4 h-4 ${textColor}`} />} items={features} />
+              <DetailList title={isCN ? '好处' : 'Benefit'} icon={<Sparkles className={`w-4 h-4 ${textColor}`} />} items={benefits} />
+              <DetailList title={isCN ? '注意' : 'Watch'} icon={<AlertCircle className={`w-4 h-4 ${textColor}`} />} items={risks} />
             </div>
           </div>
-
-          {/* Target Audience */}
-          <div className="mt-6 pt-6 border-t border-slate-200">
-            <p className="text-sm text-slate-600">
-              <span className="font-bold text-indigo-950">
-                {language === 'en' ? 'Best for: ' : '最适合: '}
-              </span>
-              {language === 'en' 
-                ? selectedPathDetails.targetAudience 
-                : selectedPathDetails.targetAudienceCN}
-            </p>
-          </div>
-        </div>
         );
       })()}
 
-      {/* Footer Actions */}
-      <div className="flex flex-col-reverse sm:flex-row sm:justify-between sm:items-center gap-3 pt-6 border-t border-slate-100">
+      <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 pt-4 border-t border-slate-200">
         {onBack && (
-          <button
-            onClick={onBack}
-            className="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 border border-slate-200 text-slate-600 rounded-2xl font-bold hover:bg-slate-50 transition-all flex items-center justify-center gap-2"
-          >
-            <ArrowLeft className="w-5 h-5" />
-            {language === 'en' ? 'Back' : '返回'}
+          <button type="button" onClick={onBack} className="nx-focus w-full sm:w-auto px-5 py-3 border border-slate-200 text-slate-600 rounded-xl font-bold hover:bg-slate-50 flex items-center justify-center gap-2">
+            <ArrowLeft className="w-4 h-4" /> {isCN ? '返回' : 'Back'}
           </button>
         )}
         <div className="hidden sm:block flex-1" />
         <button
+          type="button"
           onClick={handleConfirm}
           disabled={!selectedPath}
-          className="w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="nx-focus w-full sm:w-auto px-7 py-3.5 bg-blue-700 text-white rounded-xl font-extrabold shadow-sm hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
-          {language === 'en' ? 'Continue' : '继续'}
-          <ArrowRight className="w-5 h-5" />
+          {isCN ? '继续填写学生资料' : 'Continue to student profile'}
+          <ArrowRight className="w-4 h-4" />
         </button>
       </div>
     </div>
   );
 };
+
+function DetailList({ title, icon, items }: { title: string; icon: React.ReactNode; items: string[] }) {
+  return (
+    <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
+      <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2">{icon}{title}</h4>
+      <ul className="space-y-1.5 text-xs leading-relaxed text-slate-600">
+        {items.map((item) => <li key={item}>• {item}</li>)}
+      </ul>
+    </div>
+  );
+}
 
 export default PathSelector;

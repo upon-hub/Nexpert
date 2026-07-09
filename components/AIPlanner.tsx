@@ -89,8 +89,8 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
   if (!plan) return null;
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
-       <div className="xl:col-span-3">
+    <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-5">
+       <div className="min-w-0">
           {activeView === 'roadmap' && <Dashboard student={student} plan={plan} />}
           {activeView === 'system' && <SystemGuide />}
           {activeView === 'term' && (
@@ -204,8 +204,8 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
              </div>
           )}
        </div>
-       <div className="xl:col-span-1">
-           <div className="bg-white rounded-[2rem] shadow-xl border border-slate-100 flex flex-col h-[calc(100vh-160px)] sticky top-32 overflow-hidden">
+       <div className="min-w-0">
+           <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col xl:h-[calc(100vh-96px)] xl:sticky xl:top-6 overflow-hidden">
               <div className="p-6 border-b border-slate-100 bg-[#00204E] text-white">
                  <h3 className="font-bold text-sm flex items-center gap-3">
                     <Sparkles className="w-5 h-5 text-sky-300" />

@@ -23,10 +23,10 @@ export interface PathOption {
 export const PATH_OPTIONS: PathOption[] = [
   {
     id: 'traditional',
-    title: 'Traditional University Path',
-    titleCN: '传统大学路径',
-    description: 'Focus on university admission, academic achievement, and traditional education credentials.',
-    descriptionCN: '专注于大学入学、学术成就和传统教育证书。',
+    title: 'University-first plan',
+    titleCN: '大学优先规划',
+    description: 'Best when the family wants to protect ranked university options first: prerequisites, rank score, subject choices, and application evidence.',
+    descriptionCN: '适合先保住大学选择：先看先修课、Rank Score、选课和申请材料。',
     icon: 'GraduationCap',
     features: [
       'University admission planning',
@@ -75,10 +75,10 @@ export const PATH_OPTIONS: PathOption[] = [
   },
   {
     id: 'emerging',
-    title: 'Emerging Skills Path',
-    titleCN: '新兴技能路径',
-    description: 'Focus on Specific Knowledge discovery, AI iteration skills, projects, and knowledge scaling without requiring university.',
-    descriptionCN: '专注于特定知识发现、AI迭代技能、项目和知识扩展，无需大学。',
+    title: 'Skills-first plan',
+    titleCN: '技能优先规划',
+    description: 'Best when the student is not motivated by rankings yet: discover strengths, build projects, test careers, and keep minimum academic doors open.',
+    descriptionCN: '适合学生暂时不被排名驱动：先发现优势、做项目、试职业，同时保留基本升学通道。',
     icon: 'Zap',
     features: [
       'Specific Knowledge discovery',
@@ -129,10 +129,10 @@ export const PATH_OPTIONS: PathOption[] = [
   },
   {
     id: 'hybrid',
-    title: 'Hybrid Path',
-    titleCN: '混合路径',
-    description: 'Combine university education with skills development - best of both worlds.',
-    descriptionCN: '结合大学教育和技能发展 - 两全其美。',
+    title: 'Balanced hedge plan',
+    titleCN: '双轨保险规划',
+    description: 'Best when parent and student disagree: keep university prerequisites alive while building visible skills and portfolio proof.',
+    descriptionCN: '适合家长和学生意见不一致：大学先修课不断，同时建立技能和作品集证据。',
     icon: 'Target',
     features: [
       'University planning + skills development',
@@ -183,10 +183,10 @@ export const PATH_OPTIONS: PathOption[] = [
   },
   {
     id: 'exploring',
-    title: 'Exploring Mode',
-    titleCN: '探索模式',
-    description: 'Not sure yet? Explore all options and discover your Specific Knowledge before committing to a path.',
-    descriptionCN: '还不确定？探索所有选项，发现您的特定知识，然后再选择路径。',
+    title: 'Decide later mode',
+    titleCN: '先探索再决定',
+    description: 'Best when the student is unsure: compare routes without committing, then choose once interests and constraints are clearer.',
+    descriptionCN: '适合学生还不确定：先比较路线，不急着承诺，等兴趣和限制更清楚再选。',
     icon: 'Sparkles',
     features: [
       'Access to all tools',

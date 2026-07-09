@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [Unreleased] - 2026-07-09
+
+### Added — Vision Support (Azure Foundry gpt-5-nano)
+- **POST /api/vision/analyze endpoint** (commit d10f5bb) — accepts multipart/form-data image upload + optional prompt, converts to base64, sends to Azure Foundry gpt-5-nano ($0.05/1M tokens) for analysis. Returns {analysis, model}. 100x cheaper than GPT-5.5 for image tasks.
+- **azureVision.ts** provider — fetch()-based Azure OpenAI call with image_url multimodal content (data:image/jpeg;base64,...). Reads AZURE_FOUNDRY_API_KEY, AZURE_FOUNDRY_BASE_URL, AZURE_FOUNDRY_VISION_MODEL from env.
+- **callVision()** exported from providers/index.ts — unified vision dispatch function.
+- **Route registered** in api/src/index.ts at /api/vision.
+- **.env.example** — added AZURE_FOUNDRY_API_KEY, AZURE_FOUNDRY_BASE_URL, AZURE_FOUNDRY_VISION_MODEL docs.
+- **TypeScript build verified** — tsc passed with exit code 0.
+
+### Infrastructure — Model Routing
+- Text/reasoning stays on gpt-5.5 ($5/1M), image evaluation uses gpt-5-nano ($0.05/1M)
+- gpt-4o-mini deprecated — gpt-5-nano is the replacement for cheap vision tasks
+- Raw multipart parser used (no multer dependency needed)
+
+---
 
 ## [Unreleased]
 

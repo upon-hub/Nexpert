@@ -30,7 +30,7 @@ const TraditionalPathDashboard: React.FC<TraditionalPathDashboardProps> = ({ stu
           <GraduationCap className="w-8 h-8 text-indigo-600" />
         </div>
         <div>
-          <h2 className="text-3xl font-serif font-bold text-indigo-950">
+          <h2 className="text-2xl font-bold tracking-tight text-indigo-950">
             Traditional University Path
           </h2>
           <p className="text-slate-600 mt-1">

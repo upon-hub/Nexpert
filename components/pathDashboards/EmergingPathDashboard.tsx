@@ -49,7 +49,7 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
           <Zap className="w-8 h-8 text-emerald-600" />
         </div>
         <div>
-          <h2 className="text-3xl font-serif font-bold text-indigo-950">
+          <h2 className="text-2xl font-bold tracking-tight text-indigo-950">
             Emerging Skills Path
           </h2>
           <p className="text-slate-600 mt-1">

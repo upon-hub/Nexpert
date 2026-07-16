@@ -96,7 +96,7 @@ export interface StudentDetail {
 export interface ParentBrief {
   key_points: string[];
   recommendation: string;
-  generated_by: 'gemini' | 'fallback';
+  generated_by: 'azure' | 'fallback';
   generated_at: string;
 }
 

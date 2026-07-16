@@ -1,12 +1,13 @@
 /**
  * Parent meeting brief generator — given a student's full door context, calls
- * Gemini Flash for a counsellor-facing parent meeting brief.
+ * Azure Foundry GPT-5.4-mini for a counsellor-facing parent meeting brief.
  *
- * Stubbed gracefully: if GEMINI_API_KEY is not set, returns a deterministic
+ * Stubbed gracefully: if Azure Foundry is not configured, returns a deterministic
  * structured brief built from the engine output. The demo therefore works
  * end-to-end without any external API key.
  */
-import { GoogleGenAI } from '@google/genai';
+import { callAzureOpenAI } from './ai/providers/azure.js';
+import type { ProviderConfig } from './ai/types.js';
 
 export interface ParentBriefInput {
   student: {
@@ -33,9 +34,19 @@ export interface ParentBriefInput {
 export interface ParentBriefOutput {
   key_points: string[];
   recommendation: string;
-  generated_by: 'gemini' | 'fallback';
+  generated_by: 'azure' | 'fallback';
   generated_at: string;
 }
+
+const PARENT_BRIEF_MODEL = process.env.AZURE_FOUNDRY_PARENT_BRIEF_MODEL || 'gpt-5.4-mini';
+
+const PARENT_BRIEF_CONFIG: ProviderConfig = {
+  name: 'azure_openai',
+  model: PARENT_BRIEF_MODEL,
+  maxTokens: 1024,
+  temperature: 0.4,
+  supportsJson: true,
+};
 
 function buildPrompt(input: ParentBriefInput): string {
   const s = input.student;
@@ -72,6 +83,19 @@ Produce a parent meeting brief with EXACTLY this JSON structure:
 Be specific. Reference the student by first name. Quote scores precisely. Do NOT invent facts not in the data above. Output JSON only.`;
 }
 
+function parseJsonBlock(text: string): any {
+  const cleaned = text
+    .replace(/```json\n?/g, '')
+    .replace(/```\n?/g, '')
+    .trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start === -1 || end === -1 || end <= start) {
+    throw new Error('Parent brief response did not contain JSON');
+  }
+  return JSON.parse(cleaned.slice(start, end + 1));
+}
+
 function fallbackBrief(input: ParentBriefInput): ParentBriefOutput {
   const s = input.student;
   const firstName = s.name.split(' ')[0];
@@ -106,42 +130,30 @@ function fallbackBrief(input: ParentBriefInput): ParentBriefOutput {
 }
 
 export async function generateParentBrief(input: ParentBriefInput): Promise<ParentBriefOutput> {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    console.log('[parentBrief] GEMINI_API_KEY not set — using deterministic fallback');
+  const apiKey = process.env.AZURE_FOUNDRY_API_KEY || process.env.AZURE_OPENAI_API_KEY;
+  const endpoint = process.env.AZURE_FOUNDRY_BASE_URL || process.env.AZURE_OPENAI_ENDPOINT;
+  if (!apiKey || !endpoint) {
+    console.log('[parentBrief] Azure Foundry not configured — using deterministic fallback');
     return fallbackBrief(input);
   }
 
   try {
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: 'gemini-2.5-flash',
-      contents: buildPrompt(input),
-      config: {
-        responseMimeType: 'application/json',
-        responseSchema: {
-          type: 'object',
-          properties: {
-            key_points: { type: 'array', items: { type: 'string' } },
-            recommendation: { type: 'string' },
-          },
-          required: ['key_points', 'recommendation'],
-        },
-        temperature: 0.4,
-      },
-    });
+    const response = await callAzureOpenAI(
+      PARENT_BRIEF_CONFIG,
+      buildPrompt(input),
+      'Return only the JSON object. No markdown, no commentary.'
+    );
 
-    const text = response.text || '';
-    const parsed = JSON.parse(text);
+    const parsed = parseJsonBlock(response.text);
 
     return {
       key_points: Array.isArray(parsed.key_points) ? parsed.key_points.slice(0, 7) : [],
-      recommendation: parsed.recommendation || '',
-      generated_by: 'gemini',
+      recommendation: typeof parsed.recommendation === 'string' ? parsed.recommendation : '',
+      generated_by: 'azure',
       generated_at: new Date().toISOString(),
     };
   } catch (e) {
-    console.error('[parentBrief] Gemini call failed, using fallback:', e);
+    console.error('[parentBrief] Azure call failed, using fallback:', e);
     return fallbackBrief(input);
   }
 }

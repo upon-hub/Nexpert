@@ -13,7 +13,7 @@ import { callAzureOpenAI } from "./azure.js";
 import { callAzureVision } from "./azureVision.js";
 import { callClaude } from "./claude.js";
 
-export const VISION_MODEL = process.env.AZURE_FOUNDRY_VISION_MODEL || "gpt-5-nano";
+export const VISION_MODEL = process.env.AZURE_FOUNDRY_VISION_MODEL || "gpt-5.4-mini";
 
 export const PROVIDERS: Record<EduProviderName, ProviderConfig> = {
   gemini: {

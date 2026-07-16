@@ -1,7 +1,8 @@
 /**
- * Server-side school report parsing. Uses Gemini only on the backend; no keys in frontend.
+ * Server-side school report parsing. Uses Azure Foundry on the backend; no keys in frontend.
  */
-import { GoogleGenAI } from '@google/genai';
+import { callAzureOpenAI } from './ai/providers/azure.js';
+import type { ProviderConfig } from './ai/types.js';
 
 export type CurriculumType = 'NCEA' | 'IB' | 'Cambridge';
 
@@ -34,6 +35,15 @@ const NCEA_GRADE_MULT: Record<string, number> = { Excellence: 4, Merit: 3, Achie
 const UCAS_A_LEVEL: Record<string, number> = { 'A*': 56, A: 48, B: 40, C: 32, D: 24, E: 16 };
 const UCAS_AS_LEVEL: Record<string, number> = { 'A*': 28, A: 24, B: 20, C: 16, D: 12, E: 8 };
 
+const REPORT_MODEL = process.env.AZURE_FOUNDRY_REPORT_MODEL || 'gpt-5-nano';
+const REPORT_CONFIG: ProviderConfig = {
+  name: 'azure_openai',
+  model: REPORT_MODEL,
+  maxTokens: 2048,
+  temperature: 0,
+  supportsJson: true,
+};
+
 function detectCurriculum(reportText: string): CurriculumType | null {
   const t = reportText.toLowerCase();
   if ((t.includes('ib') || t.includes('international baccalaureate') || t.includes('theory of knowledge') || (t.includes('hl') && t.includes('sl')))) return 'IB';
@@ -52,21 +62,37 @@ function calculateUCAS(subjects: { level: string; grade: string }[]): number {
   return total;
 }
 
+function parseJsonBlock(text: string): {
+  curriculum: string;
+  yearLevel?: number;
+  subjects: SubjectResult[];
+  overallPerformance?: Record<string, number | string[]>;
+} {
+  const cleaned = text
+    .replace(/```json\n?/g, '')
+    .replace(/```\n?/g, '')
+    .trim();
+  const start = cleaned.indexOf('{');
+  const end = cleaned.lastIndexOf('}');
+  if (start === -1 || end === -1 || end <= start) {
+    throw new Error('Report parser response did not contain JSON');
+  }
+  return JSON.parse(cleaned.slice(start, end + 1));
+}
+
 export async function parseSchoolReportServer(
   reportText: string,
   schoolId?: string,
   studentId?: string,
   yearLevel?: number
 ): Promise<SchoolReportPayload> {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY;
-  if (!apiKey) {
-    throw new Error('GEMINI_API_KEY or API_KEY not configured');
+  const apiKey = process.env.AZURE_FOUNDRY_API_KEY || process.env.AZURE_OPENAI_API_KEY;
+  const endpoint = process.env.AZURE_FOUNDRY_BASE_URL || process.env.AZURE_OPENAI_ENDPOINT;
+  if (!apiKey || !endpoint) {
+    throw new Error('Azure Foundry is not configured');
   }
 
   const detectedCurriculum = detectCurriculum(reportText) || 'NCEA';
-
-  const genAI = new GoogleGenAI({ apiKey });
-  const modelId = process.env.GEMINI_CHAT_MODEL || 'gemini-2.0-flash';
 
   const prompt = `You are a school report parser. Extract structured data from the following school report.
 
@@ -97,21 +123,8 @@ Return ONLY a valid JSON object (no markdown, no code blocks) with this shape:
 Rules: NCEA use Level 1/2/3 and Excellence/Merit/Achieved. IB use HL/SL and 1-7. Cambridge use A-Level/AS-Level and A*-U. Return only the JSON.`;
 
   try {
-    const response = await genAI.models.generateContent({
-      model: modelId,
-      contents: prompt,
-    });
-    const respWithText = response as { text?: string | (() => string) };
-    const rawText = typeof respWithText.text === 'function'
-      ? respWithText.text()
-      : respWithText.text ?? '';
-    const cleaned = rawText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-    const parsed = JSON.parse(cleaned) as {
-      curriculum: string;
-      yearLevel?: number;
-      subjects: SubjectResult[];
-      overallPerformance?: Record<string, number | string[]>;
-    };
+    const response = await callAzureOpenAI(REPORT_CONFIG, prompt, 'Return only the JSON object.');
+    const parsed = parseJsonBlock(response.text);
 
     let overall = parsed.overallPerformance || {};
     const subjects = parsed.subjects || [];

@@ -47,8 +47,12 @@ services:
       DEMO_SCHOOL_NAME: ${DEMO_SCHOOL_NAME:-Westlake Demo High School}
       DEMO_COHORT_SIZE: ${DEMO_COHORT_SIZE:-187}
       DEMO_WEEKS_HISTORY: ${DEMO_WEEKS_HISTORY:-26}
-      # AI key (optional — if unset, parent-brief falls back to deterministic engine output)
+      # AI keys and model selection (optional — Azure Foundry is preferred when set)
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AZURE_FOUNDRY_API_KEY: ${AZURE_FOUNDRY_API_KEY:-}
+      AZURE_FOUNDRY_BASE_URL: ${AZURE_FOUNDRY_BASE_URL:-}
+      AZURE_FOUNDRY_CHAT_MODEL: ${AZURE_FOUNDRY_CHAT_MODEL:-}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
       # Disable unused secret validation for the demo
       STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_test_demo_unused}
       STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-whsec_demo_unused}

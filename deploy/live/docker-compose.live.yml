@@ -1,0 +1,101 @@
+# Nexpert counsellor live stack.
+# Run from project root:
+#   cp deploy/live/.env.live.example deploy/live/.env.live
+#   edit deploy/live/.env.live with real secrets/keys
+#   docker compose -f deploy/live/docker-compose.live.yml --env-file deploy/live/.env.live up -d --build
+#   docker compose -f deploy/live/docker-compose.live.yml --env-file deploy/live/.env.live exec api npm run live:reset
+#
+# Access: https://nexpert.co.nz
+# Login: your assigned counsellor/admin credentials
+
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-nexpert}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexpert_live_password}
+      POSTGRES_DB: ${POSTGRES_DB:-nexpert_live}
+    volumes:
+      - live_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nexpert} -d ${POSTGRES_DB:-nexpert_live}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - live_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build:
+      context: ../..
+      dockerfile: deploy/demo/Dockerfile.api
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nexpert}:${POSTGRES_PASSWORD:-nexpert_live_password}@db:5432/${POSTGRES_DB:-nexpert_live}
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: ${JWT_SECRET:-change-this-live-jwt-secret-to-a-long-random-value}
+      FRONTEND_URL: ${FRONTEND_URL:-https://nexpert.co.nz}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      AZURE_FOUNDRY_API_KEY: ${AZURE_FOUNDRY_API_KEY:-}
+      AZURE_FOUNDRY_BASE_URL: ${AZURE_FOUNDRY_BASE_URL:-}
+      AZURE_FOUNDRY_CHAT_MODEL: ${AZURE_FOUNDRY_CHAT_MODEL:-}
+      AZURE_FOUNDRY_PARENT_BRIEF_MODEL: ${AZURE_FOUNDRY_PARENT_BRIEF_MODEL:-}
+      AZURE_FOUNDRY_REPORT_MODEL: ${AZURE_FOUNDRY_REPORT_MODEL:-}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-sk_live_placeholder_unused}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-whsec_live_placeholder_unused}
+      STRIPE_PREMIUM_PRICE_ID: ${STRIPE_PREMIUM_PRICE_ID:-price_live_placeholder}
+      STRIPE_PREMIUM_MONTHLY_PRICE_ID: ${STRIPE_PREMIUM_MONTHLY_PRICE_ID:-price_live_placeholder}
+      STRIPE_FAMILY_PRICE_ID: ${STRIPE_FAMILY_PRICE_ID:-price_live_placeholder}
+      STRIPE_FAMILY_MONTHLY_PRICE_ID: ${STRIPE_FAMILY_MONTHLY_PRICE_ID:-price_live_placeholder}
+      RESEND_API_KEY: ${RESEND_API_KEY:-re_live_placeholder_unused}
+      FROM_EMAIL: ${FROM_EMAIL:-noreply@nexpert.co.nz}
+      ADMIN_EMAILS: ${ADMIN_EMAILS:-admin@nexpert.co.nz}
+      PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-paypal-live-placeholder-client-id}
+      PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-paypal-live-placeholder-client-secret}
+      PAYPAL_WEBHOOK_ID: ${PAYPAL_WEBHOOK_ID:-paypal-live-placeholder-webhook}
+      PAYPAL_PREMIUM_PLAN_ID: ${PAYPAL_PREMIUM_PLAN_ID:-paypal_live_placeholder_plan}
+      PAYPAL_FAMILY_PLAN_ID: ${PAYPAL_FAMILY_PLAN_ID:-paypal_live_placeholder_plan}
+    ports:
+      - "${API_PORT:-3001}:3001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+
+  web:
+    build:
+      context: ../..
+      dockerfile: deploy/demo/Dockerfile.web
+      args:
+        VITE_API_URL: /api
+    restart: unless-stopped
+    depends_on:
+      - api
+    ports:
+      - "${WEB_PORT:-8080}:80"
+
+volumes:
+  live_db_data:
+  live_redis_data:

@@ -4,8 +4,8 @@ import { counsellorApi } from '../../services/counsellorApi';
 interface Props { onLoggedIn: () => void }
 
 export default function CounsellorLogin({ onLoggedIn }: Props) {
-  const [email, setEmail] = useState('demo@nexpert.nz');
-  const [password, setPassword] = useState('demo');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -62,7 +62,7 @@ export default function CounsellorLogin({ onLoggedIn }: Props) {
           </button>
 
           <div className="text-xs text-slate-500 pt-2 border-t border-slate-100">
-            <strong>Demo credentials</strong>: demo@nexpert.nz / demo
+            Use your assigned counsellor credentials.
           </div>
         </form>
       </div>

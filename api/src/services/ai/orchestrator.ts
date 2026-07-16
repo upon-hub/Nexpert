@@ -4,12 +4,13 @@ import { isCircuitOpen, recordFailure, recordSuccess } from './circuitBreaker.js
 import { callGeminiJson } from './providers/gemini.js';
 import { PROVIDERS, dispatchToProvider } from './providers/index.js';
 import { buildStudentContextSnippet } from './promptContext.js';
-import { getFallbackOrder, selectPrimaryProvider } from './providerSelection.js';
+import { getFallbackOrder, loadRoutingPolicy, selectPrimaryProvider } from './providerSelection.js';
 import { extractTokenUsage, logTokenUsage } from './tokenUsage.js';
 import type {
   EduAIRequest,
   EduAIResponse,
   EduProviderName,
+  ProviderConfig,
 } from './types.js';
 
 function isTransientError(message: string): boolean {
@@ -41,20 +42,36 @@ async function callProviderWithFallback(
   message: string,
   history: { role: 'user' | 'assistant'; text: string }[] = [],
 ): Promise<EduAIResponse<string>> {
-  const primary = selectPrimaryProvider(req.costTier);
+  const policy = await loadRoutingPolicy(req.feature);
+  const primary = policy?.primaryProvider || selectPrimaryProvider(req.costTier);
   const tried: EduProviderName[] = [];
-  const providersToTry: EduProviderName[] = [primary, ...getFallbackOrder(primary)];
+  const fallbackProviders = policy?.fallbackProviders?.length
+    ? policy.fallbackProviders
+    : getFallbackOrder(primary);
+  const providersToTry: EduProviderName[] = [primary, ...fallbackProviders];
+
+  const configFor = (provider: EduProviderName): ProviderConfig => {
+    const base = PROVIDERS[provider];
+    if (policy && provider === primary) {
+      return {
+        ...base,
+        model: policy.primaryModel,
+        ...policy.configOverrides,
+      };
+    }
+    return base;
+  };
 
   for (const provider of providersToTry) {
     if (await isCircuitOpen(provider)) continue;
 
-    const cfg = PROVIDERS[provider];
+    const cfg = configFor(provider);
     tried.push(provider);
 
     try {
       let result;
       const invokeOnce = () =>
-        dispatchToProvider({ provider, systemPrompt, message, history });
+        dispatchToProvider({ provider, systemPrompt, message, history, config: cfg });
 
       try {
         result = await invokeOnce();
@@ -140,11 +157,13 @@ export async function handleStrategicPlanRequest(
     }\n- Interests: ${(profile.interests || []).join(', ') || 'Not specified'}\n\n` +
     'Return a single JSON object strictly matching the provided schema. No markdown, no commentary.';
 
-  const primary = selectPrimaryProvider(req.costTier);
+  const policy = await loadRoutingPolicy(req.feature);
+  const primary = policy?.primaryProvider || selectPrimaryProvider(req.costTier);
 
-  // Strategic plan currently uses Gemini's structured-output mode for guaranteed
-  // JSON. Other providers fall back to text-only with best-effort JSON parsing.
-  if (primary === 'gemini' || !process.env.OPENAI_API_KEY) {
+  // Strategic plan can use Gemini's structured-output mode when Gemini is the
+  // selected/admin-configured provider. Otherwise use the generic provider path
+  // (Azure Foundry/OpenAI/Claude) and best-effort JSON parsing below.
+  if (primary === 'gemini' && (process.env.GEMINI_API_KEY || process.env.API_KEY)) {
     try {
       const cfg = PROVIDERS.gemini;
       const { text, raw } = await callGeminiJson(cfg, basePrompt, schema);

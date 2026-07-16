@@ -1,4 +1,5 @@
-import type { EduCostTier, EduProviderName } from './types.js';
+import { query } from '../../config/database.js';
+import type { EduCostTier, EduProviderName, ProviderConfig } from './types.js';
 
 /**
  * Order providers by enabled-status + cost preference. Provider is "enabled"
@@ -39,4 +40,42 @@ export function selectPrimaryProvider(costTier: EduCostTier = 'BASIC'): EduProvi
 export function getFallbackOrder(primary: EduProviderName): EduProviderName[] {
   const order: EduProviderName[] = ['gemini', 'openai', 'azure_openai', 'claude'];
   return order.filter((p) => p !== primary);
+}
+
+export interface RuntimeRoutingPolicy {
+  primaryProvider: EduProviderName;
+  primaryModel: string;
+  fallbackProviders: EduProviderName[];
+  configOverrides: Partial<Pick<ProviderConfig, 'maxTokens' | 'temperature'>>;
+}
+
+export async function loadRoutingPolicy(
+  feature: 'strategic_plan' | 'chat',
+): Promise<RuntimeRoutingPolicy | null> {
+  try {
+    const result = await query(
+      `SELECT primary_provider, primary_model, fallback_providers, max_tokens, temperature
+       FROM ai_routing_policies
+       WHERE feature = $1 AND enabled = true
+       LIMIT 1`,
+      [feature],
+    );
+    if (result.rows.length === 0) return null;
+
+    const row = result.rows[0];
+    return {
+      primaryProvider: row.primary_provider as EduProviderName,
+      primaryModel: row.primary_model,
+      fallbackProviders: (row.fallback_providers || []) as EduProviderName[],
+      configOverrides: {
+        maxTokens: row.max_tokens ? Number(row.max_tokens) : undefined,
+        temperature: row.temperature !== null ? Number(row.temperature) : undefined,
+      },
+    };
+  } catch (err) {
+    // DB-driven routing is optional; fall back to env-based routing if the table
+    // is not migrated yet or the DB is temporarily unavailable.
+    console.warn('AI routing policy unavailable, falling back to env routing:', err);
+    return null;
+  }
 }

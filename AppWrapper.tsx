@@ -22,6 +22,7 @@ const ReferralLanding = lazy(() => import('./components/referral/ReferralLanding
 const ReferralDashboard = lazy(() => import('./components/referral/ReferralDashboard').then((m) => ({ default: m.ReferralDashboard })));
 const PricingPage = lazy(() => import('./components/billing/PricingPage').then((m) => ({ default: m.PricingPage })));
 const BillingDashboard = lazy(() => import('./components/billing/BillingDashboard').then((m) => ({ default: m.BillingDashboard })));
+const AdminAISettings = lazy(() => import('./components/admin/AdminAISettings'));
 const CounsellorApp = lazy(() => import('./components/counsellor/CounsellorApp'));
 
 function FullPageSpinner() {
@@ -142,7 +143,15 @@ function BillingRoute() {
   const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-gray-50">
-      <BillingDashboard onUpgrade={() => navigate('/pricing')} />
+      <BillingDashboard onUpgrade={() => navigate('/pricing')} onAdminAi={() => navigate('/admin/ai')} />
+    </div>
+  );
+}
+
+function AdminAIRoute() {
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <AdminAISettings />
     </div>
   );
 }
@@ -200,6 +209,7 @@ function RouteTree() {
         <Route element={<RequireAuth />}>
           <Route path="/billing" element={<BillingRoute />} />
           <Route path="/referrals" element={<ReferralsRoute />} />
+          <Route path="/admin/ai" element={<AdminAIRoute />} />
         </Route>
 
         {/* Counsellor MVP — uses its own session token, independent of consumer AuthContext */}

@@ -95,16 +95,16 @@ export default function CohortDashboard({ school, onSelectStudent, onLogout, cou
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
           <SummaryCard label="At risk" count={cohort.by_status.AT_RISK} tone="amber" icon={<AlertTriangle className="w-5 h-5" />} subtitle="meet this week" onClick={() => setStatusFilter('AT_RISK')} active={statusFilter === 'AT_RISK'} />
           <SummaryCard label="Narrowing" count={cohort.by_status.NARROWING} tone="orange" icon={<TrendingUp className="w-5 h-5" />} subtitle="term review" onClick={() => setStatusFilter('NARROWING')} active={statusFilter === 'NARROWING'} />
           <SummaryCard label="Stable" count={cohort.by_status.STABLE} tone="emerald" icon={<CheckCircle2 className="w-5 h-5" />} subtitle="on track" onClick={() => setStatusFilter('STABLE')} active={statusFilter === 'STABLE'} />
           <SummaryCard label="Closed" count={cohort.by_status.EFFECTIVELY_CLOSED} tone="rose" icon={<LockKeyhole className="w-5 h-5" />} subtitle="redirect now" onClick={() => setStatusFilter('EFFECTIVELY_CLOSED')} active={statusFilter === 'EFFECTIVELY_CLOSED'} />
         </div>
 
-        <section className="nx-panel p-4">
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <section className="nx-panel p-3.5">
+          <div className="flex flex-col gap-2.5 lg:flex-row lg:items-center">
             <div className="relative flex-1 min-w-[220px]">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
@@ -202,12 +202,12 @@ function SummaryCard({ label, count, tone, subtitle, icon, onClick, active }:
     rose: 'border-rose-200 text-rose-900 bg-rose-50',
   };
   return (
-    <button onClick={onClick} className={`nx-focus text-left rounded-2xl border p-4 transition hover:shadow-md ${tones[tone]} ${active ? 'ring-2 ring-blue-500' : ''}`}>
+    <button onClick={onClick} className={`nx-focus text-left rounded-2xl border p-3.5 transition hover:shadow-md ${tones[tone]} ${active ? 'ring-2 ring-blue-500' : ''}`}>
       <div className="flex items-center justify-between gap-3">
         <div className="text-xs font-extrabold uppercase tracking-wide opacity-80">{label}</div>
         <div className="opacity-80">{icon}</div>
       </div>
-      <div className="nx-kpi-number text-4xl font-extrabold my-2">{count}</div>
+      <div className="nx-kpi-number text-3xl font-extrabold my-1.5">{count}</div>
       <div className="text-xs font-semibold opacity-75">{subtitle}</div>
     </button>
   );

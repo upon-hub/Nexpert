@@ -12,9 +12,9 @@ export type CardSize = 'sm' | 'md' | 'lg';
 export type CardTone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
 
 const sizeClass: Record<CardSize, string> = {
-  sm: 'p-4 rounded-xl',
-  md: 'p-5 rounded-2xl',
-  lg: 'p-6 lg:p-8 rounded-3xl',
+  sm: 'p-3.5 rounded-xl',
+  md: 'p-4 rounded-2xl',
+  lg: 'p-5 lg:p-6 rounded-3xl',
 };
 
 const variantClass: Record<CardVariant, string> = {
@@ -174,7 +174,7 @@ interface CardBodyProps {
 }
 
 export function CardBody({ className, children }: CardBodyProps) {
-  return <div className={`mt-4 space-y-4 ${className ?? ''}`}>{children}</div>;
+  return <div className={`mt-3 space-y-3 ${className ?? ''}`}>{children}</div>;
 }
 
 interface CardFooterProps {
@@ -184,7 +184,7 @@ interface CardFooterProps {
 }
 
 export function CardFooter({ children, divider = true, className }: CardFooterProps) {
-  const borderClass = divider ? 'mt-4 pt-4 border-t border-slate-200' : 'mt-4';
+  const borderClass = divider ? 'mt-3 pt-3 border-t border-slate-200' : 'mt-3';
   return <div className={`${borderClass} ${className ?? ''}`}>{children}</div>;
 }
 

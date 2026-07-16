@@ -40,7 +40,16 @@ export async function aiRateLimit(
 
     next();
   } catch (error) {
-    // Redis is down — fail closed for AI endpoints to prevent cost explosion
+    if (process.env.NODE_ENV !== 'production') {
+      // Local development often runs without Redis. Fail open so registration,
+      // login, and AI smoke tests can run against the local Postgres-only stack.
+      console.warn('AI rate limit skipped in non-production (Redis unavailable):', error);
+      res.setHeader('X-RateLimit-Limit', 'dev-unlimited');
+      res.setHeader('X-RateLimit-Remaining', 'dev-unlimited');
+      return next();
+    }
+
+    // Redis is down — fail closed in production for AI endpoints to prevent cost explosion.
     console.error('AI rate limit check failed (Redis down):', error);
     return res.status(503).json({
       error: 'Rate limiting unavailable. Please try again shortly.',

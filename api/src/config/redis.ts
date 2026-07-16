@@ -9,8 +9,13 @@ if (process.env.NODE_ENV === 'production' && !process.env.REDIS_URL) {
   throw new Error('REDIS_URL must be set in production. Refusing to start without a real Redis instance.');
 }
 
+const redisDisabled = process.env.NODE_ENV !== 'production' && process.env.REDIS_URL_DISABLED === 'true';
+
 export const redis = createClient({
   url: process.env.REDIS_URL || 'redis://localhost:6379',
+  socket: {
+    reconnectStrategy: process.env.NODE_ENV === 'production' ? undefined : false,
+  },
 });
 
 redis.on('error', (err) => {
@@ -23,6 +28,7 @@ redis.on('connect', () => {
 
 // Connect to Redis
 export async function connectRedis() {
+  if (redisDisabled) return;
   if (!redis.isOpen) {
     await redis.connect();
   }
@@ -44,6 +50,9 @@ export async function deleteSession(sessionId: string) {
 
 // Rate limiting helpers
 export async function incrementRateLimit(key: string, windowSeconds: number): Promise<number> {
+  if (redisDisabled || (process.env.NODE_ENV !== 'production' && !redis.isReady)) {
+    return 1;
+  }
   const count = await redis.incr(`ratelimit:${key}`);
   if (count === 1) {
     await redis.expire(`ratelimit:${key}`, windowSeconds);

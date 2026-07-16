@@ -1,9 +1,16 @@
 import { GoogleGenAI } from '@google/genai';
 import type { ProviderCallResult, ProviderConfig } from '../types.js';
 
-const GEMINI_CLIENT = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY || process.env.API_KEY || '',
-});
+let geminiClient: GoogleGenAI | null = null;
+
+function getGeminiClient(): GoogleGenAI {
+  const apiKey = process.env.GEMINI_API_KEY || process.env.API_KEY || '';
+  if (!apiKey) {
+    throw new Error('Gemini API key not configured');
+  }
+  geminiClient ||= new GoogleGenAI({ apiKey });
+  return geminiClient;
+}
 
 export async function callGeminiText(
   config: ProviderConfig,
@@ -11,7 +18,7 @@ export async function callGeminiText(
   message: string,
   history: { role: 'user' | 'assistant'; text: string }[] = [],
 ): Promise<ProviderCallResult> {
-  const chat = GEMINI_CLIENT.chats.create({
+  const chat = getGeminiClient().chats.create({
     model: config.model,
     history: history.map((h) => ({
       role: h.role === 'user' ? 'user' : 'model',
@@ -36,7 +43,7 @@ export async function callGeminiJson(
   prompt: string,
   schema: unknown,
 ): Promise<ProviderCallResult> {
-  const response = await GEMINI_CLIENT.models.generateContent({
+  const response = await getGeminiClient().models.generateContent({
     model: config.model,
     contents: prompt,
     config: {

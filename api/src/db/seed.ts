@@ -74,21 +74,52 @@ async function seed() {
 
       console.log('Created test coupons');
 
-      // Seed AI providers (for admin UI and optional DB-driven routing)
+      // Seed AI providers (for admin UI and DB-driven routing)
       await client.query(
         `INSERT INTO ai_providers (name, display_name, enabled, default_model)
          VALUES
-           ('gemini', 'Google Gemini', true, 'gemini-2.0-flash'),
-           ('openai', 'OpenAI (GPT)', true, 'gpt-4o-mini'),
-           ('azure_openai', 'Azure OpenAI', true, 'gpt-4o-mini'),
-           ('claude', 'Anthropic Claude', true, 'claude-3-haiku-20240307')
+           ('gemini', 'Google Gemini', false, 'gemini-2.0-flash'),
+           ('openai', 'OpenAI (GPT)', false, 'gpt-4o-mini'),
+           ('azure_openai', 'Azure AI Foundry (AU East)', true, 'gpt-5.4-mini'),
+           ('claude', 'Anthropic Claude', false, 'claude-3-haiku-20240307')
          ON CONFLICT (name) DO UPDATE SET
            display_name = EXCLUDED.display_name,
+           enabled = EXCLUDED.enabled,
            default_model = EXCLUDED.default_model,
            updated_at = NOW()`
       );
 
-      console.log('Seeded AI providers');
+      await client.query(
+        `INSERT INTO ai_models (provider_name, model_name, cost_tier, max_context_tokens, enabled, capabilities)
+         VALUES
+           ('azure_openai', 'gpt-5.4-nano', 'BASIC', 128000, true, '{"responses_api": true, "json": true}'::jsonb),
+           ('azure_openai', 'gpt-5.4-mini', 'BASIC', 128000, true, '{"responses_api": true, "json": true, "chat": true}'::jsonb)
+         ON CONFLICT (provider_name, model_name) DO UPDATE SET
+           cost_tier = EXCLUDED.cost_tier,
+           max_context_tokens = EXCLUDED.max_context_tokens,
+           enabled = EXCLUDED.enabled,
+           capabilities = EXCLUDED.capabilities,
+           updated_at = NOW()`
+      );
+
+      await client.query(
+        `INSERT INTO ai_routing_policies
+           (feature, primary_provider, primary_model, fallback_providers, max_tokens, temperature, cost_tier, enabled)
+         VALUES
+           ('chat', 'azure_openai', 'gpt-5.4-mini', ARRAY[]::TEXT[], 1024, 0.7, 'BASIC', true),
+           ('strategic_plan', 'azure_openai', 'gpt-5.4-mini', ARRAY[]::TEXT[], 2048, 0.3, 'BASIC', true)
+         ON CONFLICT (feature) DO UPDATE SET
+           primary_provider = EXCLUDED.primary_provider,
+           primary_model = EXCLUDED.primary_model,
+           fallback_providers = EXCLUDED.fallback_providers,
+           max_tokens = EXCLUDED.max_tokens,
+           temperature = EXCLUDED.temperature,
+           cost_tier = EXCLUDED.cost_tier,
+           enabled = EXCLUDED.enabled,
+           updated_at = NOW()`
+      );
+
+      console.log('Seeded AI providers, models and routing policies');
 
       await client.query('COMMIT');
       console.log('Database seeding completed successfully!');

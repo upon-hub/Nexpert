@@ -32,7 +32,7 @@ export const PROVIDERS: Record<EduProviderName, ProviderConfig> = {
   },
   azure_openai: {
     name: "azure_openai",
-    model: process.env.AZURE_OPENAI_DEPLOYMENT || "gpt-4o-mini",
+    model: process.env.AZURE_OPENAI_DEPLOYMENT || "gpt-5.4-mini",
     maxTokens: AI_DEFAULT_MAX_TOKENS,
     temperature: AI_DEFAULT_TEMPERATURE,
     supportsJson: true,
@@ -59,6 +59,7 @@ export interface DispatchInput {
   systemPrompt: string;
   message: string;
   history: { role: "user" | "assistant"; text: string }[];
+  config?: ProviderConfig;
 }
 
 export async function callVision(
@@ -72,7 +73,7 @@ export async function callVision(
 export async function dispatchToProvider(
   input: DispatchInput,
 ): Promise<ProviderCallResult> {
-  const cfg = PROVIDERS[input.provider];
+  const cfg = input.config || PROVIDERS[input.provider];
   switch (input.provider) {
     case "gemini":
       return callGeminiText(cfg, input.systemPrompt, input.message, input.history);
@@ -84,4 +85,3 @@ export async function dispatchToProvider(
       return callClaude(cfg, input.systemPrompt, input.message, input.history);
   }
 }
-

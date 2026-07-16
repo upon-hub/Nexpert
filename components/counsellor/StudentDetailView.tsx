@@ -69,7 +69,7 @@ export default function StudentDetailView({ studentId, onBack }: Props) {
   return (
     <div className="min-h-screen bg-slate-50">
       <header className="bg-white border-b border-slate-200 sticky top-0 z-10">
-        <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
             <button onClick={onBack} className="text-slate-600 hover:text-slate-900 text-sm">← Cohort</button>
             <div>
@@ -86,22 +86,22 @@ export default function StudentDetailView({ studentId, onBack }: Props) {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
+      <main className="max-w-7xl mx-auto px-5 sm:px-6 py-5 space-y-4">
         {/* Profile summary */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="bg-white border border-slate-200 rounded-xl p-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div className="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
             <div className="text-xs font-medium uppercase text-slate-500">Academic projection</div>
             <div className="text-lg font-semibold text-slate-800 mt-1">{scoreLine}</div>
             <div className="text-xs text-slate-500 mt-1">{s.curriculum}</div>
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
             <div className="text-xs font-medium uppercase text-slate-500">Subjects ({s.subjects.length})</div>
             <div className="text-sm text-slate-700 mt-1">{s.subjects.join(', ') || 'Not recorded'}</div>
             {s.strong_subjects.length > 0 && (
               <div className="text-xs text-emerald-700 mt-1">Strong: {s.strong_subjects.join(', ')}</div>
             )}
           </div>
-          <div className="bg-white border border-slate-200 rounded-xl p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
             <div className="text-xs font-medium uppercase text-slate-500">Admission tests</div>
             <div className="text-sm text-slate-700 mt-1">
               {s.admission_tests.length === 0
@@ -114,7 +114,7 @@ export default function StudentDetailView({ studentId, onBack }: Props) {
 
         {/* Door history chart */}
         {historyByDate.length > 0 && chartedDoors.length > 0 && (
-          <div className="bg-white border border-slate-200 rounded-xl p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
             <h2 className="text-sm font-semibold text-slate-700 mb-3">Door status over time (last 26 weeks)</h2>
             <ResponsiveContainer width="100%" height={220}>
               <LineChart data={historyByDate} margin={{ top: 5, right: 20, bottom: 5, left: 0 }}>
@@ -142,7 +142,7 @@ export default function StudentDetailView({ studentId, onBack }: Props) {
           <h2 className="text-sm font-semibold text-slate-700 mb-3">All university doors ({detail.doors.length})</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
             {detail.doors.map(d => (
-              <div key={d.door_id} className="bg-white border border-slate-200 rounded-xl p-4">
+              <div key={d.door_id} className="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="font-medium text-slate-800 truncate">{d.display_name}</div>

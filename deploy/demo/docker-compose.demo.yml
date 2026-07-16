@@ -34,10 +34,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      redis:
+        condition: service_started
     environment:
       NODE_ENV: production
       PORT: 3001
       DATABASE_URL: postgresql://${POSTGRES_USER:-nexpert}:${POSTGRES_PASSWORD:-nexpert_demo_password}@db:5432/${POSTGRES_DB:-nexpert_demo}
+      REDIS_URL: redis://redis:6379
       JWT_SECRET: ${JWT_SECRET:-demo-jwt-secret-not-for-production-use-please-rotate-32chars}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
       # Demo data sizing (optional overrides)
@@ -69,6 +72,18 @@ services:
       timeout: 3s
       retries: 10
 
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - demo_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
   web:
     build:
       context: ../..
@@ -84,3 +99,4 @@ services:
 
 volumes:
   demo_db_data:
+  demo_redis_data:

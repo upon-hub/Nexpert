@@ -9,11 +9,16 @@ import type { EduCostTier, EduProviderName, ProviderConfig } from './types.js';
 
 function enabledProviders(): EduProviderName[] {
   const enabled: EduProviderName[] = [];
-  if (process.env.GEMINI_API_KEY || process.env.API_KEY) enabled.push('gemini');
-  if (process.env.OPENAI_API_KEY) enabled.push('openai');
-  if (process.env.AZURE_OPENAI_API_KEY && process.env.AZURE_OPENAI_ENDPOINT) {
+  if (
+    process.env.AZURE_FOUNDRY_API_KEY &&
+    process.env.AZURE_FOUNDRY_BASE_URL
+  ) {
+    enabled.push('azure_openai');
+  } else if (process.env.AZURE_OPENAI_API_KEY && process.env.AZURE_OPENAI_ENDPOINT) {
     enabled.push('azure_openai');
   }
+  if (process.env.GEMINI_API_KEY || process.env.API_KEY) enabled.push('gemini');
+  if (process.env.OPENAI_API_KEY) enabled.push('openai');
   if (process.env.CLAUDE_API_KEY) enabled.push('claude');
   return enabled;
 }
@@ -25,13 +30,14 @@ export function selectPrimaryProvider(costTier: EduCostTier = 'BASIC'): EduProvi
     return 'gemini';
   }
 
+  if (enabled.includes('azure_openai')) return 'azure_openai';
+
   if (costTier === 'BASIC') {
     if (enabled.includes('gemini')) return 'gemini';
     if (enabled.includes('openai')) return 'openai';
   } else {
     if (enabled.includes('openai')) return 'openai';
     if (enabled.includes('claude')) return 'claude';
-    if (enabled.includes('azure_openai')) return 'azure_openai';
   }
 
   return enabled[0];

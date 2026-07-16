@@ -32,7 +32,10 @@ export const PROVIDERS: Record<EduProviderName, ProviderConfig> = {
   },
   azure_openai: {
     name: "azure_openai",
-    model: process.env.AZURE_OPENAI_DEPLOYMENT || "gpt-5.4-mini",
+    model:
+      process.env.AZURE_FOUNDRY_CHAT_MODEL ||
+      process.env.AZURE_OPENAI_DEPLOYMENT ||
+      "gpt-5.4-mini",
     maxTokens: AI_DEFAULT_MAX_TOKENS,
     temperature: AI_DEFAULT_TEMPERATURE,
     supportsJson: true,

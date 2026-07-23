@@ -39,11 +39,11 @@ export default function ParentBriefModal({ studentId, studentName, onClose }: Pr
 
   return (
     <div className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-2 sm:p-3.5" role="dialog" aria-modal="true" aria-label={`Parent brief for ${studentName}`}>
-      <div className="nx-modal-shell bg-white rounded-2xl shadow-2xl w-full max-w-3xl overflow-hidden">
+      <div className="nx-modal-shell bg-white rounded-2xl shadow-md w-full max-w-3xl overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 flex items-start justify-between gap-4 bg-white">
           <div className="min-w-0">
-            <div className="text-xs font-extrabold uppercase tracking-widest text-blue-700">Parent meeting brief</div>
-            <h2 className="mt-1 text-xl font-extrabold text-slate-900 truncate">{studentName}</h2>
+            <div className="text-xs font-semibold uppercase tracking-widest text-blue-700">Parent meeting brief</div>
+            <h2 className="mt-1 text-xl font-semibold text-slate-900 truncate">{studentName}</h2>
             <div className="text-sm text-slate-500">Short, copyable talking points — not a giant document.</div>
           </div>
           <button onClick={onClose} className="nx-focus shrink-0 rounded-xl p-2 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Close brief">
@@ -55,7 +55,7 @@ export default function ParentBriefModal({ studentId, studentName, onClose }: Pr
           {loading && (
             <div className="text-center py-14">
               <Loader2 className="mx-auto h-8 w-8 animate-spin text-blue-700" />
-              <div className="mt-4 text-sm font-bold text-slate-700">Generating brief…</div>
+              <div className="mt-4 text-sm font-medium text-slate-700">Generating brief…</div>
               <div className="text-xs text-slate-500 mt-1">Engine output + AI synthesis</div>
             </div>
           )}
@@ -65,11 +65,11 @@ export default function ParentBriefModal({ studentId, studentName, onClose }: Pr
           {brief && (
             <>
               <section className="rounded-2xl border border-slate-200 bg-slate-50 p-3.5">
-                <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-500 mb-3">Key points</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-widest text-slate-500 mb-3">Key points</h3>
                 <ol className="space-y-3">
                   {brief.key_points.map((p, i) => (
                     <li key={i} className="flex gap-3 text-sm leading-relaxed text-slate-800">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-700 text-xs font-extrabold text-white tabular-nums">{i + 1}</span>
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-700 text-xs font-semibold text-white tabular-nums">{i + 1}</span>
                       <span className="flex-1">{p}</span>
                     </li>
                   ))}
@@ -77,7 +77,7 @@ export default function ParentBriefModal({ studentId, studentName, onClose }: Pr
               </section>
 
               <section className="bg-blue-50 border border-blue-200 rounded-2xl p-3.5">
-                <div className="text-xs font-extrabold uppercase tracking-widest text-blue-700 mb-2">Recommendation</div>
+                <div className="text-xs font-semibold uppercase tracking-widest text-blue-700 mb-2">Recommendation</div>
                 <p className="text-sm leading-relaxed font-semibold text-blue-950">{brief.recommendation}</p>
               </section>
 
@@ -91,12 +91,12 @@ export default function ParentBriefModal({ studentId, studentName, onClose }: Pr
 
         <div className="px-5 py-3.5 border-t border-slate-200 bg-white flex flex-col-reverse sm:flex-row sm:justify-end gap-2">
           {brief && (
-            <button onClick={copyText} className="nx-focus inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-200">
+            <button onClick={copyText} className="nx-focus inline-flex items-center justify-center gap-2 rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-200">
               {copied ? <Check className="w-4 h-4" /> : <Clipboard className="w-4 h-4" />}
               {copied ? 'Copied' : 'Copy brief'}
             </button>
           )}
-          <button onClick={onClose} className="nx-focus rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-800">
+          <button onClick={onClose} className="nx-focus rounded-xl bg-blue-700 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-800">
             Done
           </button>
         </div>

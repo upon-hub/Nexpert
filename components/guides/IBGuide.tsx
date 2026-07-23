@@ -131,7 +131,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
   };
 
   const renderScoringTab = () => (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* Overview Card */}
       <div className="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 border border-amber-100">
         <div className="flex items-start gap-4">
@@ -139,7 +139,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
             <Target className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="font-bold text-lg text-gray-900">IB Diploma Points System</h3>
+            <h3 className="font-medium text-lg text-gray-900">IB Diploma Points System</h3>
             <p className="text-gray-600 mt-1">
               Maximum 45 points: 42 from subjects (6 × 7) + 3 bonus points from TOK and EE
             </p>
@@ -153,7 +153,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
         <div className="grid grid-cols-7 gap-2">
           {[7, 6, 5, 4, 3, 2, 1].map(score => (
             <div key={score} className="text-center">
-              <div className={`w-full aspect-square rounded-xl flex items-center justify-center text-lg font-bold ${
+              <div className={`w-full aspect-square rounded-xl flex items-center justify-center text-lg font-medium ${
                 score >= 6 ? 'bg-emerald-100 text-emerald-700' :
                 score >= 4 ? 'bg-amber-100 text-amber-700' :
                 'bg-rose-100 text-rose-700'
@@ -237,7 +237,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
             </div>
             <div className="flex-1">
               <label className="text-xs text-gray-500 block mb-1">Bonus Points</label>
-              <div className="p-2 bg-amber-50 border border-amber-200 rounded-lg text-center font-bold text-amber-700">
+              <div className="p-2 bg-amber-50 border border-amber-200 rounded-lg text-center font-medium text-amber-700">
                 +{calculateBonusPoints()}
               </div>
             </div>
@@ -248,7 +248,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
         <div className={`rounded-xl p-4 ${getScoreColor(calculateTotalPoints())}`}>
           <div className="flex justify-between items-center">
             <span className="font-medium">Total IB Points</span>
-            <span className="text-3xl font-bold">{calculateTotalPoints()} / 45</span>
+            <span className="text-xl font-medium">{calculateTotalPoints()} / 45</span>
           </div>
           <div className="text-sm mt-1 opacity-80">
             Subjects: {subjectScores.reduce((a, b) => a + b, 0)} + Bonus: {calculateBonusPoints()}
@@ -355,7 +355,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
   const renderSubjectsTab = () => (
     <div className="space-y-4 animate-fade-in">
       <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
-        <h3 className="font-bold text-lg text-gray-900 mb-2">IB Subject Groups</h3>
+        <h3 className="font-medium text-lg text-gray-900 mb-2">IB Subject Groups</h3>
         <p className="text-gray-600">
           Students must choose one subject from each of Groups 1-5, plus either a Group 6 subject or an additional subject from Groups 1-4.
         </p>
@@ -368,7 +368,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
             className="w-full p-4 flex items-center justify-between hover:bg-gray-50 transition-colors"
           >
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white font-bold">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center text-white font-medium">
                 {group.group}
               </div>
               <div className="text-left">
@@ -430,7 +430,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
   );
 
   const renderCoreTab = () => (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* Extended Essay */}
       <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
         <div className="flex items-start gap-4 mb-4">
@@ -438,7 +438,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
             <FileText className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="font-bold text-lg text-gray-900">Extended Essay (EE)</h4>
+            <h4 className="font-medium text-lg text-gray-900">Extended Essay (EE)</h4>
             <p className="text-gray-600">Independent research paper of up to 4,000 words</p>
           </div>
         </div>
@@ -490,7 +490,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
             <Lightbulb className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="font-bold text-lg text-gray-900">Theory of Knowledge (TOK)</h4>
+            <h4 className="font-medium text-lg text-gray-900">Theory of Knowledge (TOK)</h4>
             <p className="text-gray-600">Explores the nature of knowledge across disciplines</p>
           </div>
         </div>
@@ -532,7 +532,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
             <Award className="w-6 h-6" />
           </div>
           <div>
-            <h4 className="font-bold text-lg text-gray-900">Creativity, Activity, Service (CAS)</h4>
+            <h4 className="font-medium text-lg text-gray-900">Creativity, Activity, Service (CAS)</h4>
             <p className="text-gray-600">Experiential learning through extracurricular activities</p>
           </div>
         </div>
@@ -575,7 +575,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
 
       {/* Passing Requirements */}
       <div className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-2xl p-6 text-white">
-        <h4 className="font-bold text-lg mb-4 flex items-center gap-2">
+        <h4 className="font-medium text-lg mb-4 flex items-center gap-2">
           <AlertCircle className="w-5 h-5 text-amber-400" />
           IB Diploma Passing Requirements
         </h4>
@@ -607,9 +607,9 @@ export const IBGuide: React.FC<IBGuideProps> = ({
   );
 
   const renderUniversitiesTab = () => (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 border border-indigo-100">
-        <h3 className="font-bold text-lg text-gray-900 mb-2">University Entry Requirements</h3>
+        <h3 className="font-medium text-lg text-gray-900 mb-2">University Entry Requirements</h3>
         <p className="text-gray-600">
           IB scores required vary by university and programme. Top universities typically require 38+ points for competitive courses.
         </p>
@@ -704,13 +704,13 @@ export const IBGuide: React.FC<IBGuideProps> = ({
   return (
     <div className="max-w-4xl mx-auto">
       {/* Header */}
-      <div className="bg-gradient-to-br from-amber-500 to-orange-600 rounded-3xl p-8 mb-6 text-white">
+      <div className="bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl p-5 mb-6 text-white">
         <div className="flex items-center gap-4 mb-4">
-          <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center">
+          <div className="w-10 h-10 bg-white/20 rounded-2xl flex items-center justify-center">
             <GraduationCap className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">IB Diploma Programme Guide</h1>
+            <h1 className="text-lg font-medium">IB Diploma Programme Guide</h1>
             <p className="text-amber-100">International Baccalaureate Scoring System</p>
           </div>
         </div>
@@ -730,7 +730,7 @@ export const IBGuide: React.FC<IBGuideProps> = ({
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium whitespace-nowrap transition-all ${
                 activeTab === tab.id
-                  ? 'bg-amber-500 text-white shadow-lg'
+                  ? 'bg-amber-500 text-white shadow-sm'
                   : 'bg-white text-gray-600 hover:bg-amber-50 border border-gray-200'
               }`}
             >

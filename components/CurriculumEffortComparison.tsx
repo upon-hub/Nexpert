@@ -78,11 +78,11 @@ export const CurriculumEffortComparison: React.FC<CurriculumEffortComparisonProp
   const { ncea, ib, cambridge, recommendation } = comparison;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Curriculum Effort Comparison</h2>
+          <h2 className="text-lg font-medium text-gray-900">Curriculum Effort Comparison</h2>
           <p className="text-gray-600 mt-1">
             Compare effort levels, requirements, and workload across NCEA, IB, and Cambridge
           </p>
@@ -99,7 +99,7 @@ export const CurriculumEffortComparison: React.FC<CurriculumEffortComparisonProp
       </div>
 
       {/* Comparison Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <CurriculumCard
           metrics={ncea}
           colors={CURRICULUM_COLORS.NCEA}
@@ -188,7 +188,7 @@ export const CurriculumEffortComparison: React.FC<CurriculumEffortComparisonProp
       </div>
 
       {/* Core Requirements */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <RequirementsCard
           title="NCEA Core Requirements"
           requirements={ncea.coreRequirements}
@@ -228,11 +228,11 @@ const CurriculumCard: React.FC<CurriculumCardProps> = ({
     <div
       className={`bg-white rounded-lg border-2 ${
         isSelected ? colors.border + ' ' + colors.ring + ' ring-2' : 'border-gray-200'
-      } p-6 cursor-pointer transition-all hover:shadow-lg`}
+      } p-6 cursor-pointer transition-all hover:shadow-sm`}
       onClick={onSelect}
     >
       <div className="flex items-center justify-between mb-4">
-        <h3 className={`text-xl font-bold ${colors.text}`}>{metrics.curriculum}</h3>
+        <h3 className={`text-xl font-medium ${colors.text}`}>{metrics.curriculum}</h3>
         {isSelected && <CheckCircle2 className={`w-6 h-6 ${colors.text}`} />}
       </div>
 

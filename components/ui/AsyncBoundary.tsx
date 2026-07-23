@@ -9,7 +9,7 @@ interface Props {
 }
 
 const defaultPending = (
-  <div className="flex items-center justify-center p-8 text-slate-500" role="status">
+  <div className="flex items-center justify-center p-5 text-slate-500" role="status">
     <span className="animate-pulse">Loading…</span>
   </div>
 );

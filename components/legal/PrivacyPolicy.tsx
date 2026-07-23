@@ -25,7 +25,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
   return (
     <div className="min-h-screen bg-slate-50">
       {/* Header */}
-      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-16">
+      <div className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white py-4">
         <div className="max-w-4xl mx-auto px-6">
           {onBack && (
             <button
@@ -42,7 +42,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
               AU/NZ Privacy Ready
             </span>
           </div>
-          <h1 className="text-4xl font-bold mb-4">Privacy Policy</h1>
+          <h1 className="text-lg font-medium mb-4">Privacy Policy</h1>
           <p className="text-indigo-100">
             Last updated: {lastUpdated} | Version {version}
           </p>
@@ -50,11 +50,11 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
       </div>
 
       {/* Content */}
-      <div className="max-w-4xl mx-auto px-6 py-12">
+      <div className="max-w-4xl mx-auto px-6 py-3">
         {/* Quick Summary */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 mb-8">
-          <h2 className="text-xl font-bold text-slate-900 mb-4">Quick Summary</h2>
-          <div className="grid md:grid-cols-2 gap-6">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-4">
+          <h2 className="text-xl font-medium text-slate-900 mb-4">Quick Summary</h2>
+          <div className="grid md:grid-cols-2 gap-4">
             <div className="flex items-start gap-3">
               <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0">
                 <Lock className="w-5 h-5 text-green-600" />
@@ -103,8 +103,8 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
         </div>
 
         {/* Table of Contents */}
-        <div className="bg-indigo-50 rounded-2xl p-6 mb-8">
-          <h2 className="font-bold text-slate-900 mb-4">Contents</h2>
+        <div className="bg-indigo-50 rounded-2xl p-6 mb-4">
+          <h2 className="font-medium text-slate-900 mb-4">Contents</h2>
           <nav className="grid md:grid-cols-2 gap-2">
             {[
               { id: 'data-collection', label: '1. Data We Collect' },
@@ -132,15 +132,15 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
         </div>
 
         {/* Sections */}
-        <div className="space-y-12">
+        <div className="space-y-4">
           {/* Section 1: Data Collection */}
-          <section id="data-collection" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">1</span>
+          <section id="data-collection" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">1</span>
               Data We Collect
             </h2>
 
-            <div className="space-y-6">
+            <div className="space-y-4">
               <div>
                 <h3 className="font-semibold text-slate-900 mb-2">Information You Provide</h3>
                 <ul className="list-disc list-inside text-slate-600 space-y-1">
@@ -175,9 +175,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 2: Data Use */}
-          <section id="data-use" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">2</span>
+          <section id="data-use" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">2</span>
               How We Use Your Data
             </h2>
 
@@ -212,9 +212,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 3: Data Sharing */}
-          <section id="data-sharing" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">3</span>
+          <section id="data-sharing" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">3</span>
               Data Sharing
             </h2>
 
@@ -251,9 +251,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 3.5: Google Sign-In & Third-Party OAuth Data */}
-          <section id="google-oauth" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-2 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold text-sm">3.5</span>
+          <section id="google-oauth" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-2 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium text-sm">3.5</span>
               Google Sign-In &amp; Third-Party OAuth Data
             </h2>
             <p className="text-sm text-slate-500 mb-6">
@@ -261,7 +261,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
               <strong>Google API Services User Data Policy</strong>.
             </p>
 
-            <div className="space-y-6">
+            <div className="space-y-4">
               <div className="border-l-4 border-blue-500 pl-4">
                 <h3 className="font-semibold text-slate-900 mb-1">Data Accessed from Google</h3>
                 <p className="text-sm text-slate-600 mb-2">
@@ -339,13 +339,13 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 4: Data Storage & Security */}
-          <section id="data-storage" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">4</span>
+          <section id="data-storage" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">4</span>
               Data Storage & Security
             </h2>
 
-            <div className="grid md:grid-cols-2 gap-6">
+            <div className="grid md:grid-cols-2 gap-4">
               <div className="bg-slate-50 rounded-lg p-4">
                 <Lock className="w-6 h-6 text-indigo-600 mb-2" />
                 <h3 className="font-semibold text-slate-900">Encryption</h3>
@@ -378,9 +378,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 5: Your Rights */}
-          <section id="your-rights" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">5</span>
+          <section id="your-rights" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">5</span>
               Your Rights (AU/NZ Privacy Laws)
             </h2>
 
@@ -394,7 +394,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
                 { title: 'Right to Data Export', desc: 'Request a machine-readable copy of supported account data' },
               ].map((right, i) => (
                 <div key={i} className="flex items-start gap-3 p-3 bg-slate-50 rounded-lg">
-                  <div className="w-6 h-6 bg-indigo-600 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
+                  <div className="w-6 h-6 bg-indigo-600 rounded-full flex items-center justify-center text-white text-xs font-medium flex-shrink-0">
                     {i + 1}
                   </div>
                   <div>
@@ -414,9 +414,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 6: Cookies */}
-          <section id="cookies" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">6</span>
+          <section id="cookies" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">6</span>
               Cookies & Tracking
             </h2>
 
@@ -449,9 +449,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 7: Children's Privacy */}
-          <section id="children" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">7</span>
+          <section id="children" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">7</span>
               Children's Privacy
             </h2>
 
@@ -467,9 +467,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 8: Data Retention */}
-          <section id="retention" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">8</span>
+          <section id="retention" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">8</span>
               Data Retention
             </h2>
 
@@ -511,9 +511,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 9: Changes */}
-          <section id="changes" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">9</span>
+          <section id="changes" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">9</span>
               Policy Changes
             </h2>
 
@@ -529,9 +529,9 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
           </section>
 
           {/* Section 10: Contact */}
-          <section id="contact" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <h2 className="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-3">
-              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">10</span>
+          <section id="contact" className="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+            <h2 className="text-lg font-medium text-slate-900 mb-6 flex items-center gap-3">
+              <span className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-medium">10</span>
               Contact Us
             </h2>
 
@@ -558,7 +558,7 @@ export function PrivacyPolicy({ onBack }: PrivacyPolicyProps) {
         </div>
 
         {/* Footer */}
-        <div className="mt-12 text-center text-sm text-slate-500">
+        <div className="mt-6 text-center text-sm text-slate-500">
           <p>
             This Privacy Policy is designed to align with the NZ Privacy Act 2020 and the Australian Privacy Act 1988
             (including Australian Privacy Principles), with GDPR concepts applied where relevant.

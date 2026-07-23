@@ -141,7 +141,7 @@ export function LoginForm({ onSuccess, onSwitchToRegister, onForgotPassword }: L
   return (
     <div className="mx-auto w-full max-w-sm">
       <div className="mb-6 text-center">
-        <h2 className="text-2xl font-bold text-gray-900">Sign In</h2>
+        <h2 className="text-lg font-medium text-gray-900">Sign In</h2>
         <p className="mt-1 text-sm text-gray-600">Continue your Nexpert journey.</p>
       </div>
 

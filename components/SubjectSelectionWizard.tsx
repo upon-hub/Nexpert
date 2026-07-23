@@ -165,7 +165,7 @@ const EssentialSubjectsStep: React.FC<EssentialSubjectsStepProps> = ({
 }) => {
   return (
     <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">Essential Subjects</h2>
+      <h2 className="text-lg font-medium text-gray-900 mb-2">Essential Subjects</h2>
       <p className="text-gray-600 mb-6">
         Select all essential subjects required for your target degree/major
       </p>
@@ -207,7 +207,7 @@ const EssentialSubjectsStep: React.FC<EssentialSubjectsStepProps> = ({
       </div>
 
       {requiredSubjects.length === 0 && (
-        <div className="text-center py-8 text-gray-500">
+        <div className="text-center py-4 text-gray-500">
           <Info className="w-12 h-12 mx-auto mb-3 text-gray-400" />
           <p>No essential subjects identified for your goals.</p>
           <p className="text-sm mt-2">You can proceed to recommended subjects.</p>
@@ -232,7 +232,7 @@ const RecommendedSubjectsStep: React.FC<RecommendedSubjectsStepProps> = ({
 }) => {
   return (
     <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">Recommended Subjects</h2>
+      <h2 className="text-lg font-medium text-gray-900 mb-2">Recommended Subjects</h2>
       <p className="text-gray-600 mb-6">
         Select additional subjects that are highly recommended for your goals
       </p>
@@ -274,7 +274,7 @@ const RecommendedSubjectsStep: React.FC<RecommendedSubjectsStepProps> = ({
       </div>
 
       {recommendations.length === 0 && (
-        <div className="text-center py-8 text-gray-500">
+        <div className="text-center py-4 text-gray-500">
           <Info className="w-12 h-12 mx-auto mb-3 text-gray-400" />
           <p>No additional recommended subjects.</p>
         </div>
@@ -298,7 +298,7 @@ const ReviewStep: React.FC<ReviewStepProps> = ({
 }) => {
   return (
     <div>
-      <h2 className="text-2xl font-bold text-gray-900 mb-2">Review Your Selection</h2>
+      <h2 className="text-lg font-medium text-gray-900 mb-2">Review Your Selection</h2>
       <p className="text-gray-600 mb-6">
         Review your selected subjects and check prerequisite fulfillment
       </p>
@@ -349,7 +349,7 @@ const ReviewStep: React.FC<ReviewStepProps> = ({
       <div className="bg-indigo-50 rounded-lg p-4">
         <h3 className="font-semibold text-gray-900 mb-2">Alignment Score</h3>
         <div className="flex items-center gap-4">
-          <div className="text-3xl font-bold text-indigo-600">
+          <div className="text-xl font-medium text-indigo-600">
             {recommendations.currentAlignment.score}%
           </div>
           <div className="flex-1 bg-gray-200 rounded-full h-3">

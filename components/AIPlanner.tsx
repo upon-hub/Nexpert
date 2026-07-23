@@ -73,11 +73,11 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
       <div className="flex flex-col items-center justify-center min-h-[600px] animate-in fade-in duration-500">
         <div className="relative">
             <div className={`w-24 h-24 rounded-full border-[6px] border-slate-100 border-t-[#00204E] animate-spin`}></div>
-            <div className="absolute inset-0 flex items-center justify-center font-serif font-bold text-[#00204E] text-sm">P</div>
+            <div className="absolute inset-0 flex items-center justify-center font-serif font-medium text-[#00204E] text-sm">P</div>
         </div>
-        <h3 className="text-2xl font-serif font-bold text-[#00204E] mt-8 mb-3">Analyzing Journey...</h3>
+        <h3 className="text-lg font-serif font-medium text-[#00204E] mt-4 mb-3">Analyzing Journey...</h3>
         <p className="text-slate-500 text-sm font-medium">Calibrating for {student.degreeTarget || 'Future Degree'}</p>
-        <div className="mt-8 flex gap-2">
+        <div className="mt-4 flex gap-2">
            <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
            <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
            <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></div>
@@ -94,16 +94,16 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
           {activeView === 'roadmap' && <Dashboard student={student} plan={plan} />}
           {activeView === 'system' && <SystemGuide />}
           {activeView === 'term' && (
-             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
-                <div className="bg-white rounded-[2rem] shadow-xl border border-slate-100 overflow-hidden">
-                   <div className="bg-[#00204E] text-white p-10">
-                      <div className="flex justify-between items-start md:items-center flex-col md:flex-row gap-6">
+             <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
+                <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                   <div className="bg-[#00204E] text-white p-5">
+                      <div className="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
                         <div className="flex items-center gap-5">
                            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-md">
                                <Flag className="w-8 h-8 text-sky-300" />
                            </div>
                            <div>
-                              <h2 className="text-3xl font-serif font-bold">Term Roadmap</h2>
+                              <h2 className="text-xl font-serif font-medium">Term Roadmap</h2>
                               <p className="text-blue-200 text-sm mt-1">4-Term performance cycle for Year {termViewYear}.</p>
                            </div>
                         </div>
@@ -112,7 +112,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                              <button 
                                key={yr}
                                onClick={() => setTermViewYear(yr)}
-                               className={`px-6 py-2 rounded-xl text-xs font-bold transition-all ${termViewYear === yr ? 'bg-white text-[#00204E] shadow-lg' : 'text-blue-200 hover:text-white'}`}
+                               className={`px-6 py-2 rounded-xl text-xs font-medium transition-all ${termViewYear === yr ? 'bg-white text-[#00204E] shadow-sm' : 'text-blue-200 hover:text-white'}`}
                              >
                                 Year {yr}
                              </button>
@@ -120,7 +120,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                         </div>
                       </div>
                    </div>
-                   <div className="p-6 grid md:grid-cols-2 2xl:grid-cols-3 gap-6">
+                   <div className="p-6 grid md:grid-cols-2 2xl:grid-cols-3 gap-4">
                       {(termViewYear === student.currentYearLevel ? plan.termPlan : (plan.year12TermPlan || [])).map((term, idx) => (
                          <Card key={idx} variant="subtle" size="md">
                             <CardHeader
@@ -130,19 +130,19 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                             />
                             <CardBody>
                                <div className="relative pl-5 border-l-2 border-blue-600/20">
-                                  <h4 className="text-[10px] font-bold text-blue-600 uppercase tracking-widest mb-1.5">Academic Focus</h4>
+                                  <h4 className="text-[10px] font-medium text-blue-600 uppercase tracking-widest mb-1.5">Academic Focus</h4>
                                   <p className="text-xs text-slate-700 leading-relaxed font-semibold">{term.academicFocus}</p>
                                </div>
                                <div className="relative pl-5 border-l-2 border-amber-600/20">
-                                  <h4 className="text-[10px] font-bold text-amber-600 uppercase tracking-widest mb-1.5">Growth & Routine</h4>
+                                  <h4 className="text-[10px] font-medium text-amber-600 uppercase tracking-widest mb-1.5">Growth & Routine</h4>
                                   <p className="text-xs text-slate-700 leading-relaxed font-semibold">{term.sportFocus}</p>
                                </div>
                             </CardBody>
                             <CardFooter>
-                               <h5 className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-3">Key Milestones</h5>
+                               <h5 className="text-[9px] font-medium text-slate-400 uppercase tracking-widest mb-3">Key Milestones</h5>
                                <div className="space-y-2">
                                   {term.keyDates.map((date, i) => (
-                                     <div key={i} className="flex items-center gap-2 text-[10px] text-slate-600 font-bold">
+                                     <div key={i} className="flex items-center gap-2 text-[10px] text-slate-600 font-medium">
                                         <div className="w-1.5 h-1.5 rounded-full bg-slate-300"></div>
                                         {date}
                                      </div>
@@ -156,24 +156,24 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
              </div>
           )}
           {activeView === 'weekly' && (
-             <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
-                <div className="bg-white rounded-[2rem] shadow-xl border border-slate-100 overflow-hidden">
-                   <div className="bg-[#00204E] text-white p-10">
+             <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
+                <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+                   <div className="bg-[#00204E] text-white p-5">
                        <div className="flex items-center gap-5">
                          <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-md">
                              <Calendar className="w-8 h-8 text-emerald-300" />
                          </div>
                          <div>
-                            <h2 className="text-3xl font-serif font-bold">Performance Sync</h2>
+                            <h2 className="text-xl font-serif font-medium">Performance Sync</h2>
                             <p className="text-blue-200 text-sm mt-1">Full 7-day routine mapping for {student.name}.</p>
                          </div>
                       </div>
                    </div>
                    <div className="p-6 space-y-4">
                       {plan.weeklySchedule.days.map((day, idx) => (
-                         <div key={idx} className="bg-slate-50/50 rounded-2xl p-6 border border-slate-100 hover:bg-white hover:shadow-lg transition-all flex flex-col lg:flex-row gap-6">
+                         <div key={idx} className="bg-slate-50/50 rounded-2xl p-6 border border-slate-100 hover:bg-white hover:shadow-sm transition-all flex flex-col lg:flex-row gap-4">
                             <div className="lg:w-32 shrink-0 flex items-center justify-center lg:justify-start border-b lg:border-b-0 lg:border-r border-slate-100 pb-4 lg:pb-0">
-                               <span className="font-serif font-bold text-2xl text-[#00204E]">{day.name}</span>
+                               <span className="font-serif font-medium text-lg text-[#00204E]">{day.name}</span>
                             </div>
                             <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
                                {day.items.map((item, i) => (
@@ -188,9 +188,9 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                                          item.type === 'Recovery' ? 'bg-emerald-50/50 border-emerald-100' : 'bg-white border-slate-100'
                                      }`}
                                   >
-                                     <div className="text-[8px] font-bold text-slate-400 uppercase mb-1">{item.time}</div>
-                                     <div className="text-[11px] font-bold text-[#00204E] mb-2 leading-tight">{item.activity}</div>
-                                     <div className={`text-[8px] self-start px-2 py-0.5 rounded-full font-bold uppercase tracking-widest ${
+                                     <div className="text-[8px] font-medium text-slate-400 uppercase mb-1">{item.time}</div>
+                                     <div className="text-[11px] font-medium text-[#00204E] mb-2 leading-tight">{item.activity}</div>
+                                     <div className={`text-[8px] self-start px-2 py-0.5 rounded-full font-medium uppercase tracking-widest ${
                                          item.intensity === 'High' ? 'bg-red-100 text-red-700' :
                                          item.intensity === 'Medium' ? 'bg-amber-100 text-amber-700' : 'bg-emerald-100 text-emerald-700'
                                      }`}>{item.intensity}</div>
@@ -207,21 +207,21 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
        <div className="min-w-0">
            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col xl:h-[calc(100vh-96px)] xl:sticky xl:top-6 overflow-hidden">
               <div className="p-6 border-b border-slate-100 bg-[#00204E] text-white">
-                 <h3 className="font-bold text-sm flex items-center gap-3">
+                 <h3 className="font-medium text-sm flex items-center gap-3">
                     <Sparkles className="w-5 h-5 text-sky-300" />
                     Pathly Advisor
                  </h3>
                  <p className="text-[10px] text-blue-200 mt-2 font-medium opacity-90 uppercase tracking-widest">Consultancy Mode Active</p>
               </div>
-              <div className="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50/20 custom-scrollbar">
+              <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50/20 custom-scrollbar">
                  {chatHistory.length === 0 && (
-                    <div className="text-center text-slate-400 text-sm mt-12 px-2">
-                       <div className={`w-16 h-16 bg-white border border-slate-200 rounded-[1.25rem] flex items-center justify-center mx-auto mb-6 shadow-sm`}>
+                    <div className="text-center text-slate-400 text-sm mt-6 px-2">
+                       <div className={`w-10 h-10 bg-white border border-slate-200 rounded-[1.25rem] flex items-center justify-center mx-auto mb-6 shadow-sm`}>
                           <Zap className={`w-8 h-8 text-${student.profileColor}-600`} />
                        </div>
-                       <p className="mb-8 font-serif text-[#00204E] font-bold text-lg leading-tight px-4">AI Counselor</p>
+                       <p className="mb-4 font-serif text-[#00204E] font-medium text-lg leading-tight px-4">AI Counselor</p>
                        <div className="space-y-3">
-                          <button className="block w-full text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 text-[#00204E] text-xs font-bold shadow-sm transition-all hover:translate-x-1" onClick={() => setChatInput(`How does ${student.degreeTarget} change my subject selection?`)}>
+                          <button className="block w-full text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 text-[#00204E] text-xs font-medium shadow-sm transition-all hover:translate-x-1" onClick={() => setChatInput(`How does ${student.degreeTarget} change my subject selection?`)}>
                              "Impact of ${student.degreeTarget}?"
                           </button>
                        </div>
@@ -259,7 +259,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                     <button 
                        onClick={handleSendMessage}
                        disabled={chatLoading}
-                       className={`bg-[#00204E] text-white p-4 rounded-2xl hover:brightness-110 disabled:opacity-50 shadow-lg transition-all active:scale-90`}
+                       className={`bg-[#00204E] text-white p-4 rounded-2xl hover:brightness-110 disabled:opacity-50 shadow-sm transition-all active:scale-90`}
                     >
                        <Send className="w-5 h-5" />
                     </button>

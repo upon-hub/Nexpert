@@ -153,9 +153,9 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
     switch (STEPS[currentStep].id) {
       case 'welcome':
         return (
-          <div className={`text-center space-y-8 ${animationClass}`}>
+          <div className={`text-center space-y-4 ${animationClass}`}>
             <div className="relative inline-block">
-              <div className="w-24 h-24 mx-auto bg-gradient-to-br from-indigo-500 to-purple-600 rounded-3xl flex items-center justify-center animate-float">
+              <div className="w-24 h-24 mx-auto bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center animate-float">
                 <Sparkles className="w-12 h-12 text-white" />
               </div>
               <div className="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center animate-pulse">
@@ -164,7 +164,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
             </div>
 
             <div className="space-y-4">
-              <h1 className="text-4xl font-bold text-gray-900">
+              <h1 className="text-lg font-medium text-gray-900">
                 Welcome to Nexpert!
               </h1>
               <p className="text-xl text-gray-600 max-w-md mx-auto">
@@ -193,9 +193,9 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
       case 'userType':
         return (
-          <div className={`space-y-8 ${animationClass}`}>
+          <div className={`space-y-4 ${animationClass}`}>
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              <h2 className="text-xl font-medium text-gray-900 mb-3">
                 How will you use Nexpert?
               </h2>
               <p className="text-gray-600">
@@ -203,7 +203,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto">
+            <div className="grid md:grid-cols-2 gap-4 max-w-2xl mx-auto">
               <UserTypeCard
                 type="student"
                 title="I'm a Student"
@@ -226,9 +226,9 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
       case 'profile':
         return (
-          <div className={`space-y-8 ${animationClass}`}>
+          <div className={`space-y-4 ${animationClass}`}>
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              <h2 className="text-xl font-medium text-gray-900 mb-3">
                 {formData.userType === 'parent' ? "Tell us about your child" : "Tell us about yourself"}
               </h2>
               <p className="text-gray-600">
@@ -236,7 +236,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
               </p>
             </div>
 
-            <div className="max-w-md mx-auto space-y-6">
+            <div className="max-w-md mx-auto space-y-4">
               <div className="space-y-2">
                 <label className="block text-sm font-medium text-gray-700">
                   {formData.userType === 'parent' ? "Child's name" : "Your name"}
@@ -262,7 +262,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
                       onClick={() => updateFormData({ schoolYear: year })}
                       className={`py-3 rounded-xl font-semibold transition-all ${
                         formData.schoolYear === year
-                          ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200 scale-105'
+                          ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-200 scale-105'
                           : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
                       }`}
                     >
@@ -277,9 +277,9 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
       case 'curriculum':
         return (
-          <div className={`space-y-8 ${animationClass}`}>
+          <div className={`space-y-4 ${animationClass}`}>
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              <h2 className="text-xl font-medium text-gray-900 mb-3">
                 Which curriculum are you following?
               </h2>
               <p className="text-gray-600">
@@ -299,7 +299,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
                   onClick={() => updateFormData({ curriculum: curriculum.id as 'ncea' | 'ib' | 'cambridge' })}
                   className={`p-6 rounded-2xl border-2 transition-all text-left group ${
                     formData.curriculum === curriculum.id
-                      ? 'border-indigo-600 bg-indigo-50 shadow-lg shadow-indigo-100'
+                      ? 'border-indigo-600 bg-indigo-50 shadow-sm shadow-indigo-100'
                       : 'border-gray-200 hover:border-indigo-300 hover:bg-gray-50'
                   }`}
                   style={{ animationDelay: `${index * 100}ms` }}
@@ -311,7 +311,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
                   }`}>
                     <BookOpen className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-1">{curriculum.name}</h3>
+                  <h3 className="text-xl font-medium text-gray-900 mb-1">{curriculum.name}</h3>
                   <p className="text-sm text-gray-600">{curriculum.description}</p>
                 </button>
               ))}
@@ -321,9 +321,9 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
       case 'interests':
         return (
-          <div className={`space-y-8 ${animationClass}`}>
+          <div className={`space-y-4 ${animationClass}`}>
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              <h2 className="text-xl font-medium text-gray-900 mb-3">
                 What subjects interest you?
               </h2>
               <p className="text-gray-600">
@@ -362,9 +362,9 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
       case 'goals':
         return (
-          <div className={`space-y-8 ${animationClass}`}>
+          <div className={`space-y-4 ${animationClass}`}>
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              <h2 className="text-xl font-medium text-gray-900 mb-3">
                 Where do you want to go?
               </h2>
               <p className="text-gray-600">
@@ -390,7 +390,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
                   }`}
                   style={{ animationDelay: `${index * 50}ms` }}
                 >
-                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-xs font-bold ${
+                  <div className={`w-10 h-10 rounded-lg flex items-center justify-center text-xs font-medium ${
                     uni.group === 'NZ8' ? 'bg-blue-100 text-blue-600' : 'bg-amber-100 text-amber-600'
                   }`}>
                     {uni.group}
@@ -436,9 +436,9 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
       case 'assessment':
         return (
-          <div className={`space-y-8 ${animationClass}`}>
+          <div className={`space-y-4 ${animationClass}`}>
             <div className="text-center">
-              <h2 className="text-3xl font-bold text-gray-900 mb-3">
+              <h2 className="text-xl font-medium text-gray-900 mb-3">
                 Discover Your Perfect Path
               </h2>
               <p className="text-gray-600">
@@ -447,12 +447,12 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
             </div>
 
             <div className="max-w-md mx-auto">
-              <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-8 text-white text-center">
-                <div className="w-20 h-20 mx-auto bg-white/20 rounded-2xl flex items-center justify-center mb-6 animate-float">
+              <div className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-5 text-white text-center">
+                <div className="w-11 h-11 mx-auto bg-white/20 rounded-2xl flex items-center justify-center mb-6 animate-float">
                   <Brain className="w-10 h-10" />
                 </div>
 
-                <h3 className="text-2xl font-bold mb-3">RIASEC Assessment</h3>
+                <h3 className="text-lg font-medium mb-3">RIASEC Assessment</h3>
                 <p className="text-indigo-100 mb-6">
                   Based on Holland's Career Theory - takes about 5 minutes
                 </p>
@@ -461,7 +461,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
                   {['Realistic', 'Investigative', 'Artistic', 'Social', 'Enterprising', 'Conventional'].map((type, i) => (
                     <div
                       key={type}
-                      className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-xs font-bold"
+                      className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center text-xs font-medium"
                       style={{ animationDelay: `${i * 100}ms` }}
                     >
                       {type[0]}
@@ -471,7 +471,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
                 <button
                   onClick={() => updateFormData({ completedAssessment: true })}
-                  className="w-full py-4 bg-white text-indigo-600 font-bold rounded-xl hover:shadow-lg transition-all"
+                  className="w-full py-4 bg-white text-indigo-600 font-medium rounded-xl hover:shadow-sm transition-all"
                 >
                   Take Assessment Now
                 </button>
@@ -489,13 +489,13 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
       case 'complete':
         return (
-          <div className={`text-center space-y-8 ${animationClass}`}>
+          <div className={`text-center space-y-4 ${animationClass}`}>
             <div className="success-checkmark mx-auto">
               <Check className="w-10 h-10 text-white" strokeWidth={3} />
             </div>
 
             <div className="space-y-4">
-              <h1 className="text-4xl font-bold text-gray-900">
+              <h1 className="text-lg font-medium text-gray-900">
                 You're All Set!
               </h1>
               <p className="text-xl text-gray-600 max-w-md mx-auto">
@@ -527,7 +527,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
             <button
               onClick={handleComplete}
-              className="px-10 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-lg font-bold rounded-2xl hover:shadow-xl hover:shadow-indigo-200 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
+              className="px-5 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-lg font-medium rounded-2xl hover:shadow-sm hover:shadow-indigo-200 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
             >
               Go to Dashboard
               <ArrowRight className="w-5 h-5" />
@@ -552,7 +552,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 py-3 px-4">
       {/* Skip button */}
       {onSkip && currentStep > 0 && currentStep < STEPS.length - 1 && (
         <button
@@ -565,7 +565,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
       <div className="max-w-4xl mx-auto">
         {/* Progress bar */}
-        <div className="mb-12">
+        <div className="mb-6">
           <div className="flex items-center justify-between mb-4">
             <span className="text-sm font-medium text-gray-600">
               Step {currentStep + 1} of {STEPS.length}
@@ -584,7 +584,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
         </div>
 
         {/* Step indicators */}
-        <div className="hidden md:flex items-center justify-center mb-12">
+        <div className="hidden md:flex items-center justify-center mb-6">
           {STEPS.map((step, index) => (
             <React.Fragment key={step.id}>
               <div className="flex flex-col items-center">
@@ -623,14 +623,14 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
         </div>
 
         {/* Step content */}
-        <div className="bg-white rounded-3xl shadow-xl shadow-slate-200/50 p-8 md:p-12 min-h-[500px] flex flex-col">
+        <div className="bg-white rounded-xl shadow-sm shadow-slate-200/50 p-5 md:p-6 min-h-[500px] flex flex-col">
           <div className="flex-1">
             {renderStepContent()}
           </div>
 
           {/* Navigation buttons */}
           {currentStep < STEPS.length - 1 && (
-            <div className="flex justify-between mt-8 pt-6 border-t border-gray-100">
+            <div className="flex justify-between mt-4 pt-6 border-t border-gray-100">
               {currentStep > 0 ? (
                 <button
                   onClick={handleBack}
@@ -646,7 +646,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
               <button
                 onClick={handleNext}
                 disabled={!canProceed()}
-                className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl hover:shadow-sm hover:shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
               >
                 Continue
                 <ChevronRight className="w-5 h-5" />
@@ -845,13 +845,13 @@ function UserTypeCard({ type, title, description, icon: Icon, selected, onClick 
     <button
       type="button"
       onClick={onClick}
-      className={`p-8 rounded-2xl border-2 transition-all text-left group ${
+      className={`p-5 rounded-2xl border-2 transition-all text-left group ${
         selected
-          ? 'border-indigo-600 bg-indigo-50 shadow-lg shadow-indigo-100 scale-105'
+          ? 'border-indigo-600 bg-indigo-50 shadow-sm shadow-indigo-100 scale-105'
           : 'border-gray-200 hover:border-indigo-300 hover:bg-gray-50'
       }`}
     >
-      <div className={`w-16 h-16 rounded-2xl mb-6 flex items-center justify-center transition-transform group-hover:scale-110 ${
+      <div className={`w-10 h-10 rounded-2xl mb-6 flex items-center justify-center transition-transform group-hover:scale-110 ${
         selected
           ? 'bg-indigo-600 text-white'
           : 'bg-gray-100 text-gray-500'
@@ -859,7 +859,7 @@ function UserTypeCard({ type, title, description, icon: Icon, selected, onClick 
         <Icon className="w-8 h-8" />
       </div>
 
-      <h3 className="text-xl font-bold text-gray-900 mb-2">{title}</h3>
+      <h3 className="text-xl font-medium text-gray-900 mb-2">{title}</h3>
       <p className="text-gray-600">{description}</p>
 
       {selected && (

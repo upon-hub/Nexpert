@@ -14,7 +14,7 @@ export type CardTone = 'neutral' | 'brand' | 'success' | 'warning' | 'danger';
 const sizeClass: Record<CardSize, string> = {
   sm: 'p-3.5 rounded-xl',
   md: 'p-4 rounded-2xl',
-  lg: 'p-5 lg:p-6 rounded-3xl',
+  lg: 'p-5 lg:p-6 rounded-xl',
 };
 
 const variantClass: Record<CardVariant, string> = {
@@ -151,11 +151,11 @@ export function CardHeader({
         ) : null}
         <div className="min-w-0">
           {eyebrow ? (
-            <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">
+            <p className="text-[10px] font-medium text-slate-400 uppercase tracking-widest mb-1">
               {eyebrow}
             </p>
           ) : null}
-          <Title id={headingId} className="text-lg font-serif font-bold text-slate-900 truncate">
+          <Title id={headingId} className="text-lg font-serif font-medium text-slate-900 truncate">
             {title}
           </Title>
           {description ? (
@@ -206,7 +206,7 @@ interface CardEmptyProps {
 
 function CardEmpty({ children }: CardEmptyProps) {
   return (
-    <div role="status" className="text-center text-slate-500 py-6">
+    <div role="status" className="text-center text-slate-500 py-3">
       {children}
     </div>
   );

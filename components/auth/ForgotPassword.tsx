@@ -31,11 +31,11 @@ export function ForgotPassword({ onBack, onSuccess }: ForgotPasswordProps) {
   if (isSuccess) {
     return (
       <div className="w-full max-w-md mx-auto text-center">
-        <div className="w-16 h-16 mx-auto mb-6 bg-green-100 rounded-full flex items-center justify-center">
+        <div className="w-10 h-10 mx-auto mb-6 bg-green-100 rounded-full flex items-center justify-center">
           <CheckCircle className="w-8 h-8 text-green-600" />
         </div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">Check your email</h2>
-        <p className="text-gray-600 mb-8">
+        <h2 className="text-lg font-medium text-gray-900 mb-4">Check your email</h2>
+        <p className="text-gray-600 mb-4">
           If an account exists with <strong>{email}</strong>, you'll receive a password reset link shortly.
         </p>
         <button
@@ -59,14 +59,14 @@ export function ForgotPassword({ onBack, onSuccess }: ForgotPasswordProps) {
         Back to login
       </button>
 
-      <div className="text-center mb-8">
-        <h2 className="text-3xl font-bold text-gray-900">Forgot password?</h2>
+      <div className="text-center mb-4">
+        <h2 className="text-xl font-medium text-gray-900">Forgot password?</h2>
         <p className="mt-2 text-gray-600">
           No worries, we'll send you reset instructions.
         </p>
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
+      <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
           <div className="flex items-center gap-2 p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
             <AlertCircle className="w-5 h-5 flex-shrink-0" />

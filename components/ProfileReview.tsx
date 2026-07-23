@@ -92,7 +92,7 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
   const selectedUniObj = UNIVERSITY_DB.find(u => u.name === editForm.targetUniversities?.[0] || profile.targetUniversities[0]);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
@@ -103,7 +103,7 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
             <ArrowLeft className="w-5 h-5 text-slate-400" />
           </button>
           <div>
-            <h1 className="text-4xl font-serif font-black text-indigo-950">
+            <h1 className="text-lg font-serif font-semibold text-indigo-950">
               {isEditing ? 'Edit Profile' : 'Profile Review'}
             </h1>
             <p className="text-slate-400 font-medium mt-1">
@@ -119,14 +119,14 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                   setIsEditing(false);
                   setEditForm({ ...profile });
                 }}
-                className="px-6 py-3 border border-slate-200 text-slate-600 rounded-2xl font-bold hover:bg-slate-50 transition-all"
+                className="px-6 py-3 border border-slate-200 text-slate-600 rounded-2xl font-medium hover:bg-slate-50 transition-all"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSave}
                 disabled={saving}
-                className="px-8 py-3 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg flex items-center gap-2 hover:scale-105 transition-all disabled:opacity-50"
+                className="px-4 py-3 bg-indigo-600 text-white rounded-2xl font-medium shadow-sm flex items-center gap-2 hover:scale-105 transition-all disabled:opacity-50"
               >
                 <Save className="w-5 h-5" />
                 {saving ? 'Saving...' : 'Save Changes'}
@@ -135,7 +135,7 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
           ) : (
             <button
               onClick={() => setIsEditing(true)}
-              className="px-8 py-3 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg flex items-center gap-2 hover:scale-105 transition-all"
+              className="px-4 py-3 bg-indigo-600 text-white rounded-2xl font-medium shadow-sm flex items-center gap-2 hover:scale-105 transition-all"
             >
               <Edit2 className="w-5 h-5" />
               Edit Profile
@@ -145,18 +145,18 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
       </div>
 
       {/* Profile Info Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Basic Information */}
-        <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center">
               <User className="w-6 h-6 text-indigo-600" />
             </div>
-            <h2 className="text-2xl font-bold text-indigo-950">Basic Information</h2>
+            <h2 className="text-lg font-medium text-indigo-950">Basic Information</h2>
           </div>
           <div className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Name</label>
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Name</label>
               {isEditing ? (
                 <input
                   type="text"
@@ -165,12 +165,12 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                   className="w-full bg-slate-50 border border-slate-100 px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium mt-1"
                 />
               ) : (
-                <p className="text-lg font-bold text-indigo-950 mt-1">{profile.name}</p>
+                <p className="text-lg font-medium text-indigo-950 mt-1">{profile.name}</p>
               )}
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Age</label>
+                <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Age</label>
                 {isEditing ? (
                   <input
                     type="number"
@@ -179,11 +179,11 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                     className="w-full bg-slate-50 border border-slate-100 px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium mt-1"
                   />
                 ) : (
-                  <p className="text-lg font-bold text-indigo-950 mt-1">{profile.age}</p>
+                  <p className="text-lg font-medium text-indigo-950 mt-1">{profile.age}</p>
                 )}
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">School</label>
+                <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">School</label>
                 {isEditing ? (
                   <input
                     type="text"
@@ -192,7 +192,7 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                     className="w-full bg-slate-50 border border-slate-100 px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium mt-1"
                   />
                 ) : (
-                  <p className="text-lg font-bold text-indigo-950 mt-1">{profile.school}</p>
+                  <p className="text-lg font-medium text-indigo-950 mt-1">{profile.school}</p>
                 )}
               </div>
             </div>
@@ -200,16 +200,16 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
         </div>
 
         {/* Academic Information */}
-        <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center">
               <GraduationCap className="w-6 h-6 text-indigo-600" />
             </div>
-            <h2 className="text-2xl font-bold text-indigo-950">Academic Details</h2>
+            <h2 className="text-lg font-medium text-indigo-950">Academic Details</h2>
           </div>
           <div className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Curriculum</label>
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Curriculum</label>
               {isEditing ? (
                 <select
                   value={editForm.curriculum || 'NCEA'}
@@ -221,12 +221,12 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                   <option value="Cambridge">Cambridge</option>
                 </select>
               ) : (
-                <p className="text-lg font-bold text-indigo-950 mt-1">{profile.curriculum}</p>
+                <p className="text-lg font-medium text-indigo-950 mt-1">{profile.curriculum}</p>
               )}
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Current Year</label>
+                <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Current Year</label>
                 {isEditing ? (
                   <input
                     type="number"
@@ -237,11 +237,11 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                     className="w-full bg-slate-50 border border-slate-100 px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium mt-1"
                   />
                 ) : (
-                  <p className="text-lg font-bold text-indigo-950 mt-1">Year {profile.currentYearLevel}</p>
+                  <p className="text-lg font-medium text-indigo-950 mt-1">Year {profile.currentYearLevel}</p>
                 )}
               </div>
               <div>
-                <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Target Year</label>
+                <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Target Year</label>
                 {isEditing ? (
                   <input
                     type="number"
@@ -252,7 +252,7 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                     className="w-full bg-slate-50 border border-slate-100 px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium mt-1"
                   />
                 ) : (
-                  <p className="text-lg font-bold text-indigo-950 mt-1">Year {profile.targetYearLevel}</p>
+                  <p className="text-lg font-medium text-indigo-950 mt-1">Year {profile.targetYearLevel}</p>
                 )}
               </div>
             </div>
@@ -260,16 +260,16 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
         </div>
 
         {/* Goals & Targets */}
-        <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center">
               <Target className="w-6 h-6 text-indigo-600" />
             </div>
-            <h2 className="text-2xl font-bold text-indigo-950">Goals & Targets</h2>
+            <h2 className="text-lg font-medium text-indigo-950">Goals & Targets</h2>
           </div>
           <div className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Target University</label>
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Target University</label>
               {isEditing ? (
                 <select
                   value={editForm.targetUniversities?.[0] || ''}
@@ -282,13 +282,13 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                   ))}
                 </select>
               ) : (
-                <p className="text-lg font-bold text-indigo-950 mt-1">
+                <p className="text-lg font-medium text-indigo-950 mt-1">
                   {profile.targetUniversities[0] || 'Not set'}
                 </p>
               )}
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Degree Target</label>
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Degree Target</label>
               {isEditing ? (
                 <input
                   type="text"
@@ -297,11 +297,11 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                   className="w-full bg-slate-50 border border-slate-100 px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium mt-1"
                 />
               ) : (
-                <p className="text-lg font-bold text-indigo-950 mt-1">{profile.degreeTarget || 'Not set'}</p>
+                <p className="text-lg font-medium text-indigo-950 mt-1">{profile.degreeTarget || 'Not set'}</p>
               )}
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Major Target</label>
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Major Target</label>
               {isEditing ? (
                 <input
                   type="text"
@@ -310,23 +310,23 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
                   className="w-full bg-slate-50 border border-slate-100 px-4 py-3 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium mt-1"
                 />
               ) : (
-                <p className="text-lg font-bold text-indigo-950 mt-1">{profile.majorTarget || 'Not set'}</p>
+                <p className="text-lg font-medium text-indigo-950 mt-1">{profile.majorTarget || 'Not set'}</p>
               )}
             </div>
           </div>
         </div>
 
         {/* Interests & Activities */}
-        <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
+        <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center">
               <Award className="w-6 h-6 text-indigo-600" />
             </div>
-            <h2 className="text-2xl font-bold text-indigo-950">Interests & Activities</h2>
+            <h2 className="text-lg font-medium text-indigo-950">Interests & Activities</h2>
           </div>
           <div className="space-y-4">
             <div>
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Interests</label>
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Interests</label>
               {isEditing ? (
                 <textarea
                   value={editForm.interests?.join(', ') || ''}
@@ -349,7 +349,7 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
               )}
             </div>
             <div>
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Sports</label>
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Sports</label>
               {isEditing ? (
                 <textarea
                   value={editForm.sports?.join(', ') || ''}
@@ -376,25 +376,25 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
       </div>
 
       {/* Metadata */}
-      <div className="bg-white rounded-[2.5rem] p-8 border border-slate-100 shadow-sm">
+      <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">
         <div className="flex items-center gap-3 mb-6">
           <div className="w-12 h-12 bg-indigo-50 rounded-2xl flex items-center justify-center">
             <Clock className="w-6 h-6 text-indigo-600" />
           </div>
-          <h2 className="text-2xl font-bold text-indigo-950">Profile History</h2>
+          <h2 className="text-lg font-medium text-indigo-950">Profile History</h2>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Created</p>
-            <p className="text-lg font-bold text-indigo-950">{formatDate(profile.createdAt)}</p>
+            <p className="text-xs font-medium text-slate-400 uppercase tracking-widest mb-1">Created</p>
+            <p className="text-lg font-medium text-indigo-950">{formatDate(profile.createdAt)}</p>
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Last Updated</p>
-            <p className="text-lg font-bold text-indigo-950">{formatDate(profile.updatedAt)}</p>
+            <p className="text-xs font-medium text-slate-400 uppercase tracking-widest mb-1">Last Updated</p>
+            <p className="text-lg font-medium text-indigo-950">{formatDate(profile.updatedAt)}</p>
           </div>
           <div>
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Revisions</p>
-            <p className="text-lg font-bold text-indigo-950">{revisions.length} revision{revisions.length !== 1 ? 's' : ''}</p>
+            <p className="text-xs font-medium text-slate-400 uppercase tracking-widest mb-1">Revisions</p>
+            <p className="text-lg font-medium text-indigo-950">{revisions.length} revision{revisions.length !== 1 ? 's' : ''}</p>
           </div>
         </div>
       </div>

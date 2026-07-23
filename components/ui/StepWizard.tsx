@@ -184,7 +184,7 @@ export function WizardStep({ children, title, description }: WizardStepProps) {
     <div className={`wizard-step ${animationClass}`}>
       {(title || description) && (
         <div className="wizard-step-header mb-6 text-center">
-          {title && <h2 className="text-2xl font-bold text-gray-900 mb-2">{title}</h2>}
+          {title && <h2 className="text-lg font-medium text-gray-900 mb-2">{title}</h2>}
           {description && <p className="text-gray-600">{description}</p>}
         </div>
       )}
@@ -257,7 +257,7 @@ export function StepIndicator({
             onClick={() => goToStep(index)}
             className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
               index === currentStep
-                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-200'
+                ? 'bg-indigo-600 text-white shadow-sm shadow-indigo-200'
                 : index < currentStep
                   ? 'bg-green-100 text-green-700'
                   : 'bg-gray-100 text-gray-500 hover:bg-gray-200'
@@ -445,7 +445,7 @@ export function WizardNavigation({
       <button
         onClick={handleNext}
         disabled={!canProceed || isAnimating || loading}
-        className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl hover:shadow-lg hover:shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+        className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-xl hover:shadow-sm hover:shadow-indigo-200 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
       >
         {loading ? (
           <>

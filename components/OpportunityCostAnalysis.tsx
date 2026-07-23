@@ -40,10 +40,10 @@ export const OpportunityCostAnalysis: React.FC<OpportunityCostAnalysisProps> = (
   const [expandedPath, setExpandedPath] = useState<number | null>(null);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-gray-900">Opportunity Cost Analysis</h2>
+        <h2 className="text-lg font-medium text-gray-900">Opportunity Cost Analysis</h2>
         <p className="text-gray-600 mt-1">
           See how different subject combinations affect your degree options
         </p>
@@ -59,7 +59,7 @@ export const OpportunityCostAnalysis: React.FC<OpportunityCostAnalysisProps> = (
             </p>
           </div>
           <div className="text-right">
-            <div className="text-3xl font-bold text-indigo-600">
+            <div className="text-xl font-medium text-indigo-600">
               {currentPath.availableDegrees.length}
             </div>
             <div className="text-sm text-gray-600">degree options</div>
@@ -145,7 +145,7 @@ export const OpportunityCostAnalysis: React.FC<OpportunityCostAnalysisProps> = (
         <div className="space-y-3">
           <div className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
             <span className="font-medium text-gray-900">Current Path</span>
-            <span className="text-lg font-bold text-indigo-600">
+            <span className="text-lg font-medium text-indigo-600">
               {currentPath.availableDegrees.length} degrees
             </span>
           </div>
@@ -158,7 +158,7 @@ export const OpportunityCostAnalysis: React.FC<OpportunityCostAnalysisProps> = (
                 ) : altPath.tradeOffs.alignmentChange < 0 ? (
                   <TrendingDown className="w-5 h-5 text-red-500" />
                 ) : null}
-                <span className="text-lg font-bold text-gray-900">
+                <span className="text-lg font-medium text-gray-900">
                   {altPath.path.availableDegrees.length} degrees
                 </span>
               </div>

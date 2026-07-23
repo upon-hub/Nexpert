@@ -106,9 +106,9 @@ export function BillingDashboard({ onUpgrade, onAdminAi }: BillingDashboardProps
   return (
     <div className="max-w-4xl mx-auto p-6">
       {/* Header */}
-      <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+          <h1 className="text-xl font-medium text-gray-900 flex items-center gap-3">
             <CreditCard className="w-8 h-8 text-indigo-600" />
             Billing & Subscription
           </h1>
@@ -132,11 +132,11 @@ export function BillingDashboard({ onUpgrade, onAdminAi }: BillingDashboardProps
         tierInfo.color === 'purple' ? 'from-purple-600 to-purple-700' :
           tierInfo.color === 'indigo' ? 'from-indigo-600 to-indigo-700' :
             'from-gray-600 to-gray-700'
-      } rounded-xl p-6 text-white mb-8`}>
+      } rounded-xl p-6 text-white mb-4`}>
         <div className="flex items-start justify-between">
           <div>
             <p className="text-white/80 text-sm mb-1">Current Plan</p>
-            <h2 className="text-2xl font-bold">{tierInfo.name}</h2>
+            <h2 className="text-lg font-medium">{tierInfo.name}</h2>
             <p className="text-white/90 mt-1">{tierInfo.price}</p>
 
             {isPaid && subscription?.currentPeriodEnd && (
@@ -187,7 +187,7 @@ export function BillingDashboard({ onUpgrade, onAdminAi }: BillingDashboardProps
 
       {/* Plan Features */}
       {isPaid && (
-        <div className="bg-white rounded-xl border border-gray-200 p-6 mb-8">
+        <div className="bg-white rounded-xl border border-gray-200 p-6 mb-4">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Plan Features</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="flex items-center gap-3">
@@ -218,7 +218,7 @@ export function BillingDashboard({ onUpgrade, onAdminAi }: BillingDashboardProps
 
       {/* Invoices */}
       {invoices.length > 0 && (
-        <div className="bg-white rounded-xl border border-gray-200 p-6 mb-8">
+        <div className="bg-white rounded-xl border border-gray-200 p-6 mb-4">
           <h3 className="text-lg font-semibold text-gray-900 mb-4">Billing History</h3>
           <div className="space-y-3">
             {invoices.map((invoice) => (

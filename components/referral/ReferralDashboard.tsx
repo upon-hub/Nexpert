@@ -99,9 +99,9 @@ export function ReferralDashboard({ onBack }: ReferralDashboardProps) {
   return (
     <div className="max-w-4xl mx-auto p-6">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+          <h1 className="text-xl font-medium text-gray-900 flex items-center gap-3">
             <Share2 className="w-8 h-8 text-green-600" />
             Referral Program
           </h1>
@@ -112,7 +112,7 @@ export function ReferralDashboard({ onBack }: ReferralDashboardProps) {
       </div>
 
       {/* Referral Link Card */}
-      <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl p-6 text-white mb-8">
+      <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl p-6 text-white mb-4">
         <h2 className="text-lg font-semibold mb-4">Your Referral Link</h2>
         <div className="flex items-center gap-3">
           <div className="flex-1 bg-white/20 rounded-lg px-4 py-3 font-mono text-sm truncate">
@@ -146,27 +146,27 @@ export function ReferralDashboard({ onBack }: ReferralDashboardProps) {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
         <div className="bg-white rounded-xl border border-gray-200 p-5 text-center">
-          <div className="text-3xl font-bold text-gray-900">{profile?.totalClicks || 0}</div>
+          <div className="text-xl font-medium text-gray-900">{profile?.totalClicks || 0}</div>
           <div className="text-sm text-gray-500 mt-1">Clicks</div>
         </div>
         <div className="bg-white rounded-xl border border-gray-200 p-5 text-center">
-          <div className="text-3xl font-bold text-gray-900">{profile?.totalSignups || 0}</div>
+          <div className="text-xl font-medium text-gray-900">{profile?.totalSignups || 0}</div>
           <div className="text-sm text-gray-500 mt-1">Sign-ups</div>
         </div>
         <div className="bg-white rounded-xl border border-gray-200 p-5 text-center">
-          <div className="text-3xl font-bold text-green-600">{profile?.totalConversions || 0}</div>
+          <div className="text-xl font-medium text-green-600">{profile?.totalConversions || 0}</div>
           <div className="text-sm text-gray-500 mt-1">Converted</div>
         </div>
         <div className="bg-white rounded-xl border border-gray-200 p-5 text-center">
-          <div className="text-3xl font-bold text-indigo-600">{profile?.freeMonthsEarned || 0}</div>
+          <div className="text-xl font-medium text-indigo-600">{profile?.freeMonthsEarned || 0}</div>
           <div className="text-sm text-gray-500 mt-1">Months Earned</div>
         </div>
       </div>
 
       {/* Current Tier */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6 mb-8">
+      <div className="bg-white rounded-xl border border-gray-200 p-6 mb-4">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-3">
             <div className="p-3 bg-amber-100 rounded-lg">
@@ -183,7 +183,7 @@ export function ReferralDashboard({ onBack }: ReferralDashboardProps) {
             </div>
           </div>
           <div className="text-right">
-            <div className="text-2xl font-bold text-indigo-600">
+            <div className="text-lg font-medium text-indigo-600">
               {profile?.tierInfo.discountPercentage || 15}%
             </div>
             <div className="text-sm text-gray-500">Discount for friends</div>
@@ -216,7 +216,7 @@ export function ReferralDashboard({ onBack }: ReferralDashboardProps) {
       </div>
 
       {/* Tier Breakdown */}
-      <div className="bg-white rounded-xl border border-gray-200 p-6 mb-8">
+      <div className="bg-white rounded-xl border border-gray-200 p-6 mb-4">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">Reward Tiers</h3>
         <div className="space-y-4">
           {tiers.map((tier) => {
@@ -270,7 +270,7 @@ export function ReferralDashboard({ onBack }: ReferralDashboardProps) {
       <div className="bg-white rounded-xl border border-gray-200 p-6">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
         {activity.length === 0 ? (
-          <div className="text-center py-8 text-gray-500">
+          <div className="text-center py-4 text-gray-500">
             <Users className="w-12 h-12 mx-auto mb-4 text-gray-300" />
             <p>No referral activity yet. Share your link to get started!</p>
           </div>

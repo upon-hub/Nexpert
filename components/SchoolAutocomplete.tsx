@@ -227,7 +227,7 @@ export const SchoolAutocomplete: React.FC<SchoolAutocompleteProps> = ({
       {isOpen && (
         <div
           ref={dropdownRef}
-          className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-lg max-h-80 overflow-y-auto"
+          className="absolute z-50 mt-1 w-full bg-white border border-gray-200 rounded-lg shadow-sm max-h-80 overflow-y-auto"
         >
           {results.length > 0 ? (
             <>
@@ -253,7 +253,7 @@ export const SchoolAutocomplete: React.FC<SchoolAutocompleteProps> = ({
                     <div className="flex-shrink-0">
                       {showRanking && school.ranking && school.ranking <= 10 ? (
                         <div className="w-8 h-8 bg-amber-100 rounded-full flex items-center justify-center">
-                          <span className="text-xs font-bold text-amber-700">#{school.ranking}</span>
+                          <span className="text-xs font-medium text-amber-700">#{school.ranking}</span>
                         </div>
                       ) : showRanking && school.ranking ? (
                         <div className="w-8 h-8 bg-gray-100 rounded-full flex items-center justify-center">
@@ -310,7 +310,7 @@ export const SchoolAutocomplete: React.FC<SchoolAutocompleteProps> = ({
               ))}
             </>
           ) : query.trim().length > 0 ? (
-            <div className="px-4 py-6 text-center">
+            <div className="px-4 py-3 text-center">
               <SchoolIcon className="w-8 h-8 text-gray-300 mx-auto mb-2" />
               <p className="text-sm text-gray-500">No schools found for "{query}"</p>
               <p className="text-xs text-gray-400 mt-1">Try a different search term</p>

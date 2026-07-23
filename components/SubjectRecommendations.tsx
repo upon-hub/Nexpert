@@ -37,10 +37,10 @@ export const SubjectRecommendations: React.FC<SubjectRecommendationsProps> = ({
   const { recommendations, currentAlignment, alternatives, effortAnalysis } = result;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-gray-900">Subject Recommendations</h2>
+        <h2 className="text-lg font-medium text-gray-900">Subject Recommendations</h2>
         <p className="text-gray-600 mt-1">
           Based on your goals: {targetDegree || studentProfile.degreeTarget || 'Not specified'}
           {targetMajor || studentProfile.majorTarget ? ` - ${targetMajor || studentProfile.majorTarget}` : ''}
@@ -53,7 +53,7 @@ export const SubjectRecommendations: React.FC<SubjectRecommendationsProps> = ({
           <div>
             <h3 className="text-lg font-semibold text-gray-900 mb-2">Current Alignment</h3>
             <div className="flex items-center gap-4">
-              <div className="text-4xl font-bold text-indigo-600">{currentAlignment.score}%</div>
+              <div className="text-lg font-medium text-indigo-600">{currentAlignment.score}%</div>
               <div className="w-48 bg-gray-200 rounded-full h-3">
                 <div
                   className="bg-indigo-600 h-3 rounded-full transition-all"
@@ -209,7 +209,7 @@ const RecommendationCard: React.FC<RecommendationCardProps> = ({ recommendation,
             <span className={`text-sm font-semibold px-2 py-1 rounded ${colors.badge}`}>
               {priority}
             </span>
-            <span className="text-lg font-bold text-gray-900">{recommendation.subject}</span>
+            <span className="text-lg font-medium text-gray-900">{recommendation.subject}</span>
             <span className="text-sm text-gray-500">({recommendation.level})</span>
           </div>
           <p className="text-sm text-gray-700 mb-3">{recommendation.reason}</p>

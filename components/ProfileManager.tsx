@@ -118,10 +118,10 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
   }
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-950">
+          <h1 className="text-lg sm:text-xl font-semibold text-slate-950">
             {user?.accountType === 'parent' ? 'Student Profiles' : 'My Profile'}
           </h1>
           <p className="text-slate-400 font-medium mt-2">
@@ -133,30 +133,30 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
         </div>
         <button
           onClick={onAddNew}
-          className="w-full sm:w-auto px-5 py-3 bg-blue-700 text-white rounded-xl font-bold shadow-sm flex items-center justify-center gap-2 hover:bg-blue-800 transition-all"
+          className="w-full sm:w-auto px-5 py-3 bg-blue-700 text-white rounded-xl font-medium shadow-sm flex items-center justify-center gap-2 hover:bg-blue-800 transition-all"
         >
           <PlusCircle className="w-5 h-5" /> Add {user?.accountType === 'parent' ? 'Student' : 'Profile'}
         </button>
       </div>
 
       {profiles.length === 0 ? (
-        <div className="bg-white rounded-[3rem] p-8 sm:p-16 border border-slate-100 text-center">
-          <div className="w-24 h-24 bg-indigo-50 rounded-3xl flex items-center justify-center mx-auto mb-6">
+        <div className="bg-white rounded-2xl p-5 sm:p-5 border border-slate-100 text-center">
+          <div className="w-24 h-24 bg-indigo-50 rounded-xl flex items-center justify-center mx-auto mb-6">
             <User className="w-12 h-12 text-indigo-600" />
           </div>
-          <h3 className="text-2xl font-bold text-indigo-950 mb-2">No Profiles Yet</h3>
-          <p className="text-slate-500 mb-8 max-w-md mx-auto">
+          <h3 className="text-lg font-medium text-indigo-950 mb-2">No Profiles Yet</h3>
+          <p className="text-slate-500 mb-4 max-w-md mx-auto">
             Create your first student profile to start architecting their academic journey.
           </p>
           <button
             onClick={onAddNew}
-            className="w-full sm:w-auto px-8 sm:px-10 py-4 sm:py-5 bg-indigo-600 text-white rounded-2xl font-bold shadow-xl hover:scale-105 transition-all"
+            className="w-full sm:w-auto px-4 sm:px-5 py-4 sm:py-5 bg-indigo-600 text-white rounded-2xl font-medium shadow-sm hover:scale-105 transition-all"
           >
             Create First Profile
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {profiles.map(profile => {
             const completion = getProfileCompletion(profile);
             const latestRevision = profileHistoryService.getLatestRevision(profile.id);
@@ -165,13 +165,13 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
             return (
               <div
                 key={profile.id}
-                className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-lg transition-all flex flex-col group relative overflow-hidden"
+                className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm hover:shadow-sm transition-all flex flex-col group relative overflow-hidden"
               >
                 {/* Profile Color Indicator */}
                 <div className={`absolute top-0 left-0 right-0 h-2 bg-${profile.profileColor}-600`}></div>
 
                 <div className="flex items-start justify-between mb-6">
-                  <div className={`w-16 h-16 rounded-2xl bg-${profile.profileColor}-600 text-white flex items-center justify-center text-2xl font-serif font-bold shadow-xl`}>
+                  <div className={`w-10 h-10 rounded-2xl bg-${profile.profileColor}-600 text-white flex items-center justify-center text-lg font-serif font-medium shadow-sm`}>
                     {profile.name[0]}
                   </div>
                   <div className="flex gap-2">
@@ -201,10 +201,10 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
 
                 <div className="flex-1 space-y-4 mb-6">
                   <div>
-                    <h3 className="text-xl font-extrabold text-slate-950 leading-tight group-hover:text-blue-700 transition-colors">
+                    <h3 className="text-xl font-semibold text-slate-950 leading-tight group-hover:text-blue-700 transition-colors">
                       {profile.name}
                     </h3>
-                    <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-1">
+                    <p className="text-xs text-slate-400 font-medium uppercase tracking-widest mt-1">
                       Year {profile.currentYearLevel} — {profile.curriculum}
                     </p>
                   </div>
@@ -212,8 +212,8 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
                   {/* Completion Progress */}
                   <div className="space-y-2">
                     <div className="flex justify-between items-center text-xs">
-                      <span className="text-slate-500 font-bold uppercase tracking-widest">Profile Complete</span>
-                      <span className={`font-black ${completion === 100 ? 'text-emerald-600' : 'text-slate-400'}`}>
+                      <span className="text-slate-500 font-medium uppercase tracking-widest">Profile Complete</span>
+                      <span className={`font-semibold ${completion === 100 ? 'text-emerald-600' : 'text-slate-400'}`}>
                         {completion}%
                       </span>
                     </div>
@@ -261,14 +261,14 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
                 <div className="flex gap-3">
                   <button
                     onClick={() => onSelectProfile(profile.id)}
-                    className="flex-1 bg-slate-900 text-white py-3 rounded-xl font-bold hover:bg-black transition-all flex items-center justify-center gap-2"
+                    className="flex-1 bg-slate-900 text-white py-3 rounded-xl font-medium hover:bg-black transition-all flex items-center justify-center gap-2"
                   >
                     <Eye className="w-5 h-5" />
                     View
                   </button>
                   <button
                     onClick={() => onEditProfile(profile.id)}
-                    className="px-4 sm:px-6 py-4 bg-slate-50 text-slate-700 rounded-3xl font-bold hover:bg-slate-100 transition-all"
+                    className="px-4 sm:px-6 py-4 bg-slate-50 text-slate-700 rounded-xl font-medium hover:bg-slate-100 transition-all"
                   >
                     <Edit2 className="w-5 h-5" />
                   </button>

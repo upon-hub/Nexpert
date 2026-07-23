@@ -151,8 +151,8 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
   return (
     <div className="max-w-5xl mx-auto p-6">
       {/* Header */}
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold text-gray-900 mb-4">
+      <div className="text-center mb-6">
+        <h1 className="text-lg font-medium text-gray-900 mb-4">
           Choose Your Plan
         </h1>
         <p className="text-xl text-gray-600 max-w-2xl mx-auto">
@@ -169,7 +169,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
       </div>
 
       {/* Payment Method Selector */}
-      <div className="max-w-md mx-auto mb-8">
+      <div className="max-w-md mx-auto mb-4">
         <p className="text-sm font-medium text-gray-700 mb-3 text-center">Select Payment Method</p>
         <div className="grid grid-cols-2 gap-3">
           <button
@@ -198,7 +198,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
       </div>
 
       {/* Coupon Input */}
-      <div className="max-w-md mx-auto mb-8">
+      <div className="max-w-md mx-auto mb-4">
         <div className="flex gap-2">
           <div className="relative flex-1">
             <input
@@ -239,7 +239,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
       </div>
 
       {/* Plans Grid - Free, Premium (Monthly/Yearly), Family (Monthly/Yearly) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
         {plans.map((plan) => {
           const isPopular = plan.popular;
           const isFree = plan.id === 'free';
@@ -251,8 +251,8 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
               key={plan.id}
               className={`relative bg-white rounded-2xl border-2 p-6 transition-all ${
                 isPopular
-                  ? 'border-indigo-600 shadow-xl scale-105'
-                  : 'border-gray-200 hover:border-indigo-300 hover:shadow-lg'
+                  ? 'border-indigo-600 shadow-sm scale-105'
+                  : 'border-gray-200 hover:border-indigo-300 hover:shadow-sm'
               }`}
             >
               {isPopular && (
@@ -275,7 +275,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
                   )}
                 </div>
 
-                <h3 className="text-xl font-bold text-gray-900">{plan.name}</h3>
+                <h3 className="text-xl font-medium text-gray-900">{plan.name}</h3>
 
                 <div className="mt-4">
                   {hasDiscount && !isFree && (
@@ -284,7 +284,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
                     </div>
                   )}
                   <div className="flex items-baseline justify-center gap-1">
-                    <span className="text-4xl font-bold text-gray-900">
+                    <span className="text-lg font-medium text-gray-900">
                       {formatPrice(finalPrice)}
                     </span>
                     {!isFree && (
@@ -299,7 +299,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
                 </div>
               </div>
 
-              <ul className="space-y-3 mb-8">
+              <ul className="space-y-3 mb-4">
                 {plan.features.map((feature, index) => (
                   <li key={index} className="flex items-start gap-3">
                     <Check className={`w-5 h-5 flex-shrink-0 mt-0.5 ${
@@ -345,9 +345,9 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
       </div>
 
       {/* FAQ or Trust Badges */}
-      <div className="mt-12 text-center text-gray-500">
+      <div className="mt-6 text-center text-gray-500">
         <p>All plans include a 7-day money-back guarantee</p>
-        <div className="mt-4 flex items-center justify-center gap-6">
+        <div className="mt-4 flex items-center justify-center gap-4">
           <div className="flex items-center gap-2">
             <CreditCard className="w-5 h-5 text-gray-400" />
             <span className="text-sm">Secure payment via Stripe</span>

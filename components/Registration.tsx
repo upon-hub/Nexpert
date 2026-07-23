@@ -105,17 +105,17 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
 
   return (
     <div className="min-h-screen bg-indigo-50 flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-white rounded-[3rem] p-12 shadow-2xl border border-white">
+      <div className="max-w-md w-full bg-white rounded-2xl p-6 shadow-md border border-white">
         <button 
           onClick={onBack} 
-          className="mb-10 text-slate-400 hover:text-indigo-600 transition-colors flex items-center gap-2 font-bold text-xs uppercase tracking-widest"
+          className="mb-5 text-slate-400 hover:text-indigo-600 transition-colors flex items-center gap-2 font-medium text-xs uppercase tracking-widest"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Login
         </button>
 
-        <div className="text-center mb-10">
-          <div className="w-20 h-20 bg-indigo-600 rounded-[1.5rem] flex items-center justify-center text-white font-bold text-3xl shadow-xl mx-auto mb-6">N</div>
-          <h2 className="text-4xl font-serif font-bold text-indigo-950">Create Account</h2>
+        <div className="text-center mb-5">
+          <div className="w-11 h-11 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-medium text-xl shadow-sm mx-auto mb-6">N</div>
+          <h2 className="text-lg font-serif font-medium text-indigo-950">Create Account</h2>
           <p className="text-slate-500 mt-2 font-medium">Start your academic journey with Nexpert.</p>
         </div>
 
@@ -127,7 +127,7 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
 
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1 mb-2 block">
+            <label className="text-xs font-medium text-slate-400 uppercase tracking-widest px-1 mb-2 block">
               Full Name
             </label>
             <div className="relative">
@@ -136,7 +136,7 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
                 type="text"
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                className={`w-full bg-slate-50 border ${errors.name ? 'border-red-300' : 'border-slate-100'} px-12 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium`}
+                className={`w-full bg-slate-50 border ${errors.name ? 'border-red-300' : 'border-slate-100'} px-6 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium`}
                 placeholder="John Smith"
               />
             </div>
@@ -144,7 +144,7 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1 mb-2 block">
+            <label className="text-xs font-medium text-slate-400 uppercase tracking-widest px-1 mb-2 block">
               Email Address
             </label>
             <div className="relative">
@@ -153,7 +153,7 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className={`w-full bg-slate-50 border ${errors.email ? 'border-red-300' : 'border-slate-100'} px-12 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium`}
+                className={`w-full bg-slate-50 border ${errors.email ? 'border-red-300' : 'border-slate-100'} px-6 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium`}
                 placeholder="john@example.com"
               />
             </div>
@@ -161,7 +161,7 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1 mb-2 block">
+            <label className="text-xs font-medium text-slate-400 uppercase tracking-widest px-1 mb-2 block">
               Password
             </label>
             <div className="relative">
@@ -170,7 +170,7 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
                 type="password"
                 value={formData.password}
                 onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                className={`w-full bg-slate-50 border ${errors.password ? 'border-red-300' : 'border-slate-100'} px-12 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium`}
+                className={`w-full bg-slate-50 border ${errors.password ? 'border-red-300' : 'border-slate-100'} px-6 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium`}
                 placeholder="••••••••"
               />
             </div>
@@ -183,7 +183,7 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1 mb-2 block">
+            <label className="text-xs font-medium text-slate-400 uppercase tracking-widest px-1 mb-2 block">
               Confirm Password
             </label>
             <div className="relative">
@@ -192,7 +192,7 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
                 type="password"
                 value={formData.confirmPassword}
                 onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                className={`w-full bg-slate-50 border ${errors.confirmPassword ? 'border-red-300' : 'border-slate-100'} px-12 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium`}
+                className={`w-full bg-slate-50 border ${errors.confirmPassword ? 'border-red-300' : 'border-slate-100'} px-6 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium`}
                 placeholder="••••••••"
               />
             </div>
@@ -200,7 +200,7 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
           </div>
 
           <div>
-            <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1 mb-2 block">
+            <label className="text-xs font-medium text-slate-400 uppercase tracking-widest px-1 mb-2 block">
               Account Type
             </label>
             <div className="grid grid-cols-2 gap-4">
@@ -209,12 +209,12 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
                 onClick={() => setFormData({ ...formData, accountType: 'parent' })}
                 className={`p-6 rounded-2xl border transition-all ${
                   formData.accountType === 'parent'
-                    ? 'bg-indigo-50 border-indigo-600 shadow-lg'
+                    ? 'bg-indigo-50 border-indigo-600 shadow-sm'
                     : 'bg-slate-50 border-slate-100 hover:border-indigo-300'
                 }`}
               >
                 <div className="text-center">
-                  <div className={`text-lg font-black ${formData.accountType === 'parent' ? 'text-indigo-950' : 'text-slate-400'}`}>
+                  <div className={`text-lg font-semibold ${formData.accountType === 'parent' ? 'text-indigo-950' : 'text-slate-400'}`}>
                     Parent
                   </div>
                   <div className="text-xs text-slate-500 mt-1">Manage multiple students</div>
@@ -225,12 +225,12 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
                 onClick={() => setFormData({ ...formData, accountType: 'student' })}
                 className={`p-6 rounded-2xl border transition-all ${
                   formData.accountType === 'student'
-                    ? 'bg-indigo-50 border-indigo-600 shadow-lg'
+                    ? 'bg-indigo-50 border-indigo-600 shadow-sm'
                     : 'bg-slate-50 border-slate-100 hover:border-indigo-300'
                 }`}
               >
                 <div className="text-center">
-                  <div className={`text-lg font-black ${formData.accountType === 'student' ? 'text-indigo-950' : 'text-slate-400'}`}>
+                  <div className={`text-lg font-semibold ${formData.accountType === 'student' ? 'text-indigo-950' : 'text-slate-400'}`}>
                     Student
                   </div>
                   <div className="text-xs text-slate-500 mt-1">Independent scholar</div>
@@ -257,13 +257,13 @@ const Registration: React.FC<RegistrationProps> = ({ onSuccess, onBack }) => {
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-bold shadow-xl shadow-indigo-100 hover:brightness-110 active:scale-95 transition-all text-lg mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-medium shadow-sm shadow-indigo-100 hover:brightness-110 active:scale-95 transition-all text-lg mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? 'Creating Account...' : 'Create Account'}
           </button>
         </form>
 
-        <div className="mt-8 text-center">
+        <div className="mt-4 text-center">
           <p className="text-sm text-slate-500">
             Already have an account?{' '}
             <button onClick={onBack} className="text-indigo-600 hover:underline font-semibold">

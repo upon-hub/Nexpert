@@ -173,9 +173,9 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
     switch (currentStep) {
       case 0:
         return (
-          <div className="space-y-6">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900">How will you use Nexpert?</h2>
+          <div className="space-y-4">
+            <div className="text-center mb-4">
+              <h2 className="text-lg font-medium text-gray-900">How will you use Nexpert?</h2>
               <p className="mt-2 text-gray-600">Choose the option that best describes you</p>
             </div>
 
@@ -226,9 +226,9 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
 
       case 1:
         return (
-          <div className="space-y-6">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900">Tell us about yourself</h2>
+          <div className="space-y-4">
+            <div className="text-center mb-4">
+              <h2 className="text-lg font-medium text-gray-900">Tell us about yourself</h2>
               <p className="mt-2 text-gray-600">We'll use this to personalize your experience</p>
             </div>
 
@@ -295,9 +295,9 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
 
       case 2:
         return (
-          <div className="space-y-6">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-gray-900">Create your password</h2>
+          <div className="space-y-4">
+            <div className="text-center mb-4">
+              <h2 className="text-lg font-medium text-gray-900">Create your password</h2>
               <p className="mt-2 text-gray-600">Choose a strong password to protect your account</p>
             </div>
 
@@ -390,7 +390,7 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
   return (
     <div className="w-full max-w-lg mx-auto">
       {/* Progress Steps */}
-      <div className="mb-8">
+      <div className="mb-4">
         <div className="flex items-center justify-between">
           {STEPS.map((step, index) => (
             <React.Fragment key={step}>
@@ -435,7 +435,7 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
         {renderStep()}
 
         {/* Navigation Buttons */}
-        <div className="mt-8 flex justify-between">
+        <div className="mt-4 flex justify-between">
           {currentStep > 0 ? (
             <button
               type="button"
@@ -463,7 +463,7 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
               type="button"
               onClick={handleSubmit}
               disabled={isLoading}
-              className="flex items-center gap-2 px-8 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-lg hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+              className="flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-semibold rounded-lg hover:from-indigo-700 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
             >
               {isLoading ? (
                 <>
@@ -481,7 +481,7 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
         </div>
       </form>
 
-      <div className="mt-8 text-center">
+      <div className="mt-4 text-center">
         <p className="text-gray-600">
           Already have an account?{' '}
           <button

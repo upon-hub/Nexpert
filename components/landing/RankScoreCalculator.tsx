@@ -106,13 +106,13 @@ export function RankScoreCalculator() {
 
   // Render helpers
   const renderNCEA = () => (
-    <div className="space-y-8 animate-in slide-in-from-right duration-500">
+    <div className="space-y-4 animate-in slide-in-from-right duration-500">
       <div>
         <div className="flex justify-between mb-2">
           <label className="font-semibold text-slate-700 flex items-center gap-2">
             <Trophy className="w-4 h-4 text-amber-500" /> Excellence Credits
           </label>
-          <span className="font-bold text-amber-600">{nceaExcellence}</span>
+          <span className="font-medium text-amber-600">{nceaExcellence}</span>
         </div>
         <input
           type="range" min="0" max="120" value={nceaExcellence}
@@ -127,7 +127,7 @@ export function RankScoreCalculator() {
           <label className="font-semibold text-slate-700 flex items-center gap-2">
             <Medal className="w-4 h-4 text-slate-400" /> Merit Credits
           </label>
-          <span className="font-bold text-slate-600">{nceaMerit}</span>
+          <span className="font-medium text-slate-600">{nceaMerit}</span>
         </div>
         <input
           type="range" min="0" max="120" value={nceaMerit}
@@ -142,7 +142,7 @@ export function RankScoreCalculator() {
           <label className="font-semibold text-slate-700 flex items-center gap-2">
             <Award className="w-4 h-4 text-bronze-500" /> Achieved Credits
           </label>
-          <span className="font-bold text-stone-600">{nceaAchieved}</span>
+          <span className="font-medium text-stone-600">{nceaAchieved}</span>
         </div>
         <input
           type="range" min="0" max="120" value={nceaAchieved}
@@ -162,7 +162,7 @@ export function RankScoreCalculator() {
   );
 
   const renderCambridge = () => (
-    <div className="space-y-6 animate-in slide-in-from-right duration-500">
+    <div className="space-y-4 animate-in slide-in-from-right duration-500">
       <div className="bg-emerald-50 p-4 rounded-xl border border-emerald-100 mb-4">
         <p className="text-sm text-emerald-800">
           <strong>NZ Rank Score:</strong> Calculated from your best 6 subject units. AS = 1 unit, A Level = 2 units.
@@ -178,13 +178,13 @@ export function RankScoreCalculator() {
               newGrades[index].level = e.target.value as 'AS' | 'A';
               setCieGrades(newGrades);
             }}
-            className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-bold text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500"
+            className="bg-white border border-slate-200 rounded-lg px-3 py-2 text-sm font-medium text-slate-700 outline-none focus:ring-2 focus:ring-emerald-500"
           >
             <option value="AS">AS Level</option>
             <option value="A">A Level</option>
           </select>
           <div className="flex-1">
-            <div className="flex justify-between text-xs font-bold text-slate-400 mb-1 uppercase tracking-wider">
+            <div className="flex justify-between text-xs font-medium text-slate-400 mb-1 uppercase tracking-wider">
               <span>Grade</span>
             </div>
             <div className="flex gap-2">
@@ -196,7 +196,7 @@ export function RankScoreCalculator() {
                     newGrades[index].grade = g;
                     setCieGrades(newGrades);
                   }}
-                  className={`w-8 h-8 rounded-lg text-sm font-bold transition-all ${grade.grade === g ? 'bg-emerald-600 text-white shadow-lg scale-110' : 'bg-white text-slate-400 hover:bg-slate-100'}`}
+                  className={`w-8 h-8 rounded-lg text-sm font-medium transition-all ${grade.grade === g ? 'bg-emerald-600 text-white shadow-sm scale-110' : 'bg-white text-slate-400 hover:bg-slate-100'}`}
                 >
                   {g}
                 </button>
@@ -208,7 +208,7 @@ export function RankScoreCalculator() {
       ))}
 
       {cieGrades.length < 6 && (
-        <button onClick={() => setCieGrades([...cieGrades, { level: 'AS', grade: 'C' }])} className="w-full py-3 rounded-xl border-2 border-dashed border-slate-200 text-slate-400 hover:border-emerald-500 hover:text-emerald-600 font-bold transition-all flex items-center justify-center gap-2">
+        <button onClick={() => setCieGrades([...cieGrades, { level: 'AS', grade: 'C' }])} className="w-full py-3 rounded-xl border-2 border-dashed border-slate-200 text-slate-400 hover:border-emerald-500 hover:text-emerald-600 font-medium transition-all flex items-center justify-center gap-2">
           <BookOpen className="w-4 h-4" /> Add Subject
         </button>
       )}
@@ -216,15 +216,15 @@ export function RankScoreCalculator() {
   );
 
   const renderIB = () => (
-    <div className="space-y-8 animate-in slide-in-from-right duration-500">
-      <div className="text-center py-8">
-        <label className="text-4xl font-black text-slate-900 block mb-4">{ibPoints}</label>
+    <div className="space-y-4 animate-in slide-in-from-right duration-500">
+      <div className="text-center py-4">
+        <label className="text-lg font-semibold text-slate-900 block mb-4">{ibPoints}</label>
         <input
           type="range" min="0" max="45" value={ibPoints}
           onChange={(e) => setIbPoints(parseInt(e.target.value))}
           className="w-full h-4 bg-slate-100 rounded-full appearance-none cursor-pointer accent-amber-500"
         />
-        <div className="flex justify-between text-xs font-bold text-slate-400 mt-2 uppercase tracking-widest">
+        <div className="flex justify-between text-xs font-medium text-slate-400 mt-2 uppercase tracking-widest">
           <span>0</span>
           <span>24 (UE)</span>
           <span>45 (Max)</span>
@@ -233,14 +233,14 @@ export function RankScoreCalculator() {
 
       <div className="grid grid-cols-2 gap-4">
         <div className={`p-4 rounded-xl border ${ibPoints >= 24 ? 'bg-green-50 border-green-200 text-green-800' : 'bg-red-50 border-red-200 text-red-800'}`}>
-          <div className="font-bold text-sm mb-1">University Entrance</div>
+          <div className="font-medium text-sm mb-1">University Entrance</div>
           <div className="flex items-center gap-2">
             {ibPoints >= 24 ? <CheckCircle2 className="w-4 h-4" /> : <AlertCircle className="w-4 h-4" />}
             {ibPoints >= 24 ? 'Achieved' : 'Not yet achieved'}
           </div>
         </div>
         <div className="p-4 rounded-xl bg-slate-50 border border-slate-100 text-slate-600">
-          <div className="font-bold text-sm mb-1">Target</div>
+          <div className="font-medium text-sm mb-1">Target</div>
           <div className="text-xs">Aim for 30+ for Engineering/Health Sci</div>
         </div>
       </div>
@@ -259,14 +259,14 @@ export function RankScoreCalculator() {
   const percentage = Math.min(100, (result.score / result.max) * 100);
 
   return (
-    <div className="w-full max-w-5xl mx-auto bg-white rounded-[2.5rem] shadow-xl border border-slate-100 overflow-hidden">
-      <div className="p-8 md:p-12">
-        <div className="flex flex-col md:flex-row gap-12">
+    <div className="w-full max-w-5xl mx-auto bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
+      <div className="p-5 md:p-6">
+        <div className="flex flex-col md:flex-row gap-4">
 
           {/* Left Panel: Inputs */}
-          <div className="flex-1 space-y-8">
+          <div className="flex-1 space-y-4">
             <div className="space-y-4">
-              <label className="text-xs font-bold text-slate-400 uppercase tracking-widest">Select Your School</label>
+              <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Select Your School</label>
               <div className="relative z-20">
                 <SchoolAutocomplete
                   value={selectedSchool}
@@ -291,7 +291,7 @@ export function RankScoreCalculator() {
                       key={c}
                       onClick={() => setActiveCurriculum(c)}
                       className={`
-                          flex-1 py-3 px-4 rounded-xl text-sm font-bold transition-all
+                          flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all
                           ${activeCurriculum === c ? 'bg-white shadow-md text-indigo-900' : 'text-slate-400 hover:text-slate-600'}
                         `}
                     >
@@ -308,38 +308,38 @@ export function RankScoreCalculator() {
           </div>
 
           {/* Right Panel: Results */}
-          <div className="w-full md:w-80 bg-slate-50 rounded-[2rem] p-8 flex flex-col items-center text-center relative overflow-hidden border border-slate-100">
+          <div className="w-full md:w-80 bg-slate-50 rounded-xl p-5 flex flex-col items-center text-center relative overflow-hidden border border-slate-100">
             <div className="absolute top-0 right-0 p-32 bg-indigo-100 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
 
             <div className="relative z-10 w-full">
-              <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-lg mb-6 mx-auto text-indigo-600">
+              <div className="w-10 h-10 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-6 mx-auto text-indigo-600">
                 {activeCurriculum === 'NCEA' && <Trophy className="w-8 h-8" />}
                 {activeCurriculum === 'Cambridge' && <Globe className="w-8 h-8" />}
                 {activeCurriculum === 'IB' && <Brain className="w-8 h-8" />}
               </div>
 
-              <span className="text-xs font-bold uppercase tracking-widest text-slate-400 mb-2 block">{result.label}</span>
-              <div className="text-7xl font-black text-slate-900 mb-2 tracking-tighter">
+              <span className="text-xs font-medium uppercase tracking-widest text-slate-400 mb-2 block">{result.label}</span>
+              <div className="text-lg font-semibold text-slate-900 mb-2 tracking-tighter">
                 {result.score}
               </div>
-              <div className="text-xs font-medium text-slate-400 mb-8">out of possible {result.max}</div>
+              <div className="text-xs font-medium text-slate-400 mb-4">out of possible {result.max}</div>
 
               {/* Tiers/Thresholds logic could go here */}
               <div className="space-y-3 w-full text-left">
                 <div className="p-3 bg-white rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500">University Entrance</span>
+                  <span className="text-xs font-medium text-slate-500">University Entrance</span>
                   {((activeCurriculum === 'NCEA' && result.score > 0) || (activeCurriculum === 'IB' && result.score >= 24) || (activeCurriculum === 'Cambridge' && result.score >= 120)) ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   ) : (
-                    <span className="text-xs font-bold text-slate-300">--</span>
+                    <span className="text-xs font-medium text-slate-300">--</span>
                   )}
                 </div>
                 <div className="p-3 bg-white rounded-xl shadow-sm border border-slate-100 flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500">Tier 1 Programs</span>
+                  <span className="text-xs font-medium text-slate-500">Tier 1 Programs</span>
                   {((activeCurriculum === 'NCEA' && result.score >= 250) || (activeCurriculum === 'IB' && result.score >= 32) || (activeCurriculum === 'Cambridge' && result.score >= 260)) ? (
                     <CheckCircle2 className="w-4 h-4 text-emerald-500" />
                   ) : (
-                    <span className="text-xs font-bold text-slate-300">--</span>
+                    <span className="text-xs font-medium text-slate-300">--</span>
                   )}
                 </div>
               </div>

@@ -26,12 +26,12 @@ export default function CounsellorLogin({ onLoggedIn }: Props) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-900 flex items-center justify-center p-6">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-white mb-2">Nexpert for Counsellors</h1>
+        <div className="text-center mb-4">
+          <h1 className="text-xl font-medium text-white mb-2">Nexpert for Counsellors</h1>
           <p className="text-slate-300">University admission pathway tracking</p>
         </div>
 
-        <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-2xl p-8 space-y-5">
+        <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-md p-5 space-y-5">
           <h2 className="text-xl font-semibold text-slate-800">Sign in</h2>
 
           <div>

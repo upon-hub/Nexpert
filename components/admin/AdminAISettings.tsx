@@ -81,7 +81,7 @@ export const AdminAISettings: React.FC = () => {
 
   if (isLoading && !config) {
     return (
-      <div className="flex items-center justify-center py-12">
+      <div className="flex items-center justify-center py-3">
         <RefreshCw className="w-6 h-6 text-indigo-600 animate-spin" />
       </div>
     );
@@ -95,7 +95,7 @@ export const AdminAISettings: React.FC = () => {
             <Settings className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">AI & SMTP Configuration</h1>
+            <h1 className="text-lg font-medium text-slate-900">AI & SMTP Configuration</h1>
             <p className="text-sm text-slate-500">
               Manage AI providers, routing policies, and email delivery settings. Only admins can access this page.
             </p>
@@ -118,7 +118,7 @@ export const AdminAISettings: React.FC = () => {
       )}
 
       {config && (
-        <div className="space-y-6">
+        <div className="space-y-4">
           <section>
             <h2 className="text-lg font-semibold text-slate-900 mb-3 flex items-center gap-2">
               <Server className="w-4 h-4 text-indigo-600" />

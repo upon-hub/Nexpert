@@ -293,10 +293,10 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
   ];
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+    <div className="bg-white rounded-xl shadow-sm overflow-hidden">
       {/* Header */}
       <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4">
-        <h2 className="text-xl font-bold text-white flex items-center gap-2">
+        <h2 className="text-xl font-medium text-white flex items-center gap-2">
           <Scale className="w-6 h-6" />
           Curriculum Comparison
         </h2>
@@ -330,7 +330,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
       <div className="p-6">
         {/* Overview Tab */}
         {activeTab === 'overview' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {/* Three Column Comparison Cards */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {allMetrics.map((metrics) => {
@@ -340,16 +340,16 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
                 return (
                   <div
                     key={metrics.curriculum}
-                    className={`${colors.bg} ${colors.border} border-2 rounded-xl p-5 transition-all hover:shadow-lg`}
+                    className={`${colors.bg} ${colors.border} border-2 rounded-xl p-5 transition-all hover:shadow-sm`}
                   >
                     <div className={`${colors.bgDark} text-white rounded-lg px-3 py-2 inline-block mb-4`}>
-                      <span className="font-bold text-lg">{metrics.curriculum}</span>
+                      <span className="font-medium text-lg">{metrics.curriculum}</span>
                     </div>
 
                     {/* Effort Level Badge */}
                     <div className="mb-4">
                       <span className="text-sm text-gray-600">Effort Level</span>
-                      <div className={`${colors.text} font-bold text-xl`}>
+                      <div className={`${colors.text} font-medium text-xl`}>
                         {metrics.effortLevel}
                       </div>
                     </div>
@@ -437,7 +437,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
                       const colors = CURRICULUM_COLORS[m.curriculum];
                       return (
                         <div key={m.curriculum} className="flex items-center gap-3">
-                          <span className={`w-20 text-sm font-medium ${colors.text}`}>{m.curriculum}</span>
+                          <span className={`w-11 text-sm font-medium ${colors.text}`}>{m.curriculum}</span>
                           <div className="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
                             <div
                               className={`h-full bg-gradient-to-r ${colors.gradient} rounded-full`}
@@ -463,7 +463,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
                       const colors = CURRICULUM_COLORS[m.curriculum];
                       return (
                         <div key={m.curriculum} className="flex items-center gap-3">
-                          <span className={`w-20 text-sm font-medium ${colors.text}`}>{m.curriculum}</span>
+                          <span className={`w-11 text-sm font-medium ${colors.text}`}>{m.curriculum}</span>
                           <div className="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
                             <div
                               className={`h-full bg-gradient-to-r ${colors.gradient} rounded-full`}
@@ -490,7 +490,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
                       const score = curriculumEffortService.getEffortScore(m);
                       return (
                         <div key={m.curriculum} className="flex items-center gap-3">
-                          <span className={`w-20 text-sm font-medium ${colors.text}`}>{m.curriculum}</span>
+                          <span className={`w-11 text-sm font-medium ${colors.text}`}>{m.curriculum}</span>
                           <div className="flex-1 h-4 bg-gray-200 rounded-full overflow-hidden">
                             <div
                               className={`h-full bg-gradient-to-r ${colors.gradient} rounded-full`}
@@ -512,7 +512,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
 
         {/* Detailed Comparison Tab */}
         {activeTab === 'detailed' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {/* Category Comparison Table */}
             <div className="overflow-x-auto">
               <table className="w-full">
@@ -689,7 +689,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
 
         {/* Quiz Tab */}
         {activeTab === 'quiz' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             <div className="text-center mb-6">
               <h3 className="text-lg font-semibold text-gray-800">Find Your Ideal Curriculum</h3>
               <p className="text-sm text-gray-600">
@@ -698,7 +698,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
             </div>
 
             {/* Preference Sliders */}
-            <div className="space-y-6 max-w-2xl mx-auto">
+            <div className="space-y-4 max-w-2xl mx-auto">
               {/* Workload Preference */}
               <div className="bg-gray-50 rounded-lg p-4">
                 <label className="block font-medium text-gray-700 mb-2">
@@ -863,13 +863,13 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
             {showRecommendation && (
               <div className="mt-6 p-6 bg-gradient-to-br from-indigo-50 to-purple-50 rounded-xl border-2 border-indigo-200">
                 <div className="text-center mb-4">
-                  <h4 className="text-lg font-bold text-indigo-800">Your Recommended Curriculum</h4>
+                  <h4 className="text-lg font-medium text-indigo-800">Your Recommended Curriculum</h4>
                 </div>
 
                 <div className={`${CURRICULUM_COLORS[calculateRecommendation.recommended].bg} rounded-xl p-6 mb-4`}>
                   <div className="flex items-center justify-center gap-3 mb-3">
                     <GraduationCap className={`w-8 h-8 ${CURRICULUM_COLORS[calculateRecommendation.recommended].text}`} />
-                    <span className={`text-3xl font-bold ${CURRICULUM_COLORS[calculateRecommendation.recommended].text}`}>
+                    <span className={`text-xl font-medium ${CURRICULUM_COLORS[calculateRecommendation.recommended].text}`}>
                       {calculateRecommendation.recommended}
                     </span>
                   </div>
@@ -889,7 +889,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
                         const percentage = (score / calculateRecommendation.maxScore) * 100;
                         return (
                           <div key={curriculum} className="flex items-center gap-3">
-                            <span className={`w-20 text-sm font-medium ${colors.text}`}>{curriculum}</span>
+                            <span className={`w-11 text-sm font-medium ${colors.text}`}>{curriculum}</span>
                             <div className="flex-1 h-3 bg-gray-200 rounded-full overflow-hidden">
                               <div
                                 className={`h-full bg-gradient-to-r ${colors.gradient} rounded-full transition-all duration-500`}
@@ -919,7 +919,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
 
         {/* NCEA 2027 Tab */}
         {activeTab === 'ncea2027' && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {/* Alert Banner */}
             <div className="bg-amber-50 border-2 border-amber-200 rounded-xl p-4 flex items-start gap-3">
               <AlertCircle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" />
@@ -940,7 +940,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
                 <div className="space-y-4">
                   {NCEA_2027_CHANGES.timeline.map((item, idx) => (
                     <div key={item.year} className="flex items-start gap-4 relative">
-                      <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold ${
+                      <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium ${
                         idx === 0 ? 'bg-green-500 text-white' :
                         idx === NCEA_2027_CHANGES.timeline.length - 1 ? 'bg-blue-600 text-white' :
                         'bg-blue-200 text-blue-800'
@@ -967,7 +967,7 @@ export const CurriculumComparison: React.FC<CurriculumComparisonProps> = ({
                 {NCEA_2027_CHANGES.keyChanges.map((change, idx) => (
                   <li key={idx} className="flex items-start gap-3">
                     <div className="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center flex-shrink-0">
-                      <span className="text-xs font-bold text-indigo-600">{idx + 1}</span>
+                      <span className="text-xs font-medium text-indigo-600">{idx + 1}</span>
                     </div>
                     <span className="text-gray-700">{change}</span>
                   </li>

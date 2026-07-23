@@ -36,11 +36,11 @@ const RIASECAssessment: React.FC<RIASECAssessmentProps> = ({ onComplete, onBack 
   const currentAnswer = answers[currentQ.id];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-3xl font-serif font-bold text-indigo-950">RIASEC Assessment</h2>
-          <span className="text-sm font-bold text-slate-400">
+          <h2 className="text-xl font-serif font-medium text-indigo-950">RIASEC Assessment</h2>
+          <span className="text-sm font-medium text-slate-400">
             Question {currentQuestion + 1} of {RIASEC_QUESTIONS.length}
           </span>
         </div>
@@ -52,8 +52,8 @@ const RIASECAssessment: React.FC<RIASECAssessmentProps> = ({ onComplete, onBack 
         </div>
       </div>
 
-      <div className="bg-white rounded-[2.5rem] p-12 border border-slate-100 shadow-lg">
-        <h3 className="text-2xl font-bold text-indigo-950 mb-8">{currentQ.text}</h3>
+      <div className="bg-white rounded-xl p-6 border border-slate-100 shadow-sm">
+        <h3 className="text-lg font-medium text-indigo-950 mb-4">{currentQ.text}</h3>
         
         <div className="space-y-4">
           {[1, 2, 3, 4, 5].map(value => (
@@ -62,7 +62,7 @@ const RIASECAssessment: React.FC<RIASECAssessmentProps> = ({ onComplete, onBack 
               onClick={() => handleAnswer(value)}
               className={`w-full p-6 rounded-2xl border-2 transition-all text-left ${
                 currentAnswer === value
-                  ? 'border-indigo-600 bg-indigo-50 shadow-lg'
+                  ? 'border-indigo-600 bg-indigo-50 shadow-sm'
                   : 'border-slate-200 hover:border-indigo-300 hover:bg-slate-50'
               }`}
             >
@@ -86,7 +86,7 @@ const RIASECAssessment: React.FC<RIASECAssessmentProps> = ({ onComplete, onBack 
       <div className="flex justify-between">
         <button
           onClick={handlePrevious}
-          className="px-8 py-4 border border-slate-200 text-slate-600 rounded-2xl font-bold hover:bg-slate-50 transition-all flex items-center gap-2"
+          className="px-4 py-4 border border-slate-200 text-slate-600 rounded-2xl font-medium hover:bg-slate-50 transition-all flex items-center gap-2"
         >
           <ArrowLeft className="w-5 h-5" />
           {currentQuestion === 0 ? 'Back' : 'Previous'}
@@ -94,7 +94,7 @@ const RIASECAssessment: React.FC<RIASECAssessmentProps> = ({ onComplete, onBack 
         <button
           onClick={handleNext}
           disabled={!currentAnswer}
-          className="px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+          className="px-4 py-4 bg-indigo-600 text-white rounded-2xl font-medium shadow-sm hover:scale-105 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
         >
           {currentQuestion === RIASEC_QUESTIONS.length - 1 ? 'Complete' : 'Next'}
           <ArrowRight className="w-5 h-5" />

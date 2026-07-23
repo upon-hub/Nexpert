@@ -8,7 +8,7 @@ interface ContactPageProps {
 export function ContactPage({ onBack }: ContactPageProps) {
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-16">
+      <div className="bg-gradient-to-r from-emerald-600 to-emerald-700 text-white py-4">
         <div className="max-w-4xl mx-auto px-6">
           {onBack && (
             <button
@@ -23,13 +23,13 @@ export function ContactPage({ onBack }: ContactPageProps) {
             <Mail className="w-8 h-8" />
             <span className="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">Contact</span>
           </div>
-          <h1 className="text-4xl font-bold mb-2">Get in touch with the Nexpert team.</h1>
+          <h1 className="text-lg font-medium mb-2">Get in touch with the Nexpert team.</h1>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        <div className="grid gap-6 sm:grid-cols-2">
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="max-w-4xl mx-auto px-6 py-3">
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center gap-3 text-emerald-700">
               <Mail className="h-6 w-6" />
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">General enquiries</span>
@@ -41,7 +41,7 @@ export function ContactPage({ onBack }: ContactPageProps) {
               contact@nexpert.co.nz
             </a>
           </div>
-          <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="flex items-center gap-3 text-emerald-700">
               <MessageCircle className="h-6 w-6" />
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">Support</span>

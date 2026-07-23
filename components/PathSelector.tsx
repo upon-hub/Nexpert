@@ -52,8 +52,8 @@ const PathSelector: React.FC<PathSelectorProps> = ({
       <div className="rounded-2xl border border-blue-100 bg-blue-50 p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <div className="text-xs font-extrabold uppercase tracking-widest text-blue-700">First choice, not final choice</div>
-            <h2 className="mt-1 text-2xl font-extrabold text-slate-950">
+            <div className="text-xs font-semibold uppercase tracking-widest text-blue-700">First choice, not final choice</div>
+            <h2 className="mt-1 text-lg font-semibold text-slate-950">
               {isCN ? '先选一个使用场景' : 'Choose the starting use case'}
             </h2>
             <p className="mt-1 text-sm leading-relaxed text-slate-600">
@@ -64,8 +64,8 @@ const PathSelector: React.FC<PathSelectorProps> = ({
           </div>
           {showBilingual && (
             <div className="flex shrink-0 gap-2">
-              <button type="button" onClick={() => setLanguage('en')} className={`nx-focus px-3 py-2 rounded-xl font-bold text-sm ${language === 'en' ? 'bg-blue-700 text-white' : 'bg-white text-slate-600 border border-slate-200'}`}>EN</button>
-              <button type="button" onClick={() => setLanguage('cn')} className={`nx-focus px-3 py-2 rounded-xl font-bold text-sm ${language === 'cn' ? 'bg-blue-700 text-white' : 'bg-white text-slate-600 border border-slate-200'}`}>中文</button>
+              <button type="button" onClick={() => setLanguage('en')} className={`nx-focus px-3 py-2 rounded-xl font-medium text-sm ${language === 'en' ? 'bg-blue-700 text-white' : 'bg-white text-slate-600 border border-slate-200'}`}>EN</button>
+              <button type="button" onClick={() => setLanguage('cn')} className={`nx-focus px-3 py-2 rounded-xl font-medium text-sm ${language === 'cn' ? 'bg-blue-700 text-white' : 'bg-white text-slate-600 border border-slate-200'}`}>中文</button>
             </div>
           )}
         </div>
@@ -94,7 +94,7 @@ const PathSelector: React.FC<PathSelectorProps> = ({
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-lg font-extrabold text-slate-950 leading-snug">{isCN ? path.titleCN : path.title}</h3>
+                    <h3 className="text-lg font-semibold text-slate-950 leading-snug">{isCN ? path.titleCN : path.title}</h3>
                     {isSelected && <CheckCircle className={`w-5 h-5 shrink-0 ${colors.text}`} />}
                   </div>
                   <p className="mt-1 text-sm text-slate-600 leading-relaxed">{isCN ? path.descriptionCN : path.description}</p>
@@ -122,7 +122,7 @@ const PathSelector: React.FC<PathSelectorProps> = ({
             <div className="flex items-start gap-3">
               <div className={`shrink-0 ${textColor}`}>{getIcon(selectedPathDetails.icon, 'w-6 h-6')}</div>
               <div className="min-w-0">
-                <h3 className="text-lg font-extrabold text-slate-950">{isCN ? selectedPathDetails.titleCN : selectedPathDetails.title}</h3>
+                <h3 className="text-lg font-semibold text-slate-950">{isCN ? selectedPathDetails.titleCN : selectedPathDetails.title}</h3>
                 <p className="mt-1 text-sm text-slate-600 leading-relaxed">{isCN ? selectedPathDetails.targetAudienceCN : selectedPathDetails.targetAudience}</p>
               </div>
             </div>
@@ -137,7 +137,7 @@ const PathSelector: React.FC<PathSelectorProps> = ({
 
       <div className="flex flex-col-reverse sm:flex-row sm:items-center gap-3 pt-4 border-t border-slate-200">
         {onBack && (
-          <button type="button" onClick={onBack} className="nx-focus w-full sm:w-auto px-5 py-3 border border-slate-200 text-slate-600 rounded-xl font-bold hover:bg-slate-50 flex items-center justify-center gap-2">
+          <button type="button" onClick={onBack} className="nx-focus w-full sm:w-auto px-5 py-3 border border-slate-200 text-slate-600 rounded-xl font-medium hover:bg-slate-50 flex items-center justify-center gap-2">
             <ArrowLeft className="w-4 h-4" /> {isCN ? '返回' : 'Back'}
           </button>
         )}
@@ -146,7 +146,7 @@ const PathSelector: React.FC<PathSelectorProps> = ({
           type="button"
           onClick={handleConfirm}
           disabled={!selectedPath}
-          className="nx-focus w-full sm:w-auto px-7 py-3.5 bg-blue-700 text-white rounded-xl font-extrabold shadow-sm hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="nx-focus w-full sm:w-auto px-7 py-3.5 bg-blue-700 text-white rounded-xl font-semibold shadow-sm hover:bg-blue-800 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {isCN ? '继续填写学生资料' : 'Continue to student profile'}
           <ArrowRight className="w-4 h-4" />
@@ -159,7 +159,7 @@ const PathSelector: React.FC<PathSelectorProps> = ({
 function DetailList({ title, icon, items }: { title: string; icon: React.ReactNode; items: string[] }) {
   return (
     <div className="rounded-xl bg-slate-50 border border-slate-200 p-3">
-      <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-2">{icon}{title}</h4>
+      <h4 className="font-medium text-slate-900 mb-2 flex items-center gap-2">{icon}{title}</h4>
       <ul className="space-y-1.5 text-xs leading-relaxed text-slate-600">
         {items.map((item) => <li key={item}>• {item}</li>)}
       </ul>

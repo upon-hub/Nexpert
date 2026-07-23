@@ -125,7 +125,7 @@ const TahatuAssessment: React.FC<TahatuAssessmentProps> = ({ onComplete, onBack 
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {/* Header */}
       <div>
         <div className="flex items-center justify-between mb-4">
@@ -134,7 +134,7 @@ const TahatuAssessment: React.FC<TahatuAssessmentProps> = ({ onComplete, onBack 
               <Sparkles className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h2 className="text-2xl font-bold text-gray-900">Tahatu Career Assessment</h2>
+              <h2 className="text-lg font-medium text-gray-900">Tahatu Career Assessment</h2>
               <p className="text-sm text-gray-500">Discover your ideal NZ career pathway</p>
             </div>
           </div>
@@ -157,12 +157,12 @@ const TahatuAssessment: React.FC<TahatuAssessmentProps> = ({ onComplete, onBack 
 
       {/* Question card */}
       <div
-        className={`bg-white rounded-3xl p-8 md:p-10 border border-gray-100 shadow-lg transition-all duration-300 ${
+        className={`bg-white rounded-xl p-5 md:p-5 border border-gray-100 shadow-sm transition-all duration-300 ${
           isAnimating ? 'opacity-0 transform translate-x-8' : 'opacity-100 transform translate-x-0'
         }`}
       >
-        <div className="mb-8">
-          <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-2">{currentQ.text}</h3>
+        <div className="mb-4">
+          <h3 className="text-xl md:text-lg font-medium text-gray-900 mb-2">{currentQ.text}</h3>
           {currentQ.textMaori && (
             <p className="text-sm text-emerald-600 italic">{currentQ.textMaori}</p>
           )}
@@ -219,7 +219,7 @@ const TahatuAssessment: React.FC<TahatuAssessmentProps> = ({ onComplete, onBack 
         <button
           onClick={handleNext}
           disabled={!currentAnswer}
-          className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 flex items-center gap-2"
+          className="px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold shadow-sm hover:shadow-sm hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0 flex items-center gap-2"
         >
           {currentQuestion === TAHATU_QUESTIONS.length - 1 ? 'See Results' : 'Next'}
           <ArrowRight className="w-5 h-5" />
@@ -268,13 +268,13 @@ function TahatuResultsView({
   const recommendedSubjects = getRecommendedSubjects(topPathwayIds);
 
   return (
-    <div className="space-y-8 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* Results Header */}
       <div className="text-center">
-        <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl mb-4 animate-bounce-in">
+        <div className="inline-flex items-center justify-center w-11 h-11 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-2xl mb-4 animate-bounce-in">
           <Award className="w-10 h-10 text-white" />
         </div>
-        <h2 className="text-3xl font-bold text-gray-900 mb-2">Your Tahatu Results</h2>
+        <h2 className="text-xl font-medium text-gray-900 mb-2">Your Tahatu Results</h2>
         <p className="text-gray-600">Based on your responses, here are your best-matched career pathways</p>
       </div>
 
@@ -315,7 +315,7 @@ function TahatuResultsView({
                 key={pathway.id}
                 className={`bg-white rounded-2xl border transition-all duration-300 ${
                   index === 0
-                    ? 'border-emerald-200 shadow-lg ring-2 ring-emerald-100'
+                    ? 'border-emerald-200 shadow-sm ring-2 ring-emerald-100'
                     : 'border-gray-200'
                 }`}
                 style={{ animationDelay: `${index * 100}ms` }}
@@ -327,7 +327,7 @@ function TahatuResultsView({
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
                       <div
-                        className="w-14 h-14 rounded-xl flex items-center justify-center"
+                        className="w-9 h-9 rounded-xl flex items-center justify-center"
                         style={{ backgroundColor: pathway.color + '20' }}
                       >
                         <Icon className="w-7 h-7" style={{ color: pathway.color }} />
@@ -341,13 +341,13 @@ function TahatuResultsView({
                           )}
                           <span className="text-sm text-gray-500">#{index + 1}</span>
                         </div>
-                        <h3 className="text-xl font-bold text-gray-900">{pathway.name}</h3>
+                        <h3 className="text-xl font-medium text-gray-900">{pathway.name}</h3>
                         <p className="text-sm text-gray-500">{pathway.maoriName}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">
                       <div className="text-right">
-                        <div className="text-2xl font-bold" style={{ color: pathway.color }}>
+                        <div className="text-lg font-medium" style={{ color: pathway.color }}>
                           {score}%
                         </div>
                         <p className="text-xs text-gray-500">Match Score</p>
@@ -362,7 +362,7 @@ function TahatuResultsView({
                 </button>
 
                 {isExpanded && (
-                  <div className="px-6 pb-6 border-t border-gray-100 pt-4 space-y-6 animate-slide-down">
+                  <div className="px-6 pb-6 border-t border-gray-100 pt-4 space-y-4 animate-slide-down">
                     <p className="text-gray-600">{pathway.description}</p>
 
                     {/* Key Skills */}
@@ -498,7 +498,7 @@ function TahatuResultsView({
               >
                 <div className="flex items-start justify-between mb-3">
                   <div>
-                    <h4 className="text-lg font-bold text-gray-900">{career.title}</h4>
+                    <h4 className="text-lg font-medium text-gray-900">{career.title}</h4>
                     {career.maoriTitle && (
                       <p className="text-sm text-emerald-600">{career.maoriTitle}</p>
                     )}
@@ -555,10 +555,10 @@ function TahatuResultsView({
       )}
 
       {activeTab === 'education' && (
-        <div className="space-y-6">
+        <div className="space-y-4">
           {/* Recommended NCEA Subjects */}
           <div className="bg-white rounded-2xl border border-gray-200 p-6">
-            <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <h4 className="text-lg font-medium text-gray-900 mb-4 flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-emerald-600" />
               Recommended NCEA Subjects
             </h4>
@@ -584,7 +584,7 @@ function TahatuResultsView({
 
           {/* Education Pathways */}
           <div className="bg-white rounded-2xl border border-gray-200 p-6">
-            <h4 className="text-lg font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <h4 className="text-lg font-medium text-gray-900 mb-4 flex items-center gap-2">
               <GraduationCap className="w-5 h-5 text-emerald-600" />
               Education Pathways
             </h4>
@@ -648,7 +648,7 @@ function TahatuResultsView({
         </button>
         <button
           onClick={onComplete}
-          className="px-8 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
+          className="px-4 py-3 bg-gradient-to-r from-emerald-500 to-teal-600 text-white rounded-xl font-semibold shadow-sm hover:shadow-sm hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
         >
           Save Results & Continue
           <ArrowRight className="w-5 h-5" />

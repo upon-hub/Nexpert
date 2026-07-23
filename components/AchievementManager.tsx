@@ -152,18 +152,18 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
   const searchResults = searchQuery ? searchTemplates(searchQuery) : [];
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-2xl font-bold text-indigo-950">Achievements & Competencies</h3>
+          <h3 className="text-lg font-medium text-indigo-950">Achievements & Competencies</h3>
           <p className="text-sm text-slate-600 mt-1">
             Track your out-of-school achievements, awards, and skills
           </p>
         </div>
         <button
           onClick={handleAdd}
-          className="px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-all flex items-center gap-2"
+          className="px-6 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-all flex items-center gap-2"
         >
           <Plus className="w-5 h-5" />
           Add Achievement
@@ -206,7 +206,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
       {isAdding && !editingId && (
         <div className="bg-indigo-50 rounded-2xl p-6 border-2 border-indigo-200">
           <div className="flex items-center justify-between mb-4">
-            <h4 className="font-bold text-indigo-950 flex items-center gap-2">
+            <h4 className="font-medium text-indigo-950 flex items-center gap-2">
               <Sparkles className="w-5 h-5" />
               Quick Add Common Achievements
             </h4>
@@ -222,7 +222,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
             <div className="space-y-4">
               {quickAddTemplates.map((group, idx) => (
                 <div key={idx}>
-                  <h5 className="text-sm font-bold text-slate-600 mb-2">{group.category}</h5>
+                  <h5 className="text-sm font-medium text-slate-600 mb-2">{group.category}</h5>
                   <div className="flex flex-wrap gap-2">
                     {group.templates.map((template, tIdx) => (
                       <button
@@ -244,7 +244,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
       {/* Search Results */}
       {searchQuery && searchResults.length > 0 && (
         <div className="bg-emerald-50 rounded-2xl p-6 border-2 border-emerald-200">
-          <h4 className="font-bold text-emerald-950 mb-3">Template Matches</h4>
+          <h4 className="font-medium text-emerald-950 mb-3">Template Matches</h4>
           <div className="flex flex-wrap gap-2">
             {searchResults.slice(0, 5).map((template, idx) => (
               <button
@@ -263,7 +263,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
       {(isAdding || editingId) && (
         <div className="bg-white rounded-2xl p-6 border-2 border-indigo-200">
           <div className="flex items-center justify-between mb-6">
-            <h4 className="text-xl font-bold text-indigo-950">
+            <h4 className="text-xl font-medium text-indigo-950">
               {editingId ? 'Edit Achievement' : 'Add Achievement'}
             </h4>
             <button
@@ -277,7 +277,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
           <div className="space-y-4">
             {/* Category */}
             <div>
-              <label className="block text-sm font-bold text-slate-600 mb-2">Category</label>
+              <label className="block text-sm font-medium text-slate-600 mb-2">Category</label>
               <select
                 value={formData.category}
                 onChange={(e) => setFormData({ ...formData, category: e.target.value as AchievementCategory })}
@@ -291,7 +291,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
 
             {/* Title */}
             <div>
-              <label className="block text-sm font-bold text-slate-600 mb-2">Title *</label>
+              <label className="block text-sm font-medium text-slate-600 mb-2">Title *</label>
               <input
                 type="text"
                 value={formData.title}
@@ -303,7 +303,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
 
             {/* Level */}
             <div>
-              <label className="block text-sm font-bold text-slate-600 mb-2">Level</label>
+              <label className="block text-sm font-medium text-slate-600 mb-2">Level</label>
               <div className="flex gap-2 flex-wrap">
                 {commonLevels.map(level => (
                   <button
@@ -330,7 +330,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
 
             {/* Year */}
             <div>
-              <label className="block text-sm font-bold text-slate-600 mb-2">Year *</label>
+              <label className="block text-sm font-medium text-slate-600 mb-2">Year *</label>
               <input
                 type="number"
                 value={formData.year}
@@ -343,7 +343,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
 
             {/* Organization */}
             <div>
-              <label className="block text-sm font-bold text-slate-600 mb-2">Organization</label>
+              <label className="block text-sm font-medium text-slate-600 mb-2">Organization</label>
               <input
                 type="text"
                 value={formData.organization}
@@ -355,7 +355,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
 
             {/* Description */}
             <div>
-              <label className="block text-sm font-bold text-slate-600 mb-2">Description</label>
+              <label className="block text-sm font-medium text-slate-600 mb-2">Description</label>
               <textarea
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
@@ -367,7 +367,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
 
             {/* Verification */}
             <div>
-              <label className="block text-sm font-bold text-slate-600 mb-2">Verification (Optional)</label>
+              <label className="block text-sm font-medium text-slate-600 mb-2">Verification (Optional)</label>
               <input
                 type="text"
                 value={formData.verification}
@@ -381,14 +381,14 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
             <div className="flex gap-3 pt-4">
               <button
                 onClick={handleSave}
-                className="flex-1 px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-all flex items-center justify-center gap-2"
+                className="flex-1 px-6 py-3 bg-indigo-600 text-white rounded-xl font-medium hover:bg-indigo-700 transition-all flex items-center justify-center gap-2"
               >
                 <CheckCircle className="w-5 h-5" />
                 {editingId ? 'Update' : 'Add'} Achievement
               </button>
               <button
                 onClick={handleCancel}
-                className="px-6 py-3 bg-slate-100 text-slate-600 rounded-xl font-bold hover:bg-slate-200 transition-all"
+                className="px-6 py-3 bg-slate-100 text-slate-600 rounded-xl font-medium hover:bg-slate-200 transition-all"
               >
                 Cancel
               </button>
@@ -400,7 +400,7 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
       {/* Achievements List */}
       <div className="space-y-4">
         {filteredAchievements.length === 0 ? (
-          <div className="text-center py-12 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
+          <div className="text-center py-3 bg-slate-50 rounded-2xl border-2 border-dashed border-slate-200">
             <Award className="w-12 h-12 text-slate-300 mx-auto mb-4" />
             <p className="text-slate-500 font-semibold">
               {searchQuery || selectedCategory !== 'all' 
@@ -423,9 +423,9 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
                         {categoryIcon}
                       </div>
                       <div className="flex-1">
-                        <h4 className="text-lg font-bold text-indigo-950">{achievement.title}</h4>
+                        <h4 className="text-lg font-medium text-indigo-950">{achievement.title}</h4>
                         <div className="flex items-center gap-3 mt-1">
-                          <span className="text-xs font-bold text-slate-400 uppercase">
+                          <span className="text-xs font-medium text-slate-400 uppercase">
                             {achievement.category}
                           </span>
                           {achievement.level && (
@@ -477,26 +477,26 @@ const AchievementManager: React.FC<AchievementManagerProps> = ({
       {/* Summary */}
       {achievements.length > 0 && (
         <div className="bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl p-6 border-2 border-indigo-200">
-          <h4 className="font-bold text-indigo-950 mb-3">Achievement Summary</h4>
+          <h4 className="font-medium text-indigo-950 mb-3">Achievement Summary</h4>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <div className="text-2xl font-bold text-indigo-950">{achievements.length}</div>
+              <div className="text-lg font-medium text-indigo-950">{achievements.length}</div>
               <div className="text-xs text-slate-600">Total Achievements</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-indigo-950">
+              <div className="text-lg font-medium text-indigo-950">
                 {new Set(achievements.map(a => a.category)).size}
               </div>
               <div className="text-xs text-slate-600">Categories</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-indigo-950">
+              <div className="text-lg font-medium text-indigo-950">
                 {achievements.filter(a => a.category === 'award').length}
               </div>
               <div className="text-xs text-slate-600">Awards</div>
             </div>
             <div>
-              <div className="text-2xl font-bold text-indigo-950">
+              <div className="text-lg font-medium text-indigo-950">
                 {achievements.filter(a => a.category === 'leadership').length}
               </div>
               <div className="text-xs text-slate-600">Leadership Roles</div>

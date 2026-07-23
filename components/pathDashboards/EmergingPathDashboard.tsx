@@ -42,14 +42,14 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
   ];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center gap-4">
-        <div className="w-16 h-16 bg-emerald-100 rounded-2xl flex items-center justify-center">
+        <div className="w-10 h-10 bg-emerald-100 rounded-2xl flex items-center justify-center">
           <Zap className="w-8 h-8 text-emerald-600" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-indigo-950">
+          <h2 className="text-lg font-medium tracking-tight text-indigo-950">
             Emerging Skills Path
           </h2>
           <p className="text-slate-600 mt-1">
@@ -59,10 +59,10 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
       </div>
 
       {/* Specific Knowledge Highlight */}
-      <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-8 border-2 border-emerald-200">
+      <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-5 border-2 border-emerald-200">
         <div className="flex items-center gap-4 mb-4">
           <Sparkles className="w-6 h-6 text-emerald-600" />
-          <h3 className="text-2xl font-bold text-indigo-950">Your Specific Knowledge</h3>
+          <h3 className="text-lg font-medium text-indigo-950">Your Specific Knowledge</h3>
         </div>
         <p className="text-emerald-900 leading-relaxed mb-4">
           {student.interests && student.interests.length > 0
@@ -83,14 +83,14 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
         {/* Achievements as Specific Knowledge Evidence */}
         {student.achievements && student.achievements.length > 0 && (
           <div className="mt-6 pt-6 border-t border-emerald-200">
-            <h4 className="font-bold text-emerald-950 mb-3 flex items-center gap-2">
+            <h4 className="font-medium text-emerald-950 mb-3 flex items-center gap-2">
               <Award className="w-5 h-5" />
               Achievements Demonstrating Specific Knowledge
             </h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
               {student.achievements.slice(0, 4).map((ach, idx) => (
                 <div key={idx} className="p-3 bg-white rounded-lg border border-emerald-200">
-                  <div className="text-xs font-bold text-emerald-700 uppercase mb-1">{ach.category}</div>
+                  <div className="text-xs font-medium text-emerald-700 uppercase mb-1">{ach.category}</div>
                   <div className="text-sm font-semibold text-indigo-950 truncate">{ach.title}</div>
                 </div>
               ))}
@@ -111,7 +111,7 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-6 py-3 font-bold transition-all border-b-2 ${
+              className={`flex items-center gap-2 px-6 py-3 font-medium transition-all border-b-2 ${
                 activeTab === tab.id
                   ? 'border-emerald-600 text-emerald-600'
                   : 'border-transparent text-slate-400 hover:text-slate-600'
@@ -126,15 +126,15 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
 
       {/* Projects Tab */}
       {activeTab === 'projects' && (
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-2xl font-bold text-indigo-950">Active Projects</h3>
-            <button className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-all">
+            <h3 className="text-lg font-medium text-indigo-950">Active Projects</h3>
+            <button className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-medium hover:bg-emerald-700 transition-all">
               + New Project
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {mockProjects.map((project) => (
               <div
                 key={project.id}
@@ -142,8 +142,8 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
               >
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <h4 className="text-lg font-bold text-indigo-950 mb-1">{project.name}</h4>
-                    <span className="text-xs font-bold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">
+                    <h4 className="text-lg font-medium text-indigo-950 mb-1">{project.name}</h4>
+                    <span className="text-xs font-medium text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">
                       {project.status}
                     </span>
                   </div>
@@ -154,8 +154,8 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
                 
                 <div className="mb-4">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-slate-400 uppercase">Progress</span>
-                    <span className="text-xs font-bold text-emerald-600">{project.progress}%</span>
+                    <span className="text-xs font-medium text-slate-400 uppercase">Progress</span>
+                    <span className="text-xs font-medium text-emerald-600">{project.progress}%</span>
                   </div>
                   <div className="w-full bg-slate-100 rounded-full h-2">
                     <div
@@ -187,15 +187,15 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
 
       {/* Skills Tab */}
       {activeTab === 'skills' && (
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-2xl font-bold text-indigo-950">Skill Development</h3>
-            <button className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-all">
+            <h3 className="text-lg font-medium text-indigo-950">Skill Development</h3>
+            <button className="px-6 py-3 bg-emerald-600 text-white rounded-xl font-medium hover:bg-emerald-700 transition-all">
               + Add Skill
             </button>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {mockSkills.map((skill, idx) => (
               <div
                 key={idx}
@@ -203,7 +203,7 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
               >
                 <div className="flex items-center justify-between mb-4">
                   <div>
-                    <h4 className="text-lg font-bold text-indigo-950">{skill.name}</h4>
+                    <h4 className="text-lg font-medium text-indigo-950">{skill.name}</h4>
                     <span className="text-xs text-slate-500">{skill.category}</span>
                   </div>
                   <Award className="w-6 h-6 text-emerald-600" />
@@ -211,8 +211,8 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
                 
                 <div className="mb-2">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-slate-400 uppercase">Proficiency</span>
-                    <span className="text-xs font-bold text-emerald-600">{skill.level}%</span>
+                    <span className="text-xs font-medium text-slate-400 uppercase">Proficiency</span>
+                    <span className="text-xs font-medium text-emerald-600">{skill.level}%</span>
                   </div>
                   <div className="w-full bg-slate-100 rounded-full h-3">
                     <div
@@ -229,23 +229,23 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
 
       {/* Knowledge Scaling Tab */}
       {activeTab === 'scaling' && (
-        <div className="space-y-6">
+        <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <h3 className="text-2xl font-bold text-indigo-950">Knowledge Scaling</h3>
+            <h3 className="text-lg font-medium text-indigo-950">Knowledge Scaling</h3>
             <div className="flex gap-2">
-              <button className="px-6 py-3 bg-purple-600 text-white rounded-xl font-bold hover:bg-purple-700 transition-all">
+              <button className="px-6 py-3 bg-purple-600 text-white rounded-xl font-medium hover:bg-purple-700 transition-all">
                 Personal Brand
               </button>
-              <button className="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all">
+              <button className="px-6 py-3 bg-blue-600 text-white rounded-xl font-medium hover:bg-blue-700 transition-all">
                 Software Tool
               </button>
             </div>
           </div>
 
-          <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 border-2 border-purple-200">
+          <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-xl p-5 border-2 border-purple-200">
             <div className="flex items-center gap-4 mb-4">
               <TrendingUp className="w-6 h-6 text-purple-600" />
-              <h3 className="text-xl font-bold text-indigo-950">Scaling Strategy</h3>
+              <h3 className="text-xl font-medium text-indigo-950">Scaling Strategy</h3>
             </div>
             <p className="text-purple-900 leading-relaxed mb-6">
               Scale your Specific Knowledge into a visible personal brand or functional software tool.
@@ -254,7 +254,7 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
             {/* Achievement Portfolio Score */}
             {student.achievements && student.achievements.length > 0 && (
               <div className="mb-6 p-4 bg-white/60 rounded-xl">
-                <h4 className="font-bold text-indigo-950 mb-2">Your Achievement Portfolio</h4>
+                <h4 className="font-medium text-indigo-950 mb-2">Your Achievement Portfolio</h4>
                 {(() => {
                   const portfolioScore = calculatePortfolioScore(student.achievements, {
                     targetDegree: student.degreeTarget,
@@ -264,11 +264,11 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
                     <div className="space-y-2 text-sm text-slate-700">
                       <div className="flex justify-between">
                         <span>Portfolio Score:</span>
-                        <span className="font-bold text-purple-600">{Math.round(portfolioScore.averageWeight)}/100</span>
+                        <span className="font-medium text-purple-600">{Math.round(portfolioScore.averageWeight)}/100</span>
                       </div>
                       <div className="flex justify-between">
                         <span>Total Achievements:</span>
-                        <span className="font-bold">{student.achievements.length}</span>
+                        <span className="font-medium">{student.achievements.length}</span>
                       </div>
                       <p className="text-xs text-slate-600 mt-2">
                         Your achievements demonstrate Specific Knowledge that can be scaled into a personal brand or software tool.
@@ -279,9 +279,9 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
               </div>
             )}
             
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="bg-white/60 rounded-xl p-6">
-                <h4 className="font-bold text-indigo-950 mb-2">Personal Brand</h4>
+                <h4 className="font-medium text-indigo-950 mb-2">Personal Brand</h4>
                 <ul className="space-y-2 text-sm text-slate-700">
                   <li>• Content creation strategy</li>
                   <li>• Social media optimization</li>
@@ -290,7 +290,7 @@ const EmergingPathDashboard: React.FC<EmergingPathDashboardProps> = ({ student, 
                 </ul>
               </div>
               <div className="bg-white/60 rounded-xl p-6">
-                <h4 className="font-bold text-indigo-950 mb-2">Software Tool</h4>
+                <h4 className="font-medium text-indigo-950 mb-2">Software Tool</h4>
                 <ul className="space-y-2 text-sm text-slate-700">
                   <li>• MVP development with AI</li>
                   <li>• Product-market fit analysis</li>

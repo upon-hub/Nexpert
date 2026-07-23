@@ -86,9 +86,9 @@ export function IndividualDashboard({
   return (
     <div className="max-w-4xl mx-auto p-6">
       {/* Header */}
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-center justify-between mb-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900 flex items-center gap-3">
+          <h1 className="text-xl font-medium text-gray-900 flex items-center gap-3">
             <GraduationCap className="w-8 h-8 text-indigo-600" />
             My Dashboard
           </h1>
@@ -113,10 +113,10 @@ export function IndividualDashboard({
 
       {/* Profile Card */}
       {profile ? (
-        <div className={`bg-gradient-to-r ${colorClasses[profile.profileColor] || colorClasses.indigo} rounded-xl p-6 text-white mb-8`}>
+        <div className={`bg-gradient-to-r ${colorClasses[profile.profileColor] || colorClasses.indigo} rounded-xl p-6 text-white mb-4`}>
           <div className="flex items-start justify-between">
             <div>
-              <h2 className="text-2xl font-bold">{profile.name}</h2>
+              <h2 className="text-lg font-medium">{profile.name}</h2>
               <p className="text-white/80 mt-1">
                 Year {profile.currentYearLevel} • {profile.curriculum} • {profile.school || 'No school set'}
               </p>
@@ -154,7 +154,7 @@ export function IndividualDashboard({
           )}
         </div>
       ) : (
-        <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl p-8 text-center mb-8">
+        <div className="bg-gray-50 border-2 border-dashed border-gray-300 rounded-xl p-5 text-center mb-4">
           <GraduationCap className="w-12 h-12 text-gray-400 mx-auto mb-4" />
           <h3 className="text-lg font-medium text-gray-900 mb-2">Complete Your Profile</h3>
           <p className="text-gray-500 mb-4">Add your details to get personalized recommendations</p>
@@ -169,7 +169,7 @@ export function IndividualDashboard({
 
       {/* Quick Actions Grid */}
       <h3 className="text-lg font-semibold text-gray-900 mb-4">My Progress</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
         <button
           onClick={onViewAssessments}
           className="flex items-center gap-4 p-5 bg-white rounded-xl border border-gray-200 hover:border-purple-300 hover:shadow-md transition-all text-left"
@@ -238,7 +238,7 @@ export function IndividualDashboard({
 
       {/* Additional Actions */}
       <h3 className="text-lg font-semibold text-gray-900 mb-4">Account</h3>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
         <button
           onClick={onBilling}
           className="flex items-center gap-3 p-4 bg-white rounded-xl border border-gray-200 hover:border-gray-300 hover:shadow-sm transition-all text-left"

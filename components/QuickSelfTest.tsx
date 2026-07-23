@@ -166,18 +166,18 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
     const results = processResults();
 
     return (
-      <div className="space-y-8 animate-in fade-in duration-500">
+      <div className="space-y-4 animate-in fade-in duration-500">
         <div className="text-center">
-          <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
+          <div className="w-11 h-11 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <CheckCircle className="w-10 h-10 text-emerald-600" />
           </div>
-          <h2 className="text-3xl font-serif font-bold text-indigo-950 mb-2">Assessment Complete!</h2>
+          <h2 className="text-xl font-serif font-medium text-indigo-950 mb-2">Assessment Complete!</h2>
           <p className="text-slate-500">Here's a quick snapshot of your profile</p>
         </div>
 
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 gap-4">
           <div className="bg-blue-50 p-6 rounded-2xl">
-            <h4 className="text-xs font-bold text-blue-600 uppercase tracking-widest mb-3">Top Interests</h4>
+            <h4 className="text-xs font-medium text-blue-600 uppercase tracking-widest mb-3">Top Interests</h4>
             <ul className="space-y-2">
               {results.summary.topInterests.map((interest, i) => (
                 <li key={i} className="text-sm text-blue-900 font-medium flex items-center gap-2">
@@ -189,7 +189,7 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
           </div>
 
           <div className="bg-rose-50 p-6 rounded-2xl">
-            <h4 className="text-xs font-bold text-rose-600 uppercase tracking-widest mb-3">Key Skills</h4>
+            <h4 className="text-xs font-medium text-rose-600 uppercase tracking-widest mb-3">Key Skills</h4>
             <ul className="space-y-2">
               {results.summary.topSkills.map((skill, i) => (
                 <li key={i} className="text-sm text-rose-900 font-medium flex items-center gap-2">
@@ -201,7 +201,7 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
           </div>
 
           <div className="bg-amber-50 p-6 rounded-2xl">
-            <h4 className="text-xs font-bold text-amber-600 uppercase tracking-widest mb-3">Core Values</h4>
+            <h4 className="text-xs font-medium text-amber-600 uppercase tracking-widest mb-3">Core Values</h4>
             <ul className="space-y-2">
               {results.summary.topValues.map((value, i) => (
                 <li key={i} className="text-sm text-amber-900 font-medium flex items-center gap-2">
@@ -213,7 +213,7 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
           </div>
 
           <div className="bg-emerald-50 p-6 rounded-2xl">
-            <h4 className="text-xs font-bold text-emerald-600 uppercase tracking-widest mb-3">Personality</h4>
+            <h4 className="text-xs font-medium text-emerald-600 uppercase tracking-widest mb-3">Personality</h4>
             <ul className="space-y-2">
               {results.summary.personalityTraits.map((trait, i) => (
                 <li key={i} className="text-sm text-emerald-900 font-medium flex items-center gap-2">
@@ -225,8 +225,8 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
           </div>
         </div>
 
-        <div className="bg-indigo-950 p-8 rounded-3xl">
-          <h4 className="text-white font-bold mb-4">Suggested Career Paths</h4>
+        <div className="bg-indigo-950 p-5 rounded-xl">
+          <h4 className="text-white font-medium mb-4">Suggested Career Paths</h4>
           <div className="flex flex-wrap gap-3">
             {results.suggestedCareerPaths.map((career, i) => (
               <span key={i} className="px-4 py-2 bg-white/10 rounded-full text-sm text-indigo-200 font-medium">
@@ -238,7 +238,7 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
 
         <button
           onClick={handleComplete}
-          className="w-full py-5 bg-indigo-600 text-white rounded-3xl font-bold text-lg flex items-center justify-center gap-3 hover:brightness-110 transition-all shadow-xl"
+          className="w-full py-5 bg-indigo-600 text-white rounded-xl font-medium text-lg flex items-center justify-center gap-3 hover:brightness-110 transition-all shadow-sm"
         >
           Continue to Profile Setup <ChevronRight className="w-5 h-5" />
         </button>
@@ -249,7 +249,7 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
   const question = questions[currentQuestion];
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
@@ -257,7 +257,7 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
             <Clock className="w-6 h-6 text-indigo-600" />
           </div>
           <div>
-            <h3 className="text-xl font-bold text-indigo-950">Quick Self Test</h3>
+            <h3 className="text-xl font-medium text-indigo-950">Quick Self Test</h3>
             <p className="text-xs text-slate-400 font-medium">2-minute career insights</p>
           </div>
         </div>
@@ -284,11 +284,11 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
       </div>
 
       {/* Question */}
-      <div className="py-8 animate-in slide-in-from-right duration-300" key={question.id}>
-        <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-4">
+      <div className="py-4 animate-in slide-in-from-right duration-300" key={question.id}>
+        <p className="text-xs font-medium text-indigo-600 uppercase tracking-widest mb-4">
           {question.category.charAt(0).toUpperCase() + question.category.slice(1)}
         </p>
-        <h2 className="text-2xl font-serif font-bold text-indigo-950 mb-8">
+        <h2 className="text-lg font-serif font-medium text-indigo-950 mb-4">
           {question.question}
         </h2>
 
@@ -303,7 +303,7 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
                   : 'border-slate-100 bg-white'
               }`}
             >
-              <span className={`font-bold ${
+              <span className={`font-medium ${
                 answers[question.id] === option.value ? 'text-indigo-600' : 'text-slate-700'
               }`}>
                 {option.label}
@@ -326,7 +326,7 @@ const QuickSelfTest: React.FC<QuickSelfTestProps> = ({ onComplete, onSkip, userI
         {answers[question.id] && currentQuestion === questions.length - 1 && (
           <button
             onClick={() => setShowResults(true)}
-            className="px-8 py-3 bg-indigo-600 text-white rounded-xl font-bold flex items-center gap-2 hover:brightness-110 transition-all"
+            className="px-4 py-3 bg-indigo-600 text-white rounded-xl font-medium flex items-center gap-2 hover:brightness-110 transition-all"
           >
             View Results <ChevronRight className="w-5 h-5" />
           </button>

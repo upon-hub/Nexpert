@@ -27,7 +27,7 @@ export function ProfileCard({ profile, onClick, compact = false }: ProfileCardPr
         className={`flex items-center gap-3 p-3 rounded-lg border ${colors.border} bg-white hover:shadow-md transition-all w-full text-left`}
       >
         <div className={`w-10 h-10 ${colors.bg} rounded-full flex items-center justify-center`}>
-          <span className={`text-lg font-bold ${colors.text}`}>
+          <span className={`text-lg font-medium ${colors.text}`}>
             {profile.name.charAt(0).toUpperCase()}
           </span>
         </div>
@@ -45,11 +45,11 @@ export function ProfileCard({ profile, onClick, compact = false }: ProfileCardPr
   return (
     <button
       onClick={onClick}
-      className={`p-6 rounded-xl border-2 ${colors.border} bg-white hover:shadow-lg transition-all text-left w-full`}
+      className={`p-6 rounded-xl border-2 ${colors.border} bg-white hover:shadow-sm transition-all text-left w-full`}
     >
       <div className="flex items-start gap-4">
-        <div className={`w-14 h-14 ${colors.bg} rounded-full flex items-center justify-center flex-shrink-0`}>
-          <span className={`text-2xl font-bold ${colors.text}`}>
+        <div className={`w-9 h-9 ${colors.bg} rounded-full flex items-center justify-center flex-shrink-0`}>
+          <span className={`text-lg font-medium ${colors.text}`}>
             {profile.name.charAt(0).toUpperCase()}
           </span>
         </div>

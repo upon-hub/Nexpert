@@ -17,14 +17,14 @@ const HybridPathDashboard: React.FC<HybridPathDashboardProps> = ({ student, plan
   const leadershipCount = student.achievements ? filterByCategory(student.achievements, 'leadership').length : 0;
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
-      <div className="flex items-start gap-4 rounded-3xl border border-slate-200 bg-white/80 p-5 shadow-sm backdrop-blur">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-100">
+      <div className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white/80 p-5 shadow-sm backdrop-blur">
+        <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-purple-100">
           <Target className="h-7 w-7 text-purple-600" />
         </div>
         <div className="min-w-0">
-          <h2 className="text-2xl font-bold tracking-tight text-indigo-950 md:text-3xl">
+          <h2 className="text-lg font-medium tracking-tight text-indigo-950 md:text-xl">
             Hybrid Path
           </h2>
           <p className="mt-1 text-sm leading-6 text-slate-600 md:text-base">
@@ -68,7 +68,7 @@ const HybridPathDashboard: React.FC<HybridPathDashboardProps> = ({ student, plan
                 <GraduationCap className="h-5 w-5 text-indigo-600" />
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-900">University Goals</h3>
               </div>
-              <div className="mb-1 text-2xl font-bold text-indigo-950">
+              <div className="mb-1 text-lg font-medium text-indigo-950">
                 {plan?.universityGoals?.length || 0}
               </div>
               <p className="text-sm text-slate-600">Target universities</p>
@@ -79,7 +79,7 @@ const HybridPathDashboard: React.FC<HybridPathDashboardProps> = ({ student, plan
                 <Code className="h-5 w-5 text-emerald-600" />
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-900">Active Projects</h3>
               </div>
-              <div className="mb-1 text-2xl font-bold text-indigo-950">2</div>
+              <div className="mb-1 text-lg font-medium text-indigo-950">2</div>
               <p className="text-sm text-slate-600">In progress</p>
             </div>
 
@@ -88,7 +88,7 @@ const HybridPathDashboard: React.FC<HybridPathDashboardProps> = ({ student, plan
                 <Award className="h-5 w-5 text-purple-600" />
                 <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-900">Skills</h3>
               </div>
-              <div className="mb-1 text-2xl font-bold text-indigo-950">4</div>
+              <div className="mb-1 text-lg font-medium text-indigo-950">4</div>
               <p className="text-sm text-slate-600">Developing</p>
             </div>
 
@@ -98,7 +98,7 @@ const HybridPathDashboard: React.FC<HybridPathDashboardProps> = ({ student, plan
                   <Star className="h-5 w-5 text-amber-600" />
                   <h3 className="text-sm font-semibold uppercase tracking-wide text-indigo-900">Achievements</h3>
                 </div>
-                <div className="mb-1 text-2xl font-bold text-indigo-950">
+                <div className="mb-1 text-lg font-medium text-indigo-950">
                   {achievementCount}
                 </div>
                 <p className="text-sm text-slate-600">{awardCount} awards</p>
@@ -107,10 +107,10 @@ const HybridPathDashboard: React.FC<HybridPathDashboardProps> = ({ student, plan
           </div>
 
           {/* Balanced Approach Info */}
-          <div className="rounded-3xl border border-purple-200 bg-white p-5 shadow-sm md:p-6">
+          <div className="rounded-xl border border-purple-200 bg-white p-5 shadow-sm md:p-6">
             <div className="mb-4 flex items-center gap-3">
               <Target className="h-5 w-5 text-purple-600" />
-              <h3 className="text-xl font-bold tracking-tight text-indigo-950 md:text-2xl">Balanced Approach</h3>
+              <h3 className="text-xl font-medium tracking-tight text-indigo-950 md:text-lg">Balanced Approach</h3>
             </div>
             <p className="mb-5 max-w-3xl text-sm leading-7 text-slate-700 md:text-base">
               You're pursuing both traditional university education and practical skills development.

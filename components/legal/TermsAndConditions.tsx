@@ -18,7 +18,7 @@ export function TermsAndConditions({
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="bg-gradient-to-r from-emerald-700 to-teal-700 text-white py-16">
+      <div className="bg-gradient-to-r from-emerald-700 to-teal-700 text-white py-4">
         <div className="max-w-4xl mx-auto px-6">
           {onBack && (
             <button
@@ -33,14 +33,14 @@ export function TermsAndConditions({
             <FileText className="w-8 h-8" />
             <span className="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">AU/NZ Terms</span>
           </div>
-          <h1 className="text-4xl font-bold mb-3">Terms and Conditions</h1>
+          <h1 className="text-lg font-medium mb-3">Terms and Conditions</h1>
           <p className="text-emerald-100">Last updated: {lastUpdated}</p>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 py-12 space-y-8">
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">1. Acceptance and Scope</h2>
+      <div className="max-w-4xl mx-auto px-6 py-3 space-y-4">
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4">1. Acceptance and Scope</h2>
           <p className="text-slate-600">
             These Terms apply to your use of {companyName} services, including planning tools, assessment insights,
             account features, and related support available through {website}. By creating an account or using our
@@ -48,8 +48,8 @@ export function TermsAndConditions({
           </p>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">2. Eligibility and Account Responsibilities</h2>
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4">2. Eligibility and Account Responsibilities</h2>
           <ul className="list-disc list-inside text-slate-600 space-y-2">
             <li>You must provide accurate, current information and keep account credentials secure.</li>
             <li>Users under the applicable age threshold must use a parent or guardian-approved account.</li>
@@ -57,8 +57,8 @@ export function TermsAndConditions({
           </ul>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4 flex items-center gap-2">
             <AlertCircle className="w-6 h-6 text-amber-600" />
             3. Service Nature and Important Disclaimer
           </h2>
@@ -72,8 +72,8 @@ export function TermsAndConditions({
           </p>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4 flex items-center gap-2">
             <CreditCard className="w-6 h-6 text-indigo-600" />
             4. Fees, Billing, and Cancellations
           </h2>
@@ -85,8 +85,8 @@ export function TermsAndConditions({
           </ul>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4 flex items-center gap-2">
             <Shield className="w-6 h-6 text-emerald-600" />
             5. Privacy and Data Handling
           </h2>
@@ -100,8 +100,8 @@ export function TermsAndConditions({
           </p>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">6. Acceptable Use</h2>
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4">6. Acceptable Use</h2>
           <ul className="list-disc list-inside text-slate-600 space-y-2">
             <li>No unlawful use, abuse, harassment, or interference with platform security.</li>
             <li>No reverse engineering, scraping, or automated extraction without written permission.</li>
@@ -109,8 +109,8 @@ export function TermsAndConditions({
           </ul>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">7. Intellectual Property</h2>
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4">7. Intellectual Property</h2>
           <p className="text-slate-600">
             All platform content, software, branding, and documentation remain the property of {companyName} or its
             licensors. We grant you a limited, non-exclusive, revocable right to use the service for personal or
@@ -118,16 +118,16 @@ export function TermsAndConditions({
           </p>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">8. Suspension and Termination</h2>
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4">8. Suspension and Termination</h2>
           <p className="text-slate-600">
             We may suspend or terminate access for material breaches, fraud, abuse, or security risks. You may stop
             using the service at any time and request account closure through support.
           </p>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">9. Liability and Consumer Rights</h2>
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4">9. Liability and Consumer Rights</h2>
           <p className="text-slate-600 mb-3">
             To the extent permitted by law, our liability is limited to the amount paid by you for the affected
             service period or re-supply of services. Nothing in these Terms excludes rights that cannot be excluded
@@ -139,8 +139,8 @@ export function TermsAndConditions({
           </div>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4 flex items-center gap-2">
             <Scale className="w-6 h-6 text-slate-700" />
             10. Governing Law and Disputes
           </h2>
@@ -153,16 +153,16 @@ export function TermsAndConditions({
           </p>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4">11. Changes to These Terms</h2>
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4">11. Changes to These Terms</h2>
           <p className="text-slate-600">
             We may update these Terms to reflect legal, product, or operational changes. Material changes will be
             communicated through in-product notice, email, or both before taking effect where required.
           </p>
         </section>
 
-        <section className="bg-white rounded-2xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-900 mb-4 flex items-center gap-2">
+        <section className="bg-white rounded-2xl border border-slate-200 p-5">
+          <h2 className="text-lg font-medium text-slate-900 mb-4 flex items-center gap-2">
             <Mail className="w-6 h-6 text-indigo-600" />
             12. Contact
           </h2>

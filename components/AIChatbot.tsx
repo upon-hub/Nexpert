@@ -115,16 +115,16 @@ const AIChatbot: React.FC<AIChatbotProps> = ({ userId, studentProfile, isOpen, o
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-end p-4 md:p-8 pointer-events-none">
-      <div className="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[80vh] pointer-events-auto animate-in slide-in-from-bottom-4 duration-300">
+    <div className="fixed inset-0 z-50 flex items-end justify-end p-4 md:p-5 pointer-events-none">
+      <div className="w-full max-w-md bg-white rounded-xl shadow-md border border-slate-200 flex flex-col max-h-[80vh] pointer-events-auto animate-in slide-in-from-bottom-4 duration-300">
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-slate-100">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg">
+            <div className="w-12 h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-2xl flex items-center justify-center shadow-sm">
               <Bot className="w-6 h-6 text-white" />
             </div>
             <div>
-              <h3 className="font-bold text-indigo-950 flex items-center gap-2">
+              <h3 className="font-medium text-indigo-950 flex items-center gap-2">
                 Nexpert AI
                 {isPremium && <Crown className="w-4 h-4 text-amber-500" />}
               </h3>
@@ -151,21 +151,21 @@ const AIChatbot: React.FC<AIChatbotProps> = ({ userId, studentProfile, isOpen, o
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6 min-h-[300px]">
+        <div className="flex-1 overflow-y-auto p-6 space-y-4 min-h-[300px]">
           {messages.length === 0 && showSuggestions && (
-            <div className="space-y-6">
-              <div className="text-center py-8">
-                <div className="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <div className="space-y-4">
+              <div className="text-center py-4">
+                <div className="w-10 h-10 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
                   <Sparkles className="w-8 h-8 text-indigo-600" />
                 </div>
-                <h4 className="font-bold text-indigo-950 mb-2">How can I help you today?</h4>
+                <h4 className="font-medium text-indigo-950 mb-2">How can I help you today?</h4>
                 <p className="text-sm text-slate-500">
                   Ask me anything about your academic journey
                 </p>
               </div>
 
               <div className="space-y-3">
-                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest">Suggested Questions</p>
+                <p className="text-xs font-medium text-slate-400 uppercase tracking-widest">Suggested Questions</p>
                 {suggestedPrompts.map((prompt, i) => (
                   <button
                     key={i}
@@ -272,7 +272,7 @@ const AIChatbot: React.FC<AIChatbotProps> = ({ userId, studentProfile, isOpen, o
                   You're on the Free plan with limited AI access
                 </p>
               </div>
-              <button className="text-xs text-amber-700 font-bold hover:underline">
+              <button className="text-xs text-amber-700 font-medium hover:underline">
                 Upgrade
               </button>
             </div>
@@ -288,7 +288,7 @@ export const ChatButton: React.FC<{ onClick: () => void; hasUnread?: boolean }> 
   return (
     <button
       onClick={onClick}
-      className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-full shadow-xl hover:scale-110 transition-all flex items-center justify-center z-40"
+      className="fixed bottom-6 right-6 w-9 h-9 bg-gradient-to-br from-indigo-600 to-purple-600 text-white rounded-full shadow-sm hover:scale-110 transition-all flex items-center justify-center z-40"
     >
       <MessageSquare className="w-6 h-6" />
       {hasUnread && (

@@ -267,10 +267,10 @@ export const SchoolReportUpload: React.FC<SchoolReportUploadProps> = ({
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+    <div className="bg-white rounded-xl shadow-sm overflow-hidden">
       {/* Header */}
       <div className="bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-4">
-        <h2 className="text-xl font-bold text-white flex items-center gap-2">
+        <h2 className="text-xl font-medium text-white flex items-center gap-2">
           <FileText className="w-6 h-6" />
           School Report Upload
         </h2>
@@ -316,7 +316,7 @@ export const SchoolReportUpload: React.FC<SchoolReportUploadProps> = ({
                 onDragLeave={() => setIsDragging(false)}
                 onClick={() => fileInputRef.current?.click()}
                 className={`
-                  border-2 border-dashed rounded-xl p-8 text-center cursor-pointer transition-all
+                  border-2 border-dashed rounded-xl p-5 text-center cursor-pointer transition-all
                   ${isDragging
                     ? 'border-indigo-500 bg-indigo-50'
                     : 'border-gray-300 hover:border-indigo-400 hover:bg-gray-50'
@@ -390,7 +390,7 @@ The AI will automatically detect your curriculum type and extract the relevant i
 
         {/* Processing State */}
         {isProcessing && (
-          <div className="py-8">
+          <div className="py-4">
             <div className="flex justify-center mb-6">
               <Loader2 className="w-12 h-12 text-indigo-600 animate-spin" />
             </div>
@@ -442,7 +442,7 @@ The AI will automatically detect your curriculum type and extract the relevant i
 
         {/* Parsed Results */}
         {parsedReport && !isProcessing && (
-          <div className="space-y-6">
+          <div className="space-y-4">
             {/* Success Header */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-3">
@@ -495,7 +495,7 @@ The AI will automatically detect your curriculum type and extract the relevant i
                     <BarChart3 className="w-5 h-5" />
                     <span className="font-semibold text-gray-800">{curriculumSummary.label}</span>
                   </div>
-                  <span className="text-2xl font-bold">
+                  <span className="text-lg font-medium">
                     {curriculumSummary.value}
                   </span>
                 </div>
@@ -513,13 +513,13 @@ The AI will automatically detect your curriculum type and extract the relevant i
 
             {/* Performance Analytics Charts */}
             {parsedReport && parsedReport.subjects.length > 0 && (
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <h4 className="font-semibold text-gray-800 flex items-center gap-2">
                   <BarChart3 className="w-5 h-5 text-indigo-600" />
                   Performance Analytics
                 </h4>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                   {/* Grade Distribution (Pie) */}
                   <div className="bg-white rounded-xl border border-gray-200 p-4">
                     <h5 className="text-sm font-medium text-gray-700 mb-3">
@@ -726,7 +726,7 @@ The AI will automatically detect your curriculum type and extract the relevant i
                                 max="24"
                                 value={subject.credits || 0}
                                 onChange={(e) => updateSubject(index, 'credits', parseInt(e.target.value) || 0)}
-                                className="w-16 px-2 py-1 border border-indigo-300 rounded focus:ring-2 focus:ring-indigo-500 text-sm"
+                                className="w-10 px-2 py-1 border border-indigo-300 rounded focus:ring-2 focus:ring-indigo-500 text-sm"
                               />
                             ) : (
                               <span className="text-sm text-gray-600">{subject.credits || 0}</span>
@@ -765,7 +765,7 @@ The AI will automatically detect your curriculum type and extract the relevant i
                     ))}
                     {parsedReport.subjects.length === 0 && (
                       <tr>
-                        <td colSpan={parsedReport.curriculum === 'NCEA' ? 5 : 4} className="py-8 text-center text-gray-500">
+                        <td colSpan={parsedReport.curriculum === 'NCEA' ? 5 : 4} className="py-4 text-center text-gray-500">
                           No subjects found. Click "Add Subject" to add manually.
                         </td>
                       </tr>

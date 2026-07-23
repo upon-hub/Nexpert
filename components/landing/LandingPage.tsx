@@ -96,12 +96,12 @@ export function LandingPage({
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 overflow-x-hidden">
       <nav className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-md shadow-sm">
-        <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-10 w-full max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-4">
           <a href="/" className="flex items-center gap-2.5 shrink-0">
-            <div className="grid h-9 w-9 place-items-center rounded-lg bg-slate-900 text-sm font-bold text-white">
+            <div className="grid h-9 w-9 place-items-center rounded-lg bg-slate-900 text-sm font-medium text-white">
               N
             </div>
-            <span className="text-lg font-bold tracking-tight text-slate-900">{t('appName')}</span>
+            <span className="text-lg font-medium tracking-tight text-slate-900">{t('appName')}</span>
           </a>
 
           {/* Desktop menu */}
@@ -174,14 +174,14 @@ export function LandingPage({
       </nav>
 
       <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-16 lg:grid-cols-12 lg:gap-16 lg:py-24 lg:px-8">
+        <div className="mx-auto grid w-full max-w-7xl gap-4 px-6 py-4 lg:grid-cols-12 lg:gap-4 lg:py-24 lg:px-4">
           <div className="lg:col-span-7">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-100 px-4 py-1.5">
               <Brain className="h-4 w-4 text-sky-700" />
               <span className="text-sm font-semibold text-slate-700">{t('landing.academicPlanning')}</span>
             </div>
 
-            <h1 className="max-w-3xl text-5xl font-bold leading-tight tracking-tight text-slate-950 lg:text-6xl">
+            <h1 className="max-w-3xl text-xl font-medium leading-tight tracking-tight text-slate-950 lg:text-xl">
               {t('landing.heroTitle')}
               <span className="block text-sky-700">{t('landing.heroTitleHighlight')}</span>
             </h1>
@@ -190,7 +190,7 @@ export function LandingPage({
               {t('landing.heroSubtitle')}
             </p>
 
-            <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+            <div className="mt-5 flex flex-col gap-4 sm:flex-row">
               <button
                 onClick={onTakeAssessment}
                 className="inline-flex items-center justify-center gap-2 rounded-2xl bg-sky-700 px-7 py-4 text-base font-semibold text-white transition hover:bg-sky-800"
@@ -206,7 +206,7 @@ export function LandingPage({
               </button>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5 text-sm text-slate-600">
+            <div className="mt-4 flex flex-wrap items-center gap-5 text-sm text-slate-600">
               <span className="inline-flex items-center gap-2">
                 <Shield className="h-4 w-4 text-emerald-600" /> {t('landing.gdprCompliant')}
               </span>
@@ -220,12 +220,12 @@ export function LandingPage({
           </div>
 
           <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-slate-200 bg-slate-900 p-8 text-slate-100 shadow-xl shadow-slate-900/10">
+            <div className="rounded-xl border border-slate-200 bg-slate-900 p-5 text-slate-100 shadow-sm shadow-slate-900/10">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-300">{t('landing.planPreview')}</p>
-              <h3 className="mt-3 text-2xl font-bold">{t('landing.medicinePathway')}</h3>
+              <h3 className="mt-3 text-lg font-medium">{t('landing.medicinePathway')}</h3>
               <p className="mt-2 text-sm text-slate-300">{t('landing.pathwayTimeline')}</p>
 
-              <div className="mt-8 space-y-4">
+              <div className="mt-4 space-y-4">
                 {['confirmSubjects', 'prioritizeChemistry', 'trackRankScore'].map((key) => (
                   <div key={key} className="flex items-start gap-3">
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
@@ -234,7 +234,7 @@ export function LandingPage({
                 ))}
               </div>
 
-              <div className="mt-8 border-t border-slate-700 pt-6">
+              <div className="mt-4 border-t border-slate-700 pt-6">
                 <p className="text-sm text-slate-300">{t('landing.currentReadiness')}</p>
                 <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-700">
                   <div className="h-full w-[74%] rounded-full bg-emerald-400" />
@@ -246,11 +246,11 @@ export function LandingPage({
         </div>
       </section>
 
-      <section className="border-b border-slate-200 bg-slate-950 py-12 text-white">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-8 px-6 md:grid-cols-4 lg:px-8">
+      <section className="border-b border-slate-200 bg-slate-950 py-3 text-white">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-4 px-6 md:grid-cols-4 lg:px-4">
           {STATS_KEYS.map((key, i) => (
             <div key={key}>
-              <p className="text-3xl font-bold tracking-tight lg:text-4xl">{STATS_VALUES[i]}</p>
+              <p className="text-xl font-medium tracking-tight lg:text-lg">{STATS_VALUES[i]}</p>
               <p className="mt-1 text-sm text-slate-300">{t(`landing.${key}`)}</p>
             </div>
           ))}
@@ -258,19 +258,19 @@ export function LandingPage({
       </section>
 
       <section id="how-it-works" className="border-b border-slate-200 bg-white py-20">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-          <div className="mb-12">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-4">
+          <div className="mb-6">
             <p className="text-sm font-semibold uppercase tracking-[0.15em] text-sky-700">{t('landing.howItWorksLabel')}</p>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">
+            <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-950 lg:text-xl">
               {t('landing.oneDirection')}
             </h2>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-4 lg:grid-cols-3">
             {PROCESS_STEP_KEYS.map((key, index) => (
               <div key={key} className="rounded-2xl border border-slate-200 bg-slate-50 p-7">
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">{t('landing.step')} {index + 1}</p>
-                <h3 className="mt-3 text-2xl font-bold text-slate-900">{t(`landing.${key}`)}</h3>
+                <h3 className="mt-3 text-lg font-medium text-slate-900">{t(`landing.${key}`)}</h3>
                 <p className="mt-3 text-slate-600">{t(`landing.${key}Desc`)}</p>
               </div>
             ))}
@@ -279,11 +279,11 @@ export function LandingPage({
       </section>
 
       <section id="assessments" className="border-b border-slate-200 bg-slate-50 py-20">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-          <div className="mb-10 flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-4">
+          <div className="mb-5 flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-end">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.15em] text-emerald-700">{t('landing.assessmentsLabel')}</p>
-              <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">
+              <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-950 lg:text-xl">
                 {t('landing.diagnosticsAction')}
               </h2>
             </div>
@@ -296,18 +296,18 @@ export function LandingPage({
             </button>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white">
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-white">
             {ASSESSMENTS_DATA.map((assessment, index) => (
               <div
                 key={assessment.nameKey}
-                className={`grid gap-4 px-6 py-6 lg:grid-cols-12 lg:items-center ${index === 0 ? 'border-b border-slate-200' : ''}`}
+                className={`grid gap-4 px-6 py-3 lg:grid-cols-12 lg:items-center ${index === 0 ? 'border-b border-slate-200' : ''}`}
               >
                 <div className="lg:col-span-7">
                   <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
                     <Compass className="h-3.5 w-3.5" />
                     {t('landing.assessment')}
                   </div>
-                  <h3 className="mt-3 text-2xl font-bold text-slate-900">{t(`landing.${assessment.nameKey}`)}</h3>
+                  <h3 className="mt-3 text-lg font-medium text-slate-900">{t(`landing.${assessment.nameKey}`)}</h3>
                   <p className="mt-1 text-slate-600">{t(`landing.${assessment.detailKey}`)}</p>
                 </div>
                 <div className="lg:col-span-5">
@@ -327,10 +327,10 @@ export function LandingPage({
       </section>
 
       <section id="university-coverage" className="border-b border-slate-200 bg-white py-20">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-          <div className="mb-10">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-4">
+          <div className="mb-5">
             <p className="text-sm font-semibold uppercase tracking-[0.15em] text-sky-700">{t('landing.universityCoverage')}</p>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">
+            <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-950 lg:text-xl">
               {t('landing.rankingsIntegrated')}
             </h2>
             <p className="mt-4 max-w-2xl text-slate-600">
@@ -338,7 +338,7 @@ export function LandingPage({
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-3xl border border-slate-200 bg-slate-50">
+          <div className="overflow-hidden rounded-xl border border-slate-200 bg-slate-50">
             <div className="grid grid-cols-12 border-b border-slate-200 bg-slate-100 px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-slate-500">
               <div className="col-span-6">{t('landing.university')}</div>
               <div className="col-span-3">{t('landing.region')}</div>
@@ -353,7 +353,7 @@ export function LandingPage({
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap gap-3 text-sm text-slate-600">
+          <div className="mt-4 flex flex-wrap gap-3 text-sm text-slate-600">
             <span className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-3 py-1.5">
               <Globe className="h-4 w-4 text-slate-700" /> {t('landing.qsContext')}
             </span>
@@ -365,17 +365,17 @@ export function LandingPage({
       </section>
 
       <section className="border-b border-slate-200 bg-slate-900 py-20 text-white">
-        <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid w-full max-w-7xl gap-5 px-6 lg:grid-cols-12 lg:px-4">
           <div className="lg:col-span-5">
             <p className="text-sm font-semibold uppercase tracking-[0.15em] text-sky-300">{t('landing.studentOutcomes')}</p>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight lg:text-5xl">{t('landing.familiesClear')}</h2>
+            <h2 className="mt-3 text-lg font-medium tracking-tight lg:text-xl">{t('landing.familiesClear')}</h2>
             <p className="mt-4 text-slate-300">
               {t('landing.outcomesDesc')}
             </p>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-3xl border border-slate-700 bg-slate-800 p-8">
+            <div className="rounded-xl border border-slate-700 bg-slate-800 p-5">
               <Quote className="h-8 w-8 text-sky-300" />
               <p className="mt-4 text-xl leading-relaxed text-slate-100">&quot;{featuredTestimonial.quote}&quot;</p>
               <div className="mt-6 border-t border-slate-700 pt-5">
@@ -389,13 +389,13 @@ export function LandingPage({
       </section>
 
       <section id="rank-score" className="border-b border-slate-200 bg-white py-20">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-          <div className="mb-12 text-center">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-4">
+          <div className="mb-6 text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-slate-100 px-4 py-1.5">
               <Calculator className="h-4 w-4 text-sky-700" />
               <span className="text-sm font-semibold text-slate-700">{t('landing.interactiveTool')}</span>
             </div>
-            <h2 className="mt-4 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">{t('landing.calculateRankScore')}</h2>
+            <h2 className="mt-4 text-lg font-medium tracking-tight text-slate-950 lg:text-xl">{t('landing.calculateRankScore')}</h2>
             <p className="mx-auto mt-4 max-w-2xl text-slate-600">
               {t('landing.rankScoreSubtitle')}
             </p>
@@ -405,20 +405,20 @@ export function LandingPage({
       </section>
 
       <section id="pricing" className="border-b border-slate-200 bg-slate-50 py-20">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-8">
-          <div className="mb-12 text-center">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-4">
+          <div className="mb-6 text-center">
             <p className="text-sm font-semibold uppercase tracking-[0.15em] text-emerald-700">{t('landing.pricingLabel')}</p>
-            <h2 className="mt-3 text-4xl font-bold tracking-tight text-slate-950 lg:text-5xl">
+            <h2 className="mt-3 text-lg font-medium tracking-tight text-slate-950 lg:text-xl">
               {t('landing.chooseLevel')}
             </h2>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-3">
+          <div className="grid gap-4 lg:grid-cols-3">
             {PRICING_PLAN_KEYS.map((plan) => (
-              <div key={plan.nameKey} className="rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
+              <div key={plan.nameKey} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p className="text-sm font-semibold uppercase tracking-[0.12em] text-slate-500">{t(`landing.${plan.nameKey}`)}</p>
                 <div className="mt-4 flex items-end gap-1">
-                  <span className="text-4xl font-bold text-slate-950">{plan.price === 0 ? t('landing.free') : formatPrice(plan.price)}</span>
+                  <span className="text-lg font-medium text-slate-950">{plan.price === 0 ? t('landing.free') : formatPrice(plan.price)}</span>
                   <span className="pb-1 text-sm text-slate-500">{t(`landing.${plan.cadenceKey}`)}</span>
                 </div>
                 <div className="mt-6 space-y-3">
@@ -431,7 +431,7 @@ export function LandingPage({
                 </div>
                 <button
                   onClick={onGetStarted}
-                  className="mt-8 w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
+                  className="mt-4 w-full rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-800"
                 >
                   {t(`landing.${plan.ctaKey}`)}
                 </button>
@@ -442,27 +442,27 @@ export function LandingPage({
       </section>
 
       <section className="bg-slate-950 py-20 text-white">
-        <div className="mx-auto w-full max-w-5xl px-6 text-center lg:px-8">
-          <h2 className="text-4xl font-bold tracking-tight lg:text-5xl">{t('landing.makeDecisionCount')}</h2>
+        <div className="mx-auto w-full max-w-5xl px-6 text-center lg:px-4">
+          <h2 className="text-lg font-medium tracking-tight lg:text-xl">{t('landing.makeDecisionCount')}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-slate-300">
             {t('landing.ctaSubtitle')}
           </p>
-          <div className="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+          <div className="mt-5 flex flex-col justify-center gap-4 sm:flex-row">
             <button
               onClick={onGetStarted}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-8 py-4 text-base font-semibold text-slate-900 transition hover:bg-slate-100"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-4 py-4 text-base font-semibold text-slate-900 transition hover:bg-slate-100"
             >
               {t('landing.buildMyPlan')}
               <ArrowRight className="h-5 w-5" />
             </button>
             <button
               onClick={onTakeAssessment}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-600 px-8 py-4 text-base font-semibold text-white transition hover:border-slate-400"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-600 px-4 py-4 text-base font-semibold text-white transition hover:border-slate-400"
             >
               {t('landing.takeAssessmentFirst')}
             </button>
           </div>
-          <div className="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-400">
+          <div className="mt-5 border-t border-slate-800 pt-6 text-sm text-slate-400">
             <span className="font-medium text-slate-300">Nexpert.co.nz</span>
             <span className="mx-2 sm:mx-3 text-slate-600">|</span>
             <a href="/about" className="hover:text-white transition-colors">{t('landing.about')}</a>

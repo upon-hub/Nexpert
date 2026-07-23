@@ -31,13 +31,13 @@ function UniversityRow({ uni, selected, onSelect }: { uni: University; selected:
       }`}
     >
       <div className="flex items-start gap-3">
-        <div className={`mt-0.5 w-10 h-10 rounded-xl flex items-center justify-center text-sm font-extrabold text-white ${uni.country === 'NZ' ? 'bg-blue-600' : 'bg-amber-500'}`}>
+        <div className={`mt-0.5 w-10 h-10 rounded-xl flex items-center justify-center text-sm font-semibold text-white ${uni.country === 'NZ' ? 'bg-blue-600' : 'bg-amber-500'}`}>
           {uni.logoInitials}
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <h3 className="font-bold text-slate-900 leading-snug">{uni.name}</h3>
-            <span className="rounded-full bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-bold text-slate-700">
+            <h3 className="font-medium text-slate-900 leading-snug">{uni.name}</h3>
+            <span className="rounded-full bg-white border border-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-700">
               QS {uni.qsRank ?? '—'}
             </span>
           </div>
@@ -64,13 +64,13 @@ function UniversityDetail({ uni }: { uni: University }) {
       <div className="bg-slate-900 px-5 py-4 text-white">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="text-xs font-bold uppercase tracking-widest text-blue-200">Selected university</div>
-            <h2 className="mt-1 text-2xl font-extrabold leading-tight">{uni.name}</h2>
+            <div className="text-xs font-medium uppercase tracking-widest text-blue-200">Selected university</div>
+            <h2 className="mt-1 text-lg font-semibold leading-tight">{uni.name}</h2>
             <p className="mt-1 text-sm text-slate-300">{uni.location} · {uni.country}</p>
           </div>
           <div className="rounded-2xl bg-white/10 px-4 py-3 text-right">
-            <div className="text-[10px] font-bold uppercase tracking-widest text-slate-300">Global position</div>
-            <div className="nx-kpi-number text-2xl font-extrabold">{uni.qsRank ?? '—'}</div>
+            <div className="text-[10px] font-medium uppercase tracking-widest text-slate-300">Global position</div>
+            <div className="nx-kpi-number text-lg font-semibold">{uni.qsRank ?? '—'}</div>
           </div>
         </div>
       </div>
@@ -83,13 +83,13 @@ function UniversityDetail({ uni }: { uni: University }) {
         </div>
 
         <div>
-          <h3 className="flex items-center gap-2 text-sm font-bold text-slate-900"><GraduationCap className="w-4 h-4 text-blue-600" /> Degrees and majors</h3>
+          <h3 className="flex items-center gap-2 text-sm font-medium text-slate-900"><GraduationCap className="w-4 h-4 text-blue-600" /> Degrees and majors</h3>
           <div className="mt-3 space-y-3">
             {uni.degrees.map((degree) => (
               <div key={degree.name} className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <div className="flex items-center justify-between gap-3">
-                  <div className="font-bold text-slate-900">{degree.name}</div>
-                  <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-bold text-slate-600 border border-slate-200">{degree.duration}</span>
+                  <div className="font-medium text-slate-900">{degree.name}</div>
+                  <span className="rounded-full bg-white px-2.5 py-1 text-[11px] font-medium text-slate-600 border border-slate-200">{degree.duration}</span>
                 </div>
                 <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {degree.majors.slice(0, 4).map((major) => (
@@ -105,7 +105,7 @@ function UniversityDetail({ uni }: { uni: University }) {
         </div>
 
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4">
-          <h3 className="flex items-center gap-2 text-sm font-bold text-amber-950"><Award className="w-4 h-4 text-amber-600" /> Prerequisite logic</h3>
+          <h3 className="flex items-center gap-2 text-sm font-medium text-amber-950"><Award className="w-4 h-4 text-amber-600" /> Prerequisite logic</h3>
           <div className="mt-3 flex flex-wrap gap-2">
             {(firstDegree?.generalRequirements.ncea.specificRequirements ?? []).concat(firstDegree?.majors?.[0]?.subjectRecommendations?.essential ?? []).slice(0, 7).map((p) => (
               <span key={p} className="rounded-full bg-white border border-amber-200 px-3 py-1 text-xs font-semibold text-amber-800">{p}</span>
@@ -116,7 +116,7 @@ function UniversityDetail({ uni }: { uni: University }) {
           </p>
         </div>
 
-        <button type="button" className="nx-focus w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white hover:bg-black">
+        <button type="button" className="nx-focus w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white hover:bg-black">
           Official admissions guide <ExternalLink className="w-4 h-4" />
         </button>
       </div>
@@ -127,8 +127,8 @@ function UniversityDetail({ uni }: { uni: University }) {
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-3">
-      <div className="text-[10px] font-bold uppercase tracking-widest text-slate-500">{label}</div>
-      <div className="mt-1 text-sm font-extrabold text-slate-900">{value}</div>
+      <div className="text-[10px] font-medium uppercase tracking-widest text-slate-500">{label}</div>
+      <div className="mt-1 text-sm font-semibold text-slate-900">{value}</div>
     </div>
   );
 }
@@ -167,7 +167,7 @@ export const SystemGuide: React.FC = () => {
               key={tab.id}
               type="button"
               onClick={() => { setActiveTab(tab.id as any); setSelectedUniId(null); }}
-              className={`nx-focus shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition-all ${
+              className={`nx-focus shrink-0 inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all ${
                 activeTab === tab.id ? 'bg-blue-700 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
               }`}
               title={tab.full}
@@ -193,7 +193,7 @@ export const SystemGuide: React.FC = () => {
                     onChange={(e) => setSearchQuery(e.target.value)}
                   />
                 </div>
-                <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-600">
+                <div className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-medium text-slate-600">
                   <Filter className="w-4 h-4" /> {filteredUnis.length} results · sorted by QS rank
                 </div>
               </div>
@@ -222,7 +222,7 @@ export const SystemGuide: React.FC = () => {
             <div className="flex items-center gap-3 mb-5">
               <div className="p-2 bg-blue-50 rounded-xl"><BarChart3 className="w-5 h-5 text-blue-700" /></div>
               <div>
-                <h3 className="font-extrabold text-xl text-slate-900">Curriculum effort comparison</h3>
+                <h3 className="font-semibold text-xl text-slate-900">Curriculum effort comparison</h3>
                 <p className="text-sm text-slate-500">Use this before arguing NCEA vs IB vs Cambridge.</p>
               </div>
             </div>
@@ -231,7 +231,7 @@ export const SystemGuide: React.FC = () => {
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <section className="nx-panel p-5">
-              <h3 className="font-extrabold text-xl text-slate-900 flex items-center gap-2"><Calculator className="w-5 h-5 text-emerald-600" /> NCEA UE threshold</h3>
+              <h3 className="font-semibold text-xl text-slate-900 flex items-center gap-2"><Calculator className="w-5 h-5 text-emerald-600" /> NCEA UE threshold</h3>
               <ul className="mt-4 space-y-3">
                 {[
                   ['L3 requirement', '80 total credits at Level 3 including approved subjects.'],
@@ -240,21 +240,21 @@ export const SystemGuide: React.FC = () => {
                 ].map(([title, body]) => (
                   <li key={title} className="flex gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-3">
                     <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
-                    <div><div className="font-bold text-sm text-slate-900">{title}</div><p className="text-xs text-slate-600 mt-1">{body}</p></div>
+                    <div><div className="font-medium text-sm text-slate-900">{title}</div><p className="text-xs text-slate-600 mt-1">{body}</p></div>
                   </li>
                 ))}
               </ul>
             </section>
 
             <section className="nx-panel p-5 bg-slate-900 text-white">
-              <h3 className="font-extrabold text-xl flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-amber-300" /> Rank score calculation</h3>
+              <h3 className="font-semibold text-xl flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-amber-300" /> Rank score calculation</h3>
               <div className="mt-4 space-y-3">
                 {[
                   ['Excellence credits', '4 points'],
                   ['Merit credits', '3 points'],
                   ['Achieved credits', '2 points'],
                 ].map(([label, value]) => (
-                  <div key={label} className="flex justify-between border-b border-white/10 pb-2 text-sm"><span className="text-slate-300">{label}</span><span className="font-bold text-blue-200">{value}</span></div>
+                  <div key={label} className="flex justify-between border-b border-white/10 pb-2 text-sm"><span className="text-slate-300">{label}</span><span className="font-medium text-blue-200">{value}</span></div>
                 ))}
               </div>
               <p className="mt-4 text-xs leading-relaxed text-slate-300">Based on best 80 credits at Level 3. Medicine/Law targets typically need very high rank scores plus prerequisites.</p>

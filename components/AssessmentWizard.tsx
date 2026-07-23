@@ -126,43 +126,43 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
 
   if (step === 'select') {
     return (
-      <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-4 sm:space-y-4">
         <div className="text-center">
-          <h2 className="text-3xl sm:text-4xl font-serif font-black text-indigo-950 mb-4">
+          <h2 className="text-xl sm:text-lg font-serif font-semibold text-indigo-950 mb-4">
             Build Your Strategic Profile
           </h2>
           <p className="text-slate-500 text-lg max-w-2xl mx-auto">
-            Elite admissions require two things: <span className="font-bold text-indigo-700">Self-Knowledge</span> and <span className="font-bold text-emerald-700">Market Awareness</span>.
+            Elite admissions require two things: <span className="font-medium text-indigo-700">Self-Knowledge</span> and <span className="font-medium text-emerald-700">Market Awareness</span>.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-4">
           <button
             onClick={() => setStep('riasec')}
-            className="bg-white p-6 sm:p-10 rounded-[2.5rem] border-2 border-indigo-200 hover:border-indigo-600 shadow-lg hover:shadow-2xl transition-all text-left group"
+            className="bg-white p-6 sm:p-5 rounded-xl border-2 border-indigo-200 hover:border-indigo-600 shadow-sm hover:shadow-md transition-all text-left group"
           >
-            <div className="w-16 h-16 bg-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Sparkles className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-indigo-950 mb-2">Personality Fit</h3>
+            <h3 className="text-lg font-medium text-indigo-950 mb-2">Personality Fit</h3>
             <p className="text-slate-500 mb-4">
-              <span className="font-bold text-indigo-600">WHO YOU ARE.</span> Discover your Holland Code to find environments where you naturally thrive.
+              <span className="font-medium text-indigo-600">WHO YOU ARE.</span> Discover your Holland Code to find environments where you naturally thrive.
             </p>
-            <p className="text-sm text-slate-400 font-bold uppercase tracking-wider">Diagnostic • 5 Mins</p>
+            <p className="text-sm text-slate-400 font-medium uppercase tracking-wider">Diagnostic • 5 Mins</p>
           </button>
 
           <button
             onClick={() => setStep('tahatu')}
-            className="bg-white p-6 sm:p-10 rounded-[2.5rem] border-2 border-emerald-200 hover:border-emerald-600 shadow-lg hover:shadow-2xl transition-all text-left group"
+            className="bg-white p-6 sm:p-5 rounded-xl border-2 border-emerald-200 hover:border-emerald-600 shadow-sm hover:shadow-md transition-all text-left group"
           >
-            <div className="w-16 h-16 bg-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Sparkles className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-2xl font-bold text-indigo-950 mb-2">Market Fit</h3>
+            <h3 className="text-lg font-medium text-indigo-950 mb-2">Market Fit</h3>
             <p className="text-slate-500 mb-4">
-              <span className="font-bold text-emerald-600">WHERE YOU WIN.</span> Align your interests with high-value NZ career pathways.
+              <span className="font-medium text-emerald-600">WHERE YOU WIN.</span> Align your interests with high-value NZ career pathways.
             </p>
-            <p className="text-sm text-slate-400 font-bold uppercase tracking-wider">Strategy • 3 Mins</p>
+            <p className="text-sm text-slate-400 font-medium uppercase tracking-wider">Strategy • 3 Mins</p>
           </button>
         </div>
 
@@ -198,12 +198,12 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
 
   if (step === 'results' && results) {
     return (
-      <div className="space-y-6 sm:space-y-8">
+      <div className="space-y-4 sm:space-y-4">
         <div className="text-center">
-          <div className="w-20 h-20 bg-emerald-600 rounded-3xl flex items-center justify-center mx-auto mb-6">
+          <div className="w-11 h-11 bg-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-6">
             <CheckCircle className="w-10 h-10 text-white" />
           </div>
-          <h2 className="text-3xl sm:text-4xl font-serif font-black text-indigo-950 mb-4">
+          <h2 className="text-xl sm:text-lg font-serif font-semibold text-indigo-950 mb-4">
             Assessment Complete!
           </h2>
           <p className="text-slate-500 text-lg">
@@ -212,8 +212,8 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
         </div>
 
         {results.riasec && (
-          <div className="bg-white rounded-[2.5rem] p-5 sm:p-8 border border-slate-100">
-            <h3 className="text-2xl font-bold text-indigo-950 mb-4">RIASEC Results</h3>
+          <div className="bg-white rounded-xl p-5 sm:p-5 border border-slate-100">
+            <h3 className="text-lg font-medium text-indigo-950 mb-4">RIASEC Results</h3>
             <p className="text-lg font-semibold text-indigo-600 mb-2">
               Your Holland Code: {results.riasec.topThree}
             </p>
@@ -223,7 +223,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
                 .slice(0, 3)
                 .map(([code, score]) => (
                   <div key={code} className="p-4 bg-indigo-50 rounded-xl">
-                    <p className="font-bold text-indigo-950">{code}</p>
+                    <p className="font-medium text-indigo-950">{code}</p>
                     <p className="text-sm text-slate-500">Score: {score}</p>
                   </div>
                 ))}
@@ -232,17 +232,17 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
         )}
 
         {results.aiRecommendations && (
-          <div className="bg-white rounded-[2.5rem] p-5 sm:p-8 border border-slate-100">
-            <h3 className="text-2xl font-bold text-indigo-950 mb-4">Strategic Recommendations</h3>
+          <div className="bg-white rounded-xl p-5 sm:p-5 border border-slate-100">
+            <h3 className="text-lg font-medium text-indigo-950 mb-4">Strategic Recommendations</h3>
             <div className="bg-amber-50 p-4 rounded-xl border border-amber-100 mb-6">
               <p className="text-amber-800 font-medium text-sm">
-                <span className="font-bold">The Gap:</span> {results.aiRecommendations.reasoning}
+                <span className="font-medium">The Gap:</span> {results.aiRecommendations.reasoning}
               </p>
             </div>
 
             {results.aiRecommendations.suggestedUniversities.length > 0 && (
               <div className="mb-6">
-                <h4 className="font-bold text-indigo-950 mb-2">Suggested Universities</h4>
+                <h4 className="font-medium text-indigo-950 mb-2">Suggested Universities</h4>
                 <div className="flex flex-wrap gap-2">
                   {results.aiRecommendations.suggestedUniversities.map((uni, i) => (
                     <span key={i} className="px-4 py-2 bg-indigo-50 text-indigo-700 rounded-full text-sm font-semibold">
@@ -255,7 +255,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
 
             {results.aiRecommendations.suggestedMajors.length > 0 && (
               <div className="mb-6">
-                <h4 className="font-bold text-indigo-950 mb-2">Suggested Majors</h4>
+                <h4 className="font-medium text-indigo-950 mb-2">Suggested Majors</h4>
                 <div className="flex flex-wrap gap-2">
                   {results.aiRecommendations.suggestedMajors.slice(0, 5).map((major, i) => (
                     <span key={i} className="px-4 py-2 bg-emerald-50 text-emerald-700 rounded-full text-sm font-semibold">
@@ -272,7 +272,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
           <button
             onClick={() => onComplete(results)}
             disabled={saving}
-            className="w-full sm:w-auto px-8 sm:px-12 py-4 sm:py-5 bg-indigo-600 text-white rounded-3xl font-bold text-base sm:text-lg shadow-xl hover:scale-105 transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:hover:scale-100"
+            className="w-full sm:w-auto px-4 sm:px-6 py-4 sm:py-5 bg-indigo-600 text-white rounded-xl font-medium text-base sm:text-lg shadow-sm hover:scale-105 transition-all flex items-center justify-center gap-3 disabled:opacity-60 disabled:hover:scale-100"
           >
             {saving ? 'Saving assessment…' : 'Continue to Profile Setup'}
             {!saving && <ArrowRight className="w-6 h-6" />}

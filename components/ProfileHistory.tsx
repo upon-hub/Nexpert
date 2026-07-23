@@ -60,7 +60,7 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-4">
@@ -71,7 +71,7 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
             <ArrowLeft className="w-5 h-5 text-slate-400" />
           </button>
           <div>
-            <h1 className="text-4xl font-serif font-black text-indigo-950">Profile History</h1>
+            <h1 className="text-lg font-serif font-semibold text-indigo-950">Profile History</h1>
             <p className="text-slate-400 font-medium mt-1">
               {revisions.length} revision{revisions.length !== 1 ? 's' : ''} tracked
             </p>
@@ -81,9 +81,9 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
 
       {/* Comparison View */}
       {comparison && (
-        <div className="bg-white rounded-[2.5rem] p-8 border border-indigo-200 shadow-lg">
+        <div className="bg-white rounded-xl p-5 border border-indigo-200 shadow-sm">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold text-indigo-950 flex items-center gap-3">
+            <h2 className="text-lg font-medium text-indigo-950 flex items-center gap-3">
               <GitCompare className="w-6 h-6" />
               Comparison
             </h2>
@@ -94,15 +94,15 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
               Close
             </button>
           </div>
-          <div className="grid grid-cols-2 gap-6 mb-6">
+          <div className="grid grid-cols-2 gap-4 mb-6">
             <div>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+              <p className="text-xs font-medium text-slate-400 uppercase tracking-widest mb-2">
                 Revision {comparison.revision1.revisionNumber}
               </p>
               <p className="text-sm text-slate-600">{formatDate(comparison.revision1.createdAt)}</p>
             </div>
             <div>
-              <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">
+              <p className="text-xs font-medium text-slate-400 uppercase tracking-widest mb-2">
                 Revision {comparison.revision2.revisionNumber}
               </p>
               <p className="text-sm text-slate-600">{formatDate(comparison.revision2.createdAt)}</p>
@@ -112,7 +112,7 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
             {comparison.differences.length > 0 ? (
               comparison.differences.map((diff, i) => (
                 <div key={i} className="p-4 bg-slate-50 rounded-2xl">
-                  <p className="font-bold text-slate-700 mb-2 capitalize">{diff.field}</p>
+                  <p className="font-medium text-slate-700 mb-2 capitalize">{diff.field}</p>
                   <div className="grid grid-cols-2 gap-4 text-sm">
                     <div>
                       <p className="text-red-600 font-semibold mb-1">Old Value</p>
@@ -142,11 +142,11 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
 
       {/* Revision Timeline */}
       {revisions.length === 0 ? (
-        <div className="bg-white rounded-[2.5rem] p-16 border border-slate-100 text-center">
-          <div className="w-24 h-24 bg-indigo-50 rounded-3xl flex items-center justify-center mx-auto mb-6">
+        <div className="bg-white rounded-xl p-8 border border-slate-100 text-center">
+          <div className="w-24 h-24 bg-indigo-50 rounded-xl flex items-center justify-center mx-auto mb-6">
             <Clock className="w-12 h-12 text-indigo-600" />
           </div>
-          <h3 className="text-2xl font-bold text-indigo-950 mb-2">No History Yet</h3>
+          <h3 className="text-lg font-medium text-indigo-950 mb-2">No History Yet</h3>
           <p className="text-slate-500">
             Profile revisions will appear here as you make changes.
           </p>
@@ -161,19 +161,19 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
             return (
               <div
                 key={revision.id}
-                className={`bg-white rounded-[2.5rem] p-6 border ${
-                  isLatest ? 'border-indigo-200 shadow-lg' : 'border-slate-100'
+                className={`bg-white rounded-xl p-6 border ${
+                  isLatest ? 'border-indigo-200 shadow-sm' : 'border-slate-100'
                 } transition-all`}
               >
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-3">
                       {isLatest && (
-                        <span className="px-3 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full uppercase tracking-widest">
+                        <span className="px-3 py-1 bg-indigo-600 text-white text-xs font-medium rounded-full uppercase tracking-widest">
                           Current
                         </span>
                       )}
-                      <h3 className="text-xl font-bold text-indigo-950">
+                      <h3 className="text-xl font-medium text-indigo-950">
                         Revision {revision.revisionNumber}
                       </h3>
                     </div>

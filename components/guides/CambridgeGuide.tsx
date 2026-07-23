@@ -161,7 +161,7 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
   };
 
   const renderUCASTab = () => (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* Overview */}
       <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-2xl p-6 border border-emerald-100">
         <div className="flex items-start gap-4">
@@ -169,7 +169,7 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
             <Target className="w-6 h-6" />
           </div>
           <div>
-            <h3 className="font-bold text-lg text-gray-900">UCAS Tariff System</h3>
+            <h3 className="font-medium text-lg text-gray-900">UCAS Tariff System</h3>
             <p className="text-gray-600 mt-1">
               The UCAS Tariff converts qualifications into points. Universities use these to set entry requirements and compare applicants.
             </p>
@@ -188,7 +188,7 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
           <div className="space-y-2">
             {Object.entries(A_LEVEL_UCAS_POINTS).filter(([g]) => g !== 'U').map(([grade, points]) => (
               <div key={grade} className="flex justify-between items-center p-2 bg-gray-50 rounded-lg">
-                <span className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold ${
+                <span className={`w-10 h-10 rounded-lg flex items-center justify-center font-medium ${
                   grade === 'A*' ? 'bg-emerald-100 text-emerald-700' :
                   grade === 'A' ? 'bg-emerald-50 text-emerald-600' :
                   grade === 'B' ? 'bg-blue-50 text-blue-600' :
@@ -213,7 +213,7 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
           <div className="space-y-2">
             {Object.entries(AS_LEVEL_UCAS_POINTS).filter(([g]) => g !== 'U').map(([grade, points]) => (
               <div key={grade} className="flex justify-between items-center p-2 bg-gray-50 rounded-lg">
-                <span className={`w-10 h-10 rounded-lg flex items-center justify-center font-bold ${
+                <span className={`w-10 h-10 rounded-lg flex items-center justify-center font-medium ${
                   grade === 'A' ? 'bg-emerald-50 text-emerald-600' :
                   grade === 'B' ? 'bg-blue-50 text-blue-600' :
                   grade === 'C' ? 'bg-amber-50 text-amber-600' :
@@ -263,14 +263,14 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
                 <select
                   value={entry.grade}
                   onChange={(e) => updateGrade(entry.id, 'grade', e.target.value)}
-                  className="p-2 border border-gray-200 rounded-lg text-sm w-20"
+                  className="p-2 border border-gray-200 rounded-lg text-sm w-11"
                 >
                   {entry.level === 'A-Level'
                     ? ['A*', 'A', 'B', 'C', 'D', 'E'].map(g => <option key={g} value={g}>{g}</option>)
                     : ['A', 'B', 'C', 'D', 'E'].map(g => <option key={g} value={g}>{g}</option>)
                   }
                 </select>
-                <span className="w-16 text-center font-semibold text-emerald-600">
+                <span className="w-10 text-center font-semibold text-emerald-600">
                   {entry.level === 'A-Level'
                     ? A_LEVEL_UCAS_POINTS[entry.grade]
                     : AS_LEVEL_UCAS_POINTS[entry.grade]} pts
@@ -297,7 +297,7 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
           <div className={`mt-4 rounded-xl p-4 ${getUCASColor(calculateTotalUCAS())}`}>
             <div className="flex justify-between items-center">
               <span className="font-medium">Total UCAS Points</span>
-              <span className="text-3xl font-bold">{calculateTotalUCAS()}</span>
+              <span className="text-xl font-medium">{calculateTotalUCAS()}</span>
             </div>
             {targetUCASPoints && (
               <div className="text-sm mt-1">
@@ -315,27 +315,27 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
         <div className="grid md:grid-cols-2 gap-3">
           <div className="p-3 bg-emerald-50 rounded-lg">
             <span className="font-medium text-emerald-700">A*A*A (3 A-Levels)</span>
-            <span className="float-right text-emerald-600 font-bold">160 pts</span>
+            <span className="float-right text-emerald-600 font-medium">160 pts</span>
           </div>
           <div className="p-3 bg-emerald-50 rounded-lg">
             <span className="font-medium text-emerald-700">AAA (3 A-Levels)</span>
-            <span className="float-right text-emerald-600 font-bold">144 pts</span>
+            <span className="float-right text-emerald-600 font-medium">144 pts</span>
           </div>
           <div className="p-3 bg-blue-50 rounded-lg">
             <span className="font-medium text-blue-700">AAB (3 A-Levels)</span>
-            <span className="float-right text-blue-600 font-bold">136 pts</span>
+            <span className="float-right text-blue-600 font-medium">136 pts</span>
           </div>
           <div className="p-3 bg-blue-50 rounded-lg">
             <span className="font-medium text-blue-700">ABB (3 A-Levels)</span>
-            <span className="float-right text-blue-600 font-bold">128 pts</span>
+            <span className="float-right text-blue-600 font-medium">128 pts</span>
           </div>
           <div className="p-3 bg-amber-50 rounded-lg">
             <span className="font-medium text-amber-700">BBB (3 A-Levels)</span>
-            <span className="float-right text-amber-600 font-bold">120 pts</span>
+            <span className="float-right text-amber-600 font-medium">120 pts</span>
           </div>
           <div className="p-3 bg-amber-50 rounded-lg">
             <span className="font-medium text-amber-700">BBC (3 A-Levels)</span>
-            <span className="float-right text-amber-600 font-bold">112 pts</span>
+            <span className="float-right text-amber-600 font-medium">112 pts</span>
           </div>
         </div>
       </div>
@@ -343,7 +343,7 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
   );
 
   const renderGradesTab = () => (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* Grade Boundaries */}
       <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
         <h4 className="font-semibold text-gray-900 mb-4">A-Level Grade Boundaries</h4>
@@ -362,7 +362,7 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
             { grade: 'U', range: '0-39%', description: 'Ungraded (Fail)', color: 'gray' }
           ].map(item => (
             <div key={item.grade} className={`flex items-center gap-4 p-3 bg-${item.color}-50 rounded-lg border border-${item.color}-100`}>
-              <span className={`w-12 h-12 rounded-xl bg-${item.color}-500 text-white flex items-center justify-center font-bold text-lg`}>
+              <span className={`w-12 h-12 rounded-xl bg-${item.color}-500 text-white flex items-center justify-center font-medium text-lg`}>
                 {item.grade}
               </span>
               <div className="flex-1">
@@ -453,7 +453,7 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
   );
 
   const renderALevelsTab = () => (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* Popular Subjects */}
       <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
         <h4 className="font-semibold text-gray-900 mb-4">Popular A-Level Subjects</h4>
@@ -546,10 +546,10 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
   );
 
   const renderUniversitiesTab = () => (
-    <div className="space-y-6 animate-fade-in">
+    <div className="space-y-4 animate-fade-in">
       {/* Overview */}
       <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-2xl p-6 border border-purple-100">
-        <h3 className="font-bold text-lg text-gray-900 mb-2">University Entry with Cambridge A-Levels</h3>
+        <h3 className="font-medium text-lg text-gray-900 mb-2">University Entry with Cambridge A-Levels</h3>
         <p className="text-gray-600">
           Cambridge International A-Levels are recognized by universities worldwide.
           Entry requirements are typically expressed as grade combinations (e.g., AAB) or UCAS points.
@@ -650,13 +650,13 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
   return (
     <div className="max-w-4xl mx-auto">
       {/* Header */}
-      <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-8 mb-6 text-white">
+      <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl p-5 mb-6 text-white">
         <div className="flex items-center gap-4 mb-4">
-          <div className="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center">
+          <div className="w-10 h-10 bg-white/20 rounded-2xl flex items-center justify-center">
             <BookOpen className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold">Cambridge A-Level Guide</h1>
+            <h1 className="text-lg font-medium">Cambridge A-Level Guide</h1>
             <p className="text-emerald-100">Cambridge International Examinations (CIE)</p>
           </div>
         </div>
@@ -676,7 +676,7 @@ export const CambridgeGuide: React.FC<CambridgeGuideProps> = ({
               onClick={() => setActiveTab(tab.id as typeof activeTab)}
               className={`flex items-center gap-2 px-4 py-2 rounded-xl font-medium whitespace-nowrap transition-all ${
                 activeTab === tab.id
-                  ? 'bg-emerald-500 text-white shadow-lg'
+                  ? 'bg-emerald-500 text-white shadow-sm'
                   : 'bg-white text-gray-600 hover:bg-emerald-50 border border-gray-200'
               }`}
             >

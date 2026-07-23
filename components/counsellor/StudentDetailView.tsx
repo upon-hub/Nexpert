@@ -55,8 +55,8 @@ export default function StudentDetailView({ studentId, onBack }: Props) {
     return detail.doors.slice(0, 3);
   }, [detail]);
 
-  if (loading) return <div className="p-12 text-center text-slate-500">Loading student…</div>;
-  if (error) return <div className="p-12 text-center text-rose-600">Error: {error}</div>;
+  if (loading) return <div className="p-6 text-center text-slate-500">Loading student…</div>;
+  if (error) return <div className="p-6 text-center text-rose-600">Error: {error}</div>;
   if (!detail) return null;
 
   const s = detail.student;

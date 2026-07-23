@@ -131,25 +131,25 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
         <div className="max-w-2xl w-full">
           <button
             onClick={onBack}
-            className="mb-8 flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors"
+            className="mb-4 flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
             Back to Home
           </button>
 
-          <div className="bg-white rounded-3xl shadow-2xl shadow-indigo-100/50 p-8 md:p-12 text-center">
-            <div className="w-20 h-20 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-3xl flex items-center justify-center mx-auto mb-6 shadow-lg shadow-indigo-200">
+          <div className="bg-white rounded-xl shadow-md shadow-indigo-100/50 p-5 md:p-6 text-center">
+            <div className="w-11 h-11 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mx-auto mb-6 shadow-sm shadow-indigo-200">
               <Brain className="w-10 h-10 text-white" />
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-serif font-black text-slate-900 mb-6 leading-tight">
+            <h1 className="text-xl md:text-xl font-serif font-semibold text-slate-900 mb-6 leading-tight">
               80% of students choose the <span className="text-red-500">wrong degree.</span>
             </h1>
-            <p className="text-xl text-slate-600 mb-8 max-w-lg mx-auto leading-relaxed">
-              Don't be a statistic. Stop guessing and get a data-backed <span className="font-bold text-indigo-900">Career Strategy</span> in 2 minutes.
+            <p className="text-xl text-slate-600 mb-4 max-w-lg mx-auto leading-relaxed">
+              Don't be a statistic. Stop guessing and get a data-backed <span className="font-medium text-indigo-900">Career Strategy</span> in 2 minutes.
             </p>
 
-            <div className="grid grid-cols-3 gap-4 mb-8">
+            <div className="grid grid-cols-3 gap-4 mb-4">
               <div className="bg-indigo-50 rounded-2xl p-4">
                 <Clock className="w-6 h-6 text-indigo-600 mx-auto mb-2" />
                 <p className="text-xs font-semibold text-slate-600">2 Minutes</p>
@@ -166,7 +166,7 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
 
             <button
               onClick={() => setStage('questions')}
-              className="w-full py-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-lg font-bold rounded-2xl hover:shadow-xl hover:shadow-indigo-200 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3"
+              className="w-full py-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-lg font-medium rounded-2xl hover:shadow-sm hover:shadow-indigo-200 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3"
             >
               Start Strategic Diagnostic
               <ArrowRight className="w-5 h-5" />
@@ -190,31 +190,31 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
         <div className="max-w-2xl w-full">
           <button
             onClick={onBack}
-            className="mb-8 flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors"
+            className="mb-4 flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors"
           >
             <ChevronLeft className="w-5 h-5" />
             Back to Home
           </button>
 
-          <div className="bg-white rounded-3xl shadow-2xl shadow-indigo-100/50 p-8 md:p-12">
+          <div className="bg-white rounded-xl shadow-md shadow-indigo-100/50 p-5 md:p-6">
             {/* Header */}
-            <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-4">
                 <div className="w-12 h-12 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center">
                   <Brain className="w-6 h-6 text-white" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-slate-900">Career Discovery</h3>
+                  <h3 className="font-medium text-slate-900">Career Discovery</h3>
                   <p className="text-xs text-slate-400">Strategic Diagnostic</p>
                 </div>
               </div>
               <div className="text-right">
-                <p className="text-2xl font-bold text-indigo-600">{currentQuestion + 1}/{TEASER_QUESTIONS.length}</p>
+                <p className="text-lg font-medium text-indigo-600">{currentQuestion + 1}/{TEASER_QUESTIONS.length}</p>
               </div>
             </div>
 
             {/* Progress Bar */}
-            <div className="mb-8">
+            <div className="mb-4">
               <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                 <div
                   className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-500 ease-out"
@@ -225,10 +225,10 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
 
             {/* Question */}
             <div className={`transition-all duration-300 ${isAnimating ? 'opacity-0 translate-x-4' : 'opacity-100 translate-x-0'}`}>
-              <p className="text-xs font-bold text-indigo-600 uppercase tracking-widest mb-4">
+              <p className="text-xs font-medium text-indigo-600 uppercase tracking-widest mb-4">
                 {question.category.charAt(0).toUpperCase() + question.category.slice(1)}
               </p>
-              <h2 className="text-2xl md:text-3xl font-bold text-slate-900 mb-8">
+              <h2 className="text-lg md:text-xl font-medium text-slate-900 mb-4">
                 {question.question}
               </h2>
 
@@ -239,7 +239,7 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
                     onClick={() => handleAnswer(question.id, option.value)}
                     className={`w-full p-5 rounded-2xl border-2 text-left transition-all hover:border-indigo-300 hover:bg-indigo-50 ${answers[question.id] === option.value
                       ? 'border-indigo-600 bg-indigo-50'
-                      : 'border-slate-100 bg-white hover:shadow-lg'
+                      : 'border-slate-100 bg-white hover:shadow-sm'
                       }`}
                   >
                     <span className={`font-semibold ${answers[question.id] === option.value ? 'text-indigo-600' : 'text-slate-700'
@@ -252,7 +252,7 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
             </div>
 
             {/* Navigation */}
-            <div className="flex justify-between mt-8 pt-6 border-t border-slate-100">
+            <div className="flex justify-between mt-4 pt-6 border-t border-slate-100">
               <button
                 onClick={() => setCurrentQuestion(prev => Math.max(0, prev - 1))}
                 disabled={currentQuestion === 0}
@@ -264,7 +264,7 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
               {currentQuestion === TEASER_QUESTIONS.length - 1 && answers[question.id] && (
                 <button
                   onClick={() => setStage('results')}
-                  className="px-6 py-3 bg-indigo-600 text-white rounded-xl font-bold flex items-center gap-2 hover:bg-indigo-700 transition-colors"
+                  className="px-6 py-3 bg-indigo-600 text-white rounded-xl font-medium flex items-center gap-2 hover:bg-indigo-700 transition-colors"
                 >
                   View Results <ChevronRight className="w-5 h-5" />
                 </button>
@@ -280,23 +280,23 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
   const partialResults = calculatePartialResults();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-white to-purple-50 py-3 px-4">
       <div className="max-w-4xl mx-auto">
         <button
           onClick={onBack}
-          className="mb-8 flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors"
+          className="mb-4 flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors"
         >
           <ChevronLeft className="w-5 h-5" />
           Back to Home
         </button>
 
         {/* Results Header */}
-        <div className="bg-white rounded-3xl shadow-2xl shadow-indigo-100/50 p-8 md:p-12 mb-8 text-center">
-          <div className="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg shadow-green-200">
+        <div className="bg-white rounded-xl shadow-md shadow-indigo-100/50 p-5 md:p-6 mb-4 text-center">
+          <div className="w-11 h-11 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm shadow-green-200">
             <CheckCircle className="w-10 h-10 text-white" />
           </div>
 
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">
+          <h1 className="text-xl md:text-lg font-medium text-slate-900 mb-2">
             Diagnostic Complete.
           </h1>
           <p className="text-lg text-slate-600">
@@ -305,14 +305,14 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
         </div>
 
         {/* Visible Results */}
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
+        <div className="grid md:grid-cols-2 gap-4 mb-4">
           {/* Top Interests */}
-          <div className="bg-white rounded-3xl shadow-xl shadow-slate-100 p-6">
+          <div className="bg-white rounded-xl shadow-sm shadow-slate-100 p-6">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 bg-indigo-100 rounded-xl flex items-center justify-center">
                 <Target className="w-5 h-5 text-indigo-600" />
               </div>
-              <h3 className="font-bold text-slate-900">Top Interests</h3>
+              <h3 className="font-medium text-slate-900">Top Interests</h3>
             </div>
             <ul className="space-y-3">
               {partialResults.topInterests.map((interest, i) => (
@@ -325,12 +325,12 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
           </div>
 
           {/* Key Skills */}
-          <div className="bg-white rounded-3xl shadow-xl shadow-slate-100 p-6">
+          <div className="bg-white rounded-xl shadow-sm shadow-slate-100 p-6">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 bg-purple-100 rounded-xl flex items-center justify-center">
                 <Star className="w-5 h-5 text-purple-600" />
               </div>
-              <h3 className="font-bold text-slate-900">Key Strengths</h3>
+              <h3 className="font-medium text-slate-900">Key Strengths</h3>
             </div>
             <ul className="space-y-3">
               {partialResults.topSkills.map((skill, i) => (
@@ -344,12 +344,12 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
         </div>
 
         {/* Suggested Careers (Visible) */}
-        <div className="bg-gradient-to-br from-indigo-900 to-purple-900 rounded-3xl shadow-2xl p-8 mb-8">
+        <div className="bg-gradient-to-br from-indigo-900 to-purple-900 rounded-xl shadow-md p-5 mb-4">
           <div className="flex items-center gap-3 mb-6">
             <div className="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
               <Briefcase className="w-5 h-5 text-white" />
             </div>
-            <h3 className="font-bold text-white text-lg">Suggested Career Paths</h3>
+            <h3 className="font-medium text-white text-lg">Suggested Career Paths</h3>
           </div>
           <div className="flex flex-wrap gap-3">
             {partialResults.suggestedCareers.map((career, i) => (
@@ -361,29 +361,29 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
         </div>
 
         {/* Locked Content Preview */}
-        <div className="bg-white rounded-3xl shadow-2xl shadow-slate-100 p-8 border-2 border-dashed border-slate-200 relative overflow-hidden">
+        <div className="bg-white rounded-xl shadow-md shadow-slate-100 p-5 border-2 border-dashed border-slate-200 relative overflow-hidden">
           {/* Blur Overlay */}
-          <div className="absolute inset-0 bg-white/90 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-8">
-            <div className="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mb-4">
+          <div className="absolute inset-0 bg-white/90 backdrop-blur-sm z-10 flex flex-col items-center justify-center p-5">
+            <div className="w-10 h-10 bg-indigo-100 rounded-2xl flex items-center justify-center mb-4">
               <Lock className="w-8 h-8 text-indigo-600" />
             </div>
-            <h3 className="text-2xl font-bold text-slate-900 mb-2 text-center">
+            <h3 className="text-lg font-medium text-slate-900 mb-2 text-center">
               Unlock Your Strategic Roadmap
             </h3>
             <p className="text-slate-600 text-center max-w-md mb-6">
-              The top 1% don't just guess—they plan. Sign up free to access your full <span className="font-bold text-indigo-900">University & Career Roadmap</span>.
+              The top 1% don't just guess—they plan. Sign up free to access your full <span className="font-medium text-indigo-900">University & Career Roadmap</span>.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 w-full max-w-md">
               <button
                 onClick={() => onSignUp(getAssessmentData())}
-                className="flex-1 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-bold rounded-xl hover:shadow-xl hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
+                className="flex-1 py-4 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium rounded-xl hover:shadow-sm hover:-translate-y-0.5 transition-all flex items-center justify-center gap-2"
               >
                 Sign Up Free
                 <ArrowRight className="w-5 h-5" />
               </button>
               <button
                 onClick={() => onLogin(getAssessmentData())}
-                className="flex-1 py-4 bg-slate-100 text-slate-700 font-bold rounded-xl hover:bg-slate-200 transition-colors"
+                className="flex-1 py-4 bg-slate-100 text-slate-700 font-medium rounded-xl hover:bg-slate-200 transition-colors"
               >
                 Login
               </button>
@@ -392,8 +392,8 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
 
           {/* Blurred Content Behind */}
           <div className="blur-sm select-none pointer-events-none">
-            <h3 className="font-bold text-slate-900 text-lg mb-6">Full Report Includes:</h3>
-            <div className="grid md:grid-cols-2 gap-6">
+            <h3 className="font-medium text-slate-900 text-lg mb-6">Full Report Includes:</h3>
+            <div className="grid md:grid-cols-2 gap-4">
               <div className="space-y-4">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-blue-100 rounded-lg" />
@@ -445,29 +445,29 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
         </div>
 
         {/* Benefits of Signing Up */}
-        <div className="mt-8 grid md:grid-cols-3 gap-6">
+        <div className="mt-4 grid md:grid-cols-3 gap-4">
           <div className="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center mx-auto mb-4">
             <CheckCircle className="w-6 h-6 text-green-600" />
           </div>
-          <h4 className="font-bold text-slate-900 mb-2">Beat the Competition</h4>
+          <h4 className="font-medium text-slate-900 mb-2">Beat the Competition</h4>
           <p className="text-sm text-slate-500">
             Know exactly what grades and subjects you need to win
           </p>
         </div>
-        <div className="bg-white rounded-2xl p-6 shadow-lg shadow-slate-100 text-center">
+        <div className="bg-white rounded-2xl p-6 shadow-sm shadow-slate-100 text-center">
           <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mx-auto mb-4">
             <GraduationCap className="w-6 h-6 text-indigo-600" />
           </div>
-          <h4 className="font-bold text-slate-900 mb-2">University Matching</h4>
+          <h4 className="font-medium text-slate-900 mb-2">University Matching</h4>
           <p className="text-sm text-slate-500">
             Get matched to 16 top NZ & Australian universities
           </p>
         </div>
-        <div className="bg-white rounded-2xl p-6 shadow-lg shadow-slate-100 text-center">
+        <div className="bg-white rounded-2xl p-6 shadow-sm shadow-slate-100 text-center">
           <div className="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center mx-auto mb-4">
             <Sparkles className="w-6 h-6 text-purple-600" />
           </div>
-          <h4 className="font-bold text-slate-900 mb-2">AI Guidance</h4>
+          <h4 className="font-medium text-slate-900 mb-2">AI Guidance</h4>
           <p className="text-sm text-slate-500">
             24/7 AI counselor to answer your career questions
           </p>
@@ -475,7 +475,7 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
       </div>
 
       {/* Final CTA */}
-      <div className="mt-12 text-center">
+      <div className="mt-6 text-center">
         <p className="text-slate-500 mb-4">
           Already have an account?{' '}
           <button
@@ -487,7 +487,7 @@ export function AssessmentTeaser({ onSignUp, onLogin, onBack }: AssessmentTeaser
         </p>
         <button
           onClick={() => onSignUp(getAssessmentData())}
-          className="px-12 py-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-lg font-bold rounded-2xl hover:shadow-2xl hover:shadow-indigo-200 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
+          className="px-6 py-5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-lg font-medium rounded-2xl hover:shadow-md hover:shadow-indigo-200 hover:-translate-y-1 transition-all inline-flex items-center gap-3"
         >
           Claim Your Strategy
           <ArrowRight className="w-5 h-5" />

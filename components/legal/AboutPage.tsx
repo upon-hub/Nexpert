@@ -8,7 +8,7 @@ interface AboutPageProps {
 export function AboutPage({ onBack }: AboutPageProps) {
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="bg-gradient-to-r from-sky-600 to-sky-700 text-white py-16">
+      <div className="bg-gradient-to-r from-sky-600 to-sky-700 text-white py-4">
         <div className="max-w-4xl mx-auto px-6">
           {onBack && (
             <button
@@ -23,12 +23,12 @@ export function AboutPage({ onBack }: AboutPageProps) {
             <Info className="w-8 h-8" />
             <span className="text-sm font-medium bg-white/20 px-3 py-1 rounded-full">About Nexpert</span>
           </div>
-          <h1 className="text-4xl font-bold mb-2">Built for NZ students and families who want clarity.</h1>
+          <h1 className="text-lg font-medium mb-2">Built for NZ students and families who want clarity.</h1>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-6 py-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="max-w-4xl mx-auto px-6 py-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <p className="text-lg leading-relaxed text-slate-600">
             Nexpert helps learners map school performance to realistic university pathways using curriculum-aware
             planning, rank score context, and practical next steps.

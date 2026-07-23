@@ -54,17 +54,17 @@ export const SubjectPlanning: React.FC<SubjectPlanningProps> = ({
   );
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       {/* Header */}
       <div>
-        <h2 className="text-2xl font-bold text-gray-900">Subject Planning</h2>
+        <h2 className="text-lg font-medium text-gray-900">Subject Planning</h2>
         <p className="text-gray-600 mt-1">
           Plan your subjects year-by-year with prerequisite tracking
         </p>
       </div>
 
       {/* Year Plans */}
-      <div className="space-y-6">
+      <div className="space-y-4">
         {yearPlans.map((plan, idx) => (
           <YearPlanCard
             key={idx}
@@ -164,7 +164,7 @@ const YearPlanCard: React.FC<YearPlanCardProps> = ({
         </div>
         <div className="text-right">
           <div className="text-sm text-gray-600">Subjects</div>
-          <div className="text-xl font-bold text-gray-900">{plan.subjects.length}</div>
+          <div className="text-xl font-medium text-gray-900">{plan.subjects.length}</div>
         </div>
       </div>
 

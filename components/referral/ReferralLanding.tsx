@@ -52,12 +52,12 @@ export function ReferralLanding({ referralCode, onContinue }: ReferralLandingPro
   if (error) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-gray-100 flex items-center justify-center p-6">
-        <div className="max-w-md w-full bg-white rounded-2xl shadow-xl p-8 text-center">
-          <div className="w-16 h-16 mx-auto mb-6 bg-red-100 rounded-full flex items-center justify-center">
+        <div className="max-w-md w-full bg-white rounded-2xl shadow-sm p-5 text-center">
+          <div className="w-10 h-10 mx-auto mb-6 bg-red-100 rounded-full flex items-center justify-center">
             <Gift className="w-8 h-8 text-red-500" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">Invalid Referral Link</h1>
-          <p className="text-gray-600 mb-8">{error}</p>
+          <h1 className="text-lg font-medium text-gray-900 mb-4">Invalid Referral Link</h1>
+          <p className="text-gray-600 mb-4">{error}</p>
           <a
             href="/"
             className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
@@ -74,18 +74,18 @@ export function ReferralLanding({ referralCode, onContinue }: ReferralLandingPro
     <div className="min-h-screen bg-gradient-to-br from-green-50 via-white to-emerald-50 flex items-center justify-center p-6">
       <div className="max-w-lg w-full">
         {/* Gift Card */}
-        <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-3xl p-8 text-white text-center mb-6 shadow-2xl">
-          <div className="w-20 h-20 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
+        <div className="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl p-5 text-white text-center mb-6 shadow-md">
+          <div className="w-11 h-11 mx-auto mb-6 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
             <Gift className="w-10 h-10" />
           </div>
 
-          <h1 className="text-3xl font-bold mb-2">You've Been Invited!</h1>
+          <h1 className="text-xl font-medium mb-2">You've Been Invited!</h1>
           <p className="text-green-100 text-lg mb-6">
             {referralInfo?.referrerName} wants you to try Nexpert
           </p>
 
           <div className="bg-white/20 backdrop-blur-sm rounded-2xl p-6">
-            <div className="text-5xl font-bold mb-2">
+            <div className="text-xl font-medium mb-2">
               {referralInfo?.discountPercentage}% OFF
             </div>
             <p className="text-green-100">Your first year subscription</p>
@@ -93,7 +93,7 @@ export function ReferralLanding({ referralCode, onContinue }: ReferralLandingPro
         </div>
 
         {/* Benefits */}
-        <div className="bg-white rounded-2xl shadow-lg p-6 mb-6">
+        <div className="bg-white rounded-2xl shadow-sm p-6 mb-6">
           <h2 className="text-lg font-semibold text-gray-900 mb-4">What you'll get with Nexpert:</h2>
           <ul className="space-y-3">
             {[
@@ -116,7 +116,7 @@ export function ReferralLanding({ referralCode, onContinue }: ReferralLandingPro
         {/* CTA Button */}
         <button
           onClick={handleContinue}
-          className="w-full py-4 px-6 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-lg font-semibold rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
+          className="w-full py-4 px-6 bg-gradient-to-r from-green-500 to-emerald-600 text-white text-lg font-semibold rounded-xl hover:from-green-600 hover:to-emerald-700 transition-all shadow-sm hover:shadow-sm flex items-center justify-center gap-3"
         >
           <Sparkles className="w-5 h-5" />
           Claim Your {referralInfo?.discountPercentage}% Discount

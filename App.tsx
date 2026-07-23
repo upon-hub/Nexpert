@@ -225,7 +225,7 @@ function App() {
   // 3. LOGIN PAGE
   if (authState === 'login') {
     return (
-      <div className="min-h-screen bg-indigo-50 flex items-center justify-center p-6">
+      <div className="min-h-screen bg-indigo-50 flex items-center justify-center p-4">
         <div className="max-w-md w-full bg-white rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 md:p-12 shadow-2xl border border-white">
           <div className="flex items-center justify-between mb-10">
             <button onClick={() => setAuthState('landing')} className="text-slate-400 hover:text-indigo-600 transition-colors flex items-center gap-2 font-bold text-xs uppercase tracking-widest">
@@ -234,8 +234,8 @@ function App() {
             <LanguageSwitcher />
           </div>
           <div className="text-center mb-10">
-            <div className="w-20 h-20 bg-indigo-600 rounded-[1.5rem] flex items-center justify-center text-white font-bold text-3xl shadow-xl mx-auto mb-6">N</div>
-            <h2 className="text-4xl font-serif font-bold text-indigo-950">{t('welcomeBack')}</h2>
+            <div className="w-14 h-14 bg-indigo-600 rounded-xl text-white font-bold text-2xl shadow-md mx-auto mb-4">N</div>
+            <h2 className="text-2xl font-serif font-semibold text-indigo-950">{t('welcomeBack')}</h2>
             <p className="text-slate-500 mt-2 font-medium">{t('continueJourney')}</p>
           </div>
 
@@ -254,7 +254,7 @@ function App() {
                   value={loginEmail}
                   onChange={(e) => setLoginEmail(e.target.value)}
                   placeholder={t('emailAddress')}
-                  className="w-full bg-slate-50 border border-slate-100 px-12 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium"
+                  className="w-full bg-slate-50 border border-slate-100 px-10 py-2.5 rounded-lg outline-none focus:ring-2 focus:ring-indigo-600 font-medium"
                   required
                 />
               </div>
@@ -267,7 +267,7 @@ function App() {
                   value={loginPassword}
                   onChange={(e) => setLoginPassword(e.target.value)}
                   placeholder={t('password')}
-                  className="w-full bg-slate-50 border border-slate-100 px-12 py-4 rounded-2xl outline-none focus:ring-2 focus:ring-indigo-600 font-medium"
+                  className="w-full bg-slate-50 border border-slate-100 px-10 py-2.5 rounded-lg outline-none focus:ring-2 focus:ring-indigo-600 font-medium"
                   required
                 />
               </div>
@@ -300,7 +300,7 @@ function App() {
             </div>
             <button
               type="submit"
-              className="w-full py-5 bg-indigo-600 text-white rounded-2xl font-bold shadow-xl shadow-indigo-100 hover:brightness-110 active:scale-95 transition-all text-lg mt-4"
+              className="w-full py-3 bg-indigo-600 text-white rounded-xl font-semibold shadow-md hover:brightness-110 active:scale-95 transition-all text-base mt-4"
             >
               {t('signIn')}
             </button>
@@ -336,28 +336,28 @@ function App() {
             <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-3 py-1 text-xs font-extrabold uppercase tracking-widest text-blue-700 mb-4">
               Start here
             </div>
-            <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-950 mb-3">Who is making the next decision?</h1>
+            <h1 className="text-xl sm:text-2xl font-semibold text-slate-950 mb-2">Who is making the next decision?</h1>
             <p className="text-slate-600 font-medium text-base sm:text-lg max-w-2xl mx-auto">
               Parent = protect options and compare universities. Student = find fit and build a plan. You can switch later.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <button onClick={() => { setPortalType('parent'); setActiveStudentId(null); setCurrentView('profiles'); setAuthState('active'); }} className="nx-focus group bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-blue-300 transition-all text-left">
+            <button onClick={() => { setPortalType('parent'); setActiveStudentId(null); setCurrentView('profiles'); setAuthState('active'); }} className="nx-focus group bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-blue-300 transition-all text-left">
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-blue-700 text-white flex items-center justify-center shadow-sm"><Users className="w-7 h-7" /></div>
+                <div className="w-11 h-11 rounded-xl bg-blue-700 text-white flex items-center justify-center shadow-sm"><Users className="w-5 h-5" /></div>
                 <div>
-                  <h3 className="text-2xl font-extrabold text-slate-950">Parent / Family</h3>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed font-medium">Choose this to manage children, prerequisites, ranked university options, and next actions.</p>
+                  <h3 className="text-lg font-semibold text-slate-950">Parent / Family</h3>
+                  <p className="text-sm text-slate-600 mt-1.5 leading-normal">Choose this to manage children, prerequisites, ranked university options, and next actions.</p>
                   <div className="mt-4 text-sm font-bold text-blue-700">Open family workspace →</div>
                 </div>
               </div>
             </button>
-            <button onClick={() => { setPortalType('student'); setActiveStudentId(null); setCurrentView('profiles'); setAuthState('active'); }} className="nx-focus group bg-white p-5 sm:p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-lg hover:border-emerald-300 transition-all text-left">
+            <button onClick={() => { setPortalType('student'); setActiveStudentId(null); setCurrentView('profiles'); setAuthState('active'); }} className="nx-focus group bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all text-left">
               <div className="flex items-start gap-4">
-                <div className="w-14 h-14 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-sm"><User className="w-7 h-7" /></div>
+                <div className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm"><User className="w-5 h-5" /></div>
                 <div>
-                  <h3 className="text-2xl font-extrabold text-slate-950">Student</h3>
-                  <p className="text-sm text-slate-600 mt-2 leading-relaxed font-medium">Choose this to explore interests, skills, subjects, and a realistic study routine.</p>
+                  <h3 className="text-lg font-semibold text-slate-950">Student</h3>
+                  <p className="text-sm text-slate-600 mt-1.5 leading-normal">Choose this to explore interests, skills, subjects, and a realistic study routine.</p>
                   <div className="mt-4 text-sm font-bold text-slate-900">Open student workspace →</div>
                 </div>
               </div>
@@ -372,27 +372,27 @@ function App() {
   // 5. MAIN APP LOGIC (Wizard/Dashboard)
   if (authState === 'active' && !activeStudentId && currentView !== 'review' && currentView !== 'history') {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-8 lg:p-12">
+      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-6 lg:p-8">
         {currentView !== 'profiles' && (
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-center mb-10 sm:mb-16">
             <div>
-              <h1 className="text-3xl sm:text-4xl font-serif font-black text-indigo-950">{t('studentProfiles')}</h1>
+              <h1 className="text-xl sm:text-2xl font-serif font-semibold text-indigo-950">{t('studentProfiles')}</h1>
               <p className="text-slate-400 font-medium">{t('selectJourney')}</p>
             </div>
             <div className="flex items-center gap-4">
               <LanguageSwitcher />
-              <button onClick={() => { setIsAddingNew(true); setWizardStep(-1); }} className="w-full sm:w-auto px-6 sm:px-8 py-4 bg-indigo-600 text-white rounded-2xl font-bold shadow-lg flex items-center justify-center gap-3 hover:scale-105 transition-all"><PlusCircle className="w-5 h-5" /> {t('addStudent')}</button>
+              <button onClick={() => { setIsAddingNew(true); setWizardStep(-1); }} className="w-full sm:w-auto px-4 sm:px-5 py-2.5 bg-indigo-600 text-white rounded-lg font-medium shadow-sm flex items-center justify-center gap-2 hover:scale-105 transition-all"><PlusCircle className="w-5 h-5" /> {t('addStudent')}</button>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {students.map(s => (
-              <div key={s.id} className="bg-white rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-10 lg:p-12 border border-slate-100 shadow-sm hover:shadow-2xl transition-all flex flex-col group relative overflow-hidden">
-                <div className={`w-20 h-20 rounded-2xl bg-${s.profileColor}-600 text-white flex items-center justify-center text-3xl font-serif font-bold shadow-xl mb-10 transform group-hover:-rotate-3 transition-transform`}>{s.name[0]}</div>
+              <div key={s.id} className="bg-white rounded-xl sm:rounded-2xl p-5 sm:p-6 border border-slate-100 shadow-sm hover:shadow-lg transition-all flex flex-col group relative overflow-hidden">
+                <div className={`w-12 h-12 rounded-lg bg-${s.profileColor}-600 text-white flex items-center justify-center text-xl font-serif font-semibold shadow-md mb-4 transform group-hover:-rotate-3 transition-transform`}>{s.name[0]}</div>
                 <div className="flex-1 space-y-6 mb-12">
                   <div>
-                    <h3 className="text-3xl font-bold text-indigo-950 leading-tight group-hover:text-indigo-600 transition-colors">{s.name}</h3>
+                    <h3 className="text-xl font-semibold text-indigo-950 leading-tight group-hover:text-indigo-600 transition-colors">{s.name}</h3>
                     <p className="text-xs text-slate-400 font-bold uppercase tracking-widest mt-2">{t('year')} {s.currentYearLevel} — {s.curriculum}</p>
                   </div>
                   <div className="space-y-3">
@@ -400,7 +400,7 @@ function App() {
                     <div className="flex items-center gap-3 text-xs font-bold text-slate-600"><MapPin className="w-4 h-4 text-slate-300" /> {s.targetUniversities[0]}</div>
                   </div>
                 </div>
-                <button onClick={() => setActiveStudentId(s.id)} className="w-full bg-indigo-950 text-white py-5 rounded-3xl font-bold hover:scale-[1.02] shadow-2xl transition-all flex items-center justify-center gap-4 text-lg">{t('openPath')} <ChevronRight className="w-6 h-6" /></button>
+                <button onClick={() => setActiveStudentId(s.id)} className="w-full bg-indigo-950 text-white py-2.5 rounded-xl font-medium hover:scale-[1.02] shadow-md transition-all flex items-center justify-center gap-2 text-base">{t('openPath')} <ChevronRight className="w-6 h-6" /></button>
               </div>
             ))}
           </div>
@@ -433,9 +433,9 @@ function App() {
                 <div className="h-full bg-indigo-600 transition-all duration-700 ease-out" style={{ width: `${wizardStep === -1 ? 0 : wizardStep === 0 ? 0 : ((wizardStep) / 5) * 100}%` }}></div>
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start px-4 sm:px-6 pt-6 sm:pt-8 pb-4 border-b border-slate-100">
+              <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start px-4 sm:px-5 pt-4 sm:pt-5 pb-3 border-b border-slate-100">
                 <div className="flex items-start sm:items-center gap-4 sm:gap-6 min-w-0">
-                  <div className="w-12 h-12 sm:w-16 sm:h-16 bg-indigo-50 rounded-[1rem] sm:rounded-[1.25rem] flex items-center justify-center text-indigo-600 shrink-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 bg-indigo-50 rounded-lg flex items-center justify-center text-indigo-600 shrink-0">
                     {wizardStep === -1 && <Target className="w-6 h-6 sm:w-8 sm:h-8" />}
                     {wizardStep === 1 && <User className="w-6 h-6 sm:w-8 sm:h-8" />}
                     {wizardStep === 2 && <BookOpen className="w-6 h-6 sm:w-8 sm:h-8" />}
@@ -444,7 +444,7 @@ function App() {
                     {wizardStep === 5 && <Award className="w-6 h-6 sm:w-8 sm:h-8" />}
                   </div>
                   <div className="min-w-0">
-                    <h2 className="text-xl sm:text-2xl leading-tight font-extrabold text-slate-950 break-words">
+                    <h2 className="text-lg sm:text-xl leading-tight font-semibold text-slate-950 break-words">
                       {wizardStep === -1 && t('chooseLearningPath')}
                       {wizardStep === 1 && t('scholarlyIdentity')}
                       {wizardStep === 2 && t('academicFramework')}
@@ -464,7 +464,7 @@ function App() {
               </div>
 
               {/* Wizard Steps Content */}
-              <div className="nx-modal-body px-4 sm:px-6 py-5">
+              <div className="nx-modal-body px-4 sm:px-5 py-4">
                 {wizardStep === -1 && (
                   <PathSelector
                     currentPath={selectedLearningPath}
@@ -489,18 +489,18 @@ function App() {
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-10">
                       <div className="space-y-4">
                         <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">{t('fullScholarName')}</label>
-                        <input type="text" value={editForm.name} onChange={e => setEditForm({ ...editForm, name: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-5 sm:px-8 py-4 sm:py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-base sm:text-xl" placeholder={t('fullScholarPlaceholder')} />
+                        <input type="text" value={editForm.name} onChange={e => setEditForm({ ...editForm, name: e.target.value })} className="w-full bg-slate-50 border border-slate-100 px-4 sm:px-5 py-2.5 rounded-lg outline-none focus:ring-2 focus:ring-indigo-600 font-medium text-base" placeholder={t('fullScholarPlaceholder')} />
                       </div>
                       <div className="space-y-4">
                         <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">{t('currentAge')}</label>
-                        <input type="number" value={editForm.age} onChange={e => setEditForm({ ...editForm, age: Number(e.target.value) })} className="w-full bg-slate-50 border border-slate-100 px-5 sm:px-8 py-4 sm:py-5 rounded-3xl outline-none focus:ring-2 focus:ring-indigo-600 font-bold text-base sm:text-xl" />
+                        <input type="number" value={editForm.age} onChange={e => setEditForm({ ...editForm, age: Number(e.target.value) })} className="w-full bg-slate-50 border border-slate-100 px-4 sm:px-5 py-2.5 rounded-lg outline-none focus:ring-2 focus:ring-indigo-600 font-medium text-base" />
                       </div>
                     </div>
                     <div className="space-y-4">
                       <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">{t('currentSchoolYear')}</label>
                       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
                         {[9, 10, 11, 12, 13].map(yr => (
-                          <button key={yr} onClick={() => setEditForm({ ...editForm, yearLevel: yr })} className={`py-4 sm:py-6 rounded-[1.5rem] border font-black text-base sm:text-lg transition-all ${editForm.yearLevel === yr ? 'bg-indigo-950 text-white border-indigo-950 shadow-2xl' : 'bg-slate-50 border-slate-100 text-slate-400 hover:border-indigo-300'}`}>{t('year')} {yr}</button>
+                          <button key={yr} onClick={() => setEditForm({ ...editForm, yearLevel: yr })} className={`py-2.5 rounded-lg border font-semibold text-sm transition-all ${editForm.yearLevel === yr ? 'bg-indigo-950 text-white border-indigo-950 shadow-2xl' : 'bg-slate-50 border-slate-100 text-slate-400 hover:border-indigo-300'}`}>{t('year')} {yr}</button>
                         ))}
                       </div>
                     </div>
@@ -513,9 +513,9 @@ function App() {
                       <label className="text-xs font-bold text-slate-400 uppercase tracking-widest px-1">{t('selectCurriculum')}</label>
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
                         {['NCEA', 'IB', 'Cambridge'].map(sys => (
-                          <button key={sys} onClick={() => setEditForm({ ...editForm, curriculum: sys as CurriculumType })} className={`p-6 sm:p-10 rounded-[2.5rem] border flex flex-col items-center gap-4 sm:gap-6 transition-all ${editForm.curriculum === sys ? 'bg-indigo-50 border-indigo-600 shadow-xl' : 'bg-slate-50 border-slate-100 opacity-60 hover:opacity-100'}`}>
-                            <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center font-black text-xl sm:text-2xl ${editForm.curriculum === sys ? 'bg-indigo-600 text-white' : 'bg-white text-slate-300'}`}>{sys[0]}</div>
-                            <span className={`font-black text-lg sm:text-xl ${editForm.curriculum === sys ? 'text-indigo-950' : 'text-slate-400'}`}>{sys}</span>
+                          <button key={sys} onClick={() => setEditForm({ ...editForm, curriculum: sys as CurriculumType })} className={`p-4 sm:p-5 rounded-xl border flex flex-col items-center gap-3 transition-all ${editForm.curriculum === sys ? 'bg-indigo-50 border-indigo-600 shadow-xl' : 'bg-slate-50 border-slate-100 opacity-60 hover:opacity-100'}`}>
+                            <div className={`w-10 h-10 rounded-lg flex items-center justify-center font-semibold text-lg ${editForm.curriculum === sys ? 'bg-indigo-600 text-white' : 'bg-white text-slate-300'}`}>{sys[0]}</div>
+                            <span className={`font-medium text-sm ${editForm.curriculum === sys ? 'text-indigo-950' : 'text-slate-400'}`}>{sys}</span>
                           </button>
                         ))}
                       </div>
@@ -531,13 +531,13 @@ function App() {
                   <div className="space-y-10 animate-in slide-in-from-right-8 duration-500">
                     {/* Assessment Recommendations Banner */}
                     {assessmentResults?.aiRecommendations && (
-                      <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-[2rem] p-6 border-2 border-indigo-200">
+                      <div className="bg-gradient-to-r from-indigo-50 to-purple-50 rounded-xl p-4 border border-indigo-200">
                         <div className="flex items-start gap-4">
                           <div className="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center flex-shrink-0">
                             <Sparkles className="w-6 h-6 text-white" />
                           </div>
                           <div className="flex-1">
-                            <h4 className="font-bold text-indigo-950 mb-2 text-lg">{t('aiRecommendationsTitle')}</h4>
+                            <h4 className="font-semibold text-indigo-950 mb-1.5 text-base">{t('aiRecommendationsTitle')}</h4>
                             <p className="text-sm text-indigo-700 mb-4">{assessmentResults.aiRecommendations.reasoning}</p>
                             {assessmentResults.aiRecommendations.suggestedUniversities.length > 0 && (
                               <div className="mb-3">
@@ -709,7 +709,7 @@ function App() {
                       </button>
                     </div>
                   ) : (
-                    <button onClick={handleSaveStudent} className="w-full sm:w-auto bg-indigo-600 text-white px-8 sm:px-16 py-4 sm:py-6 rounded-[2rem] font-black text-lg sm:text-xl shadow-2xl hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3 sm:gap-4">{t('finalizeBuild')} <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" /></button>
+                    <button onClick={handleSaveStudent} className="w-full sm:w-auto bg-indigo-600 text-white px-8 sm:px-16 py-4 sm:py-6 rounded-[2rem] font-medium text-sm shadow-2xl hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3 sm:gap-4">{t('finalizeBuild')} <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" /></button>
                   )}
                 </div>
               )}
@@ -723,7 +723,7 @@ function App() {
   // Profile Review View
   if (authState === 'active' && currentView === 'review' && reviewingProfileId) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-8 lg:p-12">
+      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-6 lg:p-8">
         <div className="max-w-7xl mx-auto">
           <ProfileReview
             profileId={reviewingProfileId}
@@ -744,7 +744,7 @@ function App() {
   // Profile History View
   if (authState === 'active' && currentView === 'history' && viewingHistoryFor) {
     return (
-      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-8 lg:p-12">
+      <div className="min-h-screen bg-[#F8FAFC] p-4 sm:p-6 lg:p-8">
         <div className="max-w-7xl mx-auto">
           <ProfileHistory
             studentId={viewingHistoryFor}
@@ -806,7 +806,7 @@ function App() {
           {activeStudent && (
             <>
               <button onClick={() => setActiveStudentId(null)} className="w-full flex items-center gap-4 p-5 rounded-3xl bg-slate-50 hover:bg-white border border-transparent hover:border-slate-100 transition-all group mb-3">
-                <div className={`w-14 h-14 rounded-2xl bg-${activeStudent.profileColor}-600 text-white flex items-center justify-center text-xl font-bold`}>{activeStudent.name[0]}</div>
+                <div className={`w-11 h-11 rounded-xl bg-${activeStudent.profileColor}-600 text-white flex items-center justify-center text-xl font-bold`}>{activeStudent.name[0]}</div>
                 <div className="text-left flex-1 min-w-0"><p className="text-sm font-black text-indigo-950 truncate">{activeStudent.name}</p><p className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">{t('switchScholar')}</p></div>
                 <RefreshCw className="w-4 h-4 text-slate-300 group-hover:rotate-180 transition-all duration-700" />
               </button>

@@ -19,6 +19,7 @@ import { visionRouter } from "./routes/vision.js";
 import paypalRouter from "./routes/paypal.js";
 import gdprRouter from "./routes/gdpr.js";
 import { counsellorRouter } from "./routes/counsellor.js";
+import { connectRedis } from "./config/redis.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { requestLogger } from "./middleware/requestLogger.js";
 import { pool } from "./config/database.js";
@@ -106,6 +107,9 @@ app.use((req, res) => {
 });
 
 // Start server
+// Ensure Redis is connected before accepting AI requests
+await connectRedis();
+
 app.listen(PORT, () => {
   console.log(`Nexpert API server running on port ${PORT}`);
   console.log(`Environment: ${process.env.NODE_ENV || "development"}`);

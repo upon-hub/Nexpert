@@ -53,6 +53,9 @@ export async function incrementRateLimit(key: string, windowSeconds: number): Pr
   if (redisDisabled || (process.env.NODE_ENV !== 'production' && !redis.isReady)) {
     return 1;
   }
+  if (!redis.isOpen) {
+    await connectRedis();
+  }
   const count = await redis.incr(`ratelimit:${key}`);
   if (count === 1) {
     await redis.expire(`ratelimit:${key}`, windowSeconds);

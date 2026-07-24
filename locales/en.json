@@ -163,5 +163,7 @@
     "year13Student": "Year 13 Student",
     "parent": "Parent",
     "ibStudent": "IB Student"
-  }
+  },
+  "collapseSidebar": "Collapse",
+  "expandSidebar": "Expand sidebar"
 }

@@ -11,7 +11,9 @@ export default defineConfig(({ mode }) => {
       },
       plugins: [react()],
       define: {
-        'import.meta.env.VITE_API_URL': JSON.stringify(env.VITE_API_URL || 'http://localhost:3001/api'),
+        'import.meta.env.VITE_API_URL': JSON.stringify(
+          env.VITE_API_URL || (mode === 'production' ? '/api' : 'http://localhost:3001/api')
+        ),
       },
       resolve: {
         alias: {

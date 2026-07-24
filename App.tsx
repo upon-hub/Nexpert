@@ -6,11 +6,13 @@ import { UNIVERSITY_DB } from './services/universityData';
 import { useAuth } from './context/AuthContext';
 import { authApi } from './services/apiClient';
 import AIPlanner from './components/AIPlanner';
+import EmptyDashboardState from './components/dashboard/EmptyDashboardState';
 import Registration from './components/Registration';
 import { LandingPage } from './components/landing/LandingPage';
 import AssessmentTeaser from './components/landing/AssessmentTeaser';
 import ProfileManager from './components/ProfileManager';
 import AssessmentWizard from './components/AssessmentWizard';
+import ProfileAssessmentModal from './components/dashboard/ProfileAssessmentModal';
 import ProfileReview from './components/ProfileReview';
 import ProfileHistory from './components/ProfileHistory';
 import { profileHistoryService } from './services/profileHistoryService';
@@ -210,6 +212,7 @@ function App() {
   const [reviewingProfileId, setReviewingProfileId] = useState<string | null>(null);
   const [viewingHistoryFor, setViewingHistoryFor] = useState<string | null>(null);
   const [assessmentResults, setAssessmentResults] = useState<AssessmentProfile | null>(null);
+  const [assessmentProfileId, setAssessmentProfileId] = useState<string | null>(null);
   const [showAssessment, setShowAssessment] = useState(false);
 
   const [loginEmail, setLoginEmail] = useState('');
@@ -614,6 +617,28 @@ function App() {
 
       {activeStudent && currentView !== 'review' && currentView !== 'history' && (
         <AIPlanner key={activeStudentId} student={activeStudent} activeView={currentView} />
+      )}
+
+      {!activeStudent && ['roadmap', 'term', 'weekly', 'system'].includes(currentView) && (
+        <EmptyDashboardState
+          view={currentView as 'roadmap' | 'term' | 'weekly' | 'system'}
+          isParent={portalType === 'parent'}
+          onCreateProfile={() => {
+            setIsAddingNew(true);
+            setWizardStep(-1);
+          }}
+          onTakeAssessment={() => {
+            setIsAddingNew(true);
+            setWizardStep(0);
+          }}
+        />
+      )}
+
+      {assessmentProfileId && (
+        <ProfileAssessmentModal
+          profile={students.find(s => s.id === assessmentProfileId)!}
+          onClose={() => setAssessmentProfileId(null)}
+        />
       )}
 
       {wizardOpen && (

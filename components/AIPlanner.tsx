@@ -3,6 +3,7 @@ import { generateStrategicPlan, chatWithCounselor } from '../services/geminiServ
 import { StudentProfile, AIResponse } from '../types';
 import Dashboard from './Dashboard';
 import { SystemGuide } from './SystemGuide';
+import RoadmapOverview from './dashboard/RoadmapOverview';
 import { Sparkles, Loader2, Calendar, Send, Activity, Clock, Zap, Flag, Award, BookOpen, RefreshCw, ChevronRight } from 'lucide-react';
 import { Card, CardHeader, CardBody, CardFooter } from './ui/Card';
 
@@ -86,12 +87,11 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
     );
   }
 
-  if (!plan) return null;
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_320px] gap-5">
        <div className="min-w-0">
-          {activeView === 'roadmap' && <Dashboard student={student} plan={plan} />}
+          {activeView === 'roadmap' && <RoadmapOverview student={student} plan={plan} />}
           {activeView === 'system' && <SystemGuide />}
           {activeView === 'term' && (
              <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">

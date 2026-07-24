@@ -7,14 +7,16 @@ import {
   PlusCircle, Edit2, Trash2, Eye, Copy, Calendar, CheckCircle, 
   Clock, Target, MapPin, ChevronRight, User, Users, GraduationCap
 } from 'lucide-react';
+import ProfileCompletionChecklist from './dashboard/ProfileCompletionChecklist';
 
 interface ProfileManagerProps {
   onSelectProfile: (profileId: string) => void;
   onEditProfile: (profileId: string) => void;
   onAddNew: () => void;
+  onRunAssessment?: (profileId: string) => void;
 }
 
-const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEditProfile, onAddNew }) => {
+const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEditProfile, onAddNew, onRunAssessment }) => {
   const { user } = useAuth();
   const [profiles, setProfiles] = useState<StudentProfile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -240,6 +242,17 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
                       </div>
                     )}
                   </div>
+
+                  {/* Completion Checklist */}
+                  {(completion < 100 || !profile.assessmentProfile) && (
+                    <div className="pt-2">
+                      <ProfileCompletionChecklist
+                        profile={profile}
+                        onEdit={() => onEditProfile(profile.id)}
+                        onAssess={() => onRunAssessment && onRunAssessment(profile.id)}
+                      />
+                    </div>
+                  )}
 
                   {/* Revision Info */}
                   {latestRevision && (

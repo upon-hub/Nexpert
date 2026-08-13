@@ -6,7 +6,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
-## [Unreleased] - 2026-07-09
+## [Unreleased] - 2026-08-13
+
+### Added — System administration console
+- **`/admin` console** (`components/admin/`) — tabs for Overview, Users, Subscriptions, Email & SMTP, AI models, AI usage and the Audit log. Replaces the old `/admin/ai` page, which now redirects.
+- **Role-based access** — new `users.role` enum (`user` → `support` → `admin` → `superadmin`), checked against the database on every `/api/admin` request. `support` is read-only; `superadmin` is required for role changes and erasure. `ADMIN_EMAILS` is now only a migration-time bootstrap, not an authorization source.
+- **Multi-factor authentication** — TOTP (RFC 6238) implemented on `node:crypto` with no new dependency, single-use bcrypt-hashed backup codes, replay protection on the accepted step, and AES-256-GCM encrypted seeds. Two-step login (`POST /api/auth/login` → `POST /api/auth/login/mfa`), self-service at `/security`, and enforcement on admin sessions in production (`REQUIRE_ADMIN_MFA`).
+- **User management** — search/filter accounts (student + parent), create-and-invite, edit, change email with re-verification, trigger password resets, revoke sessions, clear lockouts, reset a lost second factor, change roles, deactivate, and superadmin-only anonymisation for erasure requests.
+- **Subscription overrides** — grant or change a tier locally with a mandatory reason; responses state plainly that nothing changes at Stripe/PayPal.
+- **SMTP management** — CRUD for SMTP profiles with connection and send tests, plus a dependency-free SMTP client (`smtpService.ts`) supporting STARTTLS, implicit TLS and AUTH PLAIN/LOGIN. Transactional email now prefers a configured SMTP profile, falling back to Resend.
+- **AI governance** — enable/disable providers, register models with pricing and context limits, per-feature routing validated against registered models, platform-wide and per-user token/cost reporting, and per-user quotas (daily requests, monthly tokens/cost, AI on-off) enforced by the rate limiter.
+- **Audit trail** — `admin_audit_log` records every admin change and every deliberate unmasking of personal data, with PII-masked labels and secrets redacted from metadata.
+- **`npm run verify:admin`** — 40 end-to-end assertions (MFA enforcement, role checks, masking, session revocation, secret storage, routing validation) against a throwaway embedded Postgres.
+
+### Security
+- **Coupon administration was open to any Family subscriber** — `GET/POST/PATCH/DELETE /api/coupons` were gated on `requireTier('family')`, letting any paying customer mint 100%-off codes. They now require the `admin` role.
+- **SMTP passwords were stored verbatim** — the old endpoint accepted a client-supplied `encryptedPassword` and wrote it to the database unchanged. Passwords are now AES-256-GCM encrypted server-side and are never returned by the API; the legacy column is deprecated and no longer written.
+- **Password-reset, email-verification and counsellor session tokens are now stored as SHA-256 hashes**, so a database read can no longer be replayed into an account takeover. Tokens issued before the migration are invalidated.
+- **Sessions can now be revoked** — JWTs carry a `tokenVersion` claim checked against the database; password resets, password changes, email changes, deactivation, role changes and admin-forced logout all invalidate outstanding tokens.
+- **JWT verification pins HS256**, closing off algorithm-confusion and `alg: none` attempts.
+- **Per-account login lockout** — 8 failed attempts trigger a 15-minute cool-off, complementing the existing per-IP limiter.
+- **Transactional emails escape interpolated user data** — a display name was previously injected into email HTML unescaped.
+- **Counsellor endpoints no longer return internal error messages** to the client.
+- **PII posture** — admin list and detail views are masked by default; revealing is audited. Email addresses are masked in server logs and audit metadata, and secrets are redacted from anything written to the audit log.
+
+### Changed
+- Root `tsconfig.json` now excludes `api/`, `workers/` and `deploy/` — those have their own configs and were being type-checked under browser settings.
+- `npm run demo:reset` / `live:reset` include the new `db:migrate:admin` step.
+
+---
+## [2026-07-09]
 
 ### Added — Vision Support (Azure Foundry gpt-5-nano)
 - **POST /api/vision/analyze endpoint** (commit d10f5bb) — accepts multipart/form-data image upload + optional prompt, converts to base64, sends to Azure Foundry gpt-5-nano ($0.05/1M tokens) for analysis. Returns {analysis, model}. 100x cheaper than GPT-5.5 for image tasks.

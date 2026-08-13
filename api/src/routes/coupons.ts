@@ -1,7 +1,8 @@
 import { Router, Request, Response } from 'express';
 import { z } from 'zod';
 import { query } from '../config/database.js';
-import { authenticateToken, AuthRequest, requireTier } from '../middleware/auth.js';
+import { authenticateToken, AuthRequest } from '../middleware/auth.js';
+import { requireAdmin } from '../middleware/adminAuth.js';
 import { applyDynamicUpdate } from '../db/queries.js';
 import { COUPONS_UPDATE_FIELD_MAP } from '../db/fieldMaps.js';
 
@@ -108,11 +109,12 @@ couponsRouter.post('/redeem', authenticateToken, async (req: AuthRequest, res: R
   }
 });
 
-// Admin routes for coupon management (premium/family users only for now)
-// In production, you'd want proper admin roles
+// Admin routes for coupon management. These were previously gated on
+// requireTier('family'), which let any paying family subscriber mint 100%-off
+// codes; they now require the admin role.
 
 // List all coupons (admin)
-couponsRouter.get('/', authenticateToken, requireTier('family'), async (req: AuthRequest, res: Response) => {
+couponsRouter.get('/', authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
   try {
     const result = await query(
       `SELECT c.*, COUNT(cr.id) as redemption_count
@@ -130,7 +132,7 @@ couponsRouter.get('/', authenticateToken, requireTier('family'), async (req: Aut
 });
 
 // Create coupon (admin)
-couponsRouter.post('/', authenticateToken, requireTier('family'), async (req: AuthRequest, res: Response) => {
+couponsRouter.post('/', authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
   try {
     const couponSchema = z.object({
       code: z.string().min(3).max(20),
@@ -183,7 +185,7 @@ couponsRouter.post('/', authenticateToken, requireTier('family'), async (req: Au
 });
 
 // Update coupon (admin)
-couponsRouter.patch('/:id', authenticateToken, requireTier('family'), async (req: AuthRequest, res: Response) => {
+couponsRouter.patch('/:id', authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
   try {
     const { id } = req.params;
 
@@ -225,7 +227,7 @@ couponsRouter.patch('/:id', authenticateToken, requireTier('family'), async (req
 });
 
 // Delete coupon (admin)
-couponsRouter.delete('/:id', authenticateToken, requireTier('family'), async (req: AuthRequest, res: Response) => {
+couponsRouter.delete('/:id', authenticateToken, requireAdmin, async (req: AuthRequest, res: Response) => {
   try {
     const { id } = req.params;
 

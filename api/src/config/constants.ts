@@ -16,6 +16,15 @@ export const JWT_EXPIRY_REMEMBER_ME = '14d';
 export const COOKIE_MAX_AGE_DEFAULT_MS = 7 * 24 * 60 * 60 * 1000;
 export const COOKIE_MAX_AGE_REMEMBER_ME_MS = 14 * 24 * 60 * 60 * 1000;
 
+// ===== Multi-factor authentication =====
+/** How long the intermediate token from step 1 of login stays usable. */
+export const MFA_CHALLENGE_EXPIRY = '5m';
+export const MFA_BACKUP_CODE_COUNT = 10;
+
+// ===== Account lockout =====
+export const LOGIN_MAX_FAILED_ATTEMPTS = 8;
+export const LOGIN_LOCKOUT_MS = 15 * 60 * 1000;
+
 // ===== AI orchestrator =====
 export const CIRCUIT_BREAKER_FAILURE_THRESHOLD = 3;
 export const CIRCUIT_BREAKER_OPEN_MS = 5 * 60 * 1000;

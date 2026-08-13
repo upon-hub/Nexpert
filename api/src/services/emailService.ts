@@ -1,5 +1,7 @@
 import { Resend } from 'resend';
 import dotenv from 'dotenv';
+import { escapeHtml, maskEmail } from '../lib/pii.js';
+import { loadSmtpConfig, sendViaSmtp } from './smtpService.js';
 
 dotenv.config();
 
@@ -14,11 +16,30 @@ interface EmailOptions {
   text?: string;
 }
 
+/**
+ * Delivery order: an admin-configured default SMTP profile wins, then the
+ * Resend API, then a redacted dev-mode log. Every template below escapes the
+ * user-supplied values it interpolates — a display name is untrusted markup.
+ */
 async function sendEmail(options: EmailOptions) {
+  const smtpConfig = await loadSmtpConfig().catch((err) => {
+    console.error('Failed to load SMTP profile, falling back to Resend:', err);
+    return null;
+  });
+
+  if (smtpConfig) {
+    try {
+      await sendViaSmtp(smtpConfig, options);
+      return { success: true, transport: 'smtp' as const };
+    } catch (error) {
+      console.error(`SMTP delivery failed for ${maskEmail(options.to)}, falling back to Resend:`, error);
+    }
+  }
+
   if (!process.env.RESEND_API_KEY) {
     // Redact PII in dev logs: do not log recipient or full body
     console.log('Email would be sent (dev mode):', {
-      to: options.to ? `${options.to.slice(0, 3)}***@***` : undefined,
+      to: maskEmail(options.to),
       subject: options.subject,
       bodyLength: options.html?.length ?? 0,
     });
@@ -34,11 +55,16 @@ async function sendEmail(options: EmailOptions) {
       text: options.text,
     });
 
-    return { success: true, id: result.data?.id };
+    return { success: true, id: result.data?.id, transport: 'resend' as const };
   } catch (error) {
     console.error('Failed to send email:', error);
     return { success: false, error };
   }
+}
+
+/** Exposed so the admin console can send a test message through a profile. */
+export async function sendRawEmail(options: EmailOptions) {
+  return sendEmail(options);
 }
 
 // Email templates
@@ -64,7 +90,7 @@ export async function sendWelcomeEmail(email: string, name: string) {
           <h1>Welcome to Nexpert!</h1>
         </div>
         <div class="content">
-          <p>Hi ${name},</p>
+          <p>Hi ${escapeHtml(name)},</p>
           <p>Thank you for joining Nexpert! We're excited to help you plan your academic journey and achieve your university goals.</p>
           <p>Here's what you can do next:</p>
           <ul>
@@ -114,7 +140,7 @@ export async function sendPasswordResetEmail(email: string, name: string, resetT
           <h1>Password Reset</h1>
         </div>
         <div class="content">
-          <p>Hi ${name},</p>
+          <p>Hi ${escapeHtml(name)},</p>
           <p>We received a request to reset your Nexpert password. Click the button below to create a new password:</p>
           <p style="text-align: center;">
             <a href="${resetUrl}" class="button">Reset Password</a>
@@ -164,8 +190,8 @@ export async function sendReferralRewardEmail(
           <h1>Referral Reward!</h1>
         </div>
         <div class="content">
-          <p>Hi ${name},</p>
-          <p>Great news! ${referredName} just subscribed using your referral link.</p>
+          <p>Hi ${escapeHtml(name)},</p>
+          <p>Great news! ${escapeHtml(referredName)} just subscribed using your referral link.</p>
           <div class="reward-box">
             <h2>${rewardMonths} Free Month${rewardMonths > 1 ? 's' : ''}</h2>
             <p>Added to your subscription!</p>
@@ -215,13 +241,13 @@ export async function sendSubscriptionConfirmationEmail(
           <h1>Subscription Confirmed!</h1>
         </div>
         <div class="content">
-          <p>Hi ${name},</p>
-          <p>Thank you for subscribing to Nexpert ${tier}!</p>
+          <p>Hi ${escapeHtml(name)},</p>
+          <p>Thank you for subscribing to Nexpert ${escapeHtml(tier)}!</p>
           <div class="subscription-box">
-            <p><strong>Plan:</strong> Nexpert ${tier}</p>
-            <p><strong>Next billing date:</strong> ${endDate}</p>
+            <p><strong>Plan:</strong> Nexpert ${escapeHtml(tier)}</p>
+            <p><strong>Next billing date:</strong> ${escapeHtml(endDate)}</p>
           </div>
-          <p>You now have access to all ${tier} features. Here's what you can do:</p>
+          <p>You now have access to all ${escapeHtml(tier)} features. Here's what you can do:</p>
           <ul>
             <li>Unlimited AI chatbot conversations</li>
             <li>Strategic plan generation</li>
@@ -268,7 +294,7 @@ export async function sendEmailVerificationEmail(email: string, name: string, ve
           <h1>Verify Your Email</h1>
         </div>
         <div class="content">
-          <p>Hi ${name},</p>
+          <p>Hi ${escapeHtml(name)},</p>
           <p>Please verify your email address by clicking the button below:</p>
           <p style="text-align: center;">
             <a href="${verifyUrl}" class="button">Verify Email</a>
@@ -312,7 +338,7 @@ export async function sendDataExportReady(email: string, name: string) {
           <h1>Data Export Ready</h1>
         </div>
         <div class="content">
-          <p>Hi ${name},</p>
+          <p>Hi ${escapeHtml(name)},</p>
           <p>Your data export is ready. Download link expires in 7 days.</p>
           <p style="text-align: center;">
             <a href="${process.env.FRONTEND_URL}/settings/privacy" class="button">Download Data</a>

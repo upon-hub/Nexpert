@@ -71,6 +71,9 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:-re_live_placeholder_unused}
       FROM_EMAIL: ${FROM_EMAIL:-noreply@nexpert.co.nz}
       ADMIN_EMAILS: ${ADMIN_EMAILS:-admin@nexpert.co.nz}
+      # Required before SMTP passwords or MFA seeds can be stored.
+      # Generate with: openssl rand -hex 32
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?ENCRYPTION_KEY must be set}
       PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-paypal-live-placeholder-client-id}
       PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-paypal-live-placeholder-client-secret}
       PAYPAL_WEBHOOK_ID: ${PAYPAL_WEBHOOK_ID:-paypal-live-placeholder-webhook}

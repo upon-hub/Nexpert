@@ -15,10 +15,12 @@ async function seed() {
       const passwordHash = await bcrypt.hash('TestPassword123', 10);
 
       // Admin/test user
+      // Seeded as superadmin so a fresh install has exactly one account that
+      // can reach /api/admin. Change the password before exposing the instance.
       const adminResult = await client.query(
-        `INSERT INTO users (email, password_hash, name, account_type, email_verified)
-         VALUES ($1, $2, $3, $4, $5)
-         ON CONFLICT (email) DO NOTHING
+        `INSERT INTO users (email, password_hash, name, account_type, email_verified, role)
+         VALUES ($1, $2, $3, $4, $5, 'superadmin')
+         ON CONFLICT (email) DO UPDATE SET role = 'superadmin'
          RETURNING id`,
         ['admin@nexpert.co.nz', passwordHash, 'Admin User', 'parent', true]
       );
@@ -43,10 +45,14 @@ async function seed() {
           [adminId, 'ADMIN2025']
         );
 
-        // Create a test student profile
+        // Create a test student profile. The admin upsert above always returns a
+        // row, so this has to be idempotent or re-seeding duplicates the student.
         await client.query(
           `INSERT INTO student_profiles (user_id, parent_id, name, age, school, curriculum, current_year_level, target_year_level, interests, target_universities)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)`,
+           SELECT $1, $2, $3, $4, $5, $6, $7, $8, $9, $10
+            WHERE NOT EXISTS (
+              SELECT 1 FROM student_profiles WHERE user_id = $1 AND name = $3
+            )`,
           [
             adminId,
             adminId,
@@ -90,15 +96,22 @@ async function seed() {
       );
 
       await client.query(
-        `INSERT INTO ai_models (provider_name, model_name, cost_tier, max_context_tokens, enabled, capabilities)
+        `INSERT INTO ai_models (provider_name, model_name, display_name, cost_tier, max_context_tokens,
+                                enabled, capabilities, input_cost_per_1k, output_cost_per_1k)
          VALUES
-           ('azure_openai', 'gpt-5.4-nano', 'BASIC', 128000, true, '{"responses_api": true, "json": true}'::jsonb),
-           ('azure_openai', 'gpt-5.4-mini', 'BASIC', 128000, true, '{"responses_api": true, "json": true, "chat": true}'::jsonb)
+           ('azure_openai', 'gpt-5.4-nano', 'GPT-5.4 nano', 'BASIC', 128000, true, '{"responses_api": true, "json": true}'::jsonb, NULL, NULL),
+           ('azure_openai', 'gpt-5.4-mini', 'GPT-5.4 mini', 'BASIC', 128000, true, '{"responses_api": true, "json": true, "chat": true}'::jsonb, NULL, NULL),
+           ('gemini', 'gemini-2.0-flash', 'Gemini 2.0 Flash', 'BASIC', 1000000, true, '{"json": true, "chat": true}'::jsonb, 0.000075, 0.0003),
+           ('openai', 'gpt-4o-mini', 'GPT-4o mini', 'BASIC', 128000, true, '{"json": true, "chat": true}'::jsonb, 0.00015, 0.0006),
+           ('claude', 'claude-3-haiku-20240307', 'Claude 3 Haiku', 'BASIC', 200000, true, '{"chat": true}'::jsonb, 0.00025, 0.00125)
          ON CONFLICT (provider_name, model_name) DO UPDATE SET
+           display_name = EXCLUDED.display_name,
            cost_tier = EXCLUDED.cost_tier,
            max_context_tokens = EXCLUDED.max_context_tokens,
            enabled = EXCLUDED.enabled,
            capabilities = EXCLUDED.capabilities,
+           input_cost_per_1k = EXCLUDED.input_cost_per_1k,
+           output_cost_per_1k = EXCLUDED.output_cost_per_1k,
            updated_at = NOW()`
       );
 
@@ -119,7 +132,16 @@ async function seed() {
            updated_at = NOW()`
       );
 
-      console.log('Seeded AI providers, models and routing policies');
+      await client.query(
+        `INSERT INTO system_settings (key, value, description)
+         VALUES
+           ('ai.default_provider', '"azure_openai"'::jsonb, 'Provider used when a feature has no routing policy'),
+           ('ai.default_model', '"gpt-5.4-mini"'::jsonb, 'Model used when a feature has no routing policy'),
+           ('ai.monthly_budget_usd', '500'::jsonb, 'Soft platform-wide monthly AI budget, surfaced in the admin console')
+         ON CONFLICT (key) DO NOTHING`
+      );
+
+      console.log('Seeded AI providers, models, routing policies and system settings');
 
       await client.query('COMMIT');
       console.log('Database seeding completed successfully!');

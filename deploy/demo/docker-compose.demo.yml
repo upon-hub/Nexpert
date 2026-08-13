@@ -65,6 +65,10 @@ services:
       RESEND_API_KEY: ${RESEND_API_KEY:-re_demo_unused}
       FROM_EMAIL: ${FROM_EMAIL:-demo@nexpert.local}
       ADMIN_EMAILS: ${ADMIN_EMAILS:-demo@nexpert.nz}
+      # Encrypts SMTP passwords and TOTP seeds. Rotate for anything but a demo.
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-demo-encryption-key-not-for-production-rotate-me-32chars}
+      # Second factor is off for the throwaway demo stack; on by default in production.
+      REQUIRE_ADMIN_MFA: ${REQUIRE_ADMIN_MFA:-false}
       PAYPAL_CLIENT_ID: demo
       PAYPAL_CLIENT_SECRET: demo
       PAYPAL_WEBHOOK_ID: demo

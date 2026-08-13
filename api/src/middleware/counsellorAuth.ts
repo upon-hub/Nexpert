@@ -5,6 +5,7 @@
  */
 import { Request, Response, NextFunction } from 'express';
 import { pool } from '../config/database.js';
+import { hashSecret } from '../lib/crypto.js';
 
 export interface CounsellorUser {
   id: string;
@@ -36,7 +37,7 @@ export async function authenticateCounsellor(
        FROM counsellor_sessions cs
        JOIN counsellor_users cu ON cu.id = cs.counsellor_id
        WHERE cs.token = $1`,
-      [token]
+      [hashSecret(token)]
     );
 
     if (result.rows.length === 0) {

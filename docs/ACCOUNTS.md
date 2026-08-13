@@ -59,6 +59,7 @@ Legend:
 Set via `cd workers && npx wrangler secret put <NAME>`:
 
 - `JWT_SECRET`, `FRONTEND_URL`
+- `ENCRYPTION_KEY` — AES-256-GCM key for SMTP passwords and MFA seeds (`openssl rand -hex 32`). Rotating it makes existing stored SMTP passwords and TOTP enrolments unreadable, so re-enter them after a rotation.
 - `RESEND_API_KEY`, `FROM_EMAIL`
 - `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `STRIPE_*_PRICE_ID`
 - `GEMINI_API_KEY` (+ `OPENAI_API_KEY`, `CLAUDE_API_KEY` when added)

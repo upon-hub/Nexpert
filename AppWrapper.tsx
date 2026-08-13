@@ -22,7 +22,8 @@ const ReferralLanding = lazy(() => import('./components/referral/ReferralLanding
 const ReferralDashboard = lazy(() => import('./components/referral/ReferralDashboard').then((m) => ({ default: m.ReferralDashboard })));
 const PricingPage = lazy(() => import('./components/billing/PricingPage').then((m) => ({ default: m.PricingPage })));
 const BillingDashboard = lazy(() => import('./components/billing/BillingDashboard').then((m) => ({ default: m.BillingDashboard })));
-const AdminAISettings = lazy(() => import('./components/admin/AdminAISettings'));
+const AdminConsole = lazy(() => import('./components/admin/AdminConsole'));
+const SecuritySettings = lazy(() => import('./components/auth/SecuritySettings'));
 const CounsellorApp = lazy(() => import('./components/counsellor/CounsellorApp'));
 
 function FullPageSpinner() {
@@ -143,15 +144,25 @@ function BillingRoute() {
   const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-gray-50">
-      <BillingDashboard onUpgrade={() => navigate('/pricing')} onAdminAi={() => navigate('/admin/ai')} />
+      <BillingDashboard onUpgrade={() => navigate('/pricing')} onAdminAi={() => navigate('/admin')} />
     </div>
   );
 }
 
-function AdminAIRoute() {
+function AdminRoute() {
+  const navigate = useNavigate();
   return (
     <div className="min-h-screen bg-gray-50">
-      <AdminAISettings />
+      <AdminConsole onExit={() => navigate('/')} />
+    </div>
+  );
+}
+
+function SecurityRoute() {
+  const navigate = useNavigate();
+  return (
+    <div className="min-h-screen bg-gray-50">
+      <SecuritySettings onBack={() => navigate('/')} />
     </div>
   );
 }
@@ -209,7 +220,10 @@ function RouteTree() {
         <Route element={<RequireAuth />}>
           <Route path="/billing" element={<BillingRoute />} />
           <Route path="/referrals" element={<ReferralsRoute />} />
-          <Route path="/admin/ai" element={<AdminAIRoute />} />
+          <Route path="/admin" element={<AdminRoute />} />
+          {/* The AI settings page folded into the console; keep the old link working. */}
+          <Route path="/admin/ai" element={<Navigate to="/admin" replace />} />
+          <Route path="/security" element={<SecurityRoute />} />
         </Route>
 
         {/* Counsellor MVP — uses its own session token, independent of consumer AuthContext */}

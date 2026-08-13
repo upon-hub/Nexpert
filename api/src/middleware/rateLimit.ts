@@ -2,8 +2,50 @@ import { Response, NextFunction } from 'express';
 import { AuthRequest } from './auth.js';
 import { incrementRateLimit } from '../config/redis.js';
 import { TIER_LIMITS } from '../config/stripe.js';
+import { query } from '../config/database.js';
 
-// AI request rate limiting based on subscription tier
+interface UserAiQuota {
+  daily_request_limit: number | null;
+  monthly_token_limit: string | null;
+  monthly_cost_limit_usd: string | null;
+  ai_disabled: boolean;
+}
+
+/**
+ * Per-user overrides set in the admin console. A missing row means "tier
+ * defaults apply"; a lookup failure is treated the same way so a database blip
+ * cannot lock every user out of AI.
+ */
+async function loadQuota(userId: string): Promise<UserAiQuota | null> {
+  try {
+    const result = await query(
+      `SELECT daily_request_limit, monthly_token_limit, monthly_cost_limit_usd, ai_disabled
+         FROM ai_user_quotas WHERE user_id = $1`,
+      [userId],
+    );
+    return result.rows[0] ?? null;
+  } catch (err) {
+    console.error('Failed to load AI quota override:', err);
+    return null;
+  }
+}
+
+/** Month-to-date spend, used only when a monthly cap is configured. */
+async function monthToDateUsage(userId: string): Promise<{ tokens: number; costUsd: number }> {
+  const result = await query(
+    `SELECT COALESCE(SUM(tokens_input + tokens_output), 0)::bigint AS tokens,
+            COALESCE(SUM(cost_estimate), 0)::numeric AS cost
+       FROM ai_usage
+      WHERE user_id = $1 AND created_at >= DATE_TRUNC('month', NOW())`,
+    [userId],
+  );
+  return {
+    tokens: Number(result.rows[0]?.tokens ?? 0),
+    costUsd: Number(result.rows[0]?.cost ?? 0),
+  };
+}
+
+// AI request rate limiting based on subscription tier, with admin overrides.
 export async function aiRateLimit(
   req: AuthRequest,
   res: Response,
@@ -17,13 +59,43 @@ export async function aiRateLimit(
   const tier = req.user.subscriptionTier;
   const key = `ai:${userId}:${new Date().toISOString().split('T')[0]}`;
 
+  const quota = await loadQuota(userId);
+
+  if (quota?.ai_disabled) {
+    return res.status(403).json({
+      error: 'AI features are disabled on this account. Contact support if you think this is wrong.',
+    });
+  }
+
+  const tierLimit = tier === 'family'
+    ? TIER_LIMITS.family.aiRequestsPerDay
+    : tier === 'premium'
+      ? TIER_LIMITS.premium.aiRequestsPerDay
+      : TIER_LIMITS.free.aiRequestsPerDay;
+  const limit = quota?.daily_request_limit ?? tierLimit;
+
+  // Monthly caps are checked before the counter is incremented so a blocked
+  // request doesn't also consume today's allowance.
+  if (quota && (quota.monthly_token_limit || quota.monthly_cost_limit_usd)) {
+    try {
+      const mtd = await monthToDateUsage(userId);
+      const tokenCap = quota.monthly_token_limit ? Number(quota.monthly_token_limit) : null;
+      const costCap = quota.monthly_cost_limit_usd ? Number(quota.monthly_cost_limit_usd) : null;
+
+      if ((tokenCap !== null && mtd.tokens >= tokenCap) || (costCap !== null && mtd.costUsd >= costCap)) {
+        return res.status(429).json({
+          error: 'Monthly AI allowance reached for this account.',
+          monthlyTokenLimit: tokenCap,
+          monthlyCostLimitUsd: costCap,
+        });
+      }
+    } catch (err) {
+      console.error('Monthly AI quota check failed:', err);
+    }
+  }
+
   try {
     const count = await incrementRateLimit(key, 86400); // 24 hours
-    const limit = tier === 'family'
-      ? TIER_LIMITS.family.aiRequestsPerDay
-      : tier === 'premium'
-        ? TIER_LIMITS.premium.aiRequestsPerDay
-        : TIER_LIMITS.free.aiRequestsPerDay;
 
     res.setHeader('X-RateLimit-Limit', limit);
     res.setHeader('X-RateLimit-Remaining', Math.max(0, limit - count));

@@ -12,12 +12,14 @@
     "db:migrate:ai": "tsx src/db/migrate-ai.ts",
     "db:migrate:doors": "tsx src/db/migrate-doors.ts",
     "db:migrate:counsellor": "tsx src/db/migrate-counsellor.ts",
+    "db:migrate:admin": "tsx src/db/migrate-admin.ts",
     "db:seed": "tsx src/db/seed.ts",
     "db:seed:doors": "tsx src/db/seed-doors.ts",
     "db:seed:demo": "tsx src/db/seed-demo-cohort.ts",
-    "demo:reset": "npm run db:migrate && npm run db:migrate:ai && npm run db:migrate:doors && npm run db:migrate:counsellor && npm run db:seed:doors && npm run db:seed:demo",
-    "live:reset": "npm run db:migrate && npm run db:migrate:ai && npm run db:migrate:doors && npm run db:migrate:counsellor && npm run db:seed:doors && npm run db:seed",
-    "verify:doors": "tsx scripts/verify-doors-engine.ts"
+    "demo:reset": "npm run db:migrate && npm run db:migrate:ai && npm run db:migrate:doors && npm run db:migrate:counsellor && npm run db:migrate:admin && npm run db:seed:doors && npm run db:seed:demo",
+    "live:reset": "npm run db:migrate && npm run db:migrate:ai && npm run db:migrate:doors && npm run db:migrate:counsellor && npm run db:migrate:admin && npm run db:seed:doors && npm run db:seed",
+    "verify:doors": "tsx scripts/verify-doors-engine.ts",
+    "verify:admin": "tsx scripts/verify-admin-api.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.92.0",

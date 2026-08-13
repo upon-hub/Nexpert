@@ -14,7 +14,7 @@ import { couponsRouter } from "./routes/coupons.js";
 import { profilesRouter } from "./routes/profiles.js";
 import { assessmentsRouter } from "./routes/assessments.js";
 import { aiRouter } from "./routes/ai.js";
-import { aiConfigRouter } from "./routes/aiConfig.js";
+import { adminRouter } from "./routes/admin/index.js";
 import { visionRouter } from "./routes/vision.js";
 import paypalRouter from "./routes/paypal.js";
 import gdprRouter from "./routes/gdpr.js";
@@ -56,6 +56,7 @@ const authLimiter = rateLimit({
 app.use("/api/auth/login", authLimiter);
 app.use("/api/auth/register", authLimiter);
 app.use("/api/auth/forgot-password", authLimiter);
+app.use("/api/auth/reset-password", authLimiter);
 
 // Webhook routes need the raw request body for signature verification, so they
 // must be mounted before express.json().
@@ -92,7 +93,7 @@ app.use("/api/profiles", profilesRouter);
 app.use("/api/profiles", assessmentsRouter);
 app.use("/api/ai", aiRouter);
 app.use("/api/vision", visionRouter);
-app.use("/api/admin", aiConfigRouter);
+app.use("/api/admin", adminRouter);
 app.use("/api/paypal", paypalRouter);
 app.use("/api/gdpr", gdprRouter);
 app.use("/api/counsellor", counsellorRouter);

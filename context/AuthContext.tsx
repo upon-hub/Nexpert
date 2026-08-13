@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import type { AuthUser, LoginCredentials, RegisterData, SubscriptionTier } from '../types';
+import type { AuthUser, LoginCredentials, LoginResult, RegisterData, SubscriptionTier, UserRole } from '../types';
+import { isMfaChallenge } from '../types';
 import { authApi } from '../services/apiClient';
 
 interface AuthContextType {
@@ -7,7 +8,15 @@ interface AuthContextType {
   isLoading: boolean;
   isAuthenticated: boolean;
   subscriptionTier: SubscriptionTier;
-  login: (credentials: LoginCredentials) => Promise<void>;
+  role: UserRole;
+  /** Any role that can reach /admin — the server still decides what they may do there. */
+  isAdmin: boolean;
+  /**
+   * Resolves to the raw result: a challenge when the account has a second
+   * factor, otherwise the session (already applied to context).
+   */
+  login: (credentials: LoginCredentials) => Promise<LoginResult>;
+  completeMfaLogin: (mfaToken: string, code: string, rememberMe?: boolean) => Promise<void>;
   loginWithGoogle: (idToken: string, rememberMe?: boolean) => Promise<void>;
   loginWithApple: (idToken: string, name?: string, rememberMe?: boolean) => Promise<void>;
   register: (data: RegisterData) => Promise<void>;
@@ -37,8 +46,16 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     loadUser();
   }, [loadUser]);
 
-  const login = async (credentials: LoginCredentials) => {
+  const login = async (credentials: LoginCredentials): Promise<LoginResult> => {
     const response = await authApi.login(credentials);
+    if (!isMfaChallenge(response)) {
+      setUser(response.user);
+    }
+    return response;
+  };
+
+  const completeMfaLogin = async (mfaToken: string, code: string, rememberMe = false) => {
+    const response = await authApi.completeMfaLogin(mfaToken, code, rememberMe);
     setUser(response.user);
   };
 
@@ -83,7 +100,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     isLoading,
     isAuthenticated: !!user,
     subscriptionTier: user?.subscriptionTier || 'free',
+    role: user?.role ?? 'user',
+    isAdmin: user?.role === 'admin' || user?.role === 'superadmin' || user?.role === 'support',
     login,
+    completeMfaLogin,
     loginWithGoogle,
     loginWithApple,
     register,

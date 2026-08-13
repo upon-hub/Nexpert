@@ -8,12 +8,17 @@ import type { FieldMap } from './fieldMaps.js';
  * needing user + active subscription).
  */
 
+export type UserRole = 'user' | 'support' | 'admin' | 'superadmin';
+
 export interface UserWithSubscriptionRow {
   id: string;
   email: string;
   name: string;
   account_type: 'parent' | 'student';
   subscription_tier: 'free' | 'premium' | 'family';
+  role: UserRole;
+  token_version: number;
+  mfa_enabled: boolean;
   is_active?: boolean;
   password_hash?: string;
   email_verified?: boolean;
@@ -34,6 +39,7 @@ export async function getUserWithSubscription(
   const result = await query(
     `SELECT u.id, u.email, u.name, u.account_type,
             u.is_active, u.password_hash, u.email_verified,
+            u.role, u.token_version, u.mfa_enabled,
             COALESCE(s.tier, 'free') as subscription_tier${extra}
      FROM users u
      LEFT JOIN subscriptions s ON u.id = s.user_id AND s.status = 'active'
@@ -49,6 +55,7 @@ export async function getUserWithSubscriptionByEmail(
   const result = await query(
     `SELECT u.id, u.email, u.name, u.account_type,
             u.is_active, u.password_hash, u.email_verified,
+            u.role, u.token_version, u.mfa_enabled,
             COALESCE(s.tier, 'free') as subscription_tier
      FROM users u
      LEFT JOIN subscriptions s ON u.id = s.user_id AND s.status = 'active'

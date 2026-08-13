@@ -6,6 +6,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Enum types
 CREATE TYPE account_type AS ENUM ('parent', 'student');
+CREATE TYPE user_role AS ENUM ('user', 'support', 'admin', 'superadmin');
 CREATE TYPE subscription_tier AS ENUM ('free', 'premium', 'family');
 CREATE TYPE subscription_status AS ENUM ('active', 'cancelled', 'expired', 'trial', 'past_due');
 CREATE TYPE referral_tier AS ENUM ('starter', 'advocate', 'champion', 'ambassador');
@@ -23,11 +24,20 @@ CREATE TABLE users (
     password_hash VARCHAR(255) NOT NULL,
     name VARCHAR(255) NOT NULL,
     account_type account_type NOT NULL DEFAULT 'student',
+    role user_role NOT NULL DEFAULT 'user',
     is_active BOOLEAN DEFAULT true,
     email_verified BOOLEAN DEFAULT false,
+    -- Both token columns hold a SHA-256 hash of the emailed token, never the token.
     email_verification_token VARCHAR(255),
     password_reset_token VARCHAR(255),
     password_reset_expires TIMESTAMPTZ,
+    -- Bumped on password change / forced logout; older JWTs stop verifying.
+    token_version INTEGER NOT NULL DEFAULT 0,
+    mfa_enabled BOOLEAN NOT NULL DEFAULT false,
+    failed_login_count INTEGER NOT NULL DEFAULT 0,
+    locked_until TIMESTAMPTZ,
+    deactivated_at TIMESTAMPTZ,
+    deactivated_reason TEXT,
     stripe_customer_id VARCHAR(255),
     avatar_url TEXT,
     created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -37,6 +47,8 @@ CREATE TABLE users (
 
 CREATE INDEX idx_users_email ON users(email);
 CREATE INDEX idx_users_stripe_customer ON users(stripe_customer_id);
+CREATE INDEX idx_users_role ON users(role);
+CREATE INDEX idx_users_created_at ON users(created_at DESC);
 
 -- Subscriptions table
 CREATE TABLE subscriptions (
@@ -250,6 +262,8 @@ CREATE TABLE ai_usage (
 
 CREATE INDEX idx_ai_usage_user ON ai_usage(user_id);
 CREATE INDEX idx_ai_usage_date ON ai_usage(created_at);
+CREATE INDEX idx_ai_usage_user_created ON ai_usage(user_id, created_at DESC);
+CREATE INDEX idx_ai_usage_model ON ai_usage(model);
 
 -- Aggregated AI usage by subscription period
 CREATE TABLE ai_usage_records (
@@ -272,6 +286,8 @@ CREATE TABLE ai_providers (
     display_name VARCHAR(100) NOT NULL,
     enabled BOOLEAN DEFAULT true,
     default_model VARCHAR(100),
+    notes TEXT,
+    updated_by UUID REFERENCES users(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
@@ -283,8 +299,14 @@ CREATE TABLE ai_models (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     provider_name VARCHAR(50) NOT NULL REFERENCES ai_providers(name) ON DELETE CASCADE,
     model_name VARCHAR(100) NOT NULL,
+    display_name VARCHAR(150),
     cost_tier VARCHAR(20) NOT NULL DEFAULT 'BASIC', -- 'BASIC', 'PREMIUM'
     max_context_tokens INTEGER,
+    max_output_tokens INTEGER,
+    input_cost_per_1k NUMERIC(12,6),
+    output_cost_per_1k NUMERIC(12,6),
+    notes TEXT,
+    updated_by UUID REFERENCES users(id) ON DELETE SET NULL,
     enabled BOOLEAN DEFAULT true,
     capabilities JSONB, -- e.g. { "supportsJson": true, "supportsVision": false }
     created_at TIMESTAMPTZ DEFAULT NOW(),
@@ -307,6 +329,7 @@ CREATE TABLE ai_routing_policies (
     temperature NUMERIC(3,2),
     cost_tier VARCHAR(20) NOT NULL DEFAULT 'BASIC',
     enabled BOOLEAN DEFAULT true,
+    updated_by UUID REFERENCES users(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW(),
     CONSTRAINT unique_feature_policy UNIQUE (feature)
@@ -317,20 +340,34 @@ CREATE INDEX idx_ai_routing_policies_enabled ON ai_routing_policies(enabled);
 -- SMTP configuration (for future migration from Resend)
 CREATE TABLE smtp_settings (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    name VARCHAR(100),
     provider VARCHAR(50) NOT NULL, -- e.g. 'resend', 'custom_smtp'
     host VARCHAR(255),
     port INTEGER,
     use_tls BOOLEAN DEFAULT true,
     username VARCHAR(255),
-    encrypted_password TEXT,
+    encrypted_password TEXT, -- DEPRECATED, never written; see password_ciphertext
+    -- AES-256-GCM envelope; the key lives in ENCRYPTION_KEY, never in the database.
+    password_ciphertext TEXT,
+    password_iv TEXT,
+    password_tag TEXT,
+    api_key_ciphertext TEXT,
+    api_key_iv TEXT,
+    api_key_tag TEXT,
     from_email VARCHAR(255),
+    from_name VARCHAR(255),
     is_default BOOLEAN DEFAULT false,
     is_active BOOLEAN DEFAULT true,
+    last_tested_at TIMESTAMPTZ,
+    last_test_ok BOOLEAN,
+    last_test_error TEXT,
+    updated_by UUID REFERENCES users(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ DEFAULT NOW(),
     updated_at TIMESTAMPTZ DEFAULT NOW()
 );
 
 CREATE INDEX idx_smtp_settings_active ON smtp_settings(is_active);
+CREATE UNIQUE INDEX unique_default_smtp ON smtp_settings(is_default) WHERE is_default = true;
 
 -- Webhook Events (for Stripe event processing)
 CREATE TABLE webhook_events (
@@ -527,3 +564,78 @@ BEGIN
     END CASE;
 END;
 $$ LANGUAGE plpgsql;
+
+-- ============================================================================
+-- System administration: MFA, audit trail, AI governance
+-- (mirrors migrations/0004_admin_mgmt.sql for fresh installs)
+-- ============================================================================
+
+-- TOTP enrolment. The seed is encrypted with ENCRYPTION_KEY, never stored raw.
+CREATE TABLE user_mfa (
+    user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    secret_ciphertext TEXT NOT NULL,
+    secret_iv TEXT NOT NULL,
+    secret_tag TEXT NOT NULL,
+    confirmed_at TIMESTAMPTZ,
+    -- Last accepted TOTP step; blocks replay of a code inside its window.
+    last_used_step BIGINT,
+    last_used_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE TABLE user_mfa_backup_codes (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    user_id UUID NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    code_hash VARCHAR(255) NOT NULL,
+    used_at TIMESTAMPTZ,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_user_mfa_backup_codes_user ON user_mfa_backup_codes(user_id);
+
+-- Every admin action and every deliberate PII reveal.
+CREATE TABLE admin_audit_log (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    actor_user_id UUID REFERENCES users(id) ON DELETE SET NULL,
+    actor_email VARCHAR(255),
+    actor_role VARCHAR(32),
+    action VARCHAR(100) NOT NULL,
+    target_type VARCHAR(50),
+    target_id VARCHAR(128),
+    target_label VARCHAR(255), -- PII-masked
+    outcome VARCHAR(20) NOT NULL DEFAULT 'success',
+    ip_address VARCHAR(45),
+    user_agent TEXT,
+    metadata JSONB,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_admin_audit_actor ON admin_audit_log(actor_user_id);
+CREATE INDEX idx_admin_audit_action ON admin_audit_log(action);
+CREATE INDEX idx_admin_audit_target ON admin_audit_log(target_type, target_id);
+CREATE INDEX idx_admin_audit_created ON admin_audit_log(created_at DESC);
+
+-- Per-user AI overrides on top of the tier defaults.
+CREATE TABLE ai_user_quotas (
+    user_id UUID PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    daily_request_limit INTEGER,
+    monthly_token_limit BIGINT,
+    monthly_cost_limit_usd NUMERIC(10,2),
+    preferred_provider VARCHAR(50),
+    preferred_model VARCHAR(100),
+    ai_disabled BOOLEAN NOT NULL DEFAULT false,
+    notes TEXT,
+    updated_by UUID REFERENCES users(id) ON DELETE SET NULL,
+    updated_at TIMESTAMPTZ DEFAULT NOW(),
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Global, admin-maintained settings (default model, budget caps, ...).
+CREATE TABLE system_settings (
+    key VARCHAR(100) PRIMARY KEY,
+    value JSONB NOT NULL,
+    description TEXT,
+    updated_by UUID REFERENCES users(id) ON DELETE SET NULL,
+    updated_at TIMESTAMPTZ DEFAULT NOW()
+);

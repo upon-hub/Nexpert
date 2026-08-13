@@ -46,7 +46,7 @@ Prerequisites: Node 20+, PostgreSQL 16+ (or Supabase), npm.
 ```bash
 # 1. Backend API (port 3001)
 cd api
-cp .env.example .env                # then edit DATABASE_URL + JWT_SECRET (≥32 chars)
+cp .env.example .env                # then edit DATABASE_URL + JWT_SECRET + ENCRYPTION_KEY (≥32 chars each)
 npm install
 npm run db:migrate                  # base schema
 npm run db:migrate:ai               # AI config tables
@@ -65,6 +65,11 @@ npm run dev
 Open `http://localhost:3000`. Log in with the seeded test account:
 - **Email**: `admin@nexpert.co.nz`
 - **Password**: `TestPassword123`
+
+That account is seeded as a `superadmin`, so the system administration console at
+`http://localhost:3000/admin` is available: accounts, subscriptions, SMTP, AI models and usage,
+and the audit log. Admin sessions need a second factor in production — set one up at `/security`
+(local dev can set `REQUIRE_ADMIN_MFA=false`).
 
 If `npm run db:migrate` fails with `ECONNREFUSED` on port 5432, Postgres isn't running. Start it (`sudo service postgresql start`) and confirm your `DATABASE_URL` matches the credentials you created.
 
@@ -88,7 +93,8 @@ If Docker Hub isn't reachable, the same stack runs natively — see the troubles
 /                       React 19 + Vite frontend (entry: index.tsx → AppWrapper.tsx → App.tsx)
 /components             React components
   /counsellor           Counsellor MVP (cohort dashboard, student detail, parent brief)
-  /auth /billing /landing /legal /referral /admin /pathDashboards
+  /admin              System admin console (users, subscriptions, SMTP, AI, audit)
+  /auth /billing /landing /legal /referral /pathDashboards
 /services               Frontend service layer (apiClient, counsellorApi, geminiService)
 /context                React context providers (AuthContext)
 /data                   Static data — universities (76), schools, assessments
@@ -127,6 +133,9 @@ Minimal set needed to run locally:
 |---|---|---|
 | `DATABASE_URL` | `api/.env` | `postgresql://user:pass@host:5432/dbname` |
 | `JWT_SECRET` | `api/.env` | Required, ≥32 chars — startup refuses to boot below that |
+| `ENCRYPTION_KEY` | `api/.env` | ≥32 chars (`openssl rand -hex 32`). Encrypts SMTP passwords and MFA seeds; required before either can be stored |
+| `ADMIN_EMAILS` | `api/.env` | Bootstrap only — promoted to the `admin` role by `db:migrate:admin`. Access is decided by `users.role` |
+| `REQUIRE_ADMIN_MFA` | `api/.env` | Defaults to on in production; set `false` for local development |
 | `GEMINI_API_KEY` | `api/.env` | Required for AI features; placeholder OK for counsellor parent-brief (deterministic fallback) |
 | `VITE_API_URL` | `.env.local` | `http://localhost:3001/api` for local dev |
 
@@ -148,10 +157,12 @@ npm run db:migrate               # Base schema
 npm run db:migrate:ai            # AI config tables
 npm run db:migrate:doors         # Door definitions schema
 npm run db:migrate:counsellor    # Counsellor MVP schema (schools, sessions)
+npm run db:migrate:admin         # Roles, MFA, audit log, encrypted SMTP, AI quotas
 npm run db:seed                  # Seed admin user + base data
 npm run db:seed:doors            # Seed 12 door definitions + ATAR bands
 npm run db:seed:demo             # Seed 187-student counsellor demo cohort
 npm run demo:reset               # Run all migrations + seeds end-to-end
+npm run verify:admin             # End-to-end admin/MFA/PII checks (throwaway embedded Postgres)
 ```
 
 ## Documentation

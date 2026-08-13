@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import { Mail, Lock, Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-react';
+import { Mail, Lock, Eye, EyeOff, AlertCircle, Loader2, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { isMfaChallenge } from '../../types';
 
 interface LoginFormProps {
   onSuccess?: () => void;
@@ -9,7 +10,7 @@ interface LoginFormProps {
 }
 
 export function LoginForm({ onSuccess, onSwitchToRegister, onForgotPassword }: LoginFormProps) {
-  const { login, loginWithGoogle, loginWithApple } = useAuth();
+  const { login, completeMfaLogin, loginWithGoogle, loginWithApple } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(false);
@@ -17,6 +18,9 @@ export function LoginForm({ onSuccess, onSwitchToRegister, onForgotPassword }: L
   const [isLoading, setIsLoading] = useState(false);
   const [socialLoading, setSocialLoading] = useState<'google' | 'apple' | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Set once the password step succeeds on an account with a second factor.
+  const [mfaToken, setMfaToken] = useState<string | null>(null);
+  const [mfaCode, setMfaCode] = useState('');
 
   const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
   const appleClientId = import.meta.env.VITE_APPLE_CLIENT_ID as string | undefined;
@@ -47,10 +51,31 @@ export function LoginForm({ onSuccess, onSwitchToRegister, onForgotPassword }: L
     setIsLoading(true);
 
     try {
-      await login({ email, password, rememberMe });
+      const result = await login({ email, password, rememberMe });
+      if (isMfaChallenge(result)) {
+        setMfaToken(result.mfaToken);
+        return;
+      }
       onSuccess?.();
     } catch (err: any) {
       setError(err.message || 'Login failed. Please check your credentials.');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleMfaSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!mfaToken) return;
+    setError(null);
+    setIsLoading(true);
+
+    try {
+      await completeMfaLogin(mfaToken, mfaCode.trim(), rememberMe);
+      onSuccess?.();
+    } catch (err: any) {
+      setError(err.message || 'That code was not accepted.');
+      setMfaCode('');
     } finally {
       setIsLoading(false);
     }
@@ -137,6 +162,68 @@ export function LoginForm({ onSuccess, onSwitchToRegister, onForgotPassword }: L
       setSocialLoading(null);
     }
   };
+
+  if (mfaToken) {
+    return (
+      <div className="mx-auto w-full max-w-sm">
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-full bg-indigo-50 text-indigo-600">
+            <ShieldCheck className="h-5 w-5" />
+          </div>
+          <h2 className="text-lg font-medium text-gray-900">Two-step verification</h2>
+          <p className="mt-1 text-sm text-gray-600">
+            Enter the 6-digit code from your authenticator app, or one of your backup codes.
+          </p>
+        </div>
+
+        <form onSubmit={handleMfaSubmit} className="space-y-4">
+          {error && (
+            <div className="flex items-center gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-red-700">
+              <AlertCircle className="h-4 w-4 flex-shrink-0" />
+              <p className="text-sm">{error}</p>
+            </div>
+          )}
+
+          <div>
+            <label htmlFor="mfa-code" className="mb-1 block text-sm font-medium text-gray-700">
+              Verification code
+            </label>
+            <input
+              id="mfa-code"
+              value={mfaCode}
+              onChange={(e) => setMfaCode(e.target.value)}
+              className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-center text-lg tracking-[0.3em] focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500"
+              placeholder="000000"
+              inputMode="text"
+              autoComplete="one-time-code"
+              autoFocus
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            disabled={isLoading || mfaCode.trim().length < 6}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {isLoading ? <Loader2 className="h-5 w-5 animate-spin" /> : 'Verify and sign in'}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMfaToken(null);
+              setMfaCode('');
+              setError(null);
+            }}
+            className="w-full text-xs font-medium text-gray-500 hover:text-gray-700"
+          >
+            Use a different account
+          </button>
+        </form>
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto w-full max-w-sm">

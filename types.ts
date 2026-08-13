@@ -541,6 +541,8 @@ export interface CouponValidation {
 }
 
 // Auth Types
+export type UserRole = 'user' | 'support' | 'admin' | 'superadmin';
+
 export interface AuthUser {
   id: string;
   email: string;
@@ -550,6 +552,10 @@ export interface AuthUser {
   emailVerified: boolean;
   avatarUrl?: string;
   referralCode?: string;
+  role?: UserRole;
+  mfaEnabled?: boolean;
+  /** True when the current session passed a second factor. */
+  mfaVerified?: boolean;
   createdAt: Date | string;
 }
 
@@ -571,6 +577,30 @@ export interface AuthResponse {
   user: AuthUser;
   token: string;
   referralCode?: string;
+}
+
+/**
+ * Login is two-step when the account has a second factor: the first call
+ * returns a short-lived challenge instead of a session.
+ */
+export interface MfaChallengeResponse {
+  mfaRequired: true;
+  mfaToken: string;
+  rememberMe?: boolean;
+}
+
+export type LoginResult = AuthResponse | MfaChallengeResponse;
+
+export function isMfaChallenge(result: LoginResult): result is MfaChallengeResponse {
+  return (result as MfaChallengeResponse).mfaRequired === true;
+}
+
+export interface MfaStatus {
+  enabled: boolean;
+  pendingEnrolment: boolean;
+  confirmedAt: string | null;
+  lastUsedAt: string | null;
+  backupCodesRemaining: number;
 }
 
 // Invoice Types

@@ -26,5 +26,7 @@
     },
     "allowImportingTsExtensions": true,
     "noEmit": true
-  }
+  },
+  "//": "Frontend only. api/ and workers/ have their own tsconfig (strict, Node libs) and must not be type-checked under these browser settings.",
+  "exclude": ["node_modules", "api", "workers", "deploy", "dist"]
 }

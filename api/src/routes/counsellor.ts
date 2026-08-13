@@ -11,6 +11,7 @@ import express from 'express';
 import { pool } from '../config/database.js';
 import bcrypt from 'bcrypt';
 import { randomBytes } from 'crypto';
+import { hashSecret } from '../lib/crypto.js';
 import { authenticateCounsellor, type CounsellorRequest } from '../middleware/counsellorAuth.js';
 import { getCohortForSchool, getStudentDetail } from '../services/cohortService.js';
 import { generateParentBrief } from '../services/parentBriefService.js';
@@ -39,12 +40,13 @@ counsellorRouter.post('/login', async (req, res) => {
     const valid = await bcrypt.compare(password, user.password_hash);
     if (!valid) return res.status(401).json({ error: 'Invalid credentials' });
 
+    // Only the hash is stored: a database read cannot be replayed as a session.
     const token = randomBytes(32).toString('hex');
     const expires = new Date(Date.now() + SESSION_TTL_HOURS * 3600 * 1000);
     await pool.query(
       `INSERT INTO counsellor_sessions (token, counsellor_id, expires_at)
        VALUES ($1, $2, $3)`,
-      [token, user.id, expires]
+      [hashSecret(token), user.id, expires]
     );
     await pool.query(`UPDATE counsellor_users SET last_login_at = NOW() WHERE id = $1`, [user.id]);
 
@@ -68,9 +70,9 @@ counsellorRouter.post('/login', async (req, res) => {
 // ---- Logout ----
 counsellorRouter.post('/logout', authenticateCounsellor, async (req: CounsellorRequest, res) => {
   const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
+  const token = (authHeader && authHeader.split(' ')[1]) || req.cookies?.counsellor_token;
   if (token) {
-    await pool.query(`DELETE FROM counsellor_sessions WHERE token = $1`, [token]);
+    await pool.query(`DELETE FROM counsellor_sessions WHERE token = $1`, [hashSecret(token)]);
   }
   res.json({ ok: true });
 });
@@ -113,9 +115,9 @@ counsellorRouter.get('/schools/:schoolId/cohort', authenticateCounsellor, async 
 
     const cohort = await getCohortForSchool(schoolId);
     res.json(cohort);
-  } catch (e: any) {
+  } catch (e) {
     console.error('cohort error:', e);
-    res.status(500).json({ error: e?.message || 'Failed to load cohort' });
+    res.status(500).json({ error: 'Failed to load cohort' });
   }
 });
 
@@ -138,9 +140,9 @@ counsellorRouter.get('/students/:studentId', authenticateCounsellor, async (req:
 
     const detail = await getStudentDetail(studentId);
     res.json(detail);
-  } catch (e: any) {
+  } catch (e) {
     console.error('student detail error:', e);
-    res.status(500).json({ error: e?.message || 'Failed to load student detail' });
+    res.status(500).json({ error: 'Failed to load student detail' });
   }
 });
 
@@ -184,8 +186,8 @@ counsellorRouter.post('/students/:studentId/parent-brief', authenticateCounsello
     });
 
     res.json(brief);
-  } catch (e: any) {
+  } catch (e) {
     console.error('parent brief error:', e);
-    res.status(500).json({ error: e?.message || 'Failed to generate brief' });
+    res.status(500).json({ error: 'Failed to generate brief' });
   }
 });

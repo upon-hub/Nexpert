@@ -10,6 +10,8 @@ import type {
   ReferralTierConfig,
   ShareContent,
   CouponValidation,
+  LoginResult,
+  MfaStatus,
   StudentProfile,
   UserSettings,
   Invoice,
@@ -80,10 +82,26 @@ export const authApi = {
     return response;
   },
 
-  async login(credentials: LoginCredentials): Promise<AuthResponse> {
-    const response = await request<AuthResponse>('/auth/login', {
+  /**
+   * Returns either a session or an MFA challenge — callers must check
+   * `isMfaChallenge` before assuming they are signed in.
+   */
+  async login(credentials: LoginCredentials): Promise<LoginResult> {
+    const response = await request<LoginResult>('/auth/login', {
       method: 'POST',
       body: JSON.stringify(credentials),
+    });
+    if ('token' in response && response.token) {
+      localStorage.setItem('auth_token', response.token);
+    }
+    return response;
+  },
+
+  /** Second step of login: exchange the challenge for a session. */
+  async completeMfaLogin(mfaToken: string, code: string, rememberMe = false): Promise<AuthResponse> {
+    const response = await request<AuthResponse>('/auth/login/mfa', {
+      method: 'POST',
+      body: JSON.stringify({ mfaToken, code, rememberMe }),
     });
     if (response.token) {
       localStorage.setItem('auth_token', response.token);
@@ -125,10 +143,46 @@ export const authApi = {
     return request('/auth/resend-verification', { method: 'POST' });
   },
 
-  async changePassword(currentPassword: string, newPassword: string): Promise<{ success: boolean }> {
-    return request('/auth/change-password', {
+  async changePassword(currentPassword: string, newPassword: string): Promise<{ success: boolean; token?: string }> {
+    const response = await request<{ success: boolean; token?: string }>('/auth/change-password', {
       method: 'POST',
       body: JSON.stringify({ currentPassword, newPassword }),
+    });
+    // A password change revokes other sessions; keep this device signed in.
+    if (response.token) {
+      localStorage.setItem('auth_token', response.token);
+    }
+    return response;
+  },
+
+  // --- Multi-factor authentication (self-service) ---
+
+  async getMfaStatus(): Promise<MfaStatus> {
+    return request('/auth/mfa');
+  },
+
+  async startMfaSetup(): Promise<{ secret: string; otpauthUri: string }> {
+    return request('/auth/mfa/setup', { method: 'POST' });
+  },
+
+  async enableMfa(code: string): Promise<{ success: boolean; backupCodes: string[] }> {
+    return request('/auth/mfa/enable', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
+    });
+  },
+
+  async disableMfa(password: string, code: string): Promise<{ success: boolean }> {
+    return request('/auth/mfa/disable', {
+      method: 'POST',
+      body: JSON.stringify({ password, code }),
+    });
+  },
+
+  async regenerateBackupCodes(code: string): Promise<{ success: boolean; backupCodes: string[] }> {
+    return request('/auth/mfa/backup-codes', {
+      method: 'POST',
+      body: JSON.stringify({ code }),
     });
   },
 };

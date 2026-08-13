@@ -1,29 +1,47 @@
 import { Router, Request, Response } from 'express';
 import bcrypt from 'bcrypt';
-import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { query } from '../config/database.js';
-import { JWT_SECRET } from '../config/secrets.js';
 import {
   BCRYPT_SALT_ROUNDS,
   COOKIE_MAX_AGE_DEFAULT_MS,
   COOKIE_MAX_AGE_REMEMBER_ME_MS,
   JWT_EXPIRY_DEFAULT,
   JWT_EXPIRY_REMEMBER_ME,
+  LOGIN_LOCKOUT_MS,
+  LOGIN_MAX_FAILED_ATTEMPTS,
+  MFA_CHALLENGE_EXPIRY,
   PASSWORD_RESET_TOKEN_TTL_MS,
 } from '../config/constants.js';
-import { authenticateToken, AuthRequest } from '../middleware/auth.js';
+import {
+  authenticateToken,
+  AuthRequest,
+  signMfaChallengeToken,
+  signSessionToken,
+  verifyMfaChallengeToken,
+} from '../middleware/auth.js';
 import {
   asyncHandler,
   badRequest,
   conflict,
   forbidden,
   notFound,
+  tooManyRequests,
   unauthorized,
 } from '../lib/apiError.js';
+import { hashSecret } from '../lib/crypto.js';
 import { generateSecureToken, generateReferralCode } from '../utils/codeGenerator.js';
 import { sendWelcomeEmail, sendPasswordResetEmail, sendEmailVerificationEmail } from '../services/emailService.js';
 import { trackReferralSignup } from '../services/referralService.js';
+import {
+  confirmEnrolment,
+  disableMfa,
+  getMfaStatus,
+  regenerateBackupCodes,
+  startEnrolment,
+  verifyMfaFactor,
+} from '../services/mfaService.js';
+import { recordAudit } from '../services/auditService.js';
 
 export const authRouter = Router();
 
@@ -60,6 +78,22 @@ function setAuthCookie(res: Response, token: string, rememberMe: boolean): void 
   });
 }
 
+/** Issue the real session once every factor has been satisfied. */
+function issueSession(
+  res: Response,
+  user: { id: string; token_version?: number },
+  opts: { rememberMe: boolean; mfaVerified: boolean },
+): string {
+  const token = signSessionToken(
+    user.id,
+    user.token_version ?? 0,
+    opts.mfaVerified,
+    opts.rememberMe ? JWT_EXPIRY_REMEMBER_ME : JWT_EXPIRY_DEFAULT,
+  );
+  setAuthCookie(res, token, opts.rememberMe);
+  return token;
+}
+
 // Register
 authRouter.post('/register', asyncHandler(async (req: Request, res: Response) => {
   const data = registerSchema.parse(req.body);
@@ -73,13 +107,15 @@ authRouter.post('/register', asyncHandler(async (req: Request, res: Response) =>
   }
 
   const passwordHash = await bcrypt.hash(data.password, BCRYPT_SALT_ROUNDS);
+  // The token travels by email; only its hash is stored, so a database read
+  // cannot be replayed into a verified account.
   const verificationToken = generateSecureToken();
 
   const result = await query(
     `INSERT INTO users (email, password_hash, name, account_type, email_verification_token)
      VALUES ($1, $2, $3, $4, $5)
-     RETURNING id, email, name, account_type`,
-    [data.email.toLowerCase(), passwordHash, data.name, data.accountType, verificationToken],
+     RETURNING id, email, name, account_type, role, token_version`,
+    [data.email.toLowerCase(), passwordHash, data.name, data.accountType, hashSecret(verificationToken)],
   );
 
   const user = result.rows[0];
@@ -99,8 +135,7 @@ authRouter.post('/register', asyncHandler(async (req: Request, res: Response) =>
   await sendWelcomeEmail(user.email, user.name);
   await sendEmailVerificationEmail(user.email, user.name, verificationToken);
 
-  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn: JWT_EXPIRY_DEFAULT });
-  setAuthCookie(res, token, false);
+  const token = issueSession(res, user, { rememberMe: false, mfaVerified: false });
 
   res.status(201).json({
     user: {
@@ -108,13 +143,15 @@ authRouter.post('/register', asyncHandler(async (req: Request, res: Response) =>
       email: user.email,
       name: user.name,
       accountType: user.account_type,
+      role: user.role,
     },
     token,
     referralCode,
   });
 }));
 
-// Login
+// Login — step 1. Returns a session, or an MFA challenge when the account has
+// a second factor enrolled.
 authRouter.post('/login', asyncHandler(async (req: Request, res: Response) => {
   const data = loginSchema.parse(req.body);
 
@@ -136,16 +173,38 @@ authRouter.post('/login', asyncHandler(async (req: Request, res: Response) => {
     throw forbidden('Account is deactivated');
   }
 
+  if (user.locked_until && new Date(user.locked_until) > new Date()) {
+    throw tooManyRequests('Too many failed sign-in attempts. Try again shortly.');
+  }
+
   const validPassword = await bcrypt.compare(data.password, user.password_hash);
   if (!validPassword) {
+    // Lock the account for a cool-off window once the counter trips. The
+    // counter is per-account, complementing the per-IP limiter in index.ts.
+    const attempts = (user.failed_login_count ?? 0) + 1;
+    const lockUntil =
+      attempts >= LOGIN_MAX_FAILED_ATTEMPTS ? new Date(Date.now() + LOGIN_LOCKOUT_MS) : null;
+    await query(
+      `UPDATE users SET failed_login_count = $2, locked_until = $3 WHERE id = $1`,
+      [user.id, lockUntil ? 0 : attempts, lockUntil],
+    );
     throw unauthorized('Invalid email or password');
   }
 
-  await query('UPDATE users SET last_login_at = NOW() WHERE id = $1', [user.id]);
+  await query(
+    `UPDATE users SET last_login_at = NOW(), failed_login_count = 0, locked_until = NULL WHERE id = $1`,
+    [user.id],
+  );
 
-  const expiresIn = data.rememberMe ? JWT_EXPIRY_REMEMBER_ME : JWT_EXPIRY_DEFAULT;
-  const token = jwt.sign({ userId: user.id }, JWT_SECRET, { expiresIn });
-  setAuthCookie(res, token, data.rememberMe);
+  if (user.mfa_enabled) {
+    return res.json({
+      mfaRequired: true,
+      mfaToken: signMfaChallengeToken(user.id, MFA_CHALLENGE_EXPIRY),
+      rememberMe: data.rememberMe,
+    });
+  }
+
+  const token = issueSession(res, user, { rememberMe: data.rememberMe, mfaVerified: false });
 
   res.json({
     user: {
@@ -155,8 +214,82 @@ authRouter.post('/login', asyncHandler(async (req: Request, res: Response) => {
       accountType: user.account_type,
       subscriptionTier: user.subscription_tier,
       emailVerified: user.email_verified,
+      role: user.role,
+      mfaEnabled: user.mfa_enabled,
     },
     token,
+  });
+}));
+
+// Login — step 2. Exchange the challenge token plus a TOTP or backup code for
+// a full session.
+authRouter.post('/login/mfa', asyncHandler(async (req: Request, res: Response) => {
+  const { mfaToken, code, rememberMe } = req.body ?? {};
+  if (!mfaToken || !code) {
+    throw badRequest('mfaToken and code are required');
+  }
+
+  let userId: string;
+  try {
+    ({ userId } = verifyMfaChallengeToken(mfaToken));
+  } catch {
+    throw unauthorized('This sign-in attempt expired. Start again.');
+  }
+
+  const result = await query(
+    `SELECT u.*, COALESCE(s.tier, 'free') as subscription_tier
+       FROM users u
+       LEFT JOIN subscriptions s ON u.id = s.user_id AND s.status = 'active'
+      WHERE u.id = $1 AND u.is_active = true`,
+    [userId],
+  );
+  if (result.rows.length === 0) {
+    throw unauthorized('Account unavailable');
+  }
+
+  const user = result.rows[0];
+  const verification = await verifyMfaFactor(user.id, String(code));
+
+  if (!verification.valid) {
+    await recordAudit({
+      actorUserId: user.id,
+      actorEmail: user.email,
+      actorRole: user.role,
+      action: 'auth.mfa_failed',
+      targetType: 'user',
+      targetId: user.id,
+      outcome: 'failure',
+      req,
+    });
+    throw unauthorized('Incorrect verification code');
+  }
+
+  const token = issueSession(res, user, { rememberMe: Boolean(rememberMe), mfaVerified: true });
+
+  await recordAudit({
+    actorUserId: user.id,
+    actorEmail: user.email,
+    actorRole: user.role,
+    action: 'auth.mfa_success',
+    targetType: 'user',
+    targetId: user.id,
+    metadata: { method: verification.method },
+    req,
+  });
+
+  res.json({
+    user: {
+      id: user.id,
+      email: user.email,
+      name: user.name,
+      accountType: user.account_type,
+      subscriptionTier: user.subscription_tier,
+      emailVerified: user.email_verified,
+      role: user.role,
+      mfaEnabled: true,
+    },
+    token,
+    backupCodesRemaining: verification.backupCodesRemaining,
   });
 }));
 
@@ -170,6 +303,7 @@ authRouter.post('/logout', (req: Request, res: Response) => {
 authRouter.get('/me', authenticateToken, asyncHandler(async (req: AuthRequest, res: Response) => {
   const result = await query(
     `SELECT u.id, u.email, u.name, u.account_type, u.email_verified, u.avatar_url, u.created_at,
+            u.role, u.mfa_enabled,
             COALESCE(s.tier, 'free') as subscription_tier,
             s.status as subscription_status,
             s.current_period_end,
@@ -198,6 +332,9 @@ authRouter.get('/me', authenticateToken, asyncHandler(async (req: AuthRequest, r
     subscriptionStatus: user.subscription_status,
     subscriptionEnds: user.current_period_end,
     referralCode: user.referral_code,
+    role: user.role,
+    mfaEnabled: user.mfa_enabled,
+    mfaVerified: req.user!.mfaVerified,
     createdAt: user.created_at,
   });
 }));
@@ -227,7 +364,7 @@ authRouter.post('/forgot-password', asyncHandler(async (req: Request, res: Respo
     `UPDATE users
      SET password_reset_token = $1, password_reset_expires = $2
      WHERE id = $3`,
-    [resetToken, expiresAt, user.id],
+    [hashSecret(resetToken), expiresAt, user.id],
   );
 
   await sendPasswordResetEmail(email, user.name, resetToken);
@@ -252,7 +389,7 @@ authRouter.post('/reset-password', asyncHandler(async (req: Request, res: Respon
      WHERE password_reset_token = $1
      AND password_reset_expires > NOW()
      AND is_active = true`,
-    [token],
+    [hashSecret(String(token))],
   );
 
   if (result.rows.length === 0) {
@@ -261,13 +398,18 @@ authRouter.post('/reset-password', asyncHandler(async (req: Request, res: Respon
 
   const passwordHash = await bcrypt.hash(password, BCRYPT_SALT_ROUNDS);
 
+  // Bumping token_version signs out every existing session — the whole point of
+  // a reset when the previous password may be in someone else's hands.
   await query(
     `UPDATE users
-     SET password_hash = $1, password_reset_token = NULL, password_reset_expires = NULL, updated_at = NOW()
+     SET password_hash = $1, password_reset_token = NULL, password_reset_expires = NULL,
+         token_version = token_version + 1, failed_login_count = 0, locked_until = NULL,
+         updated_at = NOW()
      WHERE id = $2`,
     [passwordHash, result.rows[0].id],
   );
 
+  res.clearCookie('token');
   res.json({ success: true, message: 'Password reset successfully' });
 }));
 
@@ -283,7 +425,7 @@ authRouter.get('/verify-email', asyncHandler(async (req: Request, res: Response)
      SET email_verified = true, email_verification_token = NULL, updated_at = NOW()
      WHERE email_verification_token = $1 AND is_active = true
      RETURNING id`,
-    [token],
+    [hashSecret(token)],
   );
 
   if (result.rows.length === 0) {
@@ -312,7 +454,7 @@ authRouter.post('/resend-verification', authenticateToken, asyncHandler(async (r
   const verificationToken = generateSecureToken();
   await query(
     'UPDATE users SET email_verification_token = $1 WHERE id = $2',
-    [verificationToken, req.user!.id],
+    [hashSecret(verificationToken), req.user!.id],
   );
 
   await sendEmailVerificationEmail(user.email, user.name, verificationToken);
@@ -343,10 +485,117 @@ authRouter.post('/change-password', authenticateToken, asyncHandler(async (req: 
   }
 
   const passwordHash = await bcrypt.hash(newPassword, BCRYPT_SALT_ROUNDS);
-  await query(
-    'UPDATE users SET password_hash = $1, updated_at = NOW() WHERE id = $2',
+  const updated = await query(
+    `UPDATE users
+        SET password_hash = $1, token_version = token_version + 1, updated_at = NOW()
+      WHERE id = $2
+      RETURNING id, token_version`,
     [passwordHash, req.user!.id],
   );
 
-  res.json({ success: true, message: 'Password changed successfully' });
+  // Other sessions are invalidated; re-issue for the caller so they stay signed
+  // in on the device that made the change.
+  const token = issueSession(res, updated.rows[0], {
+    rememberMe: false,
+    mfaVerified: req.user!.mfaVerified,
+  });
+
+  res.json({ success: true, message: 'Password changed successfully', token });
+}));
+
+// ===========================================================================
+// Multi-factor authentication (self-service)
+// ===========================================================================
+
+authRouter.get('/mfa', authenticateToken, asyncHandler(async (req: AuthRequest, res: Response) => {
+  res.json(await getMfaStatus(req.user!.id));
+}));
+
+/** Step 1: generate a secret. Shown once, as a QR code; nothing is enabled yet. */
+authRouter.post('/mfa/setup', authenticateToken, asyncHandler(async (req: AuthRequest, res: Response) => {
+  const challenge = await startEnrolment(req.user!.id, req.user!.email);
+  res.json(challenge);
+}));
+
+/** Step 2: prove the authenticator works, then receive one-time backup codes. */
+authRouter.post('/mfa/enable', authenticateToken, asyncHandler(async (req: AuthRequest, res: Response) => {
+  const { code } = req.body ?? {};
+  if (!code) throw badRequest('Verification code is required');
+
+  let backupCodes: string[];
+  try {
+    backupCodes = await confirmEnrolment(req.user!.id, String(code));
+  } catch (err) {
+    throw badRequest(err instanceof Error ? err.message : 'Could not enable two-factor authentication');
+  }
+
+  await recordAudit({
+    actorUserId: req.user!.id,
+    actorEmail: req.user!.email,
+    actorRole: req.user!.role,
+    action: 'auth.mfa_enabled',
+    targetType: 'user',
+    targetId: req.user!.id,
+    req,
+  });
+
+  res.json({ success: true, backupCodes });
+}));
+
+/** Disabling requires the password AND a live factor — knowing one is not enough. */
+authRouter.post('/mfa/disable', authenticateToken, asyncHandler(async (req: AuthRequest, res: Response) => {
+  const { password, code } = req.body ?? {};
+  if (!password || !code) {
+    throw badRequest('Password and a current verification code are required');
+  }
+
+  const result = await query('SELECT password_hash FROM users WHERE id = $1', [req.user!.id]);
+  if (result.rows.length === 0) throw notFound('User not found');
+
+  if (!(await bcrypt.compare(password, result.rows[0].password_hash))) {
+    throw unauthorized('Password is incorrect');
+  }
+
+  const verification = await verifyMfaFactor(req.user!.id, String(code));
+  if (!verification.valid) {
+    throw unauthorized('Incorrect verification code');
+  }
+
+  await disableMfa(req.user!.id);
+
+  await recordAudit({
+    actorUserId: req.user!.id,
+    actorEmail: req.user!.email,
+    actorRole: req.user!.role,
+    action: 'auth.mfa_disabled',
+    targetType: 'user',
+    targetId: req.user!.id,
+    req,
+  });
+
+  res.json({ success: true });
+}));
+
+authRouter.post('/mfa/backup-codes', authenticateToken, asyncHandler(async (req: AuthRequest, res: Response) => {
+  const { code } = req.body ?? {};
+  if (!code) throw badRequest('A current verification code is required');
+
+  const verification = await verifyMfaFactor(req.user!.id, String(code));
+  if (!verification.valid) {
+    throw unauthorized('Incorrect verification code');
+  }
+
+  const backupCodes = await regenerateBackupCodes(req.user!.id);
+
+  await recordAudit({
+    actorUserId: req.user!.id,
+    actorEmail: req.user!.email,
+    actorRole: req.user!.role,
+    action: 'auth.mfa_backup_codes_regenerated',
+    targetType: 'user',
+    targetId: req.user!.id,
+    req,
+  });
+
+  res.json({ success: true, backupCodes });
 }));

@@ -19,6 +19,22 @@ import { generateParentBrief } from '../services/parentBriefService.js';
 export const counsellorRouter = express.Router();
 
 const SESSION_TTL_HOURS = 24 * 7; // a week is fine for the demo
+const SESSION_TTL_MS = SESSION_TTL_HOURS * 3600 * 1000;
+
+/**
+ * The token is still returned in the JSON body for tooling/scripts, but the
+ * browser client never reads or stores it — the httpOnly cookie is what's
+ * actually sent back on later requests, so a stolen JS context can't read the
+ * session out of localStorage.
+ */
+function setCounsellorCookie(res: express.Response, token: string): void {
+  res.cookie('counsellor_token', token, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: SESSION_TTL_MS,
+  });
+}
 
 // ---- Login ----
 counsellorRouter.post('/login', async (req, res) => {
@@ -42,13 +58,15 @@ counsellorRouter.post('/login', async (req, res) => {
 
     // Only the hash is stored: a database read cannot be replayed as a session.
     const token = randomBytes(32).toString('hex');
-    const expires = new Date(Date.now() + SESSION_TTL_HOURS * 3600 * 1000);
+    const expires = new Date(Date.now() + SESSION_TTL_MS);
     await pool.query(
       `INSERT INTO counsellor_sessions (token, counsellor_id, expires_at)
        VALUES ($1, $2, $3)`,
       [hashSecret(token), user.id, expires]
     );
     await pool.query(`UPDATE counsellor_users SET last_login_at = NOW() WHERE id = $1`, [user.id]);
+
+    setCounsellorCookie(res, token);
 
     res.json({
       token,
@@ -74,6 +92,7 @@ counsellorRouter.post('/logout', authenticateCounsellor, async (req: CounsellorR
   if (token) {
     await pool.query(`DELETE FROM counsellor_sessions WHERE token = $1`, [hashSecret(token)]);
   }
+  res.clearCookie('counsellor_token');
   res.json({ ok: true });
 });
 

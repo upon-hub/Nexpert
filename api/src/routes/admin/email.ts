@@ -61,6 +61,16 @@ adminEmailRouter.get(
   }),
 );
 
+adminEmailRouter.get(
+  '/smtp/:id',
+  requireSupport,
+  asyncHandler(async (req: AuthRequest, res: Response) => {
+    const setting = await getSmtpSetting(req.params.id);
+    if (!setting) throw notFound('SMTP profile not found');
+    res.json({ setting });
+  }),
+);
+
 adminEmailRouter.post(
   '/smtp',
   requireAdmin,
@@ -80,7 +90,7 @@ adminEmailRouter.post(
       metadata: { provider: data.provider, host: data.host, isDefault: data.isDefault },
     });
 
-    res.status(201).json({ setting });
+    res.status(201).location(`/api/admin/email/smtp/${setting.id}`).json({ setting });
   }),
 );
 
@@ -121,7 +131,7 @@ adminEmailRouter.delete(
       targetId: req.params.id,
     });
 
-    res.json({ success: true });
+    res.status(204).send();
   }),
 );
 

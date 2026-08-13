@@ -129,11 +129,19 @@ export async function aiRateLimit(
   }
 }
 
-// General API rate limiting
+/**
+ * General-purpose API rate limiter. Mirrors `aiRateLimit`'s fail policy: a
+ * Redis outage fails open in development (so local work isn't blocked by an
+ * optional dependency) and fails closed in production, since "rate limiting
+ * silently stopped working" is exactly the moment a limiter exists to guard
+ * against. Pass `failOpen: true` to override for an endpoint where availability
+ * matters more than the limit (e.g. health checks) — there are none today.
+ */
 export function createRateLimiter(
   maxRequests: number,
   windowSeconds: number,
-  keyPrefix: string = 'api'
+  keyPrefix: string = 'api',
+  opts: { failOpen?: boolean } = {},
 ) {
   return async (req: AuthRequest, res: Response, next: NextFunction) => {
     const identifier = req.user?.id || req.ip || 'anonymous';
@@ -154,8 +162,13 @@ export function createRateLimiter(
 
       next();
     } catch (error) {
-      console.error('Rate limit check failed:', error);
-      next();
+      const shouldFailOpen = opts.failOpen ?? process.env.NODE_ENV !== 'production';
+      if (shouldFailOpen) {
+        console.warn(`Rate limit check failed for "${keyPrefix}", failing open (non-production):`, error);
+        return next();
+      }
+      console.error(`Rate limit check failed for "${keyPrefix}", failing closed:`, error);
+      return res.status(503).json({ error: 'Rate limiting unavailable. Please try again shortly.' });
     }
   };
 }

@@ -5,7 +5,6 @@
 // our paths (which already start with /api/counsellor/...) build cleanly.
 const RAW_API_BASE = (import.meta as any).env?.VITE_API_URL || 'http://localhost:3001';
 const API_BASE = RAW_API_BASE.replace(/\/api\/?$/, '');
-const TOKEN_KEY = 'counsellor_token';
 
 export type DoorStatus = 'OPEN' | 'NARROWING' | 'CLOSED' | 'EFFECTIVELY_CLOSED';
 export type DoorTrajectory = 'STABLE' | 'AT_RISK' | 'BEHIND' | 'IMPROVING';
@@ -100,41 +99,36 @@ export interface ParentBrief {
   generated_at: string;
 }
 
-function getToken() { return localStorage.getItem(TOKEN_KEY); }
-function setToken(t: string) { localStorage.setItem(TOKEN_KEY, t); }
-function clearToken() { localStorage.removeItem(TOKEN_KEY); }
-
+/**
+ * Auth is carried by the httpOnly `counsellor_token` cookie the API sets on
+ * login (separate from the consumer session cookie, per the counsellor
+ * surface's isolated auth model). Not read from or written to localStorage —
+ * see apiClient.ts for why that matters.
+ */
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = getToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     ...(init.headers as Record<string, string> | undefined),
   };
-  if (token) headers['Authorization'] = `Bearer ${token}`;
 
-  const res = await fetch(`${API_BASE}${path}`, { ...init, headers });
+  const res = await fetch(`${API_BASE}${path}`, { ...init, headers, credentials: 'include' });
   if (!res.ok) {
     let msg = `Request failed (${res.status})`;
     try { const j = await res.json(); msg = j.error || msg; } catch {}
-    if (res.status === 401) clearToken();
     throw new Error(msg);
   }
   return res.json();
 }
 
 export const counsellorApi = {
-  isLoggedIn: () => !!getToken(),
   logout: async () => {
     try { await request('/api/counsellor/logout', { method: 'POST' }); } catch {}
-    clearToken();
   },
   async login(email: string, password: string) {
-    const data = await request<{ token: string; counsellor: any }>(
+    return request<{ token: string; counsellor: any }>(
       '/api/counsellor/login',
       { method: 'POST', body: JSON.stringify({ email, password }) }
     );
-    setToken(data.token);
-    return data;
   },
   me: () => request<CounsellorMe>('/api/counsellor/me'),
   cohort: (schoolId: string) => request<CohortSummary>(`/api/counsellor/schools/${schoolId}/cohort`),

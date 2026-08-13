@@ -119,7 +119,7 @@ const overrideSchema = z.object({
  * the `unique_active_subscription` index still holds.
  */
 adminSubscriptionsRouter.put(
-  '/user/:userId',
+  '/users/:userId',
   requireAdmin,
   asyncHandler(async (req: AuthRequest, res: Response) => {
     const { userId } = req.params;

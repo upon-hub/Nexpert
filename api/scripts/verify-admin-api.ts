@@ -297,6 +297,12 @@ async function main() {
   check('the password is encrypted at rest', !!stored.rows[0].password_ciphertext && !stored.rows[0].password_ciphertext.includes('super-secret'));
   check('the legacy plaintext column is untouched', stored.rows[0].encrypted_password === null);
 
+  const smtpGet = await call(`/admin/email/smtp/${smtp.body.setting.id}`, { token: adminToken });
+  check('the profile can be fetched by id', smtpGet.status === 200 && smtpGet.body.setting?.id === smtp.body.setting.id, smtpGet.body);
+
+  const smtpDelete = await call(`/admin/email/smtp/${smtp.body.setting.id}`, { method: 'DELETE', token: adminToken });
+  check('deleting a profile returns 204 with no body', smtpDelete.status === 204 && Object.keys(smtpDelete.body).length === 0, smtpDelete);
+
   console.log('\nAI governance');
   const aiConfig = await call('/admin/ai/config', { token: adminToken });
   check('AI config lists providers and models', aiConfig.body.providers?.length >= 1 && aiConfig.body.models?.length >= 1);
@@ -327,6 +333,34 @@ async function main() {
     body: { dailyRequestLimit: 3, monthlyCostLimitUsd: 5, aiDisabled: false },
   });
   check('a per-user quota can be set', quota.status === 200 && quota.body.quota?.daily_request_limit === 3, quota.body);
+
+  const quotaCleared = await call(`/admin/ai/quotas/${memberId}`, { method: 'DELETE', token: adminToken });
+  check('clearing a quota returns 204 with no body', quotaCleared.status === 204 && Object.keys(quotaCleared.body).length === 0, quotaCleared);
+
+  const spareModel = await call('/admin/ai/models', {
+    method: 'POST',
+    token: adminToken,
+    body: { providerName: 'gemini', modelName: 'gemini-1.5-flash', costTier: 'BASIC' },
+  });
+  check('a second model can be registered', spareModel.status === 201, spareModel.body);
+  const modelDeleted = await call(`/admin/ai/models/${spareModel.body.model.id}`, { method: 'DELETE', token: adminToken });
+  check('deleting an unrouted model returns 204', modelDeleted.status === 204 && Object.keys(modelDeleted.body).length === 0, modelDeleted);
+
+  const routedModelDeleteAttempt = await call(
+    `/admin/ai/models/${aiConfig.body.models.find((m: any) => m.model_name === 'gemini-2.0-flash')?.id}`,
+    { method: 'DELETE', token: adminToken },
+  );
+  check('deleting a model still in use by a routing policy is rejected', routedModelDeleteAttempt.status === 400, routedModelDeleteAttempt.body);
+
+  console.log('\nSubscriptions');
+  const subOverride = await call(`/admin/subscriptions/users/${memberId}`, {
+    method: 'PUT',
+    token: adminToken,
+    body: { tier: 'premium', reason: 'pilot school comp' },
+  });
+  check('a subscription can be overridden via the users/:id path', subOverride.status === 200 && subOverride.body.subscription?.tier === 'premium', subOverride.body);
+  const subList = await call('/admin/subscriptions?tier=premium', { token: adminToken });
+  check('the override shows up in the subscriptions list', subList.body.subscriptions?.some((s: any) => s.user_id === memberId), subList.body);
 
   console.log(`\n${passed} passed, ${failed} failed`);
 

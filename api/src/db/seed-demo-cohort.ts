@@ -7,9 +7,14 @@
  * - Realistic curriculum-score distributions (~normal around real means)
  * - Subject mixes appropriate to each curriculum/year-level
  * - 26 weeks of door_status_snapshots backfilled (so the timeline chart is populated)
- * - 1 demo counsellor account (demo@nexpert.nz / demo)
+ * - 1 demo counsellor account (demo@nexpert.nz / password from DEMO_COUNSELLOR_PASSWORD, default "demo")
  *
  * Idempotent: wipes prior demo data before seeding.
+ *
+ * Refuses to run against a production database unless ALLOW_DEMO_SEED=true is
+ * set explicitly — this script creates an account with a guessable, publicly
+ * documented password, which must never land in the customer-facing database.
+ * The demo Docker stack sets ALLOW_DEMO_SEED=true itself; deploy/live does not.
  *
  * Usage: npm run db:seed:demo
  */
@@ -150,7 +155,23 @@ function generateAdmissionTests(yearLevel: number): { test_type: 'UCAT' | 'ISAT'
 }
 
 // ---------- main seed ----------
+function assertSafeToSeedDemoData(): void {
+  const isProduction = process.env.NODE_ENV === 'production';
+  const allowed = process.env.ALLOW_DEMO_SEED === 'true';
+
+  if (isProduction && !allowed) {
+    console.error(
+      'Refusing to seed demo data: NODE_ENV=production and ALLOW_DEMO_SEED is not "true".\n' +
+        'This script creates a counsellor account with a guessable, publicly documented password ' +
+        '(demo@nexpert.nz). If this really is the throwaway demo stack, set ALLOW_DEMO_SEED=true.',
+    );
+    process.exit(1);
+  }
+}
+
 async function seedDemoCohort() {
+  assertSafeToSeedDemoData();
+
   const schoolName = process.env.DEMO_SCHOOL_NAME || 'Westlake Demo High School';
   const COHORT_SIZE = parseInt(process.env.DEMO_COHORT_SIZE || '187', 10);
   const WEEKS_HISTORY = parseInt(process.env.DEMO_WEEKS_HISTORY || '26', 10);
@@ -187,8 +208,12 @@ async function seedDemoCohort() {
     const schoolId = schoolRes.rows[0].id;
     console.log(`Created school ${schoolId}`);
 
-    // --- 3. Create demo counsellor (demo@nexpert.nz / demo)
-    const passwordHash = await bcrypt.hash('demo', 10);
+    // --- 3. Create demo counsellor
+    // Defaults to "demo" for the screenshare/local-dev experience the demo
+    // stack is built for; override with DEMO_COUNSELLOR_PASSWORD for anything
+    // reachable from the internet (a pilot URL — see CLAUDE.md deployment table).
+    const demoPassword = process.env.DEMO_COUNSELLOR_PASSWORD || 'demo';
+    const passwordHash = await bcrypt.hash(demoPassword, 10);
     const counsellorRes = await client.query(
       `INSERT INTO counsellor_users (email, password_hash, name, title, is_demo)
        VALUES ('demo@nexpert.nz', $1, 'Sarah Henderson', 'Head of Careers', true)
@@ -201,7 +226,7 @@ async function seedDemoCohort() {
        VALUES ($1, $2, 'head_counsellor')`,
       [counsellorId, schoolId]
     );
-    console.log(`Created counsellor ${counsellorId} (demo@nexpert.nz / demo)`);
+    console.log(`Created counsellor ${counsellorId} (demo@nexpert.nz / ${demoPassword === 'demo' ? 'demo' : '[custom password]'})`);
 
     // --- 4. Load door definitions (need them for snapshot generation)
     const doorRows = await client.query(`SELECT * FROM door_definitions ORDER BY sort_order`);
@@ -357,7 +382,7 @@ async function seedDemoCohort() {
     await client.query('COMMIT');
     console.log(`\n✓ Seed complete:`);
     console.log(`  School: ${schoolName} (${schoolId})`);
-    console.log(`  Counsellor login: demo@nexpert.nz / demo`);
+    console.log(`  Counsellor login: demo@nexpert.nz / ${demoPassword === 'demo' ? 'demo' : '[custom password]'}`);
     console.log(`  Students: ${createdStudents}`);
     console.log(`  Snapshots: ${createdSnapshots}`);
   } catch (e) {

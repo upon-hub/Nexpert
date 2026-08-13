@@ -304,7 +304,7 @@ export const adminApi = {
     userId: string,
     data: { tier: 'free' | 'premium' | 'family'; status?: string; currentPeriodEnd?: string; reason: string },
   ) {
-    return request<{ subscription: Record<string, any>; note: string }>(`/admin/subscriptions/user/${userId}`, {
+    return request<{ subscription: Record<string, any>; note: string }>(`/admin/subscriptions/users/${userId}`, {
       method: 'PUT',
       body: JSON.stringify(data),
     });
@@ -331,6 +331,10 @@ export const adminApi = {
     return request('/admin/email/smtp');
   },
 
+  getSmtp(id: string): Promise<{ setting: SmtpSetting }> {
+    return request(`/admin/email/smtp/${id}`);
+  },
+
   createSmtp(data: Record<string, unknown>): Promise<{ setting: SmtpSetting }> {
     return request('/admin/email/smtp', { method: 'POST', body: JSON.stringify(data) });
   },
@@ -339,7 +343,8 @@ export const adminApi = {
     return request(`/admin/email/smtp/${id}`, { method: 'PATCH', body: JSON.stringify(data) });
   },
 
-  deleteSmtp(id: string): Promise<{ success: boolean }> {
+  /** 204 No Content on success — nothing meaningful to return once it's gone. */
+  deleteSmtp(id: string): Promise<void> {
     return request(`/admin/email/smtp/${id}`, { method: 'DELETE' });
   },
 
@@ -364,7 +369,7 @@ export const adminApi = {
     return request(`/admin/ai/models/${id}`, { method: 'PATCH', body: JSON.stringify(data) });
   },
 
-  deleteModel(id: string): Promise<{ success: boolean }> {
+  deleteModel(id: string): Promise<void> {
     return request(`/admin/ai/models/${id}`, { method: 'DELETE' });
   },
 
@@ -393,7 +398,7 @@ export const adminApi = {
     return request(`/admin/ai/quotas/${userId}`, { method: 'PUT', body: JSON.stringify(data) });
   },
 
-  clearQuota(userId: string): Promise<{ success: boolean }> {
+  clearQuota(userId: string): Promise<void> {
     return request(`/admin/ai/quotas/${userId}`, { method: 'DELETE' });
   },
 

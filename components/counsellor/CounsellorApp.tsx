@@ -7,21 +7,17 @@ import StudentDetailView from './StudentDetailView';
 export default function CounsellorApp() {
   const [me, setMe] = useState<CounsellorMe | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
 
   async function loadMe() {
     setLoading(true);
-    setError(null);
     try {
-      if (!counsellorApi.isLoggedIn()) {
-        setMe(null);
-        return;
-      }
+      // No client-readable session to check up front — /me itself 401s when
+      // there's no valid cookie, which the catch below treats as "logged out"
+      // rather than surfacing an error banner.
       const data = await counsellorApi.me();
       setMe(data);
-    } catch (e: any) {
-      setError(e.message);
+    } catch {
       setMe(null);
     } finally {
       setLoading(false);

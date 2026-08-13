@@ -281,7 +281,10 @@ adminUsersRouter.post(
       metadata: { accountType: data.accountType, role: data.role },
     });
 
-    res.status(201).json({ user: present(created, true), invitationSent: true });
+    res
+      .status(201)
+      .location(`/api/admin/users/${created.id}`)
+      .json({ user: present(created, true), invitationSent: true });
   }),
 );
 

@@ -115,40 +115,11 @@ usersRouter.patch('/settings', async (req: AuthRequest, res: Response) => {
   }
 });
 
-// Delete account
-usersRouter.delete('/account', async (req: AuthRequest, res: Response) => {
-  try {
-    const { password } = req.body;
-
-    if (!password) {
-      return res.status(400).json({ error: 'Password is required to delete account' });
-    }
-
-    // Verify password
-    const bcrypt = await import('bcrypt');
-    const userResult = await query(
-      'SELECT password_hash FROM users WHERE id = $1',
-      [req.user!.id]
-    );
-
-    const validPassword = await bcrypt.compare(password, userResult.rows[0].password_hash);
-    if (!validPassword) {
-      return res.status(401).json({ error: 'Incorrect password' });
-    }
-
-    // Soft delete - deactivate account
-    await query(
-      `UPDATE users SET is_active = false, email = email || '_deleted_' || id, updated_at = NOW() WHERE id = $1`,
-      [req.user!.id]
-    );
-
-    res.clearCookie('token');
-    res.json({ success: true, message: 'Account deleted' });
-  } catch (error) {
-    console.error('Delete account error:', error);
-    res.status(500).json({ error: 'Failed to delete account' });
-  }
-});
+// Account deletion lives at POST /api/gdpr/delete (email-confirmed, two-step,
+// and backed by gdprService.deleteUserData's full erasure/anonymization
+// pipeline). There is deliberately no shortcut here — a bare DELETE with only
+// a password check would be a second, weaker way to do the same irreversible
+// thing, and the two would drift.
 
 // Export user data (GDPR compliance)
 usersRouter.get('/export', async (req: AuthRequest, res: Response) => {

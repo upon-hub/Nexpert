@@ -277,7 +277,7 @@ adminAiRouter.delete(
       targetId: `${model.rows[0].provider_name}:${model.rows[0].model_name}`,
     });
 
-    res.json({ success: true });
+    res.status(204).send();
   }),
 );
 
@@ -610,7 +610,7 @@ adminAiRouter.delete(
       targetId: req.params.userId,
     });
 
-    res.json({ success: true });
+    res.status(204).send();
   }),
 );
 

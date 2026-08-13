@@ -31,21 +31,23 @@ class ApiError extends Error {
   }
 }
 
+/**
+ * Auth is carried entirely by the httpOnly session cookie the API sets on
+ * login/register (see auth.ts `setAuthCookie`); `credentials: 'include'` sends
+ * it on every request. Deliberately not read from or written to localStorage —
+ * a token sitting in localStorage is readable by any script on the page, so an
+ * XSS bug anywhere in the app would otherwise be a full account takeover.
+ */
 async function request<T>(
   endpoint: string,
   options: RequestInit = {}
 ): Promise<T> {
   const url = `${API_URL}${endpoint}`;
-  const token = localStorage.getItem('auth_token');
 
   const headers: HeadersInit = {
     'Content-Type': 'application/json',
     ...options.headers,
   };
-
-  if (token) {
-    (headers as Record<string, string>)['Authorization'] = `Bearer ${token}`;
-  }
 
   const response = await fetch(url, {
     ...options,
@@ -72,14 +74,13 @@ export { request };
 // Auth API
 export const authApi = {
   async register(data: RegisterData): Promise<AuthResponse> {
-    const response = await request<AuthResponse>('/auth/register', {
+    // The server also sets the session cookie on this response; the returned
+    // token is informational only (e.g. for the caller to log) and isn't
+    // persisted client-side.
+    return request<AuthResponse>('/auth/register', {
       method: 'POST',
       body: JSON.stringify(data),
     });
-    if (response.token) {
-      localStorage.setItem('auth_token', response.token);
-    }
-    return response;
   },
 
   /**
@@ -87,34 +88,22 @@ export const authApi = {
    * `isMfaChallenge` before assuming they are signed in.
    */
   async login(credentials: LoginCredentials): Promise<LoginResult> {
-    const response = await request<LoginResult>('/auth/login', {
+    return request<LoginResult>('/auth/login', {
       method: 'POST',
       body: JSON.stringify(credentials),
     });
-    if ('token' in response && response.token) {
-      localStorage.setItem('auth_token', response.token);
-    }
-    return response;
   },
 
   /** Second step of login: exchange the challenge for a session. */
   async completeMfaLogin(mfaToken: string, code: string, rememberMe = false): Promise<AuthResponse> {
-    const response = await request<AuthResponse>('/auth/login/mfa', {
+    return request<AuthResponse>('/auth/login/mfa', {
       method: 'POST',
       body: JSON.stringify({ mfaToken, code, rememberMe }),
     });
-    if (response.token) {
-      localStorage.setItem('auth_token', response.token);
-    }
-    return response;
   },
 
   async logout(): Promise<void> {
-    try {
-      await request('/auth/logout', { method: 'POST' });
-    } finally {
-      localStorage.removeItem('auth_token');
-    }
+    await request('/auth/logout', { method: 'POST' });
   },
 
   async getCurrentUser(): Promise<AuthUser> {
@@ -143,16 +132,14 @@ export const authApi = {
     return request('/auth/resend-verification', { method: 'POST' });
   },
 
-  async changePassword(currentPassword: string, newPassword: string): Promise<{ success: boolean; token?: string }> {
-    const response = await request<{ success: boolean; token?: string }>('/auth/change-password', {
+  async changePassword(currentPassword: string, newPassword: string): Promise<{ success: boolean }> {
+    // The server rotates the session cookie in its response to this call, so
+    // this device stays signed in even though the change revokes every other
+    // outstanding session.
+    return request('/auth/change-password', {
       method: 'POST',
       body: JSON.stringify({ currentPassword, newPassword }),
     });
-    // A password change revokes other sessions; keep this device signed in.
-    if (response.token) {
-      localStorage.setItem('auth_token', response.token);
-    }
-    return response;
   },
 
   // --- Multi-factor authentication (self-service) ---
@@ -207,15 +194,36 @@ export const usersApi = {
     });
   },
 
-  async deleteAccount(password: string): Promise<{ success: boolean }> {
-    return request('/users/account', {
-      method: 'DELETE',
-      body: JSON.stringify({ password }),
+  async exportData(): Promise<any> {
+    return request('/users/export');
+  },
+};
+
+/**
+ * GDPR self-service: consent records, data export, and account erasure.
+ * Deletion is deliberately two-step (request -> emailed confirmation link),
+ * backed by the server's full erasure/anonymization pipeline rather than a
+ * same-request delete — see api/src/services/gdprService.ts.
+ */
+export const gdprApi = {
+  /** Step 1: verifies password + typed email match, emails a confirmation link. */
+  async requestDeletion(
+    password: string,
+    confirmEmail: string,
+    reason?: string,
+  ): Promise<{ success: boolean; message: string }> {
+    return request('/gdpr/delete', {
+      method: 'POST',
+      body: JSON.stringify({ password, confirmEmail, reason }),
     });
   },
 
-  async exportData(): Promise<any> {
-    return request('/users/export');
+  /** Step 2: called from the link in the confirmation email. */
+  async confirmDeletion(token: string): Promise<{ success: boolean; message: string; report: unknown }> {
+    return request('/gdpr/delete/confirm', {
+      method: 'POST',
+      body: JSON.stringify({ token }),
+    });
   },
 };
 
@@ -454,6 +462,7 @@ export const aiApi = {
 export const api = {
   auth: authApi,
   users: usersApi,
+  gdpr: gdprApi,
   subscriptions: subscriptionsApi,
   referrals: referralsApi,
   coupons: couponsApi,

@@ -30,6 +30,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Counsellor endpoints no longer return internal error messages** to the client.
 - **PII posture** — admin list and detail views are masked by default; revealing is audited. Email addresses are masked in server logs and audit metadata, and secrets are redacted from anything written to the audit log.
 
+### Security — follow-up pass
+- **Sessions no longer live in `localStorage`** — both the consumer JWT and the counsellor opaque token were duplicated into `localStorage` alongside the httpOnly cookie the server already sets; an XSS bug anywhere in either app would have been a full session steal. Both `apiClient.ts` and `counsellorApi.ts` now rely solely on the httpOnly cookie (`credentials: 'include'`); the counsellor login route gained the matching `res.cookie(...)`/`res.clearCookie(...)` pair. Removed the dead `services/authService.ts` shim, which decoded JWTs client-side and had no remaining callers.
+- **Account deletion had two implementations at different levels of rigor** — `DELETE /api/users/account` was a same-request soft-delete with a single password check and no session invalidation, sitting alongside the proper two-step, email-confirmed erasure pipeline at `POST /api/gdpr/delete` (`gdprService.deleteUserData`). The weaker path is removed; `usersApi.deleteAccount` is replaced by `gdprApi.requestDeletion`/`confirmDeletion`.
+- **`db:seed:demo` refuses to run in production** unless `ALLOW_DEMO_SEED=true` is set explicitly — it creates a counsellor account (`demo@nexpert.nz`) with a guessable, publicly documented password, which must never land in a customer-facing database. The demo Docker stack opts in itself; `deploy/live` does not set the flag. The password itself is now overridable via `DEMO_COUNSELLOR_PASSWORD` for any deployment reachable from the internet (e.g. a pilot URL).
+- **`createRateLimiter`'s Redis-outage behavior now matches `aiRateLimit`'s** — fails open only outside production, fails closed (503) in production, instead of always failing open regardless of environment. (Not currently wired to any route, but the default was a footgun waiting for its first caller.)
+- Added `@types/react`/`@types/react-dom` — the frontend had no React type definitions at all, so `tsc --noEmit` was silently skipping most JSX/props type checking. This surfaced ~75 pre-existing type errors unrelated to this work (assessment engines, recommendation services, school/university data) that predate this session; they don't block `vite build` (which doesn't type-check) and are left for a separate pass.
+- Assessed registration's "email already registered" response as an accepted, industry-standard UX pattern (GitHub, Stripe, Auth0 all reveal it) rather than an enumeration bug — the real mitigation, rate limiting on `/api/auth/register`, was already in place.
+
+### REST design cleanup (admin API)
+- `PUT /admin/subscriptions/user/:userId` → `PUT /admin/subscriptions/users/:userId` (pluralized to match every other collection in the API).
+- `DELETE /admin/email/smtp/:id`, `DELETE /admin/ai/models/:id`, `DELETE /admin/ai/quotas/:userId` now return `204 No Content` instead of `200 {success: true}` — there's nothing left to say once the resource is gone.
+- Added `GET /admin/email/smtp/:id` (existed for PATCH/DELETE but not GET) and `Location` headers on the `201` responses for user and SMTP profile creation. (AI model creation stayed without one — models are addressed by a provider+model pair, not a single-resource URI, so a `Location` header would point at a route that doesn't exist.)
+
 ### Changed
 - Root `tsconfig.json` now excludes `api/`, `workers/` and `deploy/` — those have their own configs and were being type-checked under browser settings.
 - `npm run demo:reset` / `live:reset` include the new `db:migrate:admin` step.

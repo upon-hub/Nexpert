@@ -69,6 +69,12 @@ services:
       ENCRYPTION_KEY: ${ENCRYPTION_KEY:-demo-encryption-key-not-for-production-rotate-me-32chars}
       # Second factor is off for the throwaway demo stack; on by default in production.
       REQUIRE_ADMIN_MFA: ${REQUIRE_ADMIN_MFA:-false}
+      # Opt-in required by db:seed:demo before it will run — see seed-demo-cohort.ts.
+      # This compose file IS the throwaway demo stack, so it opts in itself.
+      ALLOW_DEMO_SEED: "true"
+      # Override for anything reachable from the internet (a pilot URL); the
+      # default is memorable on purpose for screensharing to a counsellor.
+      DEMO_COUNSELLOR_PASSWORD: ${DEMO_COUNSELLOR_PASSWORD:-demo}
       PAYPAL_CLIENT_ID: demo
       PAYPAL_CLIENT_SECRET: demo
       PAYPAL_WEBHOOK_ID: demo

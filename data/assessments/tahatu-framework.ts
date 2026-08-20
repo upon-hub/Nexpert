@@ -1,14 +1,20 @@
 /**
- * Tahatū NZ Career Framework
+ * NZ Vocational Pathways Framework
  *
- * Tahatū is New Zealand's career and study exploration tool developed by the
- * Tertiary Education Commission (TEC). It provides a framework for exploring
- * vocational pathways that align with New Zealand's economy and labor market needs.
+ * The six Vocational Pathways (Construction & Infrastructure, Manufacturing &
+ * Technology, Primary Industries, Services Industries, Social & Community
+ * Services, and Creative Industries) are a Ministry of Education / NZQA
+ * framework that groups NCEA learning and careers into broad industry sectors.
+ *
+ * NOTE: This is distinct from "Tahatū" (tahatu.govt.nz), the Tertiary Education
+ * Commission's separate career-exploration tool. The two are often conflated;
+ * this module implements the Vocational Pathways framework, not the Tahatū tool.
  *
  * This implementation provides the framework structure, assessment questions,
  * and mapping to NZ education pathways and career outcomes.
  *
- * Source: careers.govt.nz / Tahatū platform
+ * Source: Ministry of Education / NZQA Vocational Pathways
+ * (youthguarantee.education.govt.nz)
  */
 
 // ============================================================================
@@ -1060,6 +1066,11 @@ export function getRecommendedSubjects(topPathways: string[]): NCEASubjectMappin
 
 // ============================================================================
 // Labor Market Data (NZ-specific)
+//
+// DISCLAIMER: The salary figures and growth forecasts below are ILLUSTRATIVE
+// ESTIMATES for guidance only, not official statistics. They are not sourced
+// from MBIE/Stats NZ and should not be presented to students as factual
+// projections. Replace with cited data before treating as authoritative.
 // ============================================================================
 
 export interface LaborMarketOutlook {

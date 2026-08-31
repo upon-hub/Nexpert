@@ -13,6 +13,7 @@ import type {
   StudentProfile,
   UserSettings,
   Invoice,
+  CurriculumFitResult,
 } from '../types';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001/api';
@@ -373,6 +374,17 @@ export const assessmentsApi = {
   },
 };
 
+// Curriculum fit API (deterministic NCEA/IB/Cambridge suitability, derived server-side)
+export const curriculumFitApi = {
+  async compute(profileId: string): Promise<{ success: boolean; curriculumFit: CurriculumFitResult }> {
+    return request(`/profiles/${profileId}/curriculum-fit`, { method: 'POST' });
+  },
+
+  async get(profileId: string): Promise<{ curriculumFit: CurriculumFitResult | null }> {
+    return request(`/profiles/${profileId}/curriculum-fit`);
+  },
+};
+
 // AI API (server-side proxy with filtering and token tracking)
 export const aiApi = {
   async generateStrategicPlan(profile: Record<string, any>): Promise<{
@@ -405,6 +417,7 @@ export const api = {
   coupons: couponsApi,
   profiles: profilesApi,
   assessments: assessmentsApi,
+  curriculumFit: curriculumFitApi,
   paypal: paypalApi,
   ai: aiApi,
 };

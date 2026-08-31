@@ -258,6 +258,31 @@ export interface AssessmentProfile {
     careerMatches: string[];
     reasoning: string;
   };
+  curriculumFit?: CurriculumFitResult;
+}
+
+// Deterministic NCEA / IB / Cambridge suitability scoring — mirrors
+// api/src/services/curriculumFitEngine.ts. No AI, fully auditable: every
+// score traces back to a named factor with a stated rationale.
+export interface CurriculumFitFactorScore {
+  factor: string;
+  weight: number;
+  scores: Record<CurriculumType, number>;
+  rationale: string;
+}
+
+export interface CurriculumFitResult {
+  scores: Record<CurriculumType, number>;
+  bestFit: CurriculumType;
+  currentCurriculum: CurriculumType;
+  matchesCurrent: boolean;
+  confidence: 'Low' | 'Medium' | 'High';
+  switchFeasibility: {
+    feasible: boolean;
+    rationale: string;
+  };
+  factors: CurriculumFitFactorScore[];
+  computedAt: string;
 }
 
 // Phase 2: School Database Types

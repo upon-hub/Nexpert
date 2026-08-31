@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [Unreleased] - 2026-08-31
+
+### Added — Curriculum fit engine (NCEA / IB / Cambridge suitability)
+- **api/src/services/curriculumFitEngine.ts** — deterministic, AI-free scoring of how well a student's actual data (RIASEC results, performance metrics, subject/extracurricular load, year level) matches each curriculum. Same pattern as `doorsStatusEngine.ts`: pure functions, no I/O, every score traceable to a named weighted factor with a stated rationale. 4 factors: workload capacity (0.35), academic rigor readiness (0.30), research/independent-inquiry aptitude from RIASEC (0.20), breadth-vs-depth preference from RIASEC spread (0.15). Also returns a `switchFeasibility` flag driven by year level (credits banked from Y11 on).
+- **POST/GET /api/profiles/:profileId/curriculum-fit** (api/src/routes/assessments.ts) — recomputes from the profile's own stored data (no new user answers needed) and persists into `assessment_profile.curriculumFit`; GET returns the last computed result.
+- **types.ts** — `CurriculumFitResult` / `CurriculumFitFactorScore`, added as `AssessmentProfile.curriculumFit`.
+- **services/apiClient.ts** — `curriculumFitApi.compute()` / `.get()`.
+- Confidence rating (Low/Medium/High) is honest about data coverage — it only counts RIASEC + performance metrics as "rich" signals, since `achievements`/`skillLevels` on `StudentProfile` are not yet persisted columns on `student_profiles` (see Known gaps below).
+
+### Known gaps — surfaced while building the above
+- There is no "CAST4" model anywhere in this codebase; the only NCEA/IB/Cambridge comparison logic that existed before this change was a static, non-personalized effort table (`services/curriculumEffortService.ts` / `components/guides/CurriculumComparison.tsx`) — and neither that component nor `components/AssessmentResults.tsx` nor `components/Dashboard.tsx` (+ `pathDashboards/*`) are actually imported from `App.tsx`. They're unreachable in the live app.
+- The consumer app's live profile CRUD (`App.tsx` `handleSaveStudent`, `components/ProfileReview.tsx`) still runs entirely on `services/mockDb.ts` (browser localStorage, client-generated `s${Date.now()}` ids) — it never calls `/api/profiles`. This contradicts the "No mock databases... that's gone" note in `CLAUDE.md`. As a result `assessmentsApi.saveAssessment` (and the new curriculum-fit endpoint) are unreachable from today's live UI, since there's no real backend profile id to call them with. Flagged for a follow-up decision rather than fixed here — it's a larger pre-existing migration, not a curriculum-fit change.
+
+---
 ## [Unreleased] - 2026-07-09
 
 ### Added — Vision Support (Azure Foundry gpt-5-nano)

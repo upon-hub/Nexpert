@@ -4,6 +4,7 @@ import { query } from '../config/database.js';
 import { authenticateToken, AuthRequest } from '../middleware/auth.js';
 import { applyDynamicUpdate } from '../db/queries.js';
 import { STUDENT_PROFILES_FIELD_MAP, STUDENT_PROFILE_JSON_FIELDS } from '../db/fieldMaps.js';
+import { computeCurriculumFit, type Curriculum } from '../services/curriculumFitEngine.js';
 
 export const assessmentsRouter = Router();
 
@@ -261,6 +262,86 @@ assessmentsRouter.get('/:profileId/assessment/history', async (req: AuthRequest,
   } catch (error) {
     console.error('Get assessment history error:', error);
     res.status(500).json({ error: 'Failed to retrieve assessment history' });
+  }
+});
+
+// POST /:profileId/curriculum-fit — recompute NCEA/IB/Cambridge suitability
+// from the profile's own stored data (curriculum, year level, RIASEC results,
+// performance metrics, sports, accelerated subjects) and persist it. No
+// client-submitted answers — this is a derived view, not a new assessment.
+assessmentsRouter.post('/:profileId/curriculum-fit', async (req: AuthRequest, res: Response) => {
+  try {
+    const { profileId } = req.params;
+
+    const profile = await getOwnedProfile(profileId, req.user!.id);
+    if (!profile) {
+      return res.status(404).json({ error: 'Profile not found' });
+    }
+
+    const curriculum = profile.curriculum as Curriculum;
+    if (!curriculum || !['NCEA', 'IB', 'Cambridge'].includes(curriculum)) {
+      return res.status(400).json({ error: 'Profile has no valid curriculum set' });
+    }
+    if (profile.current_year_level === null || profile.current_year_level === undefined) {
+      return res.status(400).json({ error: 'Profile has no current year level set' });
+    }
+
+    const performanceMetrics = profile.performance_metrics ?? {};
+    const riasecScores = profile.assessment_profile?.riasec?.scores ?? null;
+
+    const result = computeCurriculumFit({
+      current_curriculum: curriculum,
+      current_year_level: profile.current_year_level,
+      riasec_scores: riasecScores,
+      performance: {
+        ncea_rank_score: performanceMetrics.nceaRankScore ?? null,
+        ib_points: performanceMetrics.ibPoints ?? null,
+        ucas_points: performanceMetrics.ucasPoints ?? null,
+      },
+      extracurricular_commitment_count: Array.isArray(profile.sports) ? profile.sports.length : 0,
+      accelerated_subjects_count: Array.isArray(profile.accelerated_subjects) ? profile.accelerated_subjects.length : 0,
+    });
+
+    const previousProfile = profile.assessment_profile ?? {};
+    const assessmentProfile = {
+      ...previousProfile,
+      curriculumFit: result,
+    };
+
+    const updateResult = await applyDynamicUpdate({
+      table: 'student_profiles',
+      fields: { assessmentProfile },
+      fieldMap: STUDENT_PROFILES_FIELD_MAP,
+      jsonFields: STUDENT_PROFILE_JSON_FIELDS,
+      whereSql: 'id = ?',
+      whereValues: [profileId],
+    });
+
+    if (!updateResult) {
+      return res.status(500).json({ error: 'Failed to persist curriculum fit' });
+    }
+
+    res.status(200).json({ success: true, curriculumFit: result });
+  } catch (error) {
+    console.error('Compute curriculum fit error:', error);
+    res.status(500).json({ error: 'Failed to compute curriculum fit' });
+  }
+});
+
+// GET /:profileId/curriculum-fit — retrieve the last computed curriculum fit
+assessmentsRouter.get('/:profileId/curriculum-fit', async (req: AuthRequest, res: Response) => {
+  try {
+    const { profileId } = req.params;
+
+    const profile = await getOwnedProfile(profileId, req.user!.id);
+    if (!profile) {
+      return res.status(404).json({ error: 'Profile not found' });
+    }
+
+    res.json({ curriculumFit: profile.assessment_profile?.curriculumFit ?? null });
+  } catch (error) {
+    console.error('Get curriculum fit error:', error);
+    res.status(500).json({ error: 'Failed to retrieve curriculum fit' });
   }
 });
 

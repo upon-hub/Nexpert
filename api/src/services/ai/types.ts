@@ -1,4 +1,4 @@
-export type EduTaskType = 'strategic_plan' | 'chat';
+export type EduTaskType = 'strategic_plan' | 'chat' | 'assessment_recommendations';
 export type EduCostTier = 'BASIC' | 'PREMIUM';
 export type EduProviderName = 'gemini' | 'openai' | 'azure_openai' | 'claude';
 
@@ -15,7 +15,7 @@ export interface StudentContext {
 export interface EduAIRequest {
   userId: string;
   taskType: EduTaskType;
-  feature: 'strategic_plan' | 'chat';
+  feature: 'strategic_plan' | 'chat' | 'assessment_recommendations';
   message?: string;
   history?: { role: 'user' | 'assistant'; text: string }[];
   profile?: Record<string, any>;

@@ -68,11 +68,12 @@ export function extractTokenUsage(
 
 export async function logTokenUsage(
   userId: string,
-  feature: 'strategic_plan' | 'chat',
+  feature: 'strategic_plan' | 'chat' | 'assessment_recommendations',
   usage: TokenUsage,
 ): Promise<void> {
   try {
-    const requestType = feature === 'strategic_plan' ? 'planning' : 'chat';
+    const requestType =
+      feature === 'strategic_plan' ? 'planning' : feature === 'assessment_recommendations' ? 'assessment' : 'chat';
     await query(
       `INSERT INTO ai_usage (user_id, request_type, model, tokens_input, tokens_output, cost_estimate)
        VALUES ($1, $2, $3, $4, $5, $6)`,

@@ -56,7 +56,7 @@ export interface RuntimeRoutingPolicy {
 }
 
 export async function loadRoutingPolicy(
-  feature: 'strategic_plan' | 'chat',
+  feature: 'strategic_plan' | 'chat' | 'assessment_recommendations',
 ): Promise<RuntimeRoutingPolicy | null> {
   try {
     const result = await query(

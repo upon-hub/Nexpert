@@ -111,3 +111,13 @@ export function filterStrategicPlanRequest(profile: {
   }
   return { allowed: true };
 }
+
+export function filterAssessmentRecommendationsRequest(payload: {
+  assessmentProfile?: { riasec?: unknown; tahatu?: unknown };
+}): FilterResult {
+  const ap = payload.assessmentProfile;
+  if (!ap || (!ap.riasec && !ap.tahatu)) {
+    return { allowed: false, reason: 'At least one completed assessment (riasec or tahatu) is required' };
+  }
+  return { allowed: true };
+}

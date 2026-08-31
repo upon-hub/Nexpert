@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [Unreleased] - 2026-08-31 (2)
+
+### Fixed — the three assessments now actually inform AI planning
+Reviewed whether RIASEC, Tahatū, and Curriculum Fit were "relevant to each other" for the AI-driven future/career path. They weren't: the real AI strategic-plan prompt (`api/src/services/ai/orchestrator.ts`) only ever saw curriculum, year level, degree/major target, and free-text interests — even though the full profile (assessment results included) was already being sent to it on every request. Separately, `services/recommendationService.ts` (the onboarding "suggested universities/majors/careers" step) was static hardcoded RIASEC-letter/Tahatū-category → lookup-table matching, not AI, despite its own docstring saying "In production, this would call Gemini."
+
+- **`api/src/services/ai/promptContext.ts`** — new `buildAssessmentContextSnippet()`, shared by both prompts below: formats RIASEC Holland Code, Tahatū interest areas/career pathways, Curriculum Fit scores + best-fit + confidence (only when they differ from the student's current curriculum, it's called out explicitly), and an achievements-by-category summary.
+- **Strategic plan** (`handleStrategicPlanRequest`) — now includes this snippet in its prompt, with an explicit instruction to use it for the strategic analysis, subject/pathway rationale, and university/major choices when present.
+- **New: assessment recommendations** — `POST /api/ai/assessment-recommendations` (`api/src/routes/ai.ts`, `aiProxyService.ts`, `handleAssessmentRecommendationsRequest` in `orchestrator.ts`, new `ASSESSMENT_RECOMMENDATIONS_SYSTEM_PROMPT`) makes a real, filtered, rate-limited, token-tracked model call grounded in the student's actual RIASEC/Tahatū results to produce suggested universities/majors/career matches + reasoning.
+- **`services/recommendationService.ts`** — `generateAIRecommendations()` now calls the new endpoint first, falling back to the original static lookup tables (kept, unchanged) if the AI call fails — offline/rate-limited/no-provider-configured never blocks onboarding.
+- **`components/AssessmentWizard.tsx`** — `handleRIASECComplete`/`handleTahatuComplete` merged into one `finalizeResults()` path (removes ~50 lines of duplication), now async with a brief "Analyzing your results…" step while the AI call resolves.
+- Refactored the Gemini-structured-output-or-generic-provider-with-JSON-fallback logic (previously only in `handleStrategicPlanRequest`) into a shared `runJsonTask()` helper, used by both prompt handlers.
+- Widened `EduTaskType`/`feature`/`loadRoutingPolicy`/`logTokenUsage` to a third value, `assessment_recommendations` (routes to the `'assessment'` `ai_usage.request_type` bucket the schema comment already anticipated).
+- **Verified end-to-end** with Playwright against local Postgres: completed the real 18-question RIASEC assessment, watched `/api/ai/assessment-recommendations` fire, get rejected by the (locally unconfigured) Gemini key, and fall back to static recommendations without the wizard hanging or erroring. Directly verified `buildAssessmentContextSnippet()`'s output formatting against a sample profile with all three assessments + achievements.
+
+---
 ## [Unreleased] - 2026-08-31
 
 ### Added — Curriculum fit engine (NCEA / IB / Cambridge suitability)

@@ -4,7 +4,7 @@ import TahatuAssessment from './TahatuAssessment';
 import { assessmentService } from '../services/assessmentService';
 import { recommendationService } from '../services/recommendationService';
 import { assessmentsApi } from '../services/apiClient';
-import { AssessmentProfile } from '../types';
+import { AssessmentProfile, RIASECResults, TahatuResults } from '../types';
 import { Sparkles, CheckCircle, ArrowRight, X } from 'lucide-react';
 
 interface AssessmentWizardProps {
@@ -21,7 +21,7 @@ interface AssessmentWizardProps {
 }
 
 const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip, profileId }) => {
-  const [step, setStep] = useState<'select' | 'riasec' | 'tahatu' | 'results'>('select');
+  const [step, setStep] = useState<'select' | 'riasec' | 'tahatu' | 'computing' | 'results'>('select');
   const [riasecAnswers, setRiasecAnswers] = useState<Record<number, number>>({});
   const [tahatuAnswers, setTahatuAnswers] = useState<Record<number, number>>({});
   const [results, setResults] = useState<AssessmentProfile | null>(null);
@@ -50,78 +50,52 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
     }
   };
 
+  /**
+   * Shared finish path for both assessments: gets AI-grounded recommendations
+   * (services/recommendationService.ts calls the backend, which calls the
+   * model with the actual RIASEC/Tahatu results — falling back to static
+   * lookup tables if the AI call fails) then shows results and persists.
+   */
+  const finalizeResults = async (
+    riasecResults: RIASECResults | undefined,
+    tahatuResults: TahatuResults | undefined,
+    answerPayload: { riasecAnswers?: Record<number, number>; tahatuAnswers?: Record<number, number> },
+  ) => {
+    setStep('computing');
+    const aiRecommendations = await recommendationService.generateAIRecommendations(riasecResults, tahatuResults);
+
+    const profile: AssessmentProfile = {
+      ...(riasecResults && { riasec: riasecResults }),
+      ...(tahatuResults && { tahatu: tahatuResults }),
+      aiRecommendations,
+    };
+    setResults(profile);
+    setStep('results');
+    void persistAssessment(profile, { ...answerPayload, results: profile });
+  };
+
   const handleRIASECComplete = (answers: Record<number, number>) => {
     setRiasecAnswers(answers);
     const riasecResults = assessmentService.processRIASEC(answers);
-
-    // If Tahatu not taken, go to results
-    if (Object.keys(tahatuAnswers).length === 0) {
-      const profile: AssessmentProfile = {
-        riasec: riasecResults,
-        aiRecommendations: {
-          suggestedUniversities: recommendationService.getRecommendedUniversities(riasecResults),
-          suggestedMajors: recommendationService.getRecommendedMajors(riasecResults),
-          careerMatches: recommendationService.getCareerMatches(riasecResults),
-          reasoning: recommendationService.generateReasoning(riasecResults)
-        }
-      };
-      setResults(profile);
-      setStep('results');
-      void persistAssessment(profile, { riasecAnswers: answers, results: profile });
-    } else {
-      // Process both
-      const tahatuResults = assessmentService.processTahatu(tahatuAnswers);
-      const profile: AssessmentProfile = {
-        riasec: riasecResults,
-        tahatu: tahatuResults,
-        aiRecommendations: {
-          suggestedUniversities: recommendationService.getRecommendedUniversities(riasecResults, tahatuResults),
-          suggestedMajors: recommendationService.getRecommendedMajors(riasecResults),
-          careerMatches: recommendationService.getCareerMatches(riasecResults, tahatuResults),
-          reasoning: recommendationService.generateReasoning(riasecResults, tahatuResults)
-        }
-      };
-      setResults(profile);
-      setStep('results');
-      void persistAssessment(profile, { riasecAnswers: answers, tahatuAnswers, results: profile });
-    }
+    const tahatuTaken = Object.keys(tahatuAnswers).length > 0;
+    const tahatuResults = tahatuTaken ? assessmentService.processTahatu(tahatuAnswers) : undefined;
+    void finalizeResults(
+      riasecResults,
+      tahatuResults,
+      tahatuTaken ? { riasecAnswers: answers, tahatuAnswers } : { riasecAnswers: answers },
+    );
   };
 
   const handleTahatuComplete = (answers: Record<number, number>) => {
     setTahatuAnswers(answers);
     const tahatuResults = assessmentService.processTahatu(answers);
-
-    // If RIASEC not taken, go to results
-    if (Object.keys(riasecAnswers).length === 0) {
-      const profile: AssessmentProfile = {
-        tahatu: tahatuResults,
-        aiRecommendations: {
-          suggestedUniversities: recommendationService.getRecommendedUniversities(undefined, tahatuResults),
-          suggestedMajors: [],
-          careerMatches: recommendationService.getCareerMatches(undefined, tahatuResults),
-          reasoning: recommendationService.generateReasoning(undefined, tahatuResults)
-        }
-      };
-      setResults(profile);
-      setStep('results');
-      void persistAssessment(profile, { tahatuAnswers: answers, results: profile });
-    } else {
-      // Process both
-      const riasecResults = assessmentService.processRIASEC(riasecAnswers);
-      const profile: AssessmentProfile = {
-        riasec: riasecResults,
-        tahatu: tahatuResults,
-        aiRecommendations: {
-          suggestedUniversities: recommendationService.getRecommendedUniversities(riasecResults, tahatuResults),
-          suggestedMajors: recommendationService.getRecommendedMajors(riasecResults),
-          careerMatches: recommendationService.getCareerMatches(riasecResults, tahatuResults),
-          reasoning: recommendationService.generateReasoning(riasecResults, tahatuResults)
-        }
-      };
-      setResults(profile);
-      setStep('results');
-      void persistAssessment(profile, { riasecAnswers, tahatuAnswers: answers, results: profile });
-    }
+    const riasecTaken = Object.keys(riasecAnswers).length > 0;
+    const riasecResults = riasecTaken ? assessmentService.processRIASEC(riasecAnswers) : undefined;
+    void finalizeResults(
+      riasecResults,
+      tahatuResults,
+      riasecTaken ? { riasecAnswers, tahatuAnswers: answers } : { tahatuAnswers: answers },
+    );
   };
 
   if (step === 'select') {
@@ -193,6 +167,18 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
         onComplete={handleTahatuComplete}
         onBack={() => setStep('select')}
       />
+    );
+  }
+
+  if (step === 'computing') {
+    return (
+      <div className="flex flex-col items-center justify-center py-16 text-center">
+        <div className="w-11 h-11 bg-indigo-600 rounded-xl flex items-center justify-center mb-6 animate-pulse">
+          <Sparkles className="w-6 h-6 text-white" />
+        </div>
+        <h2 className="text-lg font-serif font-semibold text-indigo-950 mb-2">Analyzing your results…</h2>
+        <p className="text-slate-500">Matching your RIASEC and interest results to universities, majors, and careers.</p>
+      </div>
     );
   }
 

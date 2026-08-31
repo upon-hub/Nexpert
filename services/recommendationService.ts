@@ -2,6 +2,7 @@ import { RIASECResults, TahatuResults, Achievement } from '../types';
 import { UNIVERSITY_DB } from './universityData';
 import { valueAchievement, calculatePortfolioScore } from './achievementValuationService';
 import { filterByCategory } from './achievementService';
+import { aiApi } from './apiClient';
 
 // RIASEC to Major Mapping
 const RIASEC_TO_MAJORS: Record<string, string[]> = {
@@ -241,9 +242,12 @@ export const recommendationService = {
     return reasoning;
   },
 
-  // Enhanced AI-powered recommendations (can be called asynchronously)
+  // AI-powered recommendations: calls the backend (POST /api/ai/assessment-recommendations),
+  // which grounds a real model call in the student's RIASEC/Tahatu results. Falls back to the
+  // static lookup-table recommendations above if the call fails (offline, rate-limited, no
+  // AI provider configured, etc.) so onboarding never blocks on AI availability.
   generateAIRecommendations: async (
-    riasec?: RIASECResults, 
+    riasec?: RIASECResults,
     tahatu?: TahatuResults,
     achievements?: Achievement[],
     targetDegree?: string,
@@ -254,25 +258,28 @@ export const recommendationService = {
     careerMatches: string[];
     reasoning: string;
   }> => {
-    // Start with static recommendations (now including achievements)
-    const staticUnis = recommendationService.getRecommendedUniversities(
-      riasec, 
-      tahatu, 
-      achievements,
-      targetDegree,
-      targetMajor
-    );
-    const staticMajors = riasec ? recommendationService.getRecommendedMajors(riasec) : [];
-    const staticCareers = recommendationService.getCareerMatches(riasec, tahatu);
-    const staticReasoning = recommendationService.generateReasoning(riasec, tahatu, achievements);
+    const staticFallback = () => ({
+      suggestedUniversities: recommendationService.getRecommendedUniversities(riasec, tahatu, achievements, targetDegree, targetMajor),
+      suggestedMajors: riasec ? recommendationService.getRecommendedMajors(riasec) : [],
+      careerMatches: recommendationService.getCareerMatches(riasec, tahatu),
+      reasoning: recommendationService.generateReasoning(riasec, tahatu, achievements),
+    });
 
-    // In production, this would call Gemini API for enhanced recommendations
-    // For now, return static recommendations with enhanced reasoning
-    return {
-      suggestedUniversities: staticUnis,
-      suggestedMajors: staticMajors,
-      careerMatches: staticCareers,
-      reasoning: staticReasoning
-    };
+    if (!riasec && !tahatu) {
+      return staticFallback();
+    }
+
+    try {
+      const res = await aiApi.generateAssessmentRecommendations({
+        assessmentProfile: { riasec, tahatu },
+        achievements,
+        targetDegree,
+        targetMajor,
+      });
+      return res.data;
+    } catch (error) {
+      console.error('AI assessment recommendations failed, using static fallback:', error);
+      return staticFallback();
+    }
   }
 };

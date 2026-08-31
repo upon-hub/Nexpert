@@ -17,4 +17,5 @@ export type {
 export {
   handleChatRequest,
   handleStrategicPlanRequest,
+  handleAssessmentRecommendationsRequest,
 } from './ai/orchestrator.js';

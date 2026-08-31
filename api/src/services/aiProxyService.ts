@@ -4,9 +4,15 @@ import {
   EduAIRequest,
   handleChatRequest,
   handleStrategicPlanRequest,
+  handleAssessmentRecommendationsRequest,
   TokenUsage,
 } from './eduAiOrchestrator.js';
-import { filterChatRequest, filterStrategicPlanRequest, validateChatOutput } from './aiFilterService.js';
+import {
+  filterChatRequest,
+  filterStrategicPlanRequest,
+  filterAssessmentRecommendationsRequest,
+  validateChatOutput,
+} from './aiFilterService.js';
 
 export async function generateStrategicPlanProxy(
   userId: string,
@@ -34,6 +40,43 @@ export async function generateStrategicPlanProxy(
   };
 
   return handleStrategicPlanRequest(req, getStrategicPlanSchema());
+}
+
+export interface AssessmentRecommendationsPayload {
+  assessmentProfile: {
+    riasec?: unknown;
+    tahatu?: unknown;
+  };
+  achievements?: unknown[];
+  targetDegree?: string;
+  targetMajor?: string;
+}
+
+export async function generateAssessmentRecommendationsProxy(
+  userId: string,
+  payload: AssessmentRecommendationsPayload
+): Promise<EduAIResponse<any>> {
+  const filterResult = filterAssessmentRecommendationsRequest(payload);
+  if (!filterResult.allowed) {
+    return { success: false, error: filterResult.reason };
+  }
+
+  const req: EduAIRequest = {
+    userId,
+    taskType: 'assessment_recommendations',
+    feature: 'assessment_recommendations',
+    // handleAssessmentRecommendationsRequest reads assessmentProfile/achievements
+    // /targetDegree/targetMajor off `profile`, mirroring the strategic-plan shape.
+    profile: {
+      assessmentProfile: payload.assessmentProfile,
+      achievements: payload.achievements,
+      targetDegree: payload.targetDegree,
+      targetMajor: payload.targetMajor,
+    },
+    costTier: 'BASIC',
+  };
+
+  return handleAssessmentRecommendationsRequest(req, getAssessmentRecommendationsSchema());
 }
 
 export async function chatProxy(
@@ -205,5 +248,18 @@ function getStrategicPlanSchema() {
         },
       },
     },
+  };
+}
+
+function getAssessmentRecommendationsSchema() {
+  return {
+    type: Type.OBJECT,
+    properties: {
+      suggestedUniversities: { type: Type.ARRAY, items: { type: Type.STRING } },
+      suggestedMajors: { type: Type.ARRAY, items: { type: Type.STRING } },
+      careerMatches: { type: Type.ARRAY, items: { type: Type.STRING } },
+      reasoning: { type: Type.STRING },
+    },
+    required: ['suggestedUniversities', 'suggestedMajors', 'careerMatches', 'reasoning'],
   };
 }

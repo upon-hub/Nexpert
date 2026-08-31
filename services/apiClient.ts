@@ -397,6 +397,21 @@ export const aiApi = {
     });
   },
 
+  async generateAssessmentRecommendations(payload: {
+    assessmentProfile: { riasec?: unknown; tahatu?: unknown };
+    achievements?: unknown[];
+    targetDegree?: string;
+    targetMajor?: string;
+  }): Promise<{
+    data: { suggestedUniversities: string[]; suggestedMajors: string[]; careerMatches: string[]; reasoning: string };
+    tokenUsage?: { inputTokens: number; outputTokens: number; totalTokens: number };
+  }> {
+    return request('/ai/assessment-recommendations', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
   async chat(message: string, history: { role: string; text: string }[] = []): Promise<{
     message: string;
     tokenUsage?: { inputTokens: number; outputTokens: number; totalTokens: number };

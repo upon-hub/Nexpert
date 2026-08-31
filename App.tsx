@@ -1,11 +1,10 @@
 
 import React, { useState, useEffect } from 'react';
-import { StudentProfile, ParentProfile, CurriculumType, AssessmentProfile, LearningPath, Achievement } from './types';
+import { StudentProfile, CurriculumType, AssessmentProfile, LearningPath, Achievement } from './types';
 import AchievementManager from './components/AchievementManager';
-import { db } from './services/mockDb';
 import { UNIVERSITY_DB } from './services/universityData';
 import { useAuth } from './context/AuthContext';
-import { authApi } from './services/apiClient';
+import { authApi, profilesApi } from './services/apiClient';
 import AIPlanner from './components/AIPlanner';
 import Registration from './components/Registration';
 import { LandingPage } from './components/landing/LandingPage';
@@ -14,7 +13,6 @@ import ProfileManager from './components/ProfileManager';
 import AssessmentWizard from './components/AssessmentWizard';
 import ProfileReview from './components/ProfileReview';
 import ProfileHistory from './components/ProfileHistory';
-import { profileHistoryService } from './services/profileHistoryService';
 import PathSelector from './components/PathSelector';
 import {
   Menu, X, Calendar, Flag, BookOpen, GraduationCap, ChevronRight,
@@ -29,11 +27,11 @@ function App() {
   const { t } = useTranslation();
   const { user, login: authLogin, logout: authLogout } = useAuth();
   const [authState, setAuthState] = useState<'landing' | 'login' | 'register' | 'portal-select' | 'active'>('landing');
-  const [parents, setParents] = useState<ParentProfile[]>([]);
-  const [activeParentId, setActiveParentId] = useState<string | null>(null);
+  const [students, setStudents] = useState<StudentProfile[]>([]);
   const [activeStudentId, setActiveStudentId] = useState<string | null>(null);
-  const [editingStudentId, setEditingStudentId] = useState<string | null>(null);
   const [isAddingNew, setIsAddingNew] = useState(false);
+  const [savingStudent, setSavingStudent] = useState(false);
+  const [saveStudentError, setSaveStudentError] = useState<string | null>(null);
   const [currentView, setCurrentView] = useState<'roadmap' | 'term' | 'weekly' | 'system' | 'profiles' | 'review' | 'history'>('roadmap');
   const [portalType, setPortalType] = useState<'parent' | 'student' | null>(null);
   const [wizardStep, setWizardStep] = useState(-1); // -1 = path selection, 0 = assessment, 1-4 = wizard steps
@@ -42,6 +40,10 @@ function App() {
   const [viewingHistoryFor, setViewingHistoryFor] = useState<string | null>(null);
   const [assessmentResults, setAssessmentResults] = useState<AssessmentProfile | null>(null);
   const [showAssessment, setShowAssessment] = useState(false);
+  // ProfileManager fetches its own list on mount only; bump this to force a
+  // remount (and thus a refetch) whenever a profile is created or edited
+  // elsewhere (the wizard, ProfileReview) while ProfileManager stays mounted.
+  const [profilesRefreshToken, setProfilesRefreshToken] = useState(0);
 
   // Login form state
   const [loginEmail, setLoginEmail] = useState('');
@@ -82,72 +84,76 @@ function App() {
   }, [assessmentResults]);
 
   useEffect(() => {
-    setParents(db.getParents());
-
     // AuthProvider restores the existing session automatically via useAuth().
     if (user) {
       if (user.accountType === 'parent') {
-        setActiveParentId(user.id);
         setPortalType('parent');
       } else {
         setPortalType('student');
       }
       setAuthState('portal-select');
+      profilesApi.getAll().then(setStudents).catch(err => {
+        console.error('Failed to load student profiles:', err);
+      });
     }
   }, [user]);
 
-  const activeParent = parents.find(p => p.id === activeParentId);
-  const students = db.getStudents(
-    portalType === 'parent'
-      ? (activeParentId || 'NONE')
-      : 'standalone_user'
-  );
-  const activeStudent = students.find(s => s.id === activeStudentId);
+  // The active student is fetched by id (rather than looked up in `students`)
+  // so it always reflects the latest saved state, including edits made via
+  // ProfileReview, which manages its own profile fetch/save independently.
+  const [activeStudent, setActiveStudent] = useState<StudentProfile | null>(null);
+  useEffect(() => {
+    if (!activeStudentId) {
+      setActiveStudent(null);
+      return;
+    }
+    profilesApi.getById(activeStudentId).then(setActiveStudent).catch(err => {
+      console.error('Failed to load student profile:', err);
+      setActiveStudent(null);
+    });
+  }, [activeStudentId]);
+
   const selectedUniObj = UNIVERSITY_DB.find(u => u.name === editForm.targetUni);
 
-  const handleSaveStudent = () => {
-    const original = students.find(s => s.id === editingStudentId);
-
-    const updated: StudentProfile = {
-      ...(original || {
-        id: `s${Date.now()}`,
-        parentId: portalType === 'parent' ? activeParentId! : 'standalone_user',
-        school: "Elite Academy",
-        sports: [],
-        acceleratedSubjects: [],
-        profileColor: 'blue',
+  const handleSaveStudent = async () => {
+    setSavingStudent(true);
+    setSaveStudentError(null);
+    try {
+      const created = await profilesApi.create({
+        name: editForm.name || 'Scholar',
+        age: Number(editForm.age),
+        school: 'Elite Academy',
+        curriculum: editForm.curriculum,
+        currentYearLevel: Number(editForm.yearLevel),
         targetYearLevel: 13,
-        createdAt: new Date().toISOString()
-      }),
-      name: editForm.name || "Scholar",
-      age: Number(editForm.age),
-      currentYearLevel: Number(editForm.yearLevel),
-      curriculum: editForm.curriculum,
-      interests: editForm.interests.split(',').map(i => i.trim()).filter(i => i),
-      degreeTarget: editForm.degree,
-      majorTarget: editForm.major,
-      targetUniversities: editForm.targetUni ? [editForm.targetUni] : ["Top Tier University"],
-      achievements: editForm.achievements || [],
-      learningPath: selectedLearningPath,
-      pathSelectedAt: selectedLearningPath ? new Date().toISOString() : undefined,
-      updatedAt: new Date().toISOString(),
-      assessmentProfile: assessmentResults || undefined,
-      assessmentCompleted: !!assessmentResults,
-      ...(assessmentResults && { assessmentDate: new Date().toISOString() })
-    };
+        sports: [],
+        interests: editForm.interests.split(',').map(i => i.trim()).filter(i => i),
+        acceleratedSubjects: [],
+        degreeTarget: editForm.degree,
+        majorTarget: editForm.major,
+        targetUniversities: editForm.targetUni ? [editForm.targetUni] : ['Top Tier University'],
+        profileColor: 'blue',
+      });
 
-    // Create revision if updating existing profile
-    if (original && user) {
-      profileHistoryService.createRevision(original.id, original, updated, user.id);
+      const finalProfile = assessmentResults
+        ? await profilesApi.update(created.id, {
+            assessmentProfile: assessmentResults,
+            assessmentCompleted: true,
+          })
+        : created;
+
+      setStudents(prev => [finalProfile, ...prev]);
+      setProfilesRefreshToken(t => t + 1);
+      setIsAddingNew(false);
+      setWizardStep(-1);
+      setSelectedLearningPath(undefined);
+      setAssessmentResults(null);
+      setCurrentView('profiles');
+    } catch (err: any) {
+      setSaveStudentError(err?.message || 'Failed to save profile');
+    } finally {
+      setSavingStudent(false);
     }
-
-    db.saveStudent(updated);
-    setEditingStudentId(null);
-    setIsAddingNew(false);
-    setWizardStep(-1);
-    setSelectedLearningPath(undefined);
-    setAssessmentResults(null);
-    setCurrentView('profiles');
   };
 
   const handleLogin = async (e?: React.FormEvent) => {
@@ -166,7 +172,7 @@ function App() {
   const handleLogout = async () => {
     await authLogout();
     setAuthState('landing');
-    setActiveParentId(null);
+    setStudents([]);
     setActiveStudentId(null);
     setPortalType(null);
     setLoginEmail('');
@@ -410,6 +416,7 @@ function App() {
         {/* Profile Manager View */}
         {currentView === 'profiles' && (
           <ProfileManager
+            key={profilesRefreshToken}
             onSelectProfile={(profileId) => {
               setActiveStudentId(profileId);
               setCurrentView('roadmap');
@@ -426,7 +433,7 @@ function App() {
         )}
 
         {/* SMART WIZARD / SURVEY MODAL */}
-        {(editingStudentId || isAddingNew) && (
+        {isAddingNew && (
           <div className="fixed inset-0 bg-slate-950/50 backdrop-blur-sm z-[100] flex items-center justify-center p-2 sm:p-4 overflow-hidden">
             <div className="nx-modal-shell bg-white rounded-2xl w-full max-w-3xl shadow-2xl animate-in zoom-in-95 duration-300 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-full h-3 bg-slate-50 rounded-t-full overflow-hidden">
@@ -709,7 +716,18 @@ function App() {
                       </button>
                     </div>
                   ) : (
-                    <button onClick={handleSaveStudent} className="w-full sm:w-auto bg-indigo-600 text-white px-8 sm:px-16 py-4 sm:py-6 rounded-[2rem] font-medium text-sm shadow-2xl hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3 sm:gap-4">{t('finalizeBuild')} <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" /></button>
+                    <div className="w-full sm:w-auto flex flex-col items-end gap-2">
+                      <button
+                        onClick={handleSaveStudent}
+                        disabled={savingStudent}
+                        className="w-full sm:w-auto bg-indigo-600 text-white px-8 sm:px-16 py-4 sm:py-6 rounded-[2rem] font-medium text-sm shadow-2xl hover:brightness-110 active:scale-95 transition-all flex items-center justify-center gap-3 sm:gap-4 disabled:opacity-60 disabled:hover:brightness-100"
+                      >
+                        {savingStudent ? 'Saving…' : t('finalizeBuild')} <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
+                      </button>
+                      {saveStudentError && (
+                        <p className="text-sm text-red-600">{saveStudentError}</p>
+                      )}
+                    </div>
                   )}
                 </div>
               )}
@@ -734,6 +752,10 @@ function App() {
             onSave={() => {
               setReviewingProfileId(null);
               setCurrentView('profiles');
+              setProfilesRefreshToken(t => t + 1);
+              profilesApi.getAll().then(setStudents).catch(err => {
+                console.error('Failed to refresh student profiles:', err);
+              });
             }}
           />
         </div>
@@ -830,6 +852,7 @@ function App() {
           <AIPlanner key={activeStudentId} student={activeStudent} activeView={currentView} />
         ) : currentView === 'profiles' ? (
           <ProfileManager
+            key={profilesRefreshToken}
             onSelectProfile={(profileId) => {
               setActiveStudentId(profileId);
               setCurrentView('roadmap');

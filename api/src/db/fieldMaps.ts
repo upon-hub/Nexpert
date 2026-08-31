@@ -51,6 +51,26 @@ export const STUDENT_PROFILE_JSON_FIELDS = new Set([
   'performanceMetrics',
 ]);
 
+/**
+ * Shallow snake_case -> camelCase key transform for a single DB row. Only
+ * top-level keys are converted — JSONB columns (assessment_profile,
+ * performance_metrics, school_report) already store camelCase internally
+ * from JSON.stringify'd frontend objects, so recursing into their values
+ * would incorrectly mangle them.
+ */
+export function toCamelRow<T = Record<string, unknown>>(row: Record<string, unknown>): T {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(row)) {
+    const camelKey = key.replace(/_([a-z0-9])/g, (_, c) => c.toUpperCase());
+    out[camelKey] = value;
+  }
+  return out as T;
+}
+
+export function toCamelRows<T = Record<string, unknown>>(rows: Record<string, unknown>[]): T[] {
+  return rows.map((row) => toCamelRow<T>(row));
+}
+
 export const COUPONS_UPDATE_FIELD_MAP: FieldMap = {
   description: 'description',
   maxRedemptions: 'max_redemptions',

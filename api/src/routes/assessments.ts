@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { query } from '../config/database.js';
 import { authenticateToken, AuthRequest } from '../middleware/auth.js';
 import { applyDynamicUpdate } from '../db/queries.js';
-import { STUDENT_PROFILES_FIELD_MAP, STUDENT_PROFILE_JSON_FIELDS } from '../db/fieldMaps.js';
+import { STUDENT_PROFILES_FIELD_MAP, STUDENT_PROFILE_JSON_FIELDS, toCamelRow } from '../db/fieldMaps.js';
 import { computeCurriculumFit, type Curriculum } from '../services/curriculumFitEngine.js';
 
 export const assessmentsRouter = Router();
@@ -196,7 +196,7 @@ assessmentsRouter.post('/:profileId/assessment', async (req: AuthRequest, res: R
       success: true,
       assessmentProfile,
       assessmentCompleted: true,
-      profile: updatedRow,
+      profile: toCamelRow(updatedRow),
     });
   } catch (error) {
     if (error instanceof z.ZodError) {
@@ -251,12 +251,20 @@ assessmentsRouter.get('/:profileId/assessment/history', async (req: AuthRequest,
       [profileId],
     );
 
-    const assessmentRevisions = result.rows.filter((rev: any) => {
-      if (!Array.isArray(rev.changes)) return false;
-      return rev.changes.some((c: any) =>
-        c?.field === 'assessmentProfile' || c?.field === 'assessmentCompleted',
-      );
-    });
+    const assessmentRevisions = result.rows
+      .filter((rev: any) => {
+        if (!Array.isArray(rev.changes)) return false;
+        return rev.changes.some((c: any) =>
+          c?.field === 'assessmentProfile' || c?.field === 'assessmentCompleted',
+        );
+      })
+      .map((row: any) => {
+        const camel = toCamelRow<Record<string, unknown>>(row);
+        if (camel.snapshot && typeof camel.snapshot === 'object') {
+          camel.snapshot = toCamelRow(camel.snapshot as Record<string, unknown>);
+        }
+        return camel;
+      });
 
     res.json(assessmentRevisions);
   } catch (error) {

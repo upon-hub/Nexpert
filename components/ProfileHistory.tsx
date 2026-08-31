@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
-import { ProfileRevision } from '../types';
-import { profileHistoryService } from '../services/profileHistoryService';
+import React, { useEffect, useState } from 'react';
+import { ProfileRevision, StudentProfile } from '../types';
+import { profilesApi } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
 import { Clock, User, ArrowLeft, GitCompare, RotateCcw, ChevronDown, ChevronUp } from 'lucide-react';
 
@@ -10,35 +10,69 @@ interface ProfileHistoryProps {
   onRestore?: (profileId: string) => void;
 }
 
+const FIELDS_TO_COMPARE: (keyof StudentProfile)[] = [
+  'name', 'age', 'school', 'curriculum', 'currentYearLevel', 'targetYearLevel',
+  'sports', 'interests', 'degreeTarget', 'majorTarget', 'acceleratedSubjects',
+  'profileColor', 'schoolReportSummary', 'targetUniversities',
+];
+
+function diffSnapshots(rev1: ProfileRevision, rev2: ProfileRevision): ProfileRevision['changes'] {
+  const differences: ProfileRevision['changes'] = [];
+  FIELDS_TO_COMPARE.forEach(field => {
+    const v1 = (rev1.snapshot as any)?.[field];
+    const v2 = (rev2.snapshot as any)?.[field];
+    if (Array.isArray(v1) && Array.isArray(v2)) {
+      if (JSON.stringify(v1) !== JSON.stringify(v2)) differences.push({ field, oldValue: v1, newValue: v2 });
+    } else if (v1 !== v2) {
+      differences.push({ field, oldValue: v1, newValue: v2 });
+    }
+  });
+  return differences;
+}
+
 const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRestore }) => {
   const { user } = useAuth();
-  const [revisions, setRevisions] = useState<ProfileRevision[]>(profileHistoryService.getRevisions(studentId));
+  const [revisions, setRevisions] = useState<ProfileRevision[]>([]);
   const [selectedRevisions, setSelectedRevisions] = useState<[string | null, string | null]>([null, null]);
   const [expandedRevision, setExpandedRevision] = useState<string | null>(null);
+  const [restoreError, setRestoreError] = useState<string | null>(null);
+
+  const loadRevisions = () => {
+    profilesApi.getHistory(studentId).then(setRevisions).catch(err => {
+      console.error('Failed to load profile history:', err);
+    });
+  };
+
+  useEffect(() => {
+    loadRevisions();
+  }, [studentId]);
 
   const handleCompare = (revisionId1: string, revisionId2: string) => {
     setSelectedRevisions([revisionId1, revisionId2]);
   };
 
-  const handleRestore = (revisionId: string) => {
+  const handleRestore = async (revisionId: string) => {
     if (!user) return;
 
     if (window.confirm('Are you sure you want to restore this profile version? This will create a new revision.')) {
+      setRestoreError(null);
       try {
-        profileHistoryService.restoreRevision(revisionId, user.id);
-        setRevisions(profileHistoryService.getRevisions(studentId));
+        await profilesApi.restore(studentId, revisionId);
+        loadRevisions();
         if (onRestore) {
           onRestore(studentId);
         }
         alert('Profile restored successfully!');
       } catch (error: any) {
-        alert(`Error restoring profile: ${error.message}`);
+        setRestoreError(error?.message || 'Failed to restore profile');
       }
     }
   };
 
-  const comparison = selectedRevisions[0] && selectedRevisions[1]
-    ? profileHistoryService.compareRevisions(selectedRevisions[0], selectedRevisions[1])
+  const rev1 = revisions.find(r => r.id === selectedRevisions[0]) || null;
+  const rev2 = revisions.find(r => r.id === selectedRevisions[1]) || null;
+  const comparison = rev1 && rev2
+    ? { revision1: rev1, revision2: rev2, differences: diffSnapshots(rev1, rev2) }
     : null;
 
   const formatDate = (date: Date | string): string => {
@@ -52,8 +86,10 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
     });
   };
 
-  const getChangedBy = (userId: string): string => {
-    if (user && user.id === userId) {
+  const getChangedBy = (revision: ProfileRevision): string => {
+    const changedByName = (revision as any).changedByName;
+    if (changedByName) return changedByName;
+    if (user && user.id === revision.changedBy) {
       return user.name || 'Unknown User';
     }
     return 'Unknown User';
@@ -78,6 +114,12 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
           </div>
         </div>
       </div>
+
+      {restoreError && (
+        <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-700 text-sm">
+          {restoreError}
+        </div>
+      )}
 
       {/* Comparison View */}
       {comparison && (
@@ -184,7 +226,7 @@ const ProfileHistory: React.FC<ProfileHistoryProps> = ({ studentId, onBack, onRe
                       </div>
                       <div className="flex items-center gap-2">
                         <User className="w-4 h-4" />
-                        {getChangedBy(revision.changedBy)}
+                        {getChangedBy(revision)}
                       </div>
                       <div className="text-slate-400">
                         {revision.changes.length} change{revision.changes.length !== 1 ? 's' : ''}

@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { StudentProfile, CurriculumType } from '../types';
-import { db } from '../services/mockDb';
+import { profilesApi } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
-import { profileHistoryService } from '../services/profileHistoryService';
 import { UNIVERSITY_DB } from '../services/universityData';
-import { 
+import CurriculumFitCard from './CurriculumFitCard';
+import {
   Save, Edit2, X, User, Calendar, BookOpen, Target, MapPin, 
   Award, GraduationCap, Clock, CheckCircle, ArrowLeft, History
 } from 'lucide-react';
@@ -21,48 +21,36 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState<Partial<StudentProfile>>({});
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [revisions, setRevisions] = useState<any[]>([]);
 
   useEffect(() => {
-    const profiles = db.getStudents();
-    const found = profiles.find(p => p.id === profileId);
-    if (found) {
+    profilesApi.getById(profileId).then(found => {
       setProfile(found);
       setEditForm({ ...found });
-    }
+    }).catch(err => {
+      console.error('Failed to load profile:', err);
+    });
+    profilesApi.getHistory(profileId).then(setRevisions).catch(err => {
+      console.error('Failed to load profile history:', err);
+    });
   }, [profileId]);
 
-  const handleSave = () => {
-    if (!profile) return;
+  const handleSave = async () => {
+    if (!profile || !user) return;
 
     setSaving(true);
-    if (!user) {
-      setSaving(false);
-      return;
-    }
-
+    setSaveError(null);
     try {
-      const updatedProfile: StudentProfile = {
-        ...profile,
-        ...editForm,
-        updatedAt: new Date().toISOString(),
-        lastReviewedAt: new Date().toISOString()
-      } as StudentProfile;
-
-      // Create revision
-      profileHistoryService.createRevision(
-        profile.id,
-        profile,
-        updatedProfile,
-        user.id
-      );
-
-      // Save profile
-      db.saveStudent(updatedProfile);
+      // The backend computes the diff and records a revision automatically.
+      const updatedProfile = await profilesApi.update(profile.id, editForm);
       setProfile(updatedProfile);
+      setEditForm({ ...updatedProfile });
       setIsEditing(false);
       onSave();
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error saving profile:', error);
+      setSaveError(error?.message || 'Failed to save profile');
     } finally {
       setSaving(false);
     }
@@ -88,7 +76,6 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
     );
   }
 
-  const revisions = profileHistoryService.getRevisions(profile.id);
   const selectedUniObj = UNIVERSITY_DB.find(u => u.name === editForm.targetUniversities?.[0] || profile.targetUniversities[0]);
 
   return (
@@ -114,10 +101,14 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
         <div className="flex items-center gap-3">
           {isEditing ? (
             <>
+              {saveError && (
+                <p className="text-sm text-red-600 mr-2">{saveError}</p>
+              )}
               <button
                 onClick={() => {
                   setIsEditing(false);
                   setEditForm({ ...profile });
+                  setSaveError(null);
                 }}
                 className="px-6 py-3 border border-slate-200 text-slate-600 rounded-2xl font-medium hover:bg-slate-50 transition-all"
               >
@@ -374,6 +365,8 @@ const ProfileReview: React.FC<ProfileReviewProps> = ({ profileId, onBack, onSave
           </div>
         </div>
       </div>
+
+      <CurriculumFitCard profileId={profile.id} />
 
       {/* Metadata */}
       <div className="bg-white rounded-xl p-5 border border-slate-100 shadow-sm">

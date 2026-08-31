@@ -4,7 +4,7 @@ import { query } from '../config/database.js';
 import { authenticateToken, AuthRequest, requireTier } from '../middleware/auth.js';
 import { TIER_LIMITS } from '../config/stripe.js';
 import { applyDynamicUpdate } from '../db/queries.js';
-import { STUDENT_PROFILES_FIELD_MAP, STUDENT_PROFILE_JSON_FIELDS } from '../db/fieldMaps.js';
+import { STUDENT_PROFILES_FIELD_MAP, STUDENT_PROFILE_JSON_FIELDS, toCamelRow, toCamelRows } from '../db/fieldMaps.js';
 
 export const profilesRouter = Router();
 
@@ -21,7 +21,7 @@ profilesRouter.get('/', async (req: AuthRequest, res: Response) => {
       [req.user!.id]
     );
 
-    res.json(result.rows);
+    res.json(toCamelRows(result.rows));
   } catch (error) {
     console.error('Get profiles error:', error);
     res.status(500).json({ error: 'Failed to get profiles' });
@@ -43,7 +43,7 @@ profilesRouter.get('/:id', async (req: AuthRequest, res: Response) => {
       return res.status(404).json({ error: 'Profile not found' });
     }
 
-    res.json(result.rows[0]);
+    res.json(toCamelRow(result.rows[0]));
   } catch (error) {
     console.error('Get profile error:', error);
     res.status(500).json({ error: 'Failed to get profile' });
@@ -119,7 +119,7 @@ profilesRouter.post('/', async (req: AuthRequest, res: Response) => {
       ]
     );
 
-    res.status(201).json(result.rows[0]);
+    res.status(201).json(toCamelRow(result.rows[0]));
   } catch (error) {
     if (error instanceof z.ZodError) {
       return res.status(400).json({ error: 'Validation failed', details: error.errors });
@@ -209,7 +209,7 @@ profilesRouter.patch('/:id', async (req: AuthRequest, res: Response) => {
       );
     }
 
-    res.json(result.rows[0]);
+    res.json(toCamelRow(result.rows[0]));
   } catch (error) {
     if (error instanceof z.ZodError) {
       return res.status(400).json({ error: 'Validation failed', details: error.errors });
@@ -266,7 +266,15 @@ profilesRouter.get('/:id/history', async (req: AuthRequest, res: Response) => {
       [id]
     );
 
-    res.json(result.rows);
+    const revisions = result.rows.map((row) => {
+      const camel = toCamelRow<Record<string, unknown>>(row);
+      if (camel.snapshot && typeof camel.snapshot === 'object') {
+        camel.snapshot = toCamelRow(camel.snapshot as Record<string, unknown>);
+      }
+      return camel;
+    });
+
+    res.json(revisions);
   } catch (error) {
     console.error('Get profile history error:', error);
     res.status(500).json({ error: 'Failed to get profile history' });
@@ -335,7 +343,7 @@ profilesRouter.post('/:id/restore/:revisionId', requireTier('premium'), async (r
       ]
     );
 
-    res.json(result.rows[0]);
+    res.json(toCamelRow(result.rows[0]));
   } catch (error) {
     console.error('Restore profile error:', error);
     res.status(500).json({ error: 'Failed to restore profile' });

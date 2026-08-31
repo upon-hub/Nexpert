@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { StudentProfile } from '../types';
-import { db } from '../services/mockDb';
+import { profilesApi } from '../services/apiClient';
 import { useAuth } from '../context/AuthContext';
-import { profileHistoryService } from '../services/profileHistoryService';
-import { 
+import {
   PlusCircle, Edit2, Trash2, Eye, Copy, Calendar, CheckCircle, 
   Clock, Target, MapPin, ChevronRight, User, Users, GraduationCap
 } from 'lucide-react';
@@ -18,55 +17,67 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
   const { user } = useAuth();
   const [profiles, setProfiles] = useState<StudentProfile[]>([]);
   const [loading, setLoading] = useState(true);
+  const [historyCounts, setHistoryCounts] = useState<Record<string, { count: number; lastUpdated?: string }>>({});
 
   useEffect(() => {
     loadProfiles();
   }, []);
 
-  const loadProfiles = () => {
+  const loadProfiles = async () => {
     if (!user) return;
 
-    let userProfiles: StudentProfile[] = [];
-    
-    if (user.accountType === 'parent') {
-      // Get all profiles for this parent
-      userProfiles = db.getStudents(user.id);
-    } else {
-      // Get standalone profiles for student
-      userProfiles = db.getStudents('standalone_user').filter(
-        p => p.parentId === 'standalone_user'
+    try {
+      // The backend already scopes /api/profiles to the authenticated user
+      // (as owner or parent), so no client-side parent/standalone branching is needed.
+      const userProfiles = await profilesApi.getAll();
+
+      userProfiles.sort((a, b) => {
+        const dateA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
+        const dateB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
+        return dateB - dateA;
+      });
+
+      setProfiles(userProfiles);
+
+      const historyEntries = await Promise.all(
+        userProfiles.map(async (p) => {
+          try {
+            const history = await profilesApi.getHistory(p.id);
+            return [p.id, { count: history.length, lastUpdated: history[0]?.createdAt }] as const;
+          } catch {
+            return [p.id, { count: 0 }] as const;
+          }
+        })
       );
+      setHistoryCounts(Object.fromEntries(historyEntries));
+    } catch (err) {
+      console.error('Failed to load profiles:', err);
+    } finally {
+      setLoading(false);
     }
-
-    // Sort by updatedAt (most recent first)
-    userProfiles.sort((a, b) => {
-      const dateA = a.updatedAt ? new Date(a.updatedAt).getTime() : 0;
-      const dateB = b.updatedAt ? new Date(b.updatedAt).getTime() : 0;
-      return dateB - dateA;
-    });
-
-    setProfiles(userProfiles);
-    setLoading(false);
   };
 
-  const handleDelete = (profileId: string) => {
+  const handleDelete = async (profileId: string) => {
     if (window.confirm('Are you sure you want to delete this profile? This action cannot be undone.')) {
-      db.deleteStudent(profileId);
-      profileHistoryService.deleteRevisions(profileId);
-      loadProfiles();
+      try {
+        await profilesApi.delete(profileId);
+        await loadProfiles();
+      } catch (err) {
+        console.error('Failed to delete profile:', err);
+      }
     }
   };
 
-  const handleDuplicate = (profile: StudentProfile) => {
-    const duplicated: StudentProfile = {
-      ...profile,
-      id: `s${Date.now()}`,
-      name: `${profile.name} (Copy)`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    };
-    db.saveStudent(duplicated);
-    loadProfiles();
+  const handleDuplicate = async (profile: StudentProfile) => {
+    try {
+      await profilesApi.create({
+        ...profile,
+        name: `${profile.name} (Copy)`,
+      });
+      await loadProfiles();
+    } catch (err) {
+      console.error('Failed to duplicate profile:', err);
+    }
   };
 
   const getProfileCompletion = (profile: StudentProfile): number => {
@@ -159,8 +170,7 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {profiles.map(profile => {
             const completion = getProfileCompletion(profile);
-            const latestRevision = profileHistoryService.getLatestRevision(profile.id);
-            const revisions = profileHistoryService.getRevisions(profile.id);
+            const history = historyCounts[profile.id];
 
             return (
               <div
@@ -242,17 +252,17 @@ const ProfileManager: React.FC<ProfileManagerProps> = ({ onSelectProfile, onEdit
                   </div>
 
                   {/* Revision Info */}
-                  {latestRevision && (
+                  {history && history.count > 0 && (
                     <div className="pt-4 border-t border-slate-50">
-                      <div className="flex items-center gap-2 text-xs text-slate-400">
-                        <Clock className="w-3 h-3" />
-                        <span>Last updated {formatDate(latestRevision.createdAt)}</span>
-                      </div>
-                      {revisions.length > 1 && (
-                        <div className="text-xs text-slate-400 mt-1">
-                          {revisions.length} revision{revisions.length !== 1 ? 's' : ''}
+                      {history.lastUpdated && (
+                        <div className="flex items-center gap-2 text-xs text-slate-400">
+                          <Clock className="w-3 h-3" />
+                          <span>Last updated {formatDate(history.lastUpdated)}</span>
                         </div>
                       )}
+                      <div className="text-xs text-slate-400 mt-1">
+                        {history.count} revision{history.count !== 1 ? 's' : ''}
+                      </div>
                     </div>
                   )}
                 </div>

@@ -70,6 +70,11 @@ services:
       STRIPE_FAMILY_MONTHLY_PRICE_ID: ${STRIPE_FAMILY_MONTHLY_PRICE_ID:-price_live_placeholder}
       RESEND_API_KEY: ${RESEND_API_KEY:-re_live_placeholder_unused}
       FROM_EMAIL: ${FROM_EMAIL:-noreply@nexpert.co.nz}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-2525}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-noreply@nexpert.co.nz}
       ADMIN_EMAILS: ${ADMIN_EMAILS:-admin@nexpert.co.nz}
       PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-paypal-live-placeholder-client-id}
       PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-paypal-live-placeholder-client-secret}

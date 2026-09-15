@@ -39,7 +39,8 @@
     "redis": "^4.6.12",
     "resend": "^2.1.0",
     "stripe": "^14.14.0",
-    "zod": "^3.22.4"
+    "zod": "^3.22.4",
+    "nodemailer": "^6.9.13"
   },
   "devDependencies": {
     "@embedded-postgres/linux-x64": "^18.4.0-beta.17",
@@ -53,6 +54,7 @@
     "@types/pg": "^8.10.9",
     "embedded-postgres": "^18.4.0-beta.17",
     "tsx": "^4.7.0",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "@types/nodemailer": "^6.4.14"
   }
 }

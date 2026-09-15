@@ -1,11 +1,26 @@
-import { Resend } from 'resend';
+import nodemailer from 'nodemailer';
 import dotenv from 'dotenv';
 
 dotenv.config();
 
-const resend = new Resend(process.env.RESEND_API_KEY || 'placeholder');
-const fromEmail = process.env.FROM_EMAIL || 'noreply@nexpert.co.nz';
+const fromEmail = process.env.SMTP_FROM || process.env.FROM_EMAIL || 'noreply@nexpert.co.nz';
 const fromName = 'Nexpert';
+
+// SMTP relay (SMTP2GO or any provider). Transport is created lazily so that
+// when SMTP is unconfigured the app still boots and logs a dev-mode fallback.
+function getTransport() {
+  const host = process.env.SMTP_HOST;
+  const user = process.env.SMTP_USER;
+  const password = process.env.SMTP_PASSWORD;
+  if (!host || !user || !password) return null;
+  const port = Number(process.env.SMTP_PORT || 2525);
+  return nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465, // 2525/587 use STARTTLS; 465 is implicit TLS
+    auth: { user, pass: password },
+  });
+}
 
 interface EmailOptions {
   to: string;
@@ -15,7 +30,8 @@ interface EmailOptions {
 }
 
 async function sendEmail(options: EmailOptions) {
-  if (!process.env.RESEND_API_KEY) {
+  const transport = getTransport();
+  if (!transport) {
     // Redact PII in dev logs: do not log recipient or full body
     console.log('Email would be sent (dev mode):', {
       to: options.to ? `${options.to.slice(0, 3)}***@***` : undefined,
@@ -26,7 +42,7 @@ async function sendEmail(options: EmailOptions) {
   }
 
   try {
-    const result = await resend.emails.send({
+    const info = await transport.sendMail({
       from: `${fromName} <${fromEmail}>`,
       to: options.to,
       subject: options.subject,
@@ -34,7 +50,7 @@ async function sendEmail(options: EmailOptions) {
       text: options.text,
     });
 
-    return { success: true, id: result.data?.id };
+    return { success: true, id: info.messageId };
   } catch (error) {
     console.error('Failed to send email:', error);
     return { success: false, error };

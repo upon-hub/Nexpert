@@ -55,7 +55,7 @@ export async function callAzureOpenAI(
 
   // Azure AI Foundry unified endpoint (services.ai.azure.com/openai/v1) uses the
   // OpenAI-compatible Responses API for GPT-5.x models. This is the AU East setup
-  // used for gpt-5.4-mini / gpt-5.4-nano.
+  // used for DeepSeek-V4-Pro / Kimi / GLM.
   if (endpointIsFoundryV1(endpoint)) {
     const base = endpoint.replace(/\/$/, '');
     const isChatModel = /deepseek|kimi|glm|qwen/i.test(config.model);

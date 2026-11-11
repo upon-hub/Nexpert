@@ -35,7 +35,7 @@ const NCEA_GRADE_MULT: Record<string, number> = { Excellence: 4, Merit: 3, Achie
 const UCAS_A_LEVEL: Record<string, number> = { 'A*': 56, A: 48, B: 40, C: 32, D: 24, E: 16 };
 const UCAS_AS_LEVEL: Record<string, number> = { 'A*': 28, A: 24, B: 20, C: 16, D: 12, E: 8 };
 
-const REPORT_MODEL = process.env.AZURE_FOUNDRY_REPORT_MODEL || 'gpt-5-nano';
+const REPORT_MODEL = process.env.AZURE_FOUNDRY_REPORT_MODEL || 'DeepSeek-V4-Pro';
 const REPORT_CONFIG: ProviderConfig = {
   name: 'azure_openai',
   model: REPORT_MODEL,

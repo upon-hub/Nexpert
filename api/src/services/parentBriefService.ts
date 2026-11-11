@@ -38,7 +38,7 @@ export interface ParentBriefOutput {
   generated_at: string;
 }
 
-const PARENT_BRIEF_MODEL = process.env.AZURE_FOUNDRY_PARENT_BRIEF_MODEL || 'gpt-5.4-mini';
+const PARENT_BRIEF_MODEL = process.env.AZURE_FOUNDRY_PARENT_BRIEF_MODEL || 'DeepSeek-V4-Pro';
 
 const PARENT_BRIEF_CONFIG: ProviderConfig = {
   name: 'azure_openai',

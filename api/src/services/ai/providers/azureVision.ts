@@ -41,7 +41,7 @@ export async function callAzureVision(
 ): Promise<ProviderCallResult> {
   const apiKey = process.env.AZURE_FOUNDRY_API_KEY;
   const baseUrl = process.env.AZURE_FOUNDRY_BASE_URL;
-  const model = config.model || process.env.AZURE_FOUNDRY_VISION_MODEL || "gpt-5.4-mini";
+  const model = config.model || process.env.AZURE_FOUNDRY_VISION_MODEL || "DeepSeek-V4-Pro";
 
   if (!apiKey || !baseUrl) {
     throw new Error("Azure Foundry Vision not configured");

@@ -13,7 +13,7 @@ import { callAzureOpenAI } from "./azure.js";
 import { callAzureVision } from "./azureVision.js";
 import { callClaude } from "./claude.js";
 
-export const VISION_MODEL = process.env.AZURE_FOUNDRY_VISION_MODEL || "gpt-5.4-mini";
+export const VISION_MODEL = process.env.AZURE_FOUNDRY_VISION_MODEL || "DeepSeek-V4-Pro";
 
 export const PROVIDERS: Record<EduProviderName, ProviderConfig> = {
   gemini: {
@@ -35,7 +35,7 @@ export const PROVIDERS: Record<EduProviderName, ProviderConfig> = {
     model:
       process.env.AZURE_FOUNDRY_CHAT_MODEL ||
       process.env.AZURE_OPENAI_DEPLOYMENT ||
-      "gpt-5.4-mini",
+      "DeepSeek-V4-Pro",
     maxTokens: AI_DEFAULT_MAX_TOKENS,
     temperature: AI_DEFAULT_TEMPERATURE,
     supportsJson: true,

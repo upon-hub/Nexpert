@@ -80,7 +80,7 @@ async function seed() {
          VALUES
            ('gemini', 'Google Gemini', false, 'gemini-2.0-flash'),
            ('openai', 'OpenAI (GPT)', false, 'gpt-4o-mini'),
-           ('azure_openai', 'Azure AI Foundry (AU East)', true, 'gpt-5.4-mini'),
+           ('azure_openai', 'Azure AI Foundry (AU East)', true, 'DeepSeek-V4-Pro'),
            ('claude', 'Anthropic Claude', false, 'claude-3-haiku-20240307')
          ON CONFLICT (name) DO UPDATE SET
            display_name = EXCLUDED.display_name,
@@ -92,8 +92,8 @@ async function seed() {
       await client.query(
         `INSERT INTO ai_models (provider_name, model_name, cost_tier, max_context_tokens, enabled, capabilities)
          VALUES
-           ('azure_openai', 'gpt-5.4-nano', 'BASIC', 128000, true, '{"responses_api": true, "json": true}'::jsonb),
-           ('azure_openai', 'gpt-5.4-mini', 'BASIC', 128000, true, '{"responses_api": true, "json": true, "chat": true}'::jsonb)
+           ('azure_openai', 'DeepSeek-V4-Pro', 'BASIC', 128000, true, '{"chat": true, "json": true}'::jsonb),
+           ('azure_openai', 'Kimi-K2.6', 'BASIC', 128000, true, '{"chat": true, "json": true}'::jsonb)
          ON CONFLICT (provider_name, model_name) DO UPDATE SET
            cost_tier = EXCLUDED.cost_tier,
            max_context_tokens = EXCLUDED.max_context_tokens,
@@ -106,8 +106,8 @@ async function seed() {
         `INSERT INTO ai_routing_policies
            (feature, primary_provider, primary_model, fallback_providers, max_tokens, temperature, cost_tier, enabled)
          VALUES
-           ('chat', 'azure_openai', 'gpt-5.4-mini', ARRAY[]::TEXT[], 1024, 0.7, 'BASIC', true),
-           ('strategic_plan', 'azure_openai', 'gpt-5.4-mini', ARRAY[]::TEXT[], 2048, 0.3, 'BASIC', true)
+           ('chat', 'azure_openai', 'DeepSeek-V4-Pro', ARRAY[]::TEXT[], 1024, 0.7, 'BASIC', true),
+           ('strategic_plan', 'azure_openai', 'DeepSeek-V4-Pro', ARRAY[]::TEXT[], 2048, 0.3, 'BASIC', true)
          ON CONFLICT (feature) DO UPDATE SET
            primary_provider = EXCLUDED.primary_provider,
            primary_model = EXCLUDED.primary_model,

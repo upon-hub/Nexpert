@@ -22,6 +22,7 @@ import { counsellorRouter } from "./routes/counsellor.js";
 import { errorHandler } from "./middleware/errorHandler.js";
 import { requestLogger } from "./middleware/requestLogger.js";
 import { pool } from "./config/database.js";
+import { connectRedis } from "./config/redis.js";
 
 dotenv.config();
 
@@ -105,11 +106,20 @@ app.use((req, res) => {
   res.status(404).json({ error: "Not found" });
 });
 
-// Start server
-app.listen(PORT, () => {
-  console.log(`Nexpert API server running on port ${PORT}`);
-  console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
-});
+// Start server — connect Redis first (rate limiting / sessions depend on it).
+async function start() {
+  try {
+    await connectRedis();
+  } catch (err) {
+    console.error("Redis connection failed:", err);
+  }
+  app.listen(PORT, () => {
+    console.log(`Nexpert API server running on port ${PORT}`);
+    console.log(`Environment: ${process.env.NODE_ENV || "development"}`);
+  });
+}
+
+start();
 
 export default app;
 

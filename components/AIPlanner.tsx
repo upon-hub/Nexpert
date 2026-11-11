@@ -2,13 +2,14 @@ import React, { useEffect, useState } from 'react';
 import { generateStrategicPlan, chatWithCounselor } from '../services/geminiService';
 import { StudentProfile, AIResponse } from '../types';
 import Dashboard from './Dashboard';
+import DoorsDashboard from './DoorsDashboard';
 import { SystemGuide } from './SystemGuide';
 import { Sparkles, Loader2, Calendar, Send, Activity, Clock, Zap, Flag, Award, BookOpen, RefreshCw, ChevronRight } from 'lucide-react';
 import { Card, CardHeader, CardBody, CardFooter } from './ui/Card';
 
 interface AIPlannerProps {
   student: StudentProfile;
-  activeView: 'roadmap' | 'term' | 'weekly' | 'system';
+  activeView: 'roadmap' | 'term' | 'weekly' | 'system' | 'doors';
 }
 
 const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
@@ -67,6 +68,10 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
           setChatLoading(false);
       }
   };
+
+  if (activeView === 'doors') {
+    return <DoorsDashboard student={student} />;
+  }
 
   if (loading) {
     return (

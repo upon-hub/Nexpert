@@ -385,6 +385,19 @@ export const curriculumFitApi = {
   },
 };
 
+// Doors API (deterministic readiness engine, consumer-facing)
+export const doorsApi = {
+  async get(profileId: string): Promise<any> {
+    return request(`/profiles/${profileId}/doors`);
+  },
+  async save(profileId: string, input: any): Promise<any> {
+    return request(`/profiles/${profileId}/doors`, {
+      method: 'PUT',
+      body: JSON.stringify(input),
+    });
+  },
+};
+
 // AI API (server-side proxy with filtering and token tracking)
 export const aiApi = {
   async generateStrategicPlan(profile: Record<string, any>): Promise<{
@@ -433,6 +446,7 @@ export const api = {
   profiles: profilesApi,
   assessments: assessmentsApi,
   curriculumFit: curriculumFitApi,
+  doors: doorsApi,
   paypal: paypalApi,
   ai: aiApi,
 };

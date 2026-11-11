@@ -5,11 +5,39 @@ import { authenticateToken, AuthRequest, requireTier } from '../middleware/auth.
 import { TIER_LIMITS } from '../config/stripe.js';
 import { applyDynamicUpdate } from '../db/queries.js';
 import { STUDENT_PROFILES_FIELD_MAP, STUDENT_PROFILE_JSON_FIELDS, toCamelRow, toCamelRows } from '../db/fieldMaps.js';
+import { getConsumerDoors, saveDoorsInput } from '../services/consumerDoorsService.js';
 
 export const profilesRouter = Router();
 
 // All routes require authentication
 profilesRouter.use(authenticateToken);
+
+// Doors — deterministic readiness engine (consumer-facing)
+profilesRouter.get('/:id/doors', async (req: AuthRequest, res: Response) => {
+  try {
+    const doors = await getConsumerDoors(req.params.id, req.user!.id);
+    res.json(doors);
+  } catch (error: any) {
+    if (error?.message === 'Profile not found') {
+      return res.status(404).json({ error: 'Profile not found' });
+    }
+    console.error('Get doors error:', error);
+    res.status(500).json({ error: 'Failed to compute doors' });
+  }
+});
+
+profilesRouter.put('/:id/doors', async (req: AuthRequest, res: Response) => {
+  try {
+    const doors = await saveDoorsInput(req.params.id, req.user!.id, req.body);
+    res.json(doors);
+  } catch (error: any) {
+    if (error?.message === 'Profile not found') {
+      return res.status(404).json({ error: 'Profile not found' });
+    }
+    console.error('Save doors input error:', error);
+    res.status(500).json({ error: 'Failed to save doors input' });
+  }
+});
 
 // Get all student profiles for current user
 profilesRouter.get('/', async (req: AuthRequest, res: Response) => {

@@ -18,7 +18,7 @@ import {
   Menu, X, Calendar, Flag, BookOpen, GraduationCap, ChevronRight,
   PlusCircle, RefreshCw, Edit2, Trash2, Save, User, Users, LogOut, ShieldCheck,
   Lock, ArrowLeft, Settings, Search, MapPin, Sparkles, Target, Zap,
-  ArrowRight, CheckCircle, Award, BarChart3, Globe, Briefcase, Clock, Mail, History
+  ArrowRight, CheckCircle, Award, BarChart3, Globe, Briefcase, Clock, Mail, History, DoorOpen
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
@@ -32,7 +32,7 @@ function App() {
   const [isAddingNew, setIsAddingNew] = useState(false);
   const [savingStudent, setSavingStudent] = useState(false);
   const [saveStudentError, setSaveStudentError] = useState<string | null>(null);
-  const [currentView, setCurrentView] = useState<'roadmap' | 'term' | 'weekly' | 'system' | 'profiles' | 'review' | 'history'>('roadmap');
+  const [currentView, setCurrentView] = useState<'roadmap' | 'term' | 'weekly' | 'system' | 'doors' | 'profiles' | 'review' | 'history'>('roadmap');
   const [portalType, setPortalType] = useState<'parent' | 'student' | null>(null);
   const [wizardStep, setWizardStep] = useState(-1); // -1 = path selection, 0 = assessment, 1-4 = wizard steps
   const [selectedLearningPath, setSelectedLearningPath] = useState<LearningPath | undefined>(undefined);
@@ -419,7 +419,7 @@ function App() {
             key={profilesRefreshToken}
             onSelectProfile={(profileId) => {
               setActiveStudentId(profileId);
-              setCurrentView('roadmap');
+              setCurrentView('doors');
             }}
             onEditProfile={(profileId) => {
               setReviewingProfileId(profileId);
@@ -787,6 +787,7 @@ function App() {
   // 6. ACTIVE DASHBOARD
   const dashboardNavItems = [
     { id: 'profiles', icon: Users, labelKey: 'profiles' },
+    { id: 'doors', icon: DoorOpen, labelKey: 'doors' },
     { id: 'roadmap', icon: GraduationCap, labelKey: 'architect' },
     { id: 'system', icon: Globe, labelKey: 'universityRepo' },
     { id: 'term', icon: Calendar, labelKey: 'termView' },
@@ -855,7 +856,7 @@ function App() {
             key={profilesRefreshToken}
             onSelectProfile={(profileId) => {
               setActiveStudentId(profileId);
-              setCurrentView('roadmap');
+              setCurrentView('doors');
             }}
             onEditProfile={(profileId) => {
               setReviewingProfileId(profileId);

@@ -58,6 +58,25 @@ export async function callAzureOpenAI(
   // used for gpt-5.4-mini / gpt-5.4-nano.
   if (endpointIsFoundryV1(endpoint)) {
     const base = endpoint.replace(/\/$/, '');
+    const isChatModel = /deepseek|kimi|glm|qwen/i.test(config.model);
+    if (isChatModel) {
+      const chatMessages = [
+        { role: 'system', content: systemPrompt },
+        ...history.map((h) => ({ role: h.role, content: h.text })),
+        { role: 'user', content: message },
+      ];
+      const chatRes = await fetch(`${base}/chat/completions`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'api-key': apiKey },
+        body: JSON.stringify({ model: config.model, messages: chatMessages, max_tokens: config.maxTokens, temperature: config.temperature }),
+      });
+      if (!chatRes.ok) {
+        const chatBody = await chatRes.text();
+        throw new Error(`Azure Foundry error: ${chatRes.status} ${chatBody.slice(0, 200)}`);
+      }
+      const chatData = (await chatRes.json()) as AzureChatCompletion;
+      return { text: chatData.choices?.[0]?.message?.content ?? '', raw: chatData };
+    }
     const res = await fetch(`${base}/responses`, {
       method: 'POST',
       headers: {

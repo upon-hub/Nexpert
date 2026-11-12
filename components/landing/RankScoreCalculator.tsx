@@ -153,7 +153,7 @@ export function RankScoreCalculator() {
       </div>
 
       {nceaTotalCredits > 80 && (
-        <div className="flex items-start gap-3 p-4 bg-blue-50 text-blue-700 rounded-xl text-sm border border-blue-100">
+        <div className="flex items-start gap-3 p-4 bg-indigo-50 text-indigo-700 rounded-xl text-sm border border-indigo-100">
           <AlertCircle className="w-5 h-5 shrink-0" />
           <p>Only your best 80 credits are counted. We've prioritized your highest values.</p>
         </div>
@@ -275,7 +275,7 @@ export function RankScoreCalculator() {
                   placeholder="Search your school name..."
                 />
                 {!selectedSchool && (
-                  <div className="absolute top-full left-0 w-full mt-2 p-3 bg-blue-50 text-blue-600 text-xs rounded-lg flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
+                  <div className="absolute top-full left-0 w-full mt-2 p-3 bg-indigo-50 text-indigo-600 text-xs rounded-lg flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
                     <SchoolIcon className="w-3 h-3" /> Start typing to uncover your school's curricula.
                   </div>
                 )}

@@ -44,14 +44,14 @@ const ENGINE_FEATURES = [
     titleKey: 'engineRankTitle',
     descKey: 'engineRankDesc',
     pointsKeys: ['engineRankP1', 'engineRankP2', 'engineRankP3'],
-    accent: 'from-[#0EA5E9] to-[#4F6CF7]',
+    accent: 'from-[#2563EB] to-[#4F6CF7]',
   },
   {
     icon: Sparkles,
     titleKey: 'enginePlanTitle',
     descKey: 'enginePlanDesc',
     pointsKeys: ['enginePlanP1', 'enginePlanP2', 'enginePlanP3'],
-    accent: 'from-[#8B5CF6] to-[#D946EF]',
+    accent: 'from-[#7C3AED] to-[#A855F7]',
   },
 ] as const;
 
@@ -207,7 +207,7 @@ export function LandingPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(56rem 44rem at 76% -12%, rgba(79,108,247,0.42), transparent 60%), radial-gradient(42rem 38rem at -8% 108%, rgba(139,92,246,0.34), transparent 60%), radial-gradient(30rem 30rem at 50% 120%, rgba(14,165,233,0.18), transparent 60%)',
+              'radial-gradient(56rem 44rem at 76% -12%, rgba(99,102,241,0.60), transparent 62%), radial-gradient(44rem 40rem at -10% 110%, rgba(139,92,246,0.50), transparent 60%), radial-gradient(34rem 30rem at 50% 115%, rgba(79,108,247,0.35), transparent 60%)',
           }}
         />
         <div
@@ -434,7 +434,7 @@ export function LandingPage({
                   <p className="font-semibold">{featuredTestimonial.name}</p>
                   <p className="text-sm text-slate-400">{t(`landing.${featuredTestimonial.roleKey}`)}</p>
                 </div>
-                <p className="text-sm font-semibold text-emerald-300">{featuredTestimonial.outcome}</p>
+                <p className="text-sm font-semibold text-[#9D8CFF]">{featuredTestimonial.outcome}</p>
               </div>
               <div className="mt-5 flex gap-2">
                 {TESTIMONIALS.map((_, i) => (

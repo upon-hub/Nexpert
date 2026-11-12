@@ -371,7 +371,7 @@ export function GuidedTour({
         .tour-icon {
           width: 48px;
           height: 48px;
-          background: linear-gradient(135deg, #6366f1, #8b5cf6);
+          background: linear-gradient(135deg, #2f785a, #c9a227);
           border-radius: 12px;
           display: flex;
           align-items: center;
@@ -421,7 +421,7 @@ export function GuidedTour({
         }
 
         .tour-dot.active {
-          background-color: #6366f1;
+          background-color: #2f785a;
           transform: scale(1.3);
         }
 
@@ -482,7 +482,7 @@ export function GuidedTour({
           font-size: 14px;
           font-weight: 600;
           color: white;
-          background: linear-gradient(135deg, #6366f1, #8b5cf6);
+          background: linear-gradient(135deg, #2f785a, #c9a227);
           border: none;
           border-radius: 8px;
           cursor: pointer;
@@ -507,7 +507,7 @@ export function GuidedTour({
 
         .tour-progress-fill {
           height: 100%;
-          background: linear-gradient(90deg, #6366f1, #8b5cf6);
+          background: linear-gradient(90deg, #2f785a, #c9a227);
           transition: width 0.3s ease-out;
         }
 

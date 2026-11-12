@@ -5,34 +5,38 @@ interface NexpertMarkProps {
 }
 
 /**
- * Nexpert brand mark — an "open door" glyph (the product's core metaphor:
- * 12 university doors, some open, some narrowing, some closed).
- * A rounded gradient tile with a doorway arch and a light beam spilling
- * through the open door.
+ * Nexpert brand mark — an abstract "doorway aperture" (the product's core
+ * metaphor: 12 university doors, some open, some narrowing, some closed).
+ *
+ * A freestanding geometric mark (no enclosing box, no letterform) in the
+ * Australian eucalyptus→sandstone-gold gradient. The arched doorway suggests
+ * an open path; the gold beam is the light of opportunity spilling through.
  */
 export function NexpertMark({ className = 'h-9 w-9' }: NexpertMarkProps) {
   return (
-    <svg viewBox="0 0 40 40" className={className} aria-hidden="true">
+    <svg viewBox="0 0 44 44" className={className} aria-hidden="true" fill="none">
       <defs>
         <linearGradient id="nx-mark-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#4F6CF7" />
-          <stop offset="1" stopColor="#8B5CF6" />
+          <stop offset="0" stopColor="#1B5E4A" />
+          <stop offset="1" stopColor="#C9A227" />
         </linearGradient>
       </defs>
-      <rect width="40" height="40" rx="12" fill="url(#nx-mark-g)" />
-      {/* doorway arch (translucent, the "door opening") */}
+      {/* arched doorway (the door aperture) */}
       <path
-        d="M12.5 16.5 a7.5 7.5 0 0 1 15 0 v11.5 h-15 z"
-        fill="#ffffff"
-        fillOpacity="0.16"
+        d="M10 36 V19 a12 12 0 0 1 24 0 V36"
+        stroke="url(#nx-mark-g)"
+        strokeWidth="5"
+        strokeLinecap="round"
+        fill="none"
       />
-      {/* open door leaf (ajar to the left) */}
+      {/* the door leaf, ajar — offset right so light can pass */}
       <path
-        d="M12.5 16.5 a7.5 7.5 0 0 1 7.5 7.5 v11 h-7.5 z"
-        fill="#ffffff"
+        d="M12 36 V19 a10 10 0 0 1 10.5 9.2 V36"
+        fill="url(#nx-mark-g)"
+        opacity="0.55"
       />
-      {/* light beam spilling through */}
-      <path d="M27.5 13 L33.5 28 L23.5 28 z" fill="#ffffff" fillOpacity="0.30" />
+      {/* light beam spilling through the open door */}
+      <path d="M23 10 L37 35 L20 35 Z" fill="#C9A227" opacity="0.85" />
     </svg>
   );
 }
@@ -46,7 +50,7 @@ interface NexpertLogoProps {
 export function NexpertLogo({
   className = 'flex items-center gap-2.5',
   markClassName = 'h-9 w-9',
-  wordmarkClassName = 'text-xl font-bold tracking-tight text-slate-900',
+  wordmarkClassName = 'text-xl font-bold tracking-tight text-[#1c241f]',
 }: NexpertLogoProps) {
   return (
     <span className={className}>

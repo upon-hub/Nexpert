@@ -175,7 +175,7 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
         return (
           <div className="space-y-4">
             <div className="text-center mb-4">
-              <h2 className="text-lg font-medium text-gray-900">How will you use Nexpert?</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-[#1c241f]">How will you use Nexpert?</h2>
               <p className="mt-2 text-gray-600">Choose the option that best describes you</p>
             </div>
 
@@ -190,7 +190,7 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
                 }`}
               >
                 <Users className={`w-10 h-10 mb-4 ${formData.accountType === 'parent' ? 'text-indigo-600' : 'text-gray-400'}`} />
-                <h3 className="text-lg font-semibold text-gray-900">Parent</h3>
+                <h3 className="text-xl font-bold text-[#1c241f]">Parent</h3>
                 <p className="mt-2 text-sm text-gray-600">
                   Managing my children's academic future and helping them plan their journey
                 </p>
@@ -206,7 +206,7 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
                 }`}
               >
                 <GraduationCap className={`w-10 h-10 mb-4 ${formData.accountType === 'student' ? 'text-indigo-600' : 'text-gray-400'}`} />
-                <h3 className="text-lg font-semibold text-gray-900">Student</h3>
+                <h3 className="text-xl font-bold text-[#1c241f]">Student</h3>
                 <p className="mt-2 text-sm text-gray-600">
                   Planning my own academic journey and university pathway
                 </p>
@@ -228,7 +228,7 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
         return (
           <div className="space-y-4">
             <div className="text-center mb-4">
-              <h2 className="text-lg font-medium text-gray-900">Tell us about yourself</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-[#1c241f]">Tell us about yourself</h2>
               <p className="mt-2 text-gray-600">We'll use this to personalize your experience</p>
             </div>
 
@@ -297,7 +297,7 @@ export function SignupWizard({ onSuccess, onSwitchToLogin, initialReferralCode }
         return (
           <div className="space-y-4">
             <div className="text-center mb-4">
-              <h2 className="text-lg font-medium text-gray-900">Create your password</h2>
+              <h2 className="text-2xl font-bold tracking-tight text-[#1c241f]">Create your password</h2>
               <p className="mt-2 text-gray-600">Choose a strong password to protect your account</p>
             </div>
 

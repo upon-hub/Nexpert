@@ -1,5 +1,6 @@
 import React from 'react';
-import { Sparkles } from 'lucide-react';
+import { DoorOpen } from 'lucide-react';
+import { NexpertMark, NexpertLogo } from '../Logo';
 
 interface AuthLayoutProps {
   children: React.ReactNode;
@@ -7,56 +8,62 @@ interface AuthLayoutProps {
 
 export function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-100 via-white to-indigo-50 flex">
-      <div className="hidden xl:flex xl:w-5/12 bg-slate-900 p-5 flex-col justify-between">
-        <div>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center">
-              <Sparkles className="w-7 h-7 text-white" />
-            </div>
-            <span className="text-lg font-medium text-white">Nexpert</span>
-          </div>
+    <div className="min-h-screen bg-[#fbf8f2] flex">
+      {/* Brand panel — eucalyptus green, not navy */}
+      <div className="hidden xl:flex xl:w-5/12 bg-[#0c2a20] p-8 flex-col justify-between relative overflow-hidden">
+        <div
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(40rem 34rem at 80% -10%, rgba(27,94,74,0.55), transparent 60%), radial-gradient(30rem 28rem at -10% 110%, rgba(201,162,39,0.28), transparent 60%)',
+          }}
+        />
+        <div className="relative">
+          <NexpertLogo
+            markClassName="h-10 w-10"
+            wordmarkClassName="text-xl font-bold tracking-tight text-white"
+          />
         </div>
 
-        <div className="space-y-4">
-          <h1 className="text-xl font-medium text-white leading-tight">
-            Your academic journey,<br />
-            expertly planned.
+        <div className="relative space-y-6">
+          <h1 className="text-3xl font-extrabold leading-tight tracking-[-0.02em] text-white">
+            Know which doors
+            <br />
+            are open for your child.
           </h1>
-          <p className="text-base text-slate-300">
-            Join thousands of students and parents who use Nexpert to navigate the path to top universities.
+          <p className="text-base text-white/70">
+            Nexpert maps all 12 university pathways — open, narrowing, or closed —
+            so you act on facts, not guesswork, before it's too late to change course.
           </p>
 
           <div className="grid grid-cols-3 gap-4 pt-6">
             <div className="text-center">
-              <div className="text-xl font-medium text-white">100</div>
-              <div className="text-xs text-slate-300">Top Universities</div>
+              <div className="text-2xl font-bold text-white">12</div>
+              <div className="text-xs text-white/60">University doors</div>
             </div>
             <div className="text-center">
-              <div className="text-xl font-medium text-white">3</div>
-              <div className="text-xs text-slate-300">Curriculums</div>
+              <div className="text-2xl font-bold text-white">3</div>
+              <div className="text-xs text-white/60">Countries mapped</div>
             </div>
             <div className="text-center">
-              <div className="text-xl font-medium text-white">AI</div>
-              <div className="text-xs text-slate-300">Powered</div>
+              <div className="text-2xl font-bold text-white">100%</div>
+              <div className="text-xs text-white/60">Deterministic</div>
             </div>
           </div>
         </div>
 
-        <div className="text-slate-400 text-xs">
-          Trusted by schools across New Zealand
+        <div className="relative flex items-center gap-2 text-white/50 text-xs">
+          <DoorOpen className="h-4 w-4" />
+          Trusted by families across New Zealand &amp; Australia
         </div>
       </div>
 
-      <div className="flex-1 flex items-center justify-center p-5 sm:p-5">
-        <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <div className="flex-1 flex items-center justify-center p-5 sm:p-8">
+        <div className="w-full max-w-md">
           <div className="xl:hidden flex items-center justify-center gap-3 mb-6">
-            <div className="w-9 h-9 bg-indigo-600 rounded-lg flex items-center justify-center">
-              <Sparkles className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-xl font-medium text-gray-900">Nexpert</span>
+            <NexpertMark className="h-9 w-9" />
+            <span className="text-xl font-bold tracking-tight text-[#1c241f]">Nexpert</span>
           </div>
-
           {children}
         </div>
       </div>

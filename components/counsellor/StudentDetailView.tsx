@@ -129,7 +129,7 @@ export default function StudentDetailView({ studentId, onBack }: Props) {
                 <Legend />
                 {chartedDoors.map((d, i) => (
                   <Line key={d.door_id} type="stepAfter" dataKey={d.door_id}
-                    name={d.short_label} stroke={['#6366f1', '#f59e0b', '#10b981'][i % 3]}
+                    name={d.short_label} stroke={['#2f785a', '#f59e0b', '#10b981'][i % 3]}
                     strokeWidth={2} dot={false} />
                 ))}
               </LineChart>

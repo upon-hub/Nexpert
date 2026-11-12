@@ -317,7 +317,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
                   isFree
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                     : paymentMethod === 'paypal'
-                      ? 'bg-[#0070ba] text-white hover:bg-[#005ea6]'
+                      ? 'bg-[#164b3b] text-white hover:bg-[#164b3b]'
                       : isPopular
                         ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700'
                         : 'bg-gray-900 text-white hover:bg-gray-800'
@@ -353,7 +353,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
             <span className="text-sm">Secure payment via Stripe</span>
           </div>
           <div className="flex items-center gap-2">
-            <PayPalIcon className="w-5 h-5 text-[#003087]" />
+            <PayPalIcon className="w-5 h-5 text-[#113a2e]" />
             <span className="text-sm">PayPal available</span>
           </div>
         </div>

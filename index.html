@@ -4,7 +4,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nexpert | Elite Academic Architect</title>
+    <meta name="description" content="Nexpert maps your child's 12 university doors — open, narrowing, or closed — before it's too late to change course." />
+    <title>Nexpert | Know which doors are open</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -14,6 +15,34 @@
               sans: ['Inter', 'system-ui', 'sans-serif'],
               serif: ['Inter', 'system-ui', 'sans-serif'],
             },
+            colors: {
+              // Australian palette — eucalyptus green primary, sandstone gold accent.
+              indigo: {
+                50: '#eef5f1', 100: '#d9e8df', 200: '#b3d1c0', 300: '#84b59c',
+                400: '#4f9275', 500: '#2f785a', 600: '#1B5E4A', 700: '#164b3b',
+                800: '#113a2e', 900: '#0c2a20', 950: '#071b14',
+              },
+              blue: {
+                50: '#eef5f1', 100: '#d9e8df', 200: '#b3d1c0', 300: '#84b59c',
+                400: '#4f9275', 500: '#2f785a', 600: '#1B5E4A', 700: '#164b3b',
+                800: '#113a2e', 900: '#0c2a20', 950: '#071b14',
+              },
+              sky: {
+                50: '#eef5f1', 100: '#d9e8df', 200: '#b3d1c0', 300: '#84b59c',
+                400: '#4f9275', 500: '#2f785a', 600: '#1B5E4A', 700: '#164b3b',
+                800: '#113a2e', 900: '#0c2a20', 950: '#071b14',
+              },
+              purple: {
+                50: '#fbf7ee', 100: '#f5ecd5', 200: '#ead8a8', 300: '#dcbf73',
+                400: '#cfa94a', 500: '#c9a227', 600: '#a8851e', 700: '#866a18',
+                800: '#675112', 900: '#4a3a0d', 950: '#2f2508',
+              },
+              violet: {
+                50: '#fbf7ee', 100: '#f5ecd5', 200: '#ead8a8', 300: '#dcbf73',
+                400: '#cfa94a', 500: '#c9a227', 600: '#a8851e', 700: '#866a18',
+                800: '#675112', 900: '#4a3a0d', 950: '#2f2508',
+              },
+            },
           },
         },
       }
@@ -22,7 +51,7 @@
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
       body {
         font-family: 'Inter', sans-serif;
-        background-color: #f8fafc;
+        background-color: #fbf8f2;
         -webkit-font-smoothing: antialiased;
       }
       .custom-scrollbar::-webkit-scrollbar {

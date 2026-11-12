@@ -30,7 +30,7 @@ interface CurriculumEffortComparisonProps {
 
 const CURRICULUM_COLORS = {
   NCEA: {
-    primary: '#3b82f6',
+    primary: '#2f785a',
     bg: 'bg-blue-50',
     bgDark: 'bg-blue-500',
     text: 'text-blue-600',

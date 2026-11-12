@@ -152,7 +152,7 @@ const DoorsDashboard: React.FC<{ student: StudentProfile }> = ({ student }) => {
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
-      <div className="bg-gradient-to-r from-[#00204E] to-[#0a3a7a] text-white rounded-2xl p-6 shadow-sm">
+      <div className="bg-gradient-to-r from-[#0c2a20] to-[#0c2a20] text-white rounded-2xl p-6 shadow-sm">
         <div className="flex items-start justify-between flex-col md:flex-row gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">

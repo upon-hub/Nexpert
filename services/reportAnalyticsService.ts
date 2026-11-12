@@ -73,7 +73,7 @@ export interface SubjectPerformanceItem {
 
 const CHART_COLORS = {
   excellence: '#10b981', // emerald
-  merit: '#3b82f6',     // blue
+  merit: '#2f785a',     // blue
   achieved: '#f59e0b',   // amber
   low: '#6b7280',       // gray
   sciences: '#059669',

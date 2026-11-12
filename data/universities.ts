@@ -565,7 +565,7 @@ export const AU_UNIVERSITIES: University[] = [
     strengths: ['Mining', 'Agriculture', 'Medicine', 'Marine Science'],
     website: 'https://www.uwa.edu.au',
     logo: 'UWA',
-    color: '#003087',
+    color: '#113a2e',
     description: 'Western Australia\'s premier university with beautiful campus and strong mining industry ties.',
     programs: [],
   },

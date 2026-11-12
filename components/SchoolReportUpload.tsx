@@ -566,7 +566,7 @@ The AI will automatically detect your curriculum type and extract the relevant i
                               return [`${p.count} subjects · Avg: ${p.avgGrade}`, p.credits != null ? `Credits: ${p.credits}` : null].filter(Boolean);
                             }}
                           />
-                          <Bar dataKey="count" fill="#6366f1" radius={[0, 4, 4, 0]}>
+                          <Bar dataKey="count" fill="#2f785a" radius={[0, 4, 4, 0]}>
                             <LabelList dataKey="avgGrade" position="right" />
                           </Bar>
                         </BarChart>
@@ -591,7 +591,7 @@ The AI will automatically detect your curriculum type and extract the relevant i
                               return [`${p.subjectCount} subjects`, `Avg: ${p.avgGrade}`, p.credits != null ? `Credits: ${p.credits}` : null].filter(Boolean);
                             }}
                           />
-                          <Bar dataKey="subjectCount" fill="#8b5cf6" radius={[4, 4, 0, 0]} name="Subjects" />
+                          <Bar dataKey="subjectCount" fill="#c9a227" radius={[4, 4, 0, 0]} name="Subjects" />
                         </BarChart>
                       </ResponsiveContainer>
                     </div>

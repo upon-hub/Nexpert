@@ -158,7 +158,7 @@ export const VOCATIONAL_PATHWAYS: VocationalPathway[] = [
     name: 'Manufacturing and Technology',
     maoriName: 'Hanga Rawa me te Hangarau',
     description: 'Create and produce goods using advanced manufacturing techniques, automation, and cutting-edge technology.',
-    color: '#6366f1',
+    color: '#2f785a',
     icon: 'Cpu',
     industries: [
       'Advanced manufacturing',
@@ -412,7 +412,7 @@ export const VOCATIONAL_PATHWAYS: VocationalPathway[] = [
     name: 'Social and Community Services',
     maoriName: 'Ngā Ratonga Hapori',
     description: 'Support and care for people in the community through health, education, social work, and community development.',
-    color: '#8b5cf6',
+    color: '#c9a227',
     icon: 'Heart',
     industries: [
       'Healthcare',

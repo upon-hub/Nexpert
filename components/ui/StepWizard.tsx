@@ -337,8 +337,8 @@ export function StepIndicator({
 
         .step-circle.active {
           background-color: #eef2ff;
-          color: #6366f1;
-          border: 2px solid #6366f1;
+          color: #2f785a;
+          border: 2px solid #2f785a;
           box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
         }
 
@@ -569,7 +569,7 @@ export function SelectionCard({
         }
 
         .selection-card.selected {
-          border-color: #6366f1;
+          border-color: #2f785a;
           background-color: #eef2ff;
           box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
         }
@@ -579,7 +579,7 @@ export function SelectionCard({
           top: -10px;
           right: 12px;
           padding: 4px 10px;
-          background: linear-gradient(135deg, #6366f1, #8b5cf6);
+          background: linear-gradient(135deg, #2f785a, #c9a227);
           color: white;
           font-size: 11px;
           font-weight: 600;
@@ -599,7 +599,7 @@ export function SelectionCard({
         }
 
         .selection-icon.selected {
-          background-color: #6366f1;
+          background-color: #2f785a;
           color: white;
         }
 
@@ -629,7 +629,7 @@ export function SelectionCard({
           display: flex;
           align-items: center;
           justify-content: center;
-          background-color: #6366f1;
+          background-color: #2f785a;
           color: white;
           border-radius: 50%;
           animation: checkPop 0.3s ease-out;
@@ -718,7 +718,7 @@ export function ChipSelect({
         }
 
         .chip.selected {
-          background: linear-gradient(135deg, #6366f1, #8b5cf6);
+          background: linear-gradient(135deg, #2f785a, #c9a227);
           color: white;
           box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
         }

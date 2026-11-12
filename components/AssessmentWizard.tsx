@@ -102,7 +102,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
     return (
       <div className="space-y-4 sm:space-y-4">
         <div className="text-center">
-          <h2 className="text-xl sm:text-lg font-serif font-semibold text-indigo-950 mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1c241f] mb-4">
             Build Your Strategic Profile
           </h2>
           <p className="text-slate-500 text-lg max-w-2xl mx-auto">
@@ -118,7 +118,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
             <div className="w-10 h-10 bg-indigo-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Sparkles className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-lg font-medium text-indigo-950 mb-2">Personality Fit</h3>
+            <h3 className="text-xl font-bold text-[#1c241f] mb-2">Personality Fit</h3>
             <p className="text-slate-500 mb-4">
               <span className="font-medium text-indigo-600">WHO YOU ARE.</span> Discover your Holland Code to find environments where you naturally thrive.
             </p>
@@ -132,7 +132,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
             <div className="w-10 h-10 bg-emerald-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
               <Sparkles className="w-8 h-8 text-white" />
             </div>
-            <h3 className="text-lg font-medium text-indigo-950 mb-2">Market Fit</h3>
+            <h3 className="text-xl font-bold text-[#1c241f] mb-2">Market Fit</h3>
             <p className="text-slate-500 mb-4">
               <span className="font-medium text-emerald-600">WHERE YOU WIN.</span> Align your interests with high-value NZ career pathways.
             </p>
@@ -189,7 +189,7 @@ const AssessmentWizard: React.FC<AssessmentWizardProps> = ({ onComplete, onSkip,
           <div className="w-11 h-11 bg-emerald-600 rounded-xl flex items-center justify-center mx-auto mb-6">
             <CheckCircle className="w-10 h-10 text-white" />
           </div>
-          <h2 className="text-xl sm:text-lg font-serif font-semibold text-indigo-950 mb-4">
+          <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[#1c241f] mb-4">
             Assessment Complete!
           </h2>
           <p className="text-slate-500 text-lg">

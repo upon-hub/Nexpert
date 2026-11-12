@@ -419,7 +419,7 @@
   --step-size: 48px;
   --step-line-width: 2px;
   --step-color-inactive: #e5e7eb;
-  --step-color-active: #6366f1;
+  --step-color-active: #2f785a;
   --step-color-complete: #22c55e;
 }
 
@@ -508,7 +508,7 @@
 
 .progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  background: linear-gradient(90deg, #2f785a, #c9a227);
   border-radius: 4px;
   transition: width 0.5s ease-out;
 }
@@ -739,7 +739,7 @@
 .typing-effect {
   overflow: hidden;
   white-space: nowrap;
-  border-right: 2px solid #6366f1;
+  border-right: 2px solid #2f785a;
   animation:
     typing 2s steps(40, end),
     blink 0.75s step-end infinite;

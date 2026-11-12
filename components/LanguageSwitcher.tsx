@@ -5,13 +5,13 @@ export function LanguageSwitcher() {
   const { i18n } = useTranslation();
 
   return (
-    <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50/80 p-0.5">
+    <div className="flex items-center gap-1 rounded-lg border border-[#e2ddd1] bg-white/70 p-0.5">
       <button
         type="button"
         onClick={() => setStoredLanguage('en')}
         className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
           i18n.language === 'en'
-            ? 'bg-slate-900 text-white'
+            ? 'bg-[#1B5E4A] text-white'
             : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900'
         }`}
         aria-label="English"
@@ -23,7 +23,7 @@ export function LanguageSwitcher() {
         onClick={() => setStoredLanguage('zh')}
         className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
           i18n.language === 'zh'
-            ? 'bg-slate-900 text-white'
+            ? 'bg-[#1B5E4A] text-white'
             : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900'
         }`}
         aria-label="中文"

@@ -27,6 +27,8 @@ import {
   QualificationsAtAGlanceSection,
 } from './EducationalSections';
 import { QualificationsGuide } from '../guides/QualificationsGuide';
+import { MedAdmissionsGuide } from '../guides/MedAdmissionsGuide';
+import { MedViewComparisonSection } from './MedViewComparisonSection';
 
 interface LandingPageProps {
   onGetStarted: () => void;
@@ -129,10 +131,13 @@ export function LandingPage({
   const openCount = DOOR_PREVIEW.filter((d) => d.status === 'OPEN').length;
   const narrowingCount = DOOR_PREVIEW.filter((d) => d.status === 'NARROWING').length;
   const closedCount = DOOR_PREVIEW.filter((d) => d.status === 'CLOSED').length;
-  const [showGuide, setShowGuide] = useState(false);
+  const [showGuide, setShowGuide] = useState<'qualifications' | 'medicine' | null>(null);
 
-  if (showGuide) {
-    return <QualificationsGuide onBack={() => setShowGuide(false)} />;
+  if (showGuide === 'qualifications') {
+    return <QualificationsGuide onBack={() => setShowGuide(null)} />;
+  }
+  if (showGuide === 'medicine') {
+    return <MedAdmissionsGuide onBack={() => setShowGuide(null)} />;
   }
 
   return (
@@ -154,8 +159,11 @@ export function LandingPage({
             <a href="#rank-score" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
               {t('landing.rankScore')}
             </a>
-            <button onClick={() => setShowGuide(true)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+            <button onClick={() => setShowGuide('qualifications')} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
               Guide
+            </button>
+            <button onClick={() => setShowGuide('medicine')} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+              Medicine
             </button>
           </div>
 
@@ -194,7 +202,7 @@ export function LandingPage({
               <a href="#rank-score" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
                 {t('landing.rankScore')}
               </a>
-              <button onClick={() => { setShowGuide(true); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100">
+              <button onClick={() => { setShowGuide('qualifications'); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100">
                 Guide
               </button>
               <button onClick={() => { onLogin(); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100">
@@ -425,7 +433,8 @@ export function LandingPage({
       <DoorsExplainedSection />
       <WhatsNextSection />
       <UniversityShowcase />
-      <QualificationsAtAGlanceSection onOpenGuide={() => setShowGuide(true)} />
+      <MedViewComparisonSection onOpenGuide={() => setShowGuide('medicine')} />
+      <QualificationsAtAGlanceSection onOpenGuide={() => setShowGuide('qualifications')} />
 
       {/* ───────────────── TESTIMONIALS ───────────────── */}
       <section className="border-b border-slate-200 bg-[#0c2a20] py-24 text-white">

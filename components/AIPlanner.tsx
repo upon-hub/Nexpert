@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { generateStrategicPlan, chatWithCounselor } from '../services/geminiService';
+import { generateStrategicPlan, chatWithCounselor, RATE_LIMIT_SENTINEL } from '../services/geminiService';
 import { StudentProfile, AIResponse } from '../types';
 import Dashboard from './Dashboard';
 import DoorsDashboard from './DoorsDashboard';
@@ -18,6 +18,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
   const [chatInput, setChatInput] = useState("");
   const [chatHistory, setChatHistory] = useState<{role: 'user' | 'model', text: string}[]>([]);
   const [chatLoading, setChatLoading] = useState(false);
+  const [rateLimited, setRateLimited] = useState(false);
   
   const [termViewYear, setTermViewYear] = useState<number>(student.currentYearLevel);
 
@@ -28,7 +29,13 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
     const fetchPlan = async () => {
       try {
         const data = await generateStrategicPlan(student);
-        setPlan(data);
+        if (data.strategicAnalysis === RATE_LIMIT_SENTINEL) {
+          setRateLimited(true);
+          setPlan(null);
+        } else {
+          setRateLimited(false);
+          setPlan(data);
+        }
       } catch (e) {
         setPlan(null);
       } finally {
@@ -60,7 +67,12 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
 
       try {
         const responseText = await chatWithCounselor(chatHistory, contextAwareMessage);
-        setChatHistory(prev => [...prev, { role: 'model', text: responseText }]);
+        if (responseText === RATE_LIMIT_SENTINEL) {
+          setRateLimited(true);
+          setChatHistory(prev => [...prev, { role: 'model', text: "You've used all your free AI requests. Upgrade to continue." }]);
+        } else {
+          setChatHistory(prev => [...prev, { role: 'model', text: responseText }]);
+        }
       } catch (e) {
           console.error("Chat Error:", e);
           setChatHistory(prev => [...prev, { role: 'model', text: "Connection issues. Please try again." }]);
@@ -86,6 +98,29 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
            <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:-0.3s]"></div>
            <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce [animation-delay:-0.15s]"></div>
            <div className="w-2 h-2 bg-blue-600 rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (rateLimited) {
+    return (
+      <div className="flex min-h-[600px] items-center justify-center p-6">
+        <div className="w-full max-w-md rounded-2xl border border-[#C9A227]/40 bg-[#fdf9ee] p-8 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#1B5E4A] text-white">
+            <Sparkles className="h-7 w-7" />
+          </div>
+          <h3 className="mt-5 text-xl font-bold text-[#1c241f]">You've used your free AI requests</h3>
+          <p className="mt-3 text-sm leading-relaxed text-[#6b736d]">
+            Your free plan includes a limited number of AI analyses. Your door status is still
+            available — upgrade to continue with AI strategic plans, counselling and recommendations.
+          </p>
+          <button
+            onClick={() => { window.location.href = '/pricing'; }}
+            className="mt-6 w-full rounded-xl bg-[#1B5E4A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#134437]"
+          >
+            Upgrade to continue
+          </button>
         </div>
       </div>
     );

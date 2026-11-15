@@ -16,6 +16,7 @@ COPY hooks ./hooks
 COPY locales ./locales
 COPY styles ./styles
 COPY utils ./utils
+COPY public ./public
 
 ARG VITE_API_URL=/api
 ENV VITE_API_URL=${VITE_API_URL}

@@ -80,6 +80,7 @@ export const TIER_LIMITS = {
   free: {
     maxProfiles: 1,
     aiRequestsPerDay: 5,
+    aiRequestsLifetime: 5, // a few free AI usages total, then upgrade
     historyDays: 7,
   },
   premium: {

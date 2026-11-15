@@ -207,10 +207,6 @@ function App() {
           window.dispatchEvent(new PopStateEvent('popstate'));
         }}
         onTakeAssessment={() => setShowTeaser(true)}
-        onViewPricing={() => {
-          const element = document.getElementById('pricing');
-          if (element) element.scrollIntoView({ behavior: 'smooth' });
-        }}
       />
     );
   }

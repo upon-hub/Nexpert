@@ -15,15 +15,21 @@ export async function aiRateLimit(
 
   const userId = req.user.id;
   const tier = req.user.subscriptionTier;
-  const key = `ai:${userId}:${new Date().toISOString().split('T')[0]}`;
+  const isFree = tier === 'free';
+  // Free accounts: a small LIFETIME cap (a few usages, then upgrade).
+  // Premium/family: a daily allowance. windowSeconds<=0 means no expiry.
+  const key = isFree
+    ? `ai:free-lifetime:${userId}`
+    : `ai:${userId}:${new Date().toISOString().split('T')[0]}`;
+  const ttl = isFree ? 0 : 86400;
 
   try {
-    const count = await incrementRateLimit(key, 86400); // 24 hours
+    const count = await incrementRateLimit(key, ttl);
     const limit = tier === 'family'
       ? TIER_LIMITS.family.aiRequestsPerDay
       : tier === 'premium'
         ? TIER_LIMITS.premium.aiRequestsPerDay
-        : TIER_LIMITS.free.aiRequestsPerDay;
+        : TIER_LIMITS.free.aiRequestsLifetime;
 
     res.setHeader('X-RateLimit-Limit', limit);
     res.setHeader('X-RateLimit-Remaining', Math.max(0, limit - count));
@@ -33,8 +39,8 @@ export async function aiRateLimit(
         error: 'AI request limit exceeded',
         limit,
         remaining: 0,
-        resetAt: new Date(new Date().setHours(24, 0, 0, 0)).toISOString(),
-        upgradeUrl: tier === 'free' ? '/pricing' : undefined,
+        resetAt: isFree ? null : new Date(new Date().setHours(24, 0, 0, 0)).toISOString(),
+        upgradeUrl: isFree ? '/pricing' : undefined,
       });
     }
 

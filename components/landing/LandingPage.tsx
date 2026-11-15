@@ -17,15 +17,21 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { RankScoreCalculator } from './RankScoreCalculator';
-import { formatPrice } from '../../utils/currency';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { NexpertMark, NexpertLogo } from '../Logo';
+import { UniversityShowcase } from './UniversityShowcase';
+import {
+  WhyItMattersSection,
+  DoorsExplainedSection,
+  WhatsNextSection,
+  QualificationsAtAGlanceSection,
+} from './EducationalSections';
+import { QualificationsGuide } from '../guides/QualificationsGuide';
 
 interface LandingPageProps {
   onGetStarted: () => void;
   onLogin: () => void;
   onTakeAssessment: () => void;
-  onViewPricing: () => void;
 }
 
 const PROCESS_STEP_KEYS = ['diagnose', 'strategize', 'execute'] as const;
@@ -76,11 +82,6 @@ const TESTIMONIALS = [
   },
 ];
 
-const PRICING_PLAN_KEYS = [
-  { nameKey: 'starter', featuresKeys: ['corePreview', 'basicRankTools', 'limitedBrowse'], ctaKey: 'startFree', price: 0, cadenceKey: 'forever', featured: false },
-  { nameKey: 'premium', featuresKeys: ['fullInsights', 'degreeMapping', 'termGuidance'], ctaKey: 'choosePremium', price: 9, cadenceKey: 'perMonth', featured: true },
-  { nameKey: 'family', featuresKeys: ['multiProfiles', 'parentDashboard', 'prioritySupport'], ctaKey: 'chooseFamily', price: 15, cadenceKey: 'perMonth', featured: false },
-];
 
 type DoorStatus = 'OPEN' | 'NARROWING' | 'CLOSED';
 
@@ -112,7 +113,6 @@ export function LandingPage({
   onGetStarted,
   onLogin,
   onTakeAssessment,
-  onViewPricing,
 }: LandingPageProps) {
   const { t } = useTranslation();
   const [activeTestimonial, setActiveTestimonial] = useState(0);
@@ -129,6 +129,11 @@ export function LandingPage({
   const openCount = DOOR_PREVIEW.filter((d) => d.status === 'OPEN').length;
   const narrowingCount = DOOR_PREVIEW.filter((d) => d.status === 'NARROWING').length;
   const closedCount = DOOR_PREVIEW.filter((d) => d.status === 'CLOSED').length;
+  const [showGuide, setShowGuide] = useState(false);
+
+  if (showGuide) {
+    return <QualificationsGuide onBack={() => setShowGuide(false)} />;
+  }
 
   return (
     <div className="min-h-screen bg-[#F7F8FC] text-slate-900 overflow-x-hidden antialiased">
@@ -149,8 +154,8 @@ export function LandingPage({
             <a href="#rank-score" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
               {t('landing.rankScore')}
             </a>
-            <button onClick={onViewPricing} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
-              {t('landing.pricing')}
+            <button onClick={() => setShowGuide(true)} className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+              Guide
             </button>
           </div>
 
@@ -189,8 +194,8 @@ export function LandingPage({
               <a href="#rank-score" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
                 {t('landing.rankScore')}
               </a>
-              <button onClick={() => { onViewPricing(); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100">
-                {t('landing.pricing')}
+              <button onClick={() => { setShowGuide(true); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100">
+                Guide
               </button>
               <button onClick={() => { onLogin(); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100">
                 {t('signIn')}
@@ -416,6 +421,12 @@ export function LandingPage({
         </div>
       </section>
 
+      <WhyItMattersSection />
+      <DoorsExplainedSection />
+      <WhatsNextSection />
+      <UniversityShowcase />
+      <QualificationsAtAGlanceSection onOpenGuide={() => setShowGuide(true)} />
+
       {/* ───────────────── TESTIMONIALS ───────────────── */}
       <section className="border-b border-slate-200 bg-[#0c2a20] py-24 text-white">
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -447,60 +458,6 @@ export function LandingPage({
                 ))}
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────── PRICING ───────────────── */}
-      <section id="pricing" className="border-b border-slate-200 bg-white py-24">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="mb-12 text-center">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1B5E4A]">{t('landing.pricingLabel')}</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">
-              {t('landing.chooseLevel')}
-            </h2>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
-            {PRICING_PLAN_KEYS.map((plan) => (
-              <div
-                key={plan.nameKey}
-                className={`relative rounded-2xl p-7 ${
-                  plan.featured
-                    ? 'border-2 border-[#1B5E4A] bg-white shadow-xl shadow-indigo-100 lg:-my-2 lg:py-9'
-                    : 'border border-slate-200 bg-white shadow-sm'
-                }`}
-              >
-                {plan.featured && (
-                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-[#1B5E4A] to-[#c9a227] px-3 py-1 text-xs font-semibold text-white shadow-md">
-                    {t('landing.mostPopular')}
-                  </span>
-                )}
-                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-slate-500">{t(`landing.${plan.nameKey}`)}</p>
-                <div className="mt-4 flex items-end gap-1">
-                  <span className="text-4xl font-bold text-slate-950">{plan.price === 0 ? t('landing.free') : formatPrice(plan.price)}</span>
-                  <span className="pb-1 text-sm text-slate-500">{t(`landing.${plan.cadenceKey}`)}</span>
-                </div>
-                <div className="mt-6 space-y-3">
-                  {plan.featuresKeys.map((fk) => (
-                    <div key={fk} className="flex items-start gap-2">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 text-[#1B5E4A]" />
-                      <span className="text-sm text-slate-600">{t(`landing.${fk}`)}</span>
-                    </div>
-                  ))}
-                </div>
-                <button
-                  onClick={onGetStarted}
-                  className={`mt-6 w-full rounded-xl px-4 py-3 text-sm font-semibold transition ${
-                    plan.featured
-                      ? 'bg-gradient-to-r from-[#1B5E4A] to-[#c9a227] text-white shadow-md shadow-indigo-200 hover:brightness-110'
-                      : 'border border-slate-300 bg-white text-slate-900 hover:bg-slate-50'
-                  }`}
-                >
-                  {t(`landing.${plan.ctaKey}`)}
-                </button>
-              </div>
-            ))}
           </div>
         </div>
       </section>

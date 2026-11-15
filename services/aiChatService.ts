@@ -76,7 +76,9 @@ export const sendChatMessage = async (request: ChatRequest): Promise<ChatRespons
       remainingRequests: 0,
       success: false,
       error: isRateLimit
-        ? `You've reached your daily limit. ${userTier === 'free' ? 'Upgrade to Premium for more requests.' : 'Your limit will reset at midnight.'}`
+        ? (userTier === 'free'
+          ? "You've used all your free AI requests. Upgrade to continue."
+          : 'You have reached your daily limit. It will reset at midnight.')
         : 'Failed to get AI response. Please sign in and try again.',
     };
   }

@@ -205,6 +205,9 @@ export function LandingPage({
               <button onClick={() => { setShowGuide('qualifications'); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100">
                 Guide
               </button>
+              <button onClick={() => { setShowGuide('medicine'); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-medium text-slate-700 hover:bg-slate-100">
+                Medicine
+              </button>
               <button onClick={() => { onLogin(); setMobileMenuOpen(false); }} className="rounded-lg px-3 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-slate-100">
                 {t('signIn')}
               </button>

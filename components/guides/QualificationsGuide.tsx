@@ -51,8 +51,8 @@ function Callout({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function QualificationsGuide({ onBack }: { onBack?: () => void }) {
-  const [active, setActive] = useState('ncea');
+export function QualificationsGuide({ onBack, initialTab }: { onBack?: () => void; initialTab?: string }) {
+  const [active, setActive] = useState(initialTab || 'ncea');
 
   return (
     <div className="min-h-screen bg-white">

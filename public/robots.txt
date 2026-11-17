@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /login
+Disallow: /register
+Disallow: /billing
+Disallow: /admin
+Disallow: /counsellor
+
+Sitemap: https://nexpert.co.nz/sitemap.xml

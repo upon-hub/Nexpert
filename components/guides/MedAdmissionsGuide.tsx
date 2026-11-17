@@ -47,8 +47,8 @@ function Callout({ children }: { children: React.ReactNode }) {
   );
 }
 
-export function MedAdmissionsGuide({ onBack }: { onBack?: () => void }) {
-  const [active, setActive] = useState('ucat');
+export function MedAdmissionsGuide({ onBack, initialTab }: { onBack?: () => void; initialTab?: string }) {
+  const [active, setActive] = useState(initialTab || 'ucat');
 
   return (
     <div className="min-h-screen bg-white">

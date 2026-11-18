@@ -267,18 +267,13 @@ export function RankScoreCalculator() {
           <div className="flex-1 space-y-4">
             <div className="space-y-4">
               <label className="text-xs font-medium text-slate-400 uppercase tracking-widest">Select Your School</label>
-              <div className="relative z-20">
+              <div>
                 <SchoolAutocomplete
                   value={selectedSchool}
                   onChange={setSelectedSchool}
                   onCurriculumChange={setActiveCurriculum}
                   placeholder="Search your school name..."
                 />
-                {!selectedSchool && (
-                  <div className="absolute top-full left-0 w-full mt-2 p-3 bg-indigo-50 text-indigo-600 text-xs rounded-lg flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
-                    <SchoolIcon className="w-3 h-3" /> Start typing to uncover your school's curricula.
-                  </div>
-                )}
               </div>
             </div>
 

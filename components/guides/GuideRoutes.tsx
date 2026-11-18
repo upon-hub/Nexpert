@@ -1,4 +1,4 @@
-import { Navigate, Route, useNavigate, useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { MedAdmissionsGuide } from './MedAdmissionsGuide';
 import { QualificationsGuide } from './QualificationsGuide';
 import { useSeo } from '../../hooks/useSeo';
@@ -72,7 +72,7 @@ function makeJsonLd(title: string, description: string, path: string) {
   };
 }
 
-function MedGuideRoute() {
+export function MedGuideRoute() {
   const { tab } = useParams();
   const navigate = useNavigate();
   const active = tab && MED_TABS.includes(tab as (typeof MED_TABS)[number]) ? tab : 'ucat';
@@ -87,7 +87,7 @@ function MedGuideRoute() {
   return <MedAdmissionsGuide initialTab={active} onBack={() => navigate('/')} />;
 }
 
-function QualGuideRoute() {
+export function QualGuideRoute() {
   const { tab } = useParams();
   const navigate = useNavigate();
   const active = tab && QUAL_TABS.includes(tab as (typeof QUAL_TABS)[number]) ? tab : 'ncea';
@@ -100,15 +100,4 @@ function QualGuideRoute() {
     jsonLd: makeJsonLd(meta.title, meta.description, path),
   });
   return <QualificationsGuide initialTab={active} onBack={() => navigate('/')} />;
-}
-
-export function GuideRoutes() {
-  return (
-    <>
-      <Route path="/medicine" element={<Navigate to="/medicine/ucat" replace />} />
-      <Route path="/medicine/:tab" element={<MedGuideRoute />} />
-      <Route path="/qualifications" element={<Navigate to="/qualifications/ncea" replace />} />
-      <Route path="/qualifications/:tab" element={<QualGuideRoute />} />
-    </>
-  );
 }

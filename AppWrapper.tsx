@@ -11,7 +11,7 @@ import {
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import App from './App';
-import { GuideRoutes } from './components/guides/GuideRoutes';
+import { MedGuideRoute, QualGuideRoute } from './components/guides/GuideRoutes';
 
 // Lazy-load heavy auth/billing/dashboard chunks so they don't bloat the
 // initial bundle (each comes in only when the user navigates to that route).
@@ -217,7 +217,10 @@ function RouteTree() {
         <Route path="/counsellor/*" element={<CounsellorApp />} />
 
         {/* SEO guide routes — real URLs so the medicine/qualification content is indexable */}
-        <GuideRoutes />
+        <Route path="/medicine" element={<Navigate to="/medicine/ucat" replace />} />
+        <Route path="/medicine/:tab" element={<MedGuideRoute />} />
+        <Route path="/qualifications" element={<Navigate to="/qualifications/ncea" replace />} />
+        <Route path="/qualifications/:tab" element={<QualGuideRoute />} />
 
         {/* Default: main app (handles its own auth/landing internally for now) */}
         <Route path="*" element={<App />} />

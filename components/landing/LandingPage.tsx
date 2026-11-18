@@ -6,62 +6,23 @@ import {
   Shield,
   Lock,
   TrendingUp,
-  CheckCircle2,
   Quote,
   Calculator,
-  Compass,
   Menu,
   X,
   DoorOpen,
-  Gauge,
-  Sparkles,
 } from 'lucide-react';
 import { RankScoreCalculator } from './RankScoreCalculator';
 import { LanguageSwitcher } from '../LanguageSwitcher';
 import { NexpertMark, NexpertLogo } from '../Logo';
-import { UniversityShowcase } from './UniversityShowcase';
-import {
-  WhyItMattersSection,
-  DoorsExplainedSection,
-  WhatsNextSection,
-  QualificationsAtAGlanceSection,
-} from './EducationalSections';
 import { QualificationsGuide } from '../guides/QualificationsGuide';
 import { MedAdmissionsGuide } from '../guides/MedAdmissionsGuide';
-import { MedViewComparisonSection } from './MedViewComparisonSection';
 
 interface LandingPageProps {
   onGetStarted: () => void;
   onLogin: () => void;
   onTakeAssessment: () => void;
 }
-
-const PROCESS_STEP_KEYS = ['diagnose', 'strategize', 'execute'] as const;
-const PROCESS_STEP_ICONS = [Compass, Gauge, TrendingUp] as const;
-
-const ENGINE_FEATURES = [
-  {
-    icon: DoorOpen,
-    titleKey: 'engineDoorsTitle',
-    descKey: 'engineDoorsDesc',
-    pointsKeys: ['engineDoorsP1', 'engineDoorsP2', 'engineDoorsP3'],
-    accent: 'from-[#1B5E4A] to-[#c9a227]',
-  },
-  {
-    icon: Calculator,
-    titleKey: 'engineRankTitle',
-    descKey: 'engineRankDesc',
-    pointsKeys: ['engineRankP1', 'engineRankP2', 'engineRankP3'],
-    accent: 'from-[#1B5E4A] to-[#1B5E4A]',
-  },
-  {
-    icon: Sparkles,
-    titleKey: 'enginePlanTitle',
-    descKey: 'enginePlanDesc',
-    pointsKeys: ['enginePlanP1', 'enginePlanP2', 'enginePlanP3'],
-    accent: 'from-[#a8851e] to-[#c9a227]',
-  },
-] as const;
 
 const TESTIMONIALS = [
   {
@@ -83,7 +44,6 @@ const TESTIMONIALS = [
     outcome: 'Scholarship to University of Melbourne',
   },
 ];
-
 
 type DoorStatus = 'OPEN' | 'NARROWING' | 'CLOSED';
 
@@ -108,8 +68,8 @@ const DOOR_STATUS_STYLE: Record<DoorStatus, { dot: string; badge: string; label:
   CLOSED: { dot: 'bg-rose-400', badge: 'bg-rose-400/15 text-rose-300 ring-rose-400/30', label: 'CLOSED' },
 };
 
-const STATS_KEYS = ['statsPathways', 'statsCountries', 'statsDeterministic', 'statsAssessments'] as const;
-const STATS_VALUES = ['12', '3', '100%', '2'];
+const STATS_KEYS = ['statsPathways', 'statsCountries', 'statsDeterministic'] as const;
+const STATS_VALUES = ['12', '3', '100%'];
 
 export function LandingPage({
   onGetStarted,
@@ -119,6 +79,7 @@ export function LandingPage({
   const { t } = useTranslation();
   const [activeTestimonial, setActiveTestimonial] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [showGuide, setShowGuide] = useState<'qualifications' | 'medicine' | null>(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -131,7 +92,6 @@ export function LandingPage({
   const openCount = DOOR_PREVIEW.filter((d) => d.status === 'OPEN').length;
   const narrowingCount = DOOR_PREVIEW.filter((d) => d.status === 'NARROWING').length;
   const closedCount = DOOR_PREVIEW.filter((d) => d.status === 'CLOSED').length;
-  const [showGuide, setShowGuide] = useState<'qualifications' | 'medicine' | null>(null);
 
   if (showGuide === 'qualifications') {
     return <QualificationsGuide onBack={() => setShowGuide(null)} />;
@@ -150,10 +110,7 @@ export function LandingPage({
           </a>
 
           <div className="hidden items-center gap-1 lg:flex">
-            <a href="#product" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
-              {t('landing.navProduct')}
-            </a>
-            <a href="#how-it-works" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+            <a href="/how-it-works" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
               {t('landing.howItWorks')}
             </a>
             <a href="#rank-score" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
@@ -174,7 +131,7 @@ export function LandingPage({
             </button>
             <button
               onClick={onGetStarted}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1B5E4A] px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/20 transition hover:bg-[#134437]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#1B5E4A] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#134437]"
             >
               {t('landing.startNow')}
               <ArrowRight className="h-4 w-4" />
@@ -193,10 +150,7 @@ export function LandingPage({
         {mobileMenuOpen && (
           <div className="border-t border-slate-200 bg-white px-5 py-4 lg:hidden">
             <div className="flex flex-col gap-1">
-              <a href="#product" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
-                {t('landing.navProduct')}
-              </a>
-              <a href="#how-it-works" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
+              <a href="/how-it-works" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
                 {t('landing.howItWorks')}
               </a>
               <a href="#rank-score" className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100" onClick={() => setMobileMenuOpen(false)}>
@@ -218,7 +172,6 @@ export function LandingPage({
 
       {/* ───────────────── HERO ───────────────── */}
       <section className="relative overflow-hidden bg-[#0c2a20] text-white">
-        {/* aurora + dot grid */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -256,7 +209,7 @@ export function LandingPage({
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <button
                 onClick={onTakeAssessment}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1B5E4A] to-[#c9a227] px-7 py-4 text-base font-semibold text-white shadow-lg shadow-indigo-900/50 transition hover:brightness-110"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1B5E4A] to-[#c9a227] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
               >
                 {t('landing.seeYourDoors')}
                 <ArrowRight className="h-5 w-5" />
@@ -337,86 +290,8 @@ export function LandingPage({
         </div>
       </section>
 
-      {/* ───────────────── PROOF STRIP ───────────────── */}
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-6 px-5 py-10 sm:px-6 md:grid-cols-4 lg:px-8">
-          {STATS_KEYS.map((key, i) => (
-            <div key={key} className="flex flex-col">
-              <p className="text-3xl font-extrabold tracking-tight text-slate-900">{STATS_VALUES[i]}</p>
-              <p className="mt-1 text-sm text-slate-500">{t(`landing.${key}`)}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ───────────────── PRODUCT / THE ENGINE ───────────────── */}
-      <section id="product" className="border-b border-slate-200 bg-[#F7F8FC] py-24">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="mb-12 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1B5E4A]">{t('landing.engineLabel')}</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">
-              {t('landing.engineTitle')}
-            </h2>
-            <p className="mt-4 text-slate-600">{t('landing.engineSubtitle')}</p>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-3">
-            {ENGINE_FEATURES.map((feature) => {
-              const Icon = feature.icon;
-              return (
-                <div key={feature.titleKey} className="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-200/70">
-                  <div className={`inline-flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br ${feature.accent} text-white shadow-md`}>
-                    <Icon className="h-6 w-6" />
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold text-slate-900">{t(`landing.${feature.titleKey}`)}</h3>
-                  <p className="mt-2 text-slate-600">{t(`landing.${feature.descKey}`)}</p>
-                  <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-5">
-                    {feature.pointsKeys.map((pk) => (
-                      <li key={pk} className="flex items-start gap-2.5 text-sm text-slate-600">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1B5E4A]" />
-                        <span>{t(`landing.${pk}`)}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────── HOW IT WORKS ───────────────── */}
-      <section id="how-it-works" className="border-b border-slate-200 bg-white py-24">
-        <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
-          <div className="mb-12 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1B5E4A]">{t('landing.howItWorksLabel')}</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">
-              {t('landing.oneDirection')}
-            </h2>
-          </div>
-
-          <div className="grid gap-6 lg:grid-cols-3">
-            {PROCESS_STEP_KEYS.map((key, index) => {
-              const Icon = PROCESS_STEP_ICONS[index];
-              return (
-                <div key={key} className="relative rounded-2xl border border-slate-200 bg-[#F7F8FC] p-8">
-                  <div className="flex items-center justify-between">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B5E4A] text-white">
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <span className="text-5xl font-extrabold leading-none text-slate-200">{index + 1}</span>
-                  </div>
-                  <h3 className="mt-5 text-xl font-bold text-slate-900">{t(`landing.${key}`)}</h3>
-                  <p className="mt-3 text-slate-600">{t(`landing.${key}Desc`)}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* ───────────────── RANK SCORE (INTERACTIVE) ───────────────── */}
-      <section id="rank-score" className="border-b border-slate-200 bg-[#F7F8FC] py-24">
+      {/* ───────────────── RANK SCORE (INTERACTIVE HOOK) ───────────────── */}
+      <section id="rank-score" className="border-b border-slate-200 bg-[#F7F8FC] py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 ring-1 ring-slate-200">
@@ -432,15 +307,20 @@ export function LandingPage({
         </div>
       </section>
 
-      <WhyItMattersSection />
-      <DoorsExplainedSection />
-      <WhatsNextSection />
-      <UniversityShowcase />
-      <MedViewComparisonSection onOpenGuide={() => setShowGuide('medicine')} />
-      <QualificationsAtAGlanceSection onOpenGuide={() => setShowGuide('qualifications')} />
+      {/* ───────────────── PROOF STRIP ───────────────── */}
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto grid w-full max-w-7xl grid-cols-3 gap-6 px-5 py-10 sm:px-6 lg:px-8">
+          {STATS_KEYS.map((key, i) => (
+            <div key={key} className="flex flex-col items-center text-center">
+              <p className="text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">{STATS_VALUES[i]}</p>
+              <p className="mt-1 text-sm text-slate-500">{t(`landing.${key}`)}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       {/* ───────────────── TESTIMONIALS ───────────────── */}
-      <section className="border-b border-slate-200 bg-[#0c2a20] py-24 text-white">
+      <section className="bg-[#0c2a20] py-24 text-white">
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#dcbf73]">{t('landing.studentOutcomes')}</p>
@@ -482,7 +362,7 @@ export function LandingPage({
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <button
               onClick={onGetStarted}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1B5E4A] to-[#c9a227] px-7 py-4 text-base font-semibold text-white shadow-lg shadow-indigo-900/50 transition hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1B5E4A] to-[#c9a227] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
             >
               {t('landing.buildMyPlan')}
               <ArrowRight className="h-5 w-5" />
@@ -498,15 +378,6 @@ export function LandingPage({
             <span className="flex items-center justify-center gap-2 font-medium text-slate-300">
               <NexpertMark className="h-4 w-4" /> Nexpert.co.nz
             </span>
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-sm">
-              <a href="/about" className="hover:text-white transition-colors">{t('landing.about')}</a>
-              <span className="text-slate-600">·</span>
-              <a href="/contact" className="hover:text-white transition-colors">{t('landing.contact')}</a>
-              <span className="text-slate-600">·</span>
-              <a href="/privacy" className="hover:text-white transition-colors">{t('landing.privacy')}</a>
-              <span className="text-slate-600">·</span>
-              <a href="/terms" className="hover:text-white transition-colors">{t('landing.terms')}</a>
-            </div>
           </div>
         </div>
       </section>

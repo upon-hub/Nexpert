@@ -25,6 +25,7 @@ const PricingPage = lazy(() => import('./components/billing/PricingPage').then((
 const BillingDashboard = lazy(() => import('./components/billing/BillingDashboard').then((m) => ({ default: m.BillingDashboard })));
 const AdminAISettings = lazy(() => import('./components/admin/AdminAISettings'));
 const CounsellorApp = lazy(() => import('./components/counsellor/CounsellorApp'));
+const HowItWorksPage = lazy(() => import('./components/landing/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
 
 function FullPageSpinner() {
   return (
@@ -221,6 +222,9 @@ function RouteTree() {
         <Route path="/medicine/:tab" element={<MedGuideRoute />} />
         <Route path="/qualifications" element={<Navigate to="/qualifications/ncea" replace />} />
         <Route path="/qualifications/:tab" element={<QualGuideRoute />} />
+
+        {/* Educational detail page — the "how it works" long-tail content moved off the landing page */}
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
 
         {/* Default: main app (handles its own auth/landing internally for now) */}
         <Route path="*" element={<App />} />

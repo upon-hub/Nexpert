@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { LanguageSwitcher } from './components/LanguageSwitcher';
+import { NexpertMark } from './components/Logo';
 
 function App() {
   const { t } = useTranslation();
@@ -794,8 +795,8 @@ function App() {
     <div className="min-h-screen bg-[#F8FAFC] flex flex-col md:flex-row">
       <div className="md:hidden sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 bg-indigo-600 rounded-xl flex items-center justify-center text-white font-serif font-bold">N</div>
-          <span className="text-sm font-bold text-indigo-950">{t('appName')}</span>
+          <NexpertMark className="h-8 w-8" />
+          <span className="text-sm font-bold text-[#0f172a]">{t('appName')}</span>
         </div>
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
@@ -806,8 +807,8 @@ function App() {
       </div>
       <aside className="w-72 bg-white border-r border-slate-200 hidden md:flex flex-col sticky top-0 h-screen">
         <div className="p-6 flex items-center gap-3">
-          <div className="w-10 h-10 bg-blue-700 rounded-xl flex items-center justify-center text-white font-bold text-xl shadow-sm">N</div>
-          <span className="text-xl font-extrabold text-slate-950 tracking-tight">{t('appName')}</span>
+          <NexpertMark className="h-10 w-10" />
+          <span className="text-xl font-extrabold text-[#0f172a] tracking-tight">{t('appName')}</span>
         </div>
         <nav className="flex-1 p-4 space-y-2">
           {dashboardNavItems.map(item => (
@@ -877,7 +878,7 @@ function App() {
                 setCurrentView(item.id as any);
               }}
               className={`shrink-0 inline-flex items-center gap-1 rounded-xl px-3 py-2 text-[11px] font-semibold transition-all ${
-                currentView === item.id ? 'bg-indigo-950 text-white' : 'text-slate-500 bg-slate-100'
+                currentView === item.id ? 'bg-[#0ea5e9] text-white' : 'text-slate-500 bg-slate-100'
               }`}
             >
               <item.icon className="w-3.5 h-3.5" />

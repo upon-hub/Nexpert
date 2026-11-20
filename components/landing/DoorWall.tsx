@@ -53,7 +53,8 @@ export function DoorGlyph({
   className?: string;
   animate?: boolean;
 }) {
-  const uid = useId().replace(/:/g, '');
+  // React 19 ids contain characters (e.g. «») that Safari rejects inside url(#…) — keep it alphanumeric.
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const sky = `nx-sky-${uid}`;
   const sun = `nx-sun-${uid}`;
   const clip = `nx-clip-${uid}`;
@@ -183,14 +184,13 @@ export function DoorWall() {
           </div>
         </div>
 
-        <div className="grid grid-cols-4 gap-x-2 gap-y-3 px-3 pb-2 pt-4 sm:gap-x-3 sm:px-5" role="list">
+        <div className="grid grid-cols-4 gap-x-2 gap-y-3 px-3 pb-2 pt-4 sm:gap-x-3 sm:px-5">
           {SAMPLE_DOORS.map((door) => {
             const active = door.id === selected;
             return (
               <button
                 key={door.id}
                 type="button"
-                role="listitem"
                 onClick={() => pick(door.id)}
                 onMouseEnter={() => pick(door.id)}
                 aria-pressed={active}

@@ -261,7 +261,7 @@ export function LandingPage({ onGetStarted, onLogin, onTakeAssessment }: Landing
             </button>
             <button
               onClick={onTakeAssessment}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:text-sky-900"
+              className="inline-flex min-h-[44px] items-center gap-1.5 py-2 text-left text-sm font-semibold text-sky-700 hover:text-sky-900"
             >
               <Sparkles className="h-4 w-4" />
               {t('landing.quizLink')}
@@ -359,9 +359,9 @@ export function LandingPage({ onGetStarted, onLogin, onTakeAssessment }: Landing
           <span className="inline-flex items-center gap-2 font-medium text-slate-200">
             <NexpertMark className="h-5 w-5" /> Nexpert · nexpert.co.nz
           </span>
-          <div className="flex flex-wrap gap-x-5 gap-y-2">
+          <div className="flex flex-wrap gap-x-5">
             {FOOTER_LINKS.map((l) => (
-              <a key={l.key} href={l.href} className="hover:text-white">
+              <a key={l.key} href={l.href} className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-1 hover:text-white">
                 {t(`landing.${l.key}`)}
               </a>
             ))}

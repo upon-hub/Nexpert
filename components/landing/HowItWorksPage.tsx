@@ -110,7 +110,7 @@ export function HowItWorksPage() {
           }}
         />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FFC85C]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#38bdf8]">
             {t('landing.howItWorksLabel')}
           </p>
           <h1 className="mt-3 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-5xl">

@@ -190,14 +190,14 @@ export function LandingPage({
         />
         <div className="relative mx-auto grid w-full max-w-7xl gap-14 px-5 py-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:py-28 lg:px-8">
           <div className="lg:col-span-7">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-4 py-1.5">
               <Brain className="h-4 w-4 text-[#2563eb]" />
-              <span className="text-sm font-semibold text-orange-700">{t('landing.heroEyebrow')}</span>
+              <span className="text-sm font-semibold text-sky-700">{t('landing.heroEyebrow')}</span>
             </div>
 
             <h1 className="max-w-3xl text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-6xl lg:text-[4rem]">
               {t('landing.heroTitle')}{' '}
-              <span className="bg-gradient-to-r from-[#FF9E80] via-[#FFC85C] to-[#FFC85C] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#38bdf8] via-[#0ea5e9] to-[#2563eb] bg-clip-text text-transparent">
                 {t('landing.heroTitleHighlight')}
               </span>
             </h1>
@@ -230,7 +230,7 @@ export function LandingPage({
                 <Lock className="h-4 w-4 text-slate-400" /> {t('landing.aesEncrypted')}
               </span>
               <span className="inline-flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-[#FF9E80]" /> {t('landing.realRankingData')}
+                <TrendingUp className="h-4 w-4 text-[#0ea5e9]" /> {t('landing.realRankingData')}
               </span>
             </div>
           </div>
@@ -249,7 +249,7 @@ export function LandingPage({
               <div className="p-5">
                 <div className="flex items-center justify-between">
                   <p className="text-sm font-semibold text-slate-900">{t('landing.readySummary')}</p>
-                  <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-orange-700">
+                  <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-700">
                     12 {t('landing.doors')}
                   </span>
                 </div>
@@ -323,21 +323,21 @@ export function LandingPage({
       <section className="bg-[#e0f2fe] py-24 text-slate-900">
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange-600">{t('landing.studentOutcomes')}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-sky-600">{t('landing.studentOutcomes')}</p>
             <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{t('landing.familiesClear')}</h2>
             <p className="mt-4 text-slate-600">{t('landing.outcomesDesc')}</p>
           </div>
 
           <div className="lg:col-span-7">
             <div className="relative rounded-2xl border border-slate-200 bg-white p-7 shadow-lg">
-              <Quote className="h-8 w-8 text-orange-500" />
+              <Quote className="h-8 w-8 text-sky-500" />
               <p className="mt-4 text-xl leading-relaxed text-slate-800">&quot;{featuredTestimonial.quote}&quot;</p>
               <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
                 <div>
                   <p className="font-semibold">{featuredTestimonial.name}</p>
                   <p className="text-sm text-slate-500">{t(`landing.${featuredTestimonial.roleKey}`)}</p>
                 </div>
-                <p className="text-sm font-semibold text-orange-600">{featuredTestimonial.outcome}</p>
+                <p className="text-sm font-semibold text-sky-600">{featuredTestimonial.outcome}</p>
               </div>
               <div className="mt-5 flex gap-2">
                 {TESTIMONIALS.map((_, i) => (
@@ -345,7 +345,7 @@ export function LandingPage({
                     key={i}
                     onClick={() => setActiveTestimonial(i)}
                     aria-label={`Testimonial ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all ${i === activeTestimonial ? 'w-8 bg-orange-500' : 'w-1.5 bg-slate-300 hover:bg-slate-400'}`}
+                    className={`h-1.5 rounded-full transition-all ${i === activeTestimonial ? 'w-8 bg-sky-500' : 'w-1.5 bg-slate-300 hover:bg-slate-400'}`}
                   />
                 ))}
               </div>
@@ -362,7 +362,7 @@ export function LandingPage({
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <button
               onClick={onGetStarted}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-7 py-4 text-base font-semibold text-orange-600 shadow-lg transition hover:bg-orange-50"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-7 py-4 text-base font-semibold text-sky-600 shadow-lg transition hover:bg-sky-50"
             >
               {t('landing.buildMyPlan')}
               <ArrowRight className="h-5 w-5" />

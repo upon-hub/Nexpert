@@ -26,6 +26,20 @@ const BillingDashboard = lazy(() => import('./components/billing/BillingDashboar
 const AdminAISettings = lazy(() => import('./components/admin/AdminAISettings'));
 const CounsellorApp = lazy(() => import('./components/counsellor/CounsellorApp'));
 const HowItWorksPage = lazy(() => import('./components/landing/HowItWorksPage').then((m) => ({ default: m.HowItWorksPage })));
+const PrivacyPolicy = lazy(() => import('./components/legal/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy })));
+const TermsAndConditions = lazy(() => import('./components/legal/TermsAndConditions').then((m) => ({ default: m.TermsAndConditions })));
+const AboutPage = lazy(() => import('./components/legal/AboutPage').then((m) => ({ default: m.AboutPage })));
+const ContactPage = lazy(() => import('./components/legal/ContactPage').then((m) => ({ default: m.ContactPage })));
+
+/** Public legal/info pages — linked from the landing footer. Back returns home. */
+function LegalRoute({ page }: { page: 'privacy' | 'terms' | 'about' | 'contact' }) {
+  const navigate = useNavigate();
+  const onBack = () => navigate('/');
+  if (page === 'privacy') return <PrivacyPolicy onBack={onBack} />;
+  if (page === 'terms') return <TermsAndConditions onBack={onBack} />;
+  if (page === 'about') return <AboutPage onBack={onBack} />;
+  return <ContactPage onBack={onBack} />;
+}
 
 function FullPageSpinner() {
   return (
@@ -225,6 +239,12 @@ function RouteTree() {
 
         {/* Educational detail page — the "how it works" long-tail content moved off the landing page */}
         <Route path="/how-it-works" element={<HowItWorksPage />} />
+
+        {/* Public legal/info pages — required for Privacy Act 2020 transparency */}
+        <Route path="/privacy" element={<LegalRoute page="privacy" />} />
+        <Route path="/terms" element={<LegalRoute page="terms" />} />
+        <Route path="/about" element={<LegalRoute page="about" />} />
+        <Route path="/contact" element={<LegalRoute page="contact" />} />
 
         {/* Default: main app (handles its own auth/landing internally for now) */}
         <Route path="*" element={<App />} />

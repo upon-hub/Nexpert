@@ -80,9 +80,9 @@
     "closeMenu": "Close menu",
     "openMenu": "Open menu",
     "academicPlanning": "Academic planning for real outcomes",
-    "heroTitle": "Know which university doors are open for your child",
-    "heroTitleHighlight": "before it's too late to change course.",
-    "heroSubtitle": "Nexpert's deterministic admissions engine maps your child's grades to 12 university pathways across NZ, Australia and the UK — showing what's open, what's closing, and the exact subjects to fix.",
+    "heroTitle": "Which university doors are still open",
+    "heroTitleHighlight": "for your child?",
+    "heroSubtitle": "Add their grades and subjects. Nexpert checks 12 pathways across NZ, Australia and the UK — and shows exactly what to fix while there's still time.",
     "takeAssessment": "Take Assessment",
     "buildMyPlan": "Build My Plan",
     "gdprCompliant": "GDPR compliant",
@@ -137,9 +137,9 @@
     "studentOutcomes": "Student outcomes",
     "familiesClear": "Families feel clear, not confused.",
     "outcomesDesc": "We focus on evidence-led planning that translates directly into decisions each term.",
-    "interactiveTool": "Interactive Tool",
-    "calculateRankScore": "Calculate your rank score",
-    "rankScoreSubtitle": "See where you stand now, then plug the result into your personalized strategy.",
+    "interactiveTool": "Free tool · no sign-up",
+    "calculateRankScore": "What's the rank score right now?",
+    "rankScoreSubtitle": "Pick a school and curriculum, move the sliders, see where you stand.",
     "pricingLabel": "Pricing",
     "chooseLevel": "Choose the level that matches your planning depth.",
     "free": "Free",
@@ -160,8 +160,8 @@
     "multiProfiles": "Multi-student profiles",
     "parentDashboard": "Shared parent dashboard",
     "prioritySupport": "Priority support",
-    "makeDecisionCount": "Make your next subject decision count.",
-    "ctaSubtitle": "Start with assessment, move into planning, and execute with confidence every term.",
+    "makeDecisionCount": "The next subject choice is coming. Make it count.",
+    "ctaSubtitle": "Free to start. See which doors are open today — and what to fix this term.",
     "takeAssessmentFirst": "Take Assessment First",
     "about": "About",
     "contact": "Contact",
@@ -171,7 +171,7 @@
     "parent": "Parent",
     "ibStudent": "IB Student",
     "navProduct": "Product",
-    "heroEyebrow": "Deterministic admissions engine",
+    "heroEyebrow": "For parents of Year 10–13 students · NZ · AU · UK",
     "seeYourDoors": "See your doors",
     "readySummary": "Doors overview",
     "statsPathways": "University pathways tracked",
@@ -196,6 +196,98 @@
     "enginePlanP1": "RIASEC + Tahatu career fit",
     "enginePlanP2": "Subject priorities with clear checkpoints",
     "enginePlanP3": "Adjusts as your results change",
-    "mostPopular": "Most popular"
+    "mostPopular": "Most popular",
+    "heroCta": "See my child's doors",
+    "heroCtaSecondary": "Try the rank score calculator",
+    "heroCtaNote": "Free to start. The calculator needs no sign-up.",
+    "badgeRules": "Rules-based — no AI guesswork",
+    "badgePrivacy": "Aligned with NZ Privacy Act 2020",
+    "navGuides": "Guides",
+    "navMedicine": "Medicine",
+    "navSchools": "For schools",
+    "sampleLabel": "Sample student · illustrative",
+    "sampleStudent": "Year 12 · NCEA · projected rank score 245",
+    "why": "Why:",
+    "fix": "Fix:",
+    "fixNone": "Nothing yet — keep it steady.",
+    "tapADoor": "Tap a door to see why — and what to fix.",
+    "sample": {
+      "nzGeneral": {
+        "reason": "245 clears the 180 bar.",
+        "fix": ""
+      },
+      "nzEng": {
+        "reason": "15 points short of 260, and no L3 Physics.",
+        "fix": "Add L3 Physics next year and lift two subjects to Excellence."
+      },
+      "uoaMed": {
+        "reason": "35 points short of the 280 target.",
+        "fix": "Push Chemistry and Biology to Excellence; plan UCAT prep."
+      },
+      "otagoMed": {
+        "reason": "35 points short of the 280 target.",
+        "fix": "Add Physics (recommended for HSFY) and lift Chemistry."
+      },
+      "auGeneral": {
+        "reason": "Comfortably above the entry score.",
+        "fix": ""
+      },
+      "auEng": {
+        "reason": "No Physics and the score is below 260.",
+        "fix": "Only reopens with L3 Physics — decide this term."
+      },
+      "auCommerce": {
+        "reason": "35 points below the 280 cut-off.",
+        "fix": "Use AU Go8 General as the stepping stone."
+      },
+      "auMedDirect": {
+        "reason": "Needs 280 plus a strong UCAT.",
+        "fix": "Shift focus to the ISAT pathway."
+      },
+      "auMedIsat": {
+        "reason": "Score is close — ISAT not planned yet.",
+        "fix": "Put ISAT prep on next year's calendar."
+      },
+      "auHealth": {
+        "reason": "Above the 230 bar with Chemistry in place.",
+        "fix": ""
+      },
+      "ukTop": {
+        "reason": "Below the typical top-tier UK offer.",
+        "fix": "Revisit after Year 12 results."
+      },
+      "ukGeneral": {
+        "reason": "Meets a typical Russell Group offer.",
+        "fix": ""
+      }
+    },
+    "whyNowLabel": "Why now",
+    "whyNowTitle": "Doors close quietly — usually years before applications.",
+    "whyNow1Cause": "No Level 3 Calculus",
+    "whyNow1Effect": "Guaranteed entry to Auckland Engineering is off the table.",
+    "whyNow2Cause": "Rank score slips 15 points",
+    "whyNow2Effect": "Competitive programmes drop from open to narrowing.",
+    "whyNow3Cause": "UCAT not on the calendar",
+    "whyNow3Effect": "Medicine stalls — whatever the grades.",
+    "whyNowFooter": "Nexpert flags these the term they start, not the year they bite.",
+    "stepsTitle": "Three steps to a clear plan.",
+    "step1Title": "Add grades and subjects",
+    "step1Desc": "NCEA, IB or Cambridge. Upload a school report or type them in.",
+    "step2Title": "See every door",
+    "step2Desc": "12 pathways, each open, narrowing or closed — with the reason.",
+    "step3Title": "Fix what's closing",
+    "step3Desc": "Subject swaps, score targets and test dates, term by term.",
+    "quizLink": "Not sure what they want to study? Take the 8-question interest quiz",
+    "trustLabel": "Why families trust it",
+    "trustTitle": "Rules you can check — not advice you take on faith.",
+    "trust1Title": "Same grades, same answer",
+    "trust1Desc": "Door status comes from published entry thresholds, required subjects and admission tests. No AI decides it.",
+    "trust2Title": "Every status has a reason",
+    "trust2Desc": "Each door shows the gap behind it — the score, the subject or the test — so you can check it yourself.",
+    "trust3Title": "Your child's data stays private",
+    "trust3Desc": "Encrypted at rest and in transit. Never sold. Export or delete it any time.",
+    "schoolsTitle": "School counsellor?",
+    "schoolsDesc": "See your whole cohort's doors in one dashboard, and walk into parent meetings with a brief ready.",
+    "schoolsCta": "Talk to us"
   }
 }

@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ---
+## [Unreleased] - 2026-11-21
+
+### Changed — landing page rework (copy, layout, hero visual)
+- **Copy (EN + ZH)** — shorter hero ("Which university doors are still open for your child?"), 26-word subtitle, new Why now / 3-step / trust sections. Script: `scripts/landing-copy-2026-11.py`.
+- **CTA fix** — primary hero CTA said "See your doors" but opened the 8-question interest quiz. It now goes to sign-up; secondary CTA scrolls to the no-sign-up rank score calculator; the quiz is a text link under How it works.
+- **New `components/landing/DoorWall.tsx`** — 12 arched doors (same arch as the Sunrise Door mark): open = sunrise through the arch, narrowing = door swinging shut, closed = locked. Tap/hover shows Why + Fix. Labelled "Sample student · illustrative". Auto-tours the non-open doors until the visitor interacts; respects `prefers-reduced-motion`.
+- **Removed fabricated testimonials** (Sarah Chen / Michael Thompson / Emma Wilson with admission outcomes). Replaced with a rules-based trust section and a counsellor band.
+- **Trust badges** — "GDPR compliant" → "Aligned with NZ Privacy Act 2020" (matches the privacy policy wording).
+- **Footer + routes** — `/privacy`, `/terms`, `/about`, `/contact` were built but unrouted; now routed in `AppWrapper.tsx` and linked from a landing footer. Added to `sitemap.xml` with `/how-it-works`.
+- **index.html** — new meta description/title, Open Graph + Twitter card, `public/og-image.png` (1200×630), `public/favicon.svg`, Google Fonts moved from `@import` to preconnect + `<link>`.
+
 ## [Unreleased] - 2026-08-31 (2)
 
 ### Fixed — the three assessments now actually inform AI planning

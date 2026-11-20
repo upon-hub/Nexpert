@@ -80,9 +80,9 @@
     "closeMenu": "关闭菜单",
     "openMenu": "打开菜单",
     "academicPlanning": "面向真实结果的学业规划",
-    "heroTitle": "哪些大学之门，还对你的孩子敞开？",
-    "heroTitleHighlight": "在还来得及调整之前，先知道答案。",
-    "heroSubtitle": "Nexpert 的确定性录取引擎，把孩子当下的成绩映射到新西兰、澳洲、英国 12 条大学升学路径——一目了然：哪扇门开着、哪扇在收窄、该补哪几门课。",
+    "heroTitle": "孩子的大学之门，",
+    "heroTitleHighlight": "还有哪些开着？",
+    "heroSubtitle": "填入成绩和选科，Nexpert 检查新西兰、澳洲、英国 12 条升学路径——趁还来得及，告诉你具体该补什么。",
     "takeAssessment": "参加测评",
     "buildMyPlan": "制定我的计划",
     "gdprCompliant": "符合 GDPR",
@@ -137,9 +137,9 @@
     "studentOutcomes": "学生成果",
     "familiesClear": "家庭心里有数，不再困惑。",
     "outcomesDesc": "我们专注于以证据为导向的规划，直接转化为每学期的决策。",
-    "interactiveTool": "互动工具",
-    "calculateRankScore": "计算您的排名分数",
-    "rankScoreSubtitle": "了解当前水平，再将结果纳入您的个性化策略。",
+    "interactiveTool": "免费工具 · 无需注册",
+    "calculateRankScore": "现在的 rank score 是多少？",
+    "rankScoreSubtitle": "选择学校和课程体系，拖动滑块，马上看到当前位置。",
     "pricingLabel": "定价",
     "chooseLevel": "选择与您规划深度匹配的档位。",
     "free": "免费",
@@ -160,8 +160,8 @@
     "multiProfiles": "多学生档案",
     "parentDashboard": "共享家长仪表盘",
     "prioritySupport": "优先支持",
-    "makeDecisionCount": "让下一次选课决定真正算数。",
-    "ctaSubtitle": "从测评开始，进入规划，每学期自信执行。",
+    "makeDecisionCount": "下一次选课就要来了，让它算数。",
+    "ctaSubtitle": "免费开始。今天就看清哪些门开着——以及这学期该补什么。",
     "takeAssessmentFirst": "先参加测评",
     "about": "关于",
     "contact": "联系",
@@ -171,7 +171,7 @@
     "parent": "家长",
     "ibStudent": "IB 学生",
     "navProduct": "产品",
-    "heroEyebrow": "确定性录取引擎",
+    "heroEyebrow": "写给 10–13 年级学生的家长 · 新西兰 · 澳洲 · 英国",
     "seeYourDoors": "看看你的门",
     "readySummary": "门的状态总览",
     "statsPathways": "覆盖的大学升学路径",
@@ -196,6 +196,98 @@
     "enginePlanP1": "RIASEC + Tahatu 职业匹配",
     "enginePlanP2": "科目优先级与清晰的时间节点",
     "enginePlanP3": "成绩变化时自动调整",
-    "mostPopular": "最受欢迎"
+    "mostPopular": "最受欢迎",
+    "heroCta": "查看孩子的升学之门",
+    "heroCtaSecondary": "试试排名分数计算器",
+    "heroCtaNote": "免费开始。计算器无需注册。",
+    "badgeRules": "规则计算，不靠 AI 猜测",
+    "badgePrivacy": "遵循新西兰《2020 隐私法》",
+    "navGuides": "升学指南",
+    "navMedicine": "医学申请",
+    "navSchools": "学校版",
+    "sampleLabel": "示例学生 · 仅作演示",
+    "sampleStudent": "12 年级 · NCEA · 预计 rank score 245",
+    "why": "原因：",
+    "fix": "怎么补：",
+    "fixNone": "暂不需要——保持现状。",
+    "tapADoor": "点一扇门，看原因和补救办法。",
+    "sample": {
+      "nzGeneral": {
+        "reason": "245 分高于 180 分门槛。",
+        "fix": ""
+      },
+      "nzEng": {
+        "reason": "距 260 分差 15 分，且没有选 L3 Physics。",
+        "fix": "明年加选 L3 Physics，并把两门课提到 Excellence。"
+      },
+      "uoaMed": {
+        "reason": "距 280 分目标差 35 分。",
+        "fix": "把 Chemistry 和 Biology 冲到 Excellence，开始规划 UCAT。"
+      },
+      "otagoMed": {
+        "reason": "距 280 分目标差 35 分。",
+        "fix": "加选 Physics（HSFY 推荐科目），并提升 Chemistry。"
+      },
+      "auGeneral": {
+        "reason": "明显高于录取分数。",
+        "fix": ""
+      },
+      "auEng": {
+        "reason": "没有 Physics，分数也低于 260。",
+        "fix": "只有补上 L3 Physics 才能重新打开——本学期就要决定。"
+      },
+      "auCommerce": {
+        "reason": "低于 280 分线 35 分。",
+        "fix": "以 AU Go8 General 作为跳板。"
+      },
+      "auMedDirect": {
+        "reason": "需要 280 分加上高分 UCAT。",
+        "fix": "把重心转向 ISAT 路径。"
+      },
+      "auMedIsat": {
+        "reason": "分数接近——但还没有安排 ISAT。",
+        "fix": "把 ISAT 备考排进明年的日程。"
+      },
+      "auHealth": {
+        "reason": "高于 230 分门槛，且已选 Chemistry。",
+        "fix": ""
+      },
+      "ukTop": {
+        "reason": "低于英国顶尖院校的常见录取要求。",
+        "fix": "等 12 年级成绩出来后再评估。"
+      },
+      "ukGeneral": {
+        "reason": "达到罗素集团的常见录取要求。",
+        "fix": ""
+      }
+    },
+    "whyNowLabel": "为什么是现在",
+    "whyNowTitle": "升学之门往往悄悄关上——比申请早好几年。",
+    "whyNow1Cause": "没选 Level 3 Calculus",
+    "whyNow1Effect": "奥克兰大学工程专业的保证录取就没了。",
+    "whyNow2Cause": "Rank score 掉了 15 分",
+    "whyNow2Effect": "热门专业从“开启”变成“收窄”。",
+    "whyNow3Cause": "没有把 UCAT 排进日程",
+    "whyNow3Effect": "成绩再好，医学之路也会卡住。",
+    "whyNowFooter": "Nexpert 在问题出现的那个学期就提醒你，而不是等到它真正造成影响的那一年。",
+    "stepsTitle": "三步，得到一份清晰的计划。",
+    "step1Title": "填入成绩和选科",
+    "step1Desc": "支持 NCEA、IB、Cambridge。上传成绩单或手动输入。",
+    "step2Title": "看清每一扇门",
+    "step2Desc": "12 条升学路径，开启、收窄还是关闭——每一个都附原因。",
+    "step3Title": "补上正在关闭的门",
+    "step3Desc": "换科建议、分数目标、考试时间，按学期安排。",
+    "quizLink": "还不确定孩子想读什么？做个 8 题兴趣小测试",
+    "trustLabel": "家长为什么信任它",
+    "trustTitle": "可核对的规则，而不是要你凭信任接受的建议。",
+    "trust1Title": "同样的成绩，同样的答案",
+    "trust1Desc": "每扇门的状态来自公开的录取分数线、必修科目和入学考试要求，不由 AI 决定。",
+    "trust2Title": "每个状态都有原因",
+    "trust2Desc": "每扇门都标出背后的差距——分数、科目还是考试——你可以自己核对。",
+    "trust3Title": "孩子的数据保持私密",
+    "trust3Desc": "存储与传输全程加密，绝不出售，随时可导出或删除。",
+    "schoolsTitle": "您是学校升学顾问？",
+    "schoolsDesc": "在一个看板里查看整个年级的升学之门，家长会前自动备好简报。",
+    "schoolsCta": "联系我们"
   }
 }

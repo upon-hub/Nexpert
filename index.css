@@ -115,6 +115,37 @@ body {
   overscroll-behavior: contain;
 }
 
+/* ── Landing: Door Wall motion ── */
+.nx-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nx-sun-rise 4.5s ease-in-out infinite;
+}
+@keyframes nx-sun-rise {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.95; }
+  50% { transform: translateY(-2.5px) scale(1.06); opacity: 1; }
+}
+.nx-ajar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: nx-ajar-swing 3.6s ease-in-out infinite;
+}
+@keyframes nx-ajar-swing {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.84); }
+}
+.nx-rise-in {
+  animation: nx-rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes nx-rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nx-sun, .nx-ajar, .nx-rise-in { animation: none !important; }
+  html { scroll-behavior: auto; }
+}
+
 input,
 select,
 textarea,

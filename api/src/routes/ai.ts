@@ -25,7 +25,7 @@ function strategicPlanCacheKey(userId: string, profile: Record<string, any>): st
   return `ai:sp-cache:${userId}:${hash}`;
 }
 
-async function strategicPlanCacheCheck(req: AuthRequest, res: Response, next: NextFunction): Promise<void> {
+async function strategicPlanCacheCheck(req: AuthRequest, res: Response, next: NextFunction): Promise<Response | void> {
   try {
     if (!redis.isOpen) await connectRedis();
     const key = strategicPlanCacheKey(req.user!.id, req.body);

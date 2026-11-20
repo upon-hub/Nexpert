@@ -178,7 +178,7 @@ export default function CohortDashboard({ school, onSelectStudent, onLogout, cou
                     <td><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium border ${STATUS_BADGE[displayStatus]}`}>{displayStatus.replace('EFFECTIVELY_', '')}</span></td>
                     <td><span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-medium ${TRAJ_BADGE[displayTraj]}`}>{TRAJ_ICON[displayTraj]} {displayTraj.replace('_', ' ')}</span></td>
                     <td className="text-xs font-semibold"><span className="text-emerald-700">{s.open_count} open</span><span className="text-slate-300"> / </span><span className="text-rose-700">{s.closed_count} closed</span></td>
-                    <td className="text-right"><span className="inline-flex rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-medium text-white">Review →</span></td>
+                    <td className="text-right"><span className="inline-flex rounded-lg bg-[#0ea5e9] px-3 py-1.5 text-xs font-medium text-white">Review →</span></td>
                   </tr>
                 );
               })}

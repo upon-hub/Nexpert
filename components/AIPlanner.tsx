@@ -89,7 +89,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
     return (
       <div className="flex flex-col items-center justify-center min-h-[600px] animate-in fade-in duration-500">
         <div className="relative">
-            <div className={`w-24 h-24 rounded-full border-[6px] border-slate-100 border-t-[#1F1A17] animate-spin`}></div>
+            <div className={`w-24 h-24 rounded-full border-[6px] border-slate-100 border-t-[#0ea5e9] animate-spin`}></div>
             <div className="absolute inset-0 flex items-center justify-center font-serif font-medium text-[#1F1A17] text-sm">P</div>
         </div>
         <h3 className="text-lg font-serif font-medium text-[#1F1A17] mt-4 mb-3">Analyzing Journey...</h3>
@@ -106,8 +106,8 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
   if (rateLimited) {
     return (
       <div className="flex min-h-[600px] items-center justify-center p-6">
-        <div className="w-full max-w-md rounded-2xl border border-[#C9A227]/40 bg-[#fdf9ee] p-8 text-center">
-          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FF5A36] text-white">
+        <div className="w-full max-w-md rounded-2xl border border-[#0284c7]/40 bg-[#f0f9ff] p-8 text-center">
+          <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0ea5e9] text-white">
             <Sparkles className="h-7 w-7" />
           </div>
           <h3 className="mt-5 text-xl font-bold text-[#1a1613]">You've used your free AI requests</h3>
@@ -117,7 +117,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
           </p>
           <button
             onClick={() => { window.location.href = '/pricing'; }}
-            className="mt-6 w-full rounded-xl bg-[#FF5A36] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#E8432A]"
+            className="mt-6 w-full rounded-xl bg-[#0ea5e9] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0284c7]"
           >
             Upgrade to continue
           </button>
@@ -136,7 +136,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
           {activeView === 'term' && (
              <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
                 <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-                   <div className="bg-[#1F1A17] text-white p-5">
+                   <div className="bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] text-white p-5">
                       <div className="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
                         <div className="flex items-center gap-5">
                            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-md">
@@ -198,7 +198,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
           {activeView === 'weekly' && (
              <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
                 <div className="bg-white rounded-xl shadow-sm border border-slate-100 overflow-hidden">
-                   <div className="bg-[#1F1A17] text-white p-5">
+                   <div className="bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] text-white p-5">
                        <div className="flex items-center gap-5">
                          <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-md">
                              <Calendar className="w-8 h-8 text-emerald-300" />
@@ -246,7 +246,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
        </div>
        <div className="min-w-0">
            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col xl:h-[calc(100vh-96px)] xl:sticky xl:top-6 overflow-hidden">
-              <div className="p-6 border-b border-slate-100 bg-[#1F1A17] text-white">
+              <div className="p-6 border-b border-slate-100 bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] text-white">
                  <h3 className="font-medium text-sm flex items-center gap-3">
                     <Sparkles className="w-5 h-5 text-sky-300" />
                     Pathly Advisor
@@ -290,7 +290,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                  <div className="flex gap-3">
                     <input 
                        type="text" 
-                       className="flex-1 border border-slate-200 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#1F1A17] bg-slate-50 font-medium"
+                       className="flex-1 border border-slate-200 rounded-2xl px-5 py-4 text-sm focus:outline-none focus:ring-2 focus:ring-[#0ea5e9] bg-slate-50 font-medium"
                        placeholder="Ask about your path..."
                        value={chatInput}
                        onChange={(e) => setChatInput(e.target.value)}
@@ -299,7 +299,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                     <button 
                        onClick={handleSendMessage}
                        disabled={chatLoading}
-                       className={`bg-[#1F1A17] text-white p-4 rounded-2xl hover:brightness-110 disabled:opacity-50 shadow-sm transition-all active:scale-90`}
+                       className={`bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] text-white p-4 rounded-2xl hover:brightness-110 disabled:opacity-50 shadow-sm transition-all active:scale-90`}
                     >
                        <Send className="w-5 h-5" />
                     </button>

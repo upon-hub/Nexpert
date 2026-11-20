@@ -19,8 +19,8 @@ export function NexpertMark({ className = 'h-9 w-9' }: NexpertMarkProps) {
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" fill="none">
       <defs>
         <linearGradient id="nx-mark-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FF5A36" />
-          <stop offset="1" stopColor="#FFB03A" />
+          <stop offset="0" stopColor="#0ea5e9" />
+          <stop offset="1" stopColor="#2563eb" />
         </linearGradient>
       </defs>
       {/* open arch doorway */}

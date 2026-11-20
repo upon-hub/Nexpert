@@ -356,7 +356,7 @@ function App() {
             </button>
             <button onClick={() => { setPortalType('student'); setActiveStudentId(null); setCurrentView('profiles'); setAuthState('active'); }} className="nx-focus group bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm hover:shadow-md hover:border-emerald-300 transition-all text-left">
               <div className="flex items-start gap-4">
-                <div className="w-11 h-11 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-sm"><User className="w-5 h-5" /></div>
+                <div className="w-11 h-11 rounded-xl bg-[#0ea5e9] text-white flex items-center justify-center shadow-sm"><User className="w-5 h-5" /></div>
                 <div>
                   <h3 className="text-lg font-semibold text-slate-950">Student</h3>
                   <p className="text-sm text-slate-600 mt-1.5 leading-normal">Choose this to explore interests, skills, subjects, and a realistic study routine.</p>
@@ -816,7 +816,7 @@ function App() {
                 setActiveStudentId(null);
               }
               setCurrentView(item.id as any);
-            }} className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wide transition-all ${currentView === item.id ? 'bg-slate-900 text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-950'}`}>
+            }} className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wide transition-all ${currentView === item.id ? 'bg-[#0ea5e9] text-white shadow-sm' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-950'}`}>
               <item.icon className={`w-4 h-4 ${currentView === item.id ? 'text-blue-300' : 'text-slate-400'}`} /> {t(item.labelKey)}
             </button>
           ))}

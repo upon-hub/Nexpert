@@ -287,7 +287,7 @@ export function RankScoreCalculator() {
                       onClick={() => setActiveCurriculum(c)}
                       className={`
                           flex-1 py-3 px-4 rounded-xl text-sm font-medium transition-all
-                          ${activeCurriculum === c ? 'bg-white shadow-md text-[#FF5A36]' : 'text-slate-400 hover:text-slate-600'}
+                          ${activeCurriculum === c ? 'bg-white shadow-md text-[#0ea5e9]' : 'text-slate-400 hover:text-slate-600'}
                         `}
                     >
                       {c}
@@ -307,7 +307,7 @@ export function RankScoreCalculator() {
             <div className="absolute top-0 right-0 p-32 bg-emerald-100 rounded-full blur-3xl opacity-50 -translate-y-1/2 translate-x-1/2"></div>
 
             <div className="relative z-10 w-full">
-              <div className="w-10 h-10 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-6 mx-auto text-[#FF5A36]">
+              <div className="w-10 h-10 bg-white rounded-2xl flex items-center justify-center shadow-sm mb-6 mx-auto text-[#0ea5e9]">
                 {activeCurriculum === 'NCEA' && <Trophy className="w-8 h-8" />}
                 {activeCurriculum === 'Cambridge' && <Globe className="w-8 h-8" />}
                 {activeCurriculum === 'IB' && <Brain className="w-8 h-8" />}
@@ -343,7 +343,7 @@ export function RankScoreCalculator() {
             {/* Gauge Visual */}
             <div className="w-full bg-slate-200 h-2 rounded-full mt-auto overflow-hidden relative">
               <div
-                className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#FF5A36] to-[#FFB03A] transition-all duration-500"
+                className="absolute top-0 left-0 h-full bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] transition-all duration-500"
                 style={{ width: `${percentage}%` }}
               ></div>
             </div>

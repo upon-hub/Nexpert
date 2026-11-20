@@ -9,7 +9,7 @@ import React from 'react';
 
 function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
+    <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0ea5e9]">
       {children}
     </p>
   );
@@ -67,7 +67,7 @@ export function WhyItMattersSection() {
 
 function LifeFactor({ title, body }: { title: string; body: string }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-[#fbf8f2] p-6">
+    <div className="rounded-2xl border border-slate-200 bg-[#f8fafc] p-6">
       <h3 className="text-lg font-semibold text-[#1a1613]">{title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-[#6b736d]">{body}</p>
     </div>
@@ -76,7 +76,7 @@ function LifeFactor({ title, body }: { title: string; body: string }) {
 
 export function DoorsExplainedSection() {
   return (
-    <section id="doors-explained" className="border-b border-slate-200 bg-[#fbf8f2] py-20">
+    <section id="doors-explained" className="border-b border-slate-200 bg-[#f8fafc] py-20">
       <div className="mx-auto max-w-4xl px-6 lg:px-8">
         <SectionEyebrow>The 12 doors</SectionEyebrow>
         <SectionTitle>What it means when a door is open, narrowing, or closed</SectionTitle>
@@ -104,7 +104,7 @@ export function DoorsExplainedSection() {
           />
         </div>
 
-        <div className="mt-10 rounded-2xl bg-[#1F1A17] p-8 text-white">
+        <div className="mt-10 rounded-2xl bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] p-8 text-white">
           <h3 className="text-xl font-semibold">Why knowing early matters</h3>
           <p className="mt-3 leading-relaxed text-white/85">
             The earlier you know which doors are open, the more options you keep. A student who
@@ -173,13 +173,13 @@ export function WhatsNextSection() {
 
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {stages.map((s) => (
-            <div key={s.year} className="flex flex-col rounded-2xl border border-slate-200 bg-[#fbf8f2] p-6">
+            <div key={s.year} className="flex flex-col rounded-2xl border border-slate-200 bg-[#f8fafc] p-6">
               <h3 className="text-xl font-bold text-[#1a1613]">{s.year}</h3>
-              <p className="mt-1 text-sm font-medium text-[#FF5A36]">{s.sub}</p>
+              <p className="mt-1 text-sm font-medium text-[#0ea5e9]">{s.sub}</p>
               <ul className="mt-4 space-y-3">
                 {s.items.map((item, i) => (
                   <li key={i} className="flex gap-2 text-sm leading-relaxed text-[#6b736d]">
-                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#C9A227]" />
+                    <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0284c7]" />
                     {item}
                   </li>
                 ))}
@@ -212,7 +212,7 @@ export function QualificationsAtAGlanceSection({ onOpenGuide }: { onOpenGuide: (
   ];
 
   return (
-    <section id="qualifications" className="border-b border-slate-200 bg-[#fbf8f2] py-20">
+    <section id="qualifications" className="border-b border-slate-200 bg-[#f8fafc] py-20">
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
         <SectionEyebrow>The three qualification systems</SectionEyebrow>
         <SectionTitle>NCEA, IB and Cambridge — what they actually mean</SectionTitle>
@@ -225,7 +225,7 @@ export function QualificationsAtAGlanceSection({ onOpenGuide }: { onOpenGuide: (
           {quals.map((q) => (
             <div key={q.name} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
               <h3 className="text-lg font-bold text-[#1a1613]">{q.name}</h3>
-              <p className="mt-1 text-sm text-[#FF5A36]">{q.full}</p>
+              <p className="mt-1 text-sm text-[#0ea5e9]">{q.full}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-[#6b736d]">{q.body}</p>
             </div>
           ))}
@@ -234,7 +234,7 @@ export function QualificationsAtAGlanceSection({ onOpenGuide }: { onOpenGuide: (
         <div className="mt-8 flex justify-center">
           <button
             onClick={onOpenGuide}
-            className="rounded-xl bg-[#FF5A36] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#E8432A]"
+            className="rounded-xl bg-[#0ea5e9] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#0284c7]"
           >
             Read the full guide: scores, conversion and thresholds
           </button>

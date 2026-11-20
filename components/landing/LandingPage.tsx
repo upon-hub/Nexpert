@@ -101,7 +101,7 @@ export function LandingPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#FFF9F5] text-slate-900 overflow-x-hidden antialiased">
+    <div className="min-h-screen bg-[#f0f9ff] text-slate-900 overflow-x-hidden antialiased">
       {/* ───────────────── NAV ───────────────── */}
       <nav className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
@@ -131,7 +131,7 @@ export function LandingPage({
             </button>
             <button
               onClick={onGetStarted}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#E8432A]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0ea5e9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0284c7]"
             >
               {t('landing.startNow')}
               <ArrowRight className="h-4 w-4" />
@@ -176,13 +176,13 @@ export function LandingPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(56rem 44rem at 76% -12%, rgba(255,90,54,0.16), transparent 62%), radial-gradient(44rem 40rem at -10% 110%, rgba(255,176,58,0.20), transparent 60%), radial-gradient(34rem 30rem at 50% 115%, rgba(255,90,54,0.10), transparent 60%)',
+              'radial-gradient(56rem 44rem at 76% -12%, rgba(14,165,233,0.16), transparent 62%), radial-gradient(44rem 40rem at -10% 110%, rgba(255,176,58,0.20), transparent 60%), radial-gradient(34rem 30rem at 50% 115%, rgba(14,165,233,0.10), transparent 60%)',
           }}
         />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.35]"
           style={{
-            backgroundImage: 'radial-gradient(rgba(255,90,54,0.07) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(rgba(14,165,233,0.07) 1px, transparent 1px)',
             backgroundSize: '26px 26px',
             maskImage: 'radial-gradient(60rem 40rem at 50% 0%, black, transparent 70%)',
             WebkitMaskImage: 'radial-gradient(60rem 40rem at 50% 0%, black, transparent 70%)',
@@ -191,7 +191,7 @@ export function LandingPage({
         <div className="relative mx-auto grid w-full max-w-7xl gap-14 px-5 py-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:py-28 lg:px-8">
           <div className="lg:col-span-7">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5">
-              <Brain className="h-4 w-4 text-[#FFB03A]" />
+              <Brain className="h-4 w-4 text-[#2563eb]" />
               <span className="text-sm font-semibold text-orange-700">{t('landing.heroEyebrow')}</span>
             </div>
 
@@ -209,7 +209,7 @@ export function LandingPage({
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <button
                 onClick={onTakeAssessment}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#FFB03A] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
               >
                 {t('landing.seeYourDoors')}
                 <ArrowRight className="h-5 w-5" />
@@ -291,11 +291,11 @@ export function LandingPage({
       </section>
 
       {/* ───────────────── RANK SCORE (INTERACTIVE HOOK) ───────────────── */}
-      <section id="rank-score" className="border-b border-slate-200 bg-[#FFF9F5] py-20">
+      <section id="rank-score" className="border-b border-slate-200 bg-[#f0f9ff] py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 ring-1 ring-slate-200">
-              <Calculator className="h-4 w-4 text-[#FF5A36]" />
+              <Calculator className="h-4 w-4 text-[#0ea5e9]" />
               <span className="text-sm font-semibold text-slate-700">{t('landing.interactiveTool')}</span>
             </div>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">{t('landing.calculateRankScore')}</h2>
@@ -320,7 +320,7 @@ export function LandingPage({
       </section>
 
       {/* ───────────────── TESTIMONIALS ───────────────── */}
-      <section className="bg-[#FFF0E8] py-24 text-slate-900">
+      <section className="bg-[#e0f2fe] py-24 text-slate-900">
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
             <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange-600">{t('landing.studentOutcomes')}</p>
@@ -355,7 +355,7 @@ export function LandingPage({
       </section>
 
       {/* ───────────────── FINAL CTA ───────────────── */}
-      <section className="bg-gradient-to-br from-[#FF5A36] via-[#FF6B3D] to-[#FF8A4C] py-24 text-white">
+      <section className="bg-gradient-to-br from-[#0ea5e9] via-[#2563eb] to-[#38bdf8] py-24 text-white">
         <div className="mx-auto w-full max-w-5xl px-5 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{t('landing.makeDecisionCount')}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-white/90">{t('landing.ctaSubtitle')}</p>

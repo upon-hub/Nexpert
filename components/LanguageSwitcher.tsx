@@ -11,7 +11,7 @@ export function LanguageSwitcher() {
         onClick={() => setStoredLanguage('en')}
         className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
           i18n.language === 'en'
-            ? 'bg-[#FF5A36] text-white'
+            ? 'bg-[#0ea5e9] text-white'
             : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900'
         }`}
         aria-label="English"
@@ -23,7 +23,7 @@ export function LanguageSwitcher() {
         onClick={() => setStoredLanguage('zh')}
         className={`rounded-md px-2.5 py-1.5 text-sm font-medium transition-colors ${
           i18n.language === 'zh'
-            ? 'bg-[#FF5A36] text-white'
+            ? 'bg-[#0ea5e9] text-white'
             : 'text-slate-600 hover:bg-slate-200 hover:text-slate-900'
         }`}
         aria-label="中文"

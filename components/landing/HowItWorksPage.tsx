@@ -31,21 +31,21 @@ const ENGINE_FEATURES = [
     titleKey: 'engineDoorsTitle',
     descKey: 'engineDoorsDesc',
     pointsKeys: ['engineDoorsP1', 'engineDoorsP2', 'engineDoorsP3'],
-    accent: 'from-[#FF5A36] to-[#FFB03A]',
+    accent: 'from-[#0ea5e9] to-[#2563eb]',
   },
   {
     icon: Calculator,
     titleKey: 'engineRankTitle',
     descKey: 'engineRankDesc',
     pointsKeys: ['engineRankP1', 'engineRankP2', 'engineRankP3'],
-    accent: 'from-[#FF5A36] to-[#FF5A36]',
+    accent: 'from-[#0ea5e9] to-[#0ea5e9]',
   },
   {
     icon: Sparkles,
     titleKey: 'enginePlanTitle',
     descKey: 'enginePlanDesc',
     pointsKeys: ['enginePlanP1', 'enginePlanP2', 'enginePlanP3'],
-    accent: 'from-[#a8851e] to-[#FFB03A]',
+    accent: 'from-[#a8851e] to-[#2563eb]',
   },
 ] as const;
 
@@ -75,7 +75,7 @@ export function HowItWorksPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC] text-slate-900 antialiased">
+    <div className="min-h-screen bg-[#f8fafc] text-slate-900 antialiased">
       {/* ───────────────── NAV ───────────────── */}
       <nav className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
@@ -91,7 +91,7 @@ export function HowItWorksPage() {
             </button>
             <button
               onClick={() => navigate('/register')}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#E8432A]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#0ea5e9] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0284c7]"
             >
               {t('landing.startNow')}
               <ArrowRight className="h-4 w-4" />
@@ -101,12 +101,12 @@ export function HowItWorksPage() {
       </nav>
 
       {/* ───────────────── PAGE HEADER ───────────────── */}
-      <section className="relative overflow-hidden bg-[#1F1A17] text-white">
+      <section className="relative overflow-hidden bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] text-white">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(56rem 44rem at 76% -12%, rgba(47,120,90,0.55), transparent 62%), radial-gradient(44rem 40rem at -10% 110%, rgba(201,162,39,0.45), transparent 60%)',
+              'radial-gradient(56rem 44rem at 76% -12%, rgba(47,120,90,0.55), transparent 62%), radial-gradient(44rem 40rem at -10% 110%, rgba(255,255,255,0.45), transparent 60%)',
           }}
         />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
@@ -123,10 +123,10 @@ export function HowItWorksPage() {
       </section>
 
       {/* ───────────────── PRODUCT / THE ENGINE ───────────────── */}
-      <section id="product" className="border-b border-slate-200 bg-[#F7F8FC] py-20">
+      <section id="product" className="border-b border-slate-200 bg-[#f8fafc] py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="mb-12 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">{t('landing.engineLabel')}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0ea5e9]">{t('landing.engineLabel')}</p>
             <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">
               {t('landing.engineTitle')}
             </h2>
@@ -145,7 +145,7 @@ export function HowItWorksPage() {
                   <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-5">
                     {feature.pointsKeys.map((pk) => (
                       <li key={pk} className="flex items-start gap-2.5 text-sm text-slate-600">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5A36]" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#0ea5e9]" />
                         <span>{t(`landing.${pk}`)}</span>
                       </li>
                     ))}
@@ -161,7 +161,7 @@ export function HowItWorksPage() {
       <section id="how-it-works" className="border-b border-slate-200 bg-white py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="mb-12 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">{t('landing.howItWorksLabel')}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0ea5e9]">{t('landing.howItWorksLabel')}</p>
             <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">
               {t('landing.oneDirection')}
             </h2>
@@ -171,9 +171,9 @@ export function HowItWorksPage() {
             {PROCESS_STEP_KEYS.map((key, index) => {
               const Icon = PROCESS_STEP_ICONS[index];
               return (
-                <div key={key} className="relative rounded-2xl border border-slate-200 bg-[#F7F8FC] p-8">
+                <div key={key} className="relative rounded-2xl border border-slate-200 bg-[#f8fafc] p-8">
                   <div className="flex items-center justify-between">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF5A36] text-white">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#0ea5e9] text-white">
                       <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-5xl font-extrabold leading-none text-slate-200">{index + 1}</span>
@@ -195,14 +195,14 @@ export function HowItWorksPage() {
       <QualificationsAtAGlanceSection onOpenGuide={() => navigate('/qualifications/ncea')} />
 
       {/* ───────────────── FINAL CTA ───────────────── */}
-      <section className="bg-[#1F1A17] py-24 text-white">
+      <section className="bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] py-24 text-white">
         <div className="mx-auto w-full max-w-5xl px-5 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{t('landing.makeDecisionCount')}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-slate-300">{t('landing.ctaSubtitle')}</p>
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <button
               onClick={() => navigate('/register')}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#FFB03A] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
             >
               {t('landing.buildMyPlan')}
               <ArrowRight className="h-5 w-5" />

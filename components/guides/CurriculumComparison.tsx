@@ -31,7 +31,7 @@ import { CurriculumType } from '../../types';
 // Color schemes for each curriculum
 const CURRICULUM_COLORS = {
   NCEA: {
-    primary: '#FF5A36', // Blue
+    primary: '#0ea5e9', // Blue
     bg: 'bg-blue-50',
     bgDark: 'bg-blue-500',
     text: 'text-blue-600',

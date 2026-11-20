@@ -66,7 +66,7 @@ export function UniversityShowcase() {
     <section id="universities" className="border-b border-slate-200 bg-white py-20">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0ea5e9]">
             Where your doors lead
           </p>
           <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#1a1613] sm:text-4xl">
@@ -81,14 +81,14 @@ export function UniversityShowcase() {
 
         {countries.map((country) => (
           <div key={country} className="mt-12">
-            <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#FF5A36]">
+            <h3 className="text-sm font-semibold uppercase tracking-[0.14em] text-[#0ea5e9]">
               {country}
             </h3>
             <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
               {groups[country].map((u) => (
                 <div
                   key={u.slug}
-                  className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-[#fbf8f2] p-6 text-center transition-all hover:border-[#FF5A36]/40 hover:shadow-md"
+                  className="group flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-[#f8fafc] p-6 text-center transition-all hover:border-[#0ea5e9]/40 hover:shadow-md"
                 >
                   <div className="flex h-20 w-full items-center justify-center">
                     <img

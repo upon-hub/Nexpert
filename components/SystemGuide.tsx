@@ -61,7 +61,7 @@ function UniversityDetail({ uni }: { uni: University }) {
   const firstDegree = uni.degrees[0];
   return (
     <section className="nx-panel overflow-hidden">
-      <div className="bg-slate-900 px-5 py-4 text-white">
+      <div className="bg-[#0ea5e9] px-5 py-4 text-white">
         <div className="flex items-start justify-between gap-4">
           <div>
             <div className="text-xs font-medium uppercase tracking-widest text-blue-200">Selected university</div>
@@ -116,7 +116,7 @@ function UniversityDetail({ uni }: { uni: University }) {
           </p>
         </div>
 
-        <button type="button" className="nx-focus w-full inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white hover:bg-black">
+        <button type="button" className="nx-focus w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#0ea5e9] px-4 py-3 text-sm font-medium text-white hover:bg-[#0284c7]">
           Official admissions guide <ExternalLink className="w-4 h-4" />
         </button>
       </div>
@@ -246,7 +246,7 @@ export const SystemGuide: React.FC = () => {
               </ul>
             </section>
 
-            <section className="nx-panel p-5 bg-slate-900 text-white">
+            <section className="nx-panel p-5 bg-[#0ea5e9] text-white">
               <h3 className="font-semibold text-xl flex items-center gap-2"><AlertTriangle className="w-5 h-5 text-amber-300" /> Rank score calculation</h3>
               <div className="mt-4 space-y-3">
                 {[

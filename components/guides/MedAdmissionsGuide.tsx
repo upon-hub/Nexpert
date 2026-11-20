@@ -25,7 +25,7 @@ function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) 
         </thead>
         <tbody>
           {rows.map((row, ri) => (
-            <tr key={ri} className={ri % 2 ? 'bg-[#fbf8f2]' : 'bg-white'}>
+            <tr key={ri} className={ri % 2 ? 'bg-[#f8fafc]' : 'bg-white'}>
               {row.map((cell, ci) => (
                 <td key={ci} className="border-b border-slate-100 px-3 py-2 text-[#4b554e]">
                   {cell}
@@ -41,7 +41,7 @@ function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) 
 
 function Callout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-xl border border-[#C9A227]/40 bg-[#fdf9ee] p-4 text-sm leading-relaxed text-[#4b554e]">
+    <div className="rounded-xl border border-[#0284c7]/40 bg-[#f0f9ff] p-4 text-sm leading-relaxed text-[#4b554e]">
       {children}
     </div>
   );
@@ -52,14 +52,14 @@ export function MedAdmissionsGuide({ onBack, initialTab }: { onBack?: () => void
 
   return (
     <div className="min-h-screen bg-white">
-      <div className="border-b border-slate-200 bg-[#fbf8f2]">
+      <div className="border-b border-slate-200 bg-[#f8fafc]">
         <div className="mx-auto max-w-5xl px-6 py-10 lg:px-8">
           {onBack && (
-            <button onClick={onBack} className="mb-4 text-sm font-medium text-[#FF5A36] hover:underline">
+            <button onClick={onBack} className="mb-4 text-sm font-medium text-[#0ea5e9] hover:underline">
               &larr; Back
             </button>
           )}
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0ea5e9]">
             The medicine admissions guide
           </p>
           <h1 className="mt-2 text-3xl font-bold tracking-[-0.02em] text-[#1a1613] sm:text-4xl">
@@ -81,7 +81,7 @@ export function MedAdmissionsGuide({ onBack, initialTab }: { onBack?: () => void
               onClick={() => setActive(s.id)}
               className={`whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium transition-colors ${
                 active === s.id
-                  ? 'border-[#FF5A36] text-[#FF5A36]'
+                  ? 'border-[#0ea5e9] text-[#0ea5e9]'
                   : 'border-transparent text-[#6b736d] hover:text-[#1a1613]'
               }`}
             >

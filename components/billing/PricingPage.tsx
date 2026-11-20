@@ -317,10 +317,10 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
                   isFree
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                     : paymentMethod === 'paypal'
-                      ? 'bg-[#C2331F] text-white hover:bg-[#C2331F]'
+                      ? 'bg-[#0369a1] text-white hover:bg-[#0369a1]'
                       : isPopular
                         ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700'
-                        : 'bg-gray-900 text-white hover:bg-gray-800'
+                        : 'bg-[#0ea5e9] text-white hover:bg-[#0284c7]'
                 } disabled:opacity-50`}
               >
                 {checkoutLoading === plan.id ? (

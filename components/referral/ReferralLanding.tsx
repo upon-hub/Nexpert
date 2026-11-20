@@ -60,7 +60,7 @@ export function ReferralLanding({ referralCode, onContinue }: ReferralLandingPro
           <p className="text-gray-600 mb-4">{error}</p>
           <a
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#0ea5e9] text-white rounded-lg hover:bg-[#0284c7] transition-colors"
           >
             Go to Homepage
             <ArrowRight className="w-4 h-4" />

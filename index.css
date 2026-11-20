@@ -6,10 +6,10 @@
   --nexpert-muted: #6e675f;
   --nexpert-line: #ece6dd;
   --nexpert-surface: #ffffff;
-  --nexpert-soft: #fff9f5;
-  --nexpert-brand: #ff5a36;
-  --nexpert-brand-dark: #e8432a;
-  --nexpert-gold: #ffb03a;
+  --nexpert-soft: #f0f9ff;
+  --nexpert-brand: #0ea5e9;
+  --nexpert-brand-dark: #0284c7;
+  --nexpert-gold: #2563eb;
   --nexpert-good: #16a34a;
   --nexpert-warn: #d97706;
   --nexpert-danger: #e11d48;
@@ -23,7 +23,7 @@ html {
 body {
   color: var(--nexpert-ink);
   background:
-    radial-gradient(circle at top left, rgba(255, 90, 54, 0.06), transparent 30rem),
+    radial-gradient(circle at top left, rgba(14, 165, 233, 0.06), transparent 30rem),
     var(--nexpert-soft);
   line-height: 1.45;
 }
@@ -56,7 +56,7 @@ body {
 }
 
 .nx-focus:focus-visible {
-  outline: 2px solid rgba(255, 90, 54, 0.3);
+  outline: 2px solid rgba(14, 165, 233, 0.3);
   outline-offset: 2px;
 }
 
@@ -84,7 +84,7 @@ body {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #fff9f5;
+  background: #f0f9ff;
   color: #6e675f;
   font-weight: 600;
   text-transform: uppercase;
@@ -100,7 +100,7 @@ body {
 }
 
 .nx-table tbody tr:hover {
-  background: #fff3ee;
+  background: #f0f9ff;
 }
 
 .nx-modal-shell {

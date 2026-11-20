@@ -152,7 +152,7 @@ const DoorsDashboard: React.FC<{ student: StudentProfile }> = ({ student }) => {
 
   return (
     <div className="space-y-6 animate-in fade-in slide-in-from-bottom-4">
-      <div className="bg-gradient-to-r from-[#1F1A17] to-[#1F1A17] text-white rounded-2xl p-6 shadow-sm">
+      <div className="bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] text-white rounded-2xl p-6 shadow-sm">
         <div className="flex items-start justify-between flex-col md:flex-row gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
@@ -288,7 +288,7 @@ const DoorsDashboard: React.FC<{ student: StudentProfile }> = ({ student }) => {
                 <button
                   key={b}
                   onClick={() => setUcatBand(b)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all capitalize ${ucatBand === b ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200'}`}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-all capitalize ${ucatBand === b ? 'bg-[#0ea5e9] text-white border-[#0284c7]' : 'bg-white text-slate-600 border-slate-200'}`}
                 >
                   {b === 'none' ? 'Not taken' : b}
                 </button>

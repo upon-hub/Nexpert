@@ -317,7 +317,7 @@ export function PricingPage({ onClose, referralCode, referralDiscount }: Pricing
                   isFree
                     ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
                     : paymentMethod === 'paypal'
-                      ? 'bg-[#164b3b] text-white hover:bg-[#164b3b]'
+                      ? 'bg-[#C2331F] text-white hover:bg-[#C2331F]'
                       : isPopular
                         ? 'bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700'
                         : 'bg-gray-900 text-white hover:bg-gray-800'

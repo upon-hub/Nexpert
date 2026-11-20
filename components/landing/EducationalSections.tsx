@@ -9,7 +9,7 @@ import React from 'react';
 
 function SectionEyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1B5E4A]">
+    <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
       {children}
     </p>
   );
@@ -17,7 +17,7 @@ function SectionEyebrow({ children }: { children: React.ReactNode }) {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#1c241f] sm:text-4xl">
+    <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#1a1613] sm:text-4xl">
       {children}
     </h2>
   );
@@ -55,7 +55,7 @@ export function WhyItMattersSection() {
           />
         </div>
 
-        <p className="mt-10 text-lg leading-relaxed text-[#1c241f]">
+        <p className="mt-10 text-lg leading-relaxed text-[#1a1613]">
           None of this is meant to create anxiety — the opposite. When you understand what is
           genuinely at stake, you can plan calmly and early. A well-informed family makes
           better decisions than a stressed one. That is the whole reason Nexpert exists.
@@ -68,7 +68,7 @@ export function WhyItMattersSection() {
 function LifeFactor({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-[#fbf8f2] p-6">
-      <h3 className="text-lg font-semibold text-[#1c241f]">{title}</h3>
+      <h3 className="text-lg font-semibold text-[#1a1613]">{title}</h3>
       <p className="mt-2 text-[15px] leading-relaxed text-[#6b736d]">{body}</p>
     </div>
   );
@@ -104,7 +104,7 @@ export function DoorsExplainedSection() {
           />
         </div>
 
-        <div className="mt-10 rounded-2xl bg-[#0c2a20] p-8 text-white">
+        <div className="mt-10 rounded-2xl bg-[#1F1A17] p-8 text-white">
           <h3 className="text-xl font-semibold">Why knowing early matters</h3>
           <p className="mt-3 leading-relaxed text-white/85">
             The earlier you know which doors are open, the more options you keep. A student who
@@ -124,7 +124,7 @@ function DoorStatus({ label, color, body }: { label: string; color: string; body
     <div className="flex gap-4 rounded-2xl border border-slate-200 bg-white p-6">
       <span className={`mt-1 h-3 w-3 flex-shrink-0 rounded-full ${color}`} />
       <div>
-        <h3 className="text-lg font-semibold text-[#1c241f]">{label}</h3>
+        <h3 className="text-lg font-semibold text-[#1a1613]">{label}</h3>
         <p className="mt-1 leading-relaxed text-[#6b736d]">{body}</p>
       </div>
     </div>
@@ -174,8 +174,8 @@ export function WhatsNextSection() {
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {stages.map((s) => (
             <div key={s.year} className="flex flex-col rounded-2xl border border-slate-200 bg-[#fbf8f2] p-6">
-              <h3 className="text-xl font-bold text-[#1c241f]">{s.year}</h3>
-              <p className="mt-1 text-sm font-medium text-[#1B5E4A]">{s.sub}</p>
+              <h3 className="text-xl font-bold text-[#1a1613]">{s.year}</h3>
+              <p className="mt-1 text-sm font-medium text-[#FF5A36]">{s.sub}</p>
               <ul className="mt-4 space-y-3">
                 {s.items.map((item, i) => (
                   <li key={i} className="flex gap-2 text-sm leading-relaxed text-[#6b736d]">
@@ -224,8 +224,8 @@ export function QualificationsAtAGlanceSection({ onOpenGuide }: { onOpenGuide: (
         <div className="mt-10 grid gap-6 md:grid-cols-3">
           {quals.map((q) => (
             <div key={q.name} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
-              <h3 className="text-lg font-bold text-[#1c241f]">{q.name}</h3>
-              <p className="mt-1 text-sm text-[#1B5E4A]">{q.full}</p>
+              <h3 className="text-lg font-bold text-[#1a1613]">{q.name}</h3>
+              <p className="mt-1 text-sm text-[#FF5A36]">{q.full}</p>
               <p className="mt-3 flex-1 text-sm leading-relaxed text-[#6b736d]">{q.body}</p>
             </div>
           ))}
@@ -234,7 +234,7 @@ export function QualificationsAtAGlanceSection({ onOpenGuide }: { onOpenGuide: (
         <div className="mt-8 flex justify-center">
           <button
             onClick={onOpenGuide}
-            className="rounded-xl bg-[#1B5E4A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#134437]"
+            className="rounded-xl bg-[#FF5A36] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#E8432A]"
           >
             Read the full guide: scores, conversion and thresholds
           </button>

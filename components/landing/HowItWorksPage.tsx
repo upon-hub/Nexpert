@@ -31,21 +31,21 @@ const ENGINE_FEATURES = [
     titleKey: 'engineDoorsTitle',
     descKey: 'engineDoorsDesc',
     pointsKeys: ['engineDoorsP1', 'engineDoorsP2', 'engineDoorsP3'],
-    accent: 'from-[#1B5E4A] to-[#c9a227]',
+    accent: 'from-[#FF5A36] to-[#FFB03A]',
   },
   {
     icon: Calculator,
     titleKey: 'engineRankTitle',
     descKey: 'engineRankDesc',
     pointsKeys: ['engineRankP1', 'engineRankP2', 'engineRankP3'],
-    accent: 'from-[#1B5E4A] to-[#1B5E4A]',
+    accent: 'from-[#FF5A36] to-[#FF5A36]',
   },
   {
     icon: Sparkles,
     titleKey: 'enginePlanTitle',
     descKey: 'enginePlanDesc',
     pointsKeys: ['enginePlanP1', 'enginePlanP2', 'enginePlanP3'],
-    accent: 'from-[#a8851e] to-[#c9a227]',
+    accent: 'from-[#a8851e] to-[#FFB03A]',
   },
 ] as const;
 
@@ -91,7 +91,7 @@ export function HowItWorksPage() {
             </button>
             <button
               onClick={() => navigate('/register')}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1B5E4A] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#134437]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#E8432A]"
             >
               {t('landing.startNow')}
               <ArrowRight className="h-4 w-4" />
@@ -101,7 +101,7 @@ export function HowItWorksPage() {
       </nav>
 
       {/* ───────────────── PAGE HEADER ───────────────── */}
-      <section className="relative overflow-hidden bg-[#0c2a20] text-white">
+      <section className="relative overflow-hidden bg-[#1F1A17] text-white">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -110,7 +110,7 @@ export function HowItWorksPage() {
           }}
         />
         <div className="relative mx-auto w-full max-w-7xl px-5 py-16 sm:px-6 lg:px-8 lg:py-20">
-          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#dcbf73]">
+          <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FFC85C]">
             {t('landing.howItWorksLabel')}
           </p>
           <h1 className="mt-3 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-[-0.025em] sm:text-5xl">
@@ -126,7 +126,7 @@ export function HowItWorksPage() {
       <section id="product" className="border-b border-slate-200 bg-[#F7F8FC] py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="mb-12 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1B5E4A]">{t('landing.engineLabel')}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">{t('landing.engineLabel')}</p>
             <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">
               {t('landing.engineTitle')}
             </h2>
@@ -145,7 +145,7 @@ export function HowItWorksPage() {
                   <ul className="mt-5 space-y-2.5 border-t border-slate-100 pt-5">
                     {feature.pointsKeys.map((pk) => (
                       <li key={pk} className="flex items-start gap-2.5 text-sm text-slate-600">
-                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#1B5E4A]" />
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#FF5A36]" />
                         <span>{t(`landing.${pk}`)}</span>
                       </li>
                     ))}
@@ -161,7 +161,7 @@ export function HowItWorksPage() {
       <section id="how-it-works" className="border-b border-slate-200 bg-white py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="mb-12 max-w-2xl">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1B5E4A]">{t('landing.howItWorksLabel')}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">{t('landing.howItWorksLabel')}</p>
             <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">
               {t('landing.oneDirection')}
             </h2>
@@ -173,7 +173,7 @@ export function HowItWorksPage() {
               return (
                 <div key={key} className="relative rounded-2xl border border-slate-200 bg-[#F7F8FC] p-8">
                   <div className="flex items-center justify-between">
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#1B5E4A] text-white">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#FF5A36] text-white">
                       <Icon className="h-5 w-5" />
                     </div>
                     <span className="text-5xl font-extrabold leading-none text-slate-200">{index + 1}</span>
@@ -195,14 +195,14 @@ export function HowItWorksPage() {
       <QualificationsAtAGlanceSection onOpenGuide={() => navigate('/qualifications/ncea')} />
 
       {/* ───────────────── FINAL CTA ───────────────── */}
-      <section className="bg-[#0c2a20] py-24 text-white">
+      <section className="bg-[#1F1A17] py-24 text-white">
         <div className="mx-auto w-full max-w-5xl px-5 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{t('landing.makeDecisionCount')}</h2>
           <p className="mx-auto mt-5 max-w-2xl text-slate-300">{t('landing.ctaSubtitle')}</p>
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <button
               onClick={() => navigate('/register')}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1B5E4A] to-[#c9a227] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#FFB03A] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
             >
               {t('landing.buildMyPlan')}
               <ArrowRight className="h-5 w-5" />

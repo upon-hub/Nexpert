@@ -165,7 +165,7 @@ const EssentialSubjectsStep: React.FC<EssentialSubjectsStepProps> = ({
 }) => {
   return (
     <div>
-      <h2 className="text-2xl font-bold tracking-tight text-[#1c241f] mb-2">Essential Subjects</h2>
+      <h2 className="text-2xl font-bold tracking-tight text-[#1a1613] mb-2">Essential Subjects</h2>
       <p className="text-gray-600 mb-6">
         Select all essential subjects required for your target degree/major
       </p>
@@ -232,7 +232,7 @@ const RecommendedSubjectsStep: React.FC<RecommendedSubjectsStepProps> = ({
 }) => {
   return (
     <div>
-      <h2 className="text-2xl font-bold tracking-tight text-[#1c241f] mb-2">Recommended Subjects</h2>
+      <h2 className="text-2xl font-bold tracking-tight text-[#1a1613] mb-2">Recommended Subjects</h2>
       <p className="text-gray-600 mb-6">
         Select additional subjects that are highly recommended for your goals
       </p>
@@ -298,7 +298,7 @@ const ReviewStep: React.FC<ReviewStepProps> = ({
 }) => {
   return (
     <div>
-      <h2 className="text-2xl font-bold tracking-tight text-[#1c241f] mb-2">Review Your Selection</h2>
+      <h2 className="text-2xl font-bold tracking-tight text-[#1a1613] mb-2">Review Your Selection</h2>
       <p className="text-gray-600 mb-6">
         Review your selected subjects and check prerequisite fulfillment
       </p>

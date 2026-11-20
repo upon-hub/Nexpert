@@ -10,7 +10,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
   return (
     <div className="min-h-screen bg-[#fbf8f2] flex">
       {/* Brand panel — eucalyptus green, not navy */}
-      <div className="hidden xl:flex xl:w-5/12 bg-[#0c2a20] p-8 flex-col justify-between relative overflow-hidden">
+      <div className="hidden xl:flex xl:w-5/12 bg-[#1F1A17] p-8 flex-col justify-between relative overflow-hidden">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
@@ -62,7 +62,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         <div className="w-full max-w-md">
           <div className="xl:hidden flex items-center justify-center gap-3 mb-6">
             <NexpertMark className="h-9 w-9" />
-            <span className="text-xl font-bold tracking-tight text-[#1c241f]">Nexpert</span>
+            <span className="text-xl font-bold tracking-tight text-[#1a1613]">Nexpert</span>
           </div>
           {children}
         </div>

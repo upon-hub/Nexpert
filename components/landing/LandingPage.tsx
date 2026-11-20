@@ -63,9 +63,9 @@ const DOOR_PREVIEW: { label: string; status: DoorStatus }[] = [
 ];
 
 const DOOR_STATUS_STYLE: Record<DoorStatus, { dot: string; badge: string; label: string }> = {
-  OPEN: { dot: 'bg-emerald-400', badge: 'bg-emerald-400/15 text-emerald-300 ring-emerald-400/30', label: 'OPEN' },
-  NARROWING: { dot: 'bg-amber-400', badge: 'bg-amber-400/15 text-amber-300 ring-amber-400/30', label: 'NARROWING' },
-  CLOSED: { dot: 'bg-rose-400', badge: 'bg-rose-400/15 text-rose-300 ring-rose-400/30', label: 'CLOSED' },
+  OPEN: { dot: 'bg-emerald-500', badge: 'bg-emerald-50 text-emerald-700 ring-emerald-200', label: 'OPEN' },
+  NARROWING: { dot: 'bg-amber-500', badge: 'bg-amber-50 text-amber-700 ring-amber-200', label: 'NARROWING' },
+  CLOSED: { dot: 'bg-rose-500', badge: 'bg-rose-50 text-rose-700 ring-rose-200', label: 'CLOSED' },
 };
 
 const STATS_KEYS = ['statsPathways', 'statsCountries', 'statsDeterministic'] as const;
@@ -101,7 +101,7 @@ export function LandingPage({
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F8FC] text-slate-900 overflow-x-hidden antialiased">
+    <div className="min-h-screen bg-[#FFF9F5] text-slate-900 overflow-x-hidden antialiased">
       {/* ───────────────── NAV ───────────────── */}
       <nav className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between gap-4 px-5 sm:px-6 lg:px-8">
@@ -131,7 +131,7 @@ export function LandingPage({
             </button>
             <button
               onClick={onGetStarted}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#1B5E4A] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#134437]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#FF5A36] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#E8432A]"
             >
               {t('landing.startNow')}
               <ArrowRight className="h-4 w-4" />
@@ -171,18 +171,18 @@ export function LandingPage({
       </nav>
 
       {/* ───────────────── HERO ───────────────── */}
-      <section className="relative overflow-hidden bg-[#0c2a20] text-white">
+      <section className="relative overflow-hidden bg-white text-slate-900">
         <div
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(56rem 44rem at 76% -12%, rgba(47,120,90,0.55), transparent 62%), radial-gradient(44rem 40rem at -10% 110%, rgba(201,162,39,0.45), transparent 60%), radial-gradient(34rem 30rem at 50% 115%, rgba(27,94,74,0.35), transparent 60%)',
+              'radial-gradient(56rem 44rem at 76% -12%, rgba(255,90,54,0.16), transparent 62%), radial-gradient(44rem 40rem at -10% 110%, rgba(255,176,58,0.20), transparent 60%), radial-gradient(34rem 30rem at 50% 115%, rgba(255,90,54,0.10), transparent 60%)',
           }}
         />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.35]"
           style={{
-            backgroundImage: 'radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(rgba(255,90,54,0.07) 1px, transparent 1px)',
             backgroundSize: '26px 26px',
             maskImage: 'radial-gradient(60rem 40rem at 50% 0%, black, transparent 70%)',
             WebkitMaskImage: 'radial-gradient(60rem 40rem at 50% 0%, black, transparent 70%)',
@@ -190,82 +190,82 @@ export function LandingPage({
         />
         <div className="relative mx-auto grid w-full max-w-7xl gap-14 px-5 py-16 sm:px-6 lg:grid-cols-12 lg:gap-10 lg:py-28 lg:px-8">
           <div className="lg:col-span-7">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-1.5 backdrop-blur">
-              <Brain className="h-4 w-4 text-[#c9a227]" />
-              <span className="text-sm font-medium text-slate-200">{t('landing.heroEyebrow')}</span>
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-4 py-1.5">
+              <Brain className="h-4 w-4 text-[#FFB03A]" />
+              <span className="text-sm font-semibold text-orange-700">{t('landing.heroEyebrow')}</span>
             </div>
 
             <h1 className="max-w-3xl text-[2.5rem] font-extrabold leading-[1.06] tracking-[-0.035em] sm:text-6xl lg:text-[4rem]">
               {t('landing.heroTitle')}{' '}
-              <span className="bg-gradient-to-r from-[#84b59c] via-[#dcbf73] to-[#dcbf73] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#FF9E80] via-[#FFC85C] to-[#FFC85C] bg-clip-text text-transparent">
                 {t('landing.heroTitleHighlight')}
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-300">
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600">
               {t('landing.heroSubtitle')}
             </p>
 
             <div className="mt-9 flex flex-col gap-4 sm:flex-row">
               <button
                 onClick={onTakeAssessment}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1B5E4A] to-[#c9a227] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#FF5A36] to-[#FFB03A] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
               >
                 {t('landing.seeYourDoors')}
                 <ArrowRight className="h-5 w-5" />
               </button>
               <button
                 onClick={onGetStarted}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 bg-white/5 px-7 py-4 text-base font-semibold text-white backdrop-blur transition hover:border-white/40 hover:bg-white/10"
+                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-300 bg-white px-7 py-4 text-base font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
               >
                 {t('landing.buildMyPlan')}
               </button>
             </div>
 
-            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-300">
+            <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-slate-500">
               <span className="inline-flex items-center gap-2">
-                <Shield className="h-4 w-4 text-emerald-400" /> {t('landing.gdprCompliant')}
+                <Shield className="h-4 w-4 text-emerald-500" /> {t('landing.gdprCompliant')}
               </span>
               <span className="inline-flex items-center gap-2">
                 <Lock className="h-4 w-4 text-slate-400" /> {t('landing.aesEncrypted')}
               </span>
               <span className="inline-flex items-center gap-2">
-                <TrendingUp className="h-4 w-4 text-[#84b59c]" /> {t('landing.realRankingData')}
+                <TrendingUp className="h-4 w-4 text-[#FF9E80]" /> {t('landing.realRankingData')}
               </span>
             </div>
           </div>
 
           {/* Doors readiness — framed like a real product window */}
           <div className="lg:col-span-5">
-            <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#112a20]/90 shadow-2xl shadow-black/60 backdrop-blur">
-              <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3">
+            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/10">
+              <div className="flex items-center gap-2 border-b border-slate-100 px-4 py-3">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-500/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400/70" />
                 <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/70" />
-                <span className="ml-2 flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                <span className="ml-2 flex items-center gap-1.5 text-xs font-medium text-slate-500">
                   <DoorOpen className="h-3.5 w-3.5" /> {t('landing.pathwayReadiness')}
                 </span>
               </div>
               <div className="p-5">
                 <div className="flex items-center justify-between">
-                  <p className="text-sm font-semibold text-white">{t('landing.readySummary')}</p>
-                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-slate-200">
+                  <p className="text-sm font-semibold text-slate-900">{t('landing.readySummary')}</p>
+                  <span className="rounded-full bg-orange-100 px-2.5 py-0.5 text-xs font-semibold text-orange-700">
                     12 {t('landing.doors')}
                   </span>
                 </div>
 
                 <div className="mt-4 grid grid-cols-3 gap-2">
-                  <div className="rounded-xl bg-emerald-400/10 p-3 text-center ring-1 ring-emerald-400/20">
-                    <p className="text-2xl font-bold text-emerald-300">{openCount}</p>
-                    <p className="text-xs font-medium text-emerald-200/70">{t('landing.openDoors')}</p>
+                  <div className="rounded-xl bg-emerald-50 p-3 text-center ring-1 ring-emerald-200">
+                    <p className="text-2xl font-bold text-emerald-600">{openCount}</p>
+                    <p className="text-xs font-medium text-emerald-700/80">{t('landing.openDoors')}</p>
                   </div>
-                  <div className="rounded-xl bg-amber-400/10 p-3 text-center ring-1 ring-amber-400/20">
-                    <p className="text-2xl font-bold text-amber-300">{narrowingCount}</p>
-                    <p className="text-xs font-medium text-amber-200/70">{t('landing.narrowingDoors')}</p>
+                  <div className="rounded-xl bg-amber-50 p-3 text-center ring-1 ring-amber-200">
+                    <p className="text-2xl font-bold text-amber-600">{narrowingCount}</p>
+                    <p className="text-xs font-medium text-amber-700/80">{t('landing.narrowingDoors')}</p>
                   </div>
-                  <div className="rounded-xl bg-rose-400/10 p-3 text-center ring-1 ring-rose-400/20">
-                    <p className="text-2xl font-bold text-rose-300">{closedCount}</p>
-                    <p className="text-xs font-medium text-rose-200/70">{t('landing.closedDoors')}</p>
+                  <div className="rounded-xl bg-rose-50 p-3 text-center ring-1 ring-rose-200">
+                    <p className="text-2xl font-bold text-rose-600">{closedCount}</p>
+                    <p className="text-xs font-medium text-rose-700/80">{t('landing.closedDoors')}</p>
                   </div>
                 </div>
 
@@ -275,14 +275,14 @@ export function LandingPage({
                     return (
                       <div key={door.label} className="flex items-center gap-2 rounded-lg px-2 py-1.5">
                         <span className={`h-2 w-2 shrink-0 rounded-full ${s.dot}`} />
-                        <span className="truncate text-xs font-medium text-slate-200">{door.label}</span>
+                        <span className="truncate text-xs font-medium text-slate-600">{door.label}</span>
                       </div>
                     );
                   })}
                 </div>
 
-                <div className="mt-4 border-t border-white/10 pt-4">
-                  <p className="text-xs text-slate-400">{t('landing.readinessHint')}</p>
+                <div className="mt-4 border-t border-slate-100 pt-4">
+                  <p className="text-xs text-slate-500">{t('landing.readinessHint')}</p>
                 </div>
               </div>
             </div>
@@ -291,11 +291,11 @@ export function LandingPage({
       </section>
 
       {/* ───────────────── RANK SCORE (INTERACTIVE HOOK) ───────────────── */}
-      <section id="rank-score" className="border-b border-slate-200 bg-[#F7F8FC] py-20">
+      <section id="rank-score" className="border-b border-slate-200 bg-[#FFF9F5] py-20">
         <div className="mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8">
           <div className="mb-10 text-center">
             <div className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 ring-1 ring-slate-200">
-              <Calculator className="h-4 w-4 text-[#1B5E4A]" />
+              <Calculator className="h-4 w-4 text-[#FF5A36]" />
               <span className="text-sm font-semibold text-slate-700">{t('landing.interactiveTool')}</span>
             </div>
             <h2 className="mt-4 text-3xl font-bold tracking-[-0.02em] text-slate-950 sm:text-4xl">{t('landing.calculateRankScore')}</h2>
@@ -320,24 +320,24 @@ export function LandingPage({
       </section>
 
       {/* ───────────────── TESTIMONIALS ───────────────── */}
-      <section className="bg-[#0c2a20] py-24 text-white">
+      <section className="bg-[#FFF0E8] py-24 text-slate-900">
         <div className="mx-auto grid w-full max-w-7xl gap-10 px-5 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-5">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#dcbf73]">{t('landing.studentOutcomes')}</p>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-orange-600">{t('landing.studentOutcomes')}</p>
             <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{t('landing.familiesClear')}</h2>
-            <p className="mt-4 text-slate-300">{t('landing.outcomesDesc')}</p>
+            <p className="mt-4 text-slate-600">{t('landing.outcomesDesc')}</p>
           </div>
 
           <div className="lg:col-span-7">
-            <div className="relative rounded-2xl border border-white/10 bg-white/5 p-7 backdrop-blur">
-              <Quote className="h-8 w-8 text-[#dcbf73]" />
-              <p className="mt-4 text-xl leading-relaxed text-slate-100">&quot;{featuredTestimonial.quote}&quot;</p>
-              <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-5">
+            <div className="relative rounded-2xl border border-slate-200 bg-white p-7 shadow-lg">
+              <Quote className="h-8 w-8 text-orange-500" />
+              <p className="mt-4 text-xl leading-relaxed text-slate-800">&quot;{featuredTestimonial.quote}&quot;</p>
+              <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-5">
                 <div>
                   <p className="font-semibold">{featuredTestimonial.name}</p>
-                  <p className="text-sm text-slate-400">{t(`landing.${featuredTestimonial.roleKey}`)}</p>
+                  <p className="text-sm text-slate-500">{t(`landing.${featuredTestimonial.roleKey}`)}</p>
                 </div>
-                <p className="text-sm font-semibold text-[#dcbf73]">{featuredTestimonial.outcome}</p>
+                <p className="text-sm font-semibold text-orange-600">{featuredTestimonial.outcome}</p>
               </div>
               <div className="mt-5 flex gap-2">
                 {TESTIMONIALS.map((_, i) => (
@@ -345,7 +345,7 @@ export function LandingPage({
                     key={i}
                     onClick={() => setActiveTestimonial(i)}
                     aria-label={`Testimonial ${i + 1}`}
-                    className={`h-1.5 rounded-full transition-all ${i === activeTestimonial ? 'w-8 bg-[#dcbf73]' : 'w-1.5 bg-white/20 hover:bg-white/40'}`}
+                    className={`h-1.5 rounded-full transition-all ${i === activeTestimonial ? 'w-8 bg-orange-500' : 'w-1.5 bg-slate-300 hover:bg-slate-400'}`}
                   />
                 ))}
               </div>
@@ -355,27 +355,27 @@ export function LandingPage({
       </section>
 
       {/* ───────────────── FINAL CTA ───────────────── */}
-      <section className="bg-[#0c2a20] py-24 text-white">
+      <section className="bg-gradient-to-br from-[#FF5A36] via-[#FF6B3D] to-[#FF8A4C] py-24 text-white">
         <div className="mx-auto w-full max-w-5xl px-5 text-center sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold tracking-[-0.02em] sm:text-4xl">{t('landing.makeDecisionCount')}</h2>
-          <p className="mx-auto mt-5 max-w-2xl text-slate-300">{t('landing.ctaSubtitle')}</p>
+          <p className="mx-auto mt-5 max-w-2xl text-white/90">{t('landing.ctaSubtitle')}</p>
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <button
               onClick={onGetStarted}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1B5E4A] to-[#c9a227] px-7 py-4 text-base font-semibold text-white shadow-lg transition hover:brightness-110"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-7 py-4 text-base font-semibold text-orange-600 shadow-lg transition hover:bg-orange-50"
             >
               {t('landing.buildMyPlan')}
               <ArrowRight className="h-5 w-5" />
             </button>
             <button
               onClick={onTakeAssessment}
-              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/20 px-7 py-4 text-base font-semibold text-white transition hover:border-white/40"
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-white/40 px-7 py-4 text-base font-semibold text-white transition hover:bg-white/10"
             >
               {t('landing.takeAssessmentFirst')}
             </button>
           </div>
-          <div className="mt-10 border-t border-white/10 pt-6 text-sm text-slate-400">
-            <span className="flex items-center justify-center gap-2 font-medium text-slate-300">
+          <div className="mt-10 border-t border-white/20 pt-6 text-sm text-white/80">
+            <span className="flex items-center justify-center gap-2 font-medium text-white">
               <NexpertMark className="h-4 w-4" /> Nexpert.co.nz
             </span>
           </div>

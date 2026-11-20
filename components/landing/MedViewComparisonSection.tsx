@@ -72,15 +72,15 @@ export function MedViewComparisonSection({ onOpenGuide }: { onOpenGuide: () => v
   return (
     <section id="medview-vs-nexpert" className="border-b border-slate-200 bg-white py-20">
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#1B5E4A]">
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
           Tutor-led coaching vs data-driven determinism
         </p>
-        <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#1c241f] sm:text-4xl">
+        <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#1a1613] sm:text-4xl">
           MedView vs Nexpert: the climb vs the map
         </h2>
 
         <div className="mt-6 rounded-2xl border border-[#C9A227]/40 bg-[#fdf9ee] p-6">
-          <p className="text-lg font-medium leading-relaxed text-[#1c241f]">
+          <p className="text-lg font-medium leading-relaxed text-[#1a1613]">
             We don&rsquo;t sell tutor hype — we compute deterministically. MedView connects you with
             people who can coach you; Nexpert connects you with the data that tells you where you
             actually stand.
@@ -90,12 +90,12 @@ export function MedViewComparisonSection({ onOpenGuide }: { onOpenGuide: () => v
         <div className="mt-10 overflow-x-auto">
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
-              <tr className="border-b-2 border-[#1B5E4A]">
-                <th className="px-3 py-3 text-left font-semibold text-[#1c241f]">Dimension</th>
-                <th className="px-3 py-3 text-left font-semibold text-[#1c241f]">
+              <tr className="border-b-2 border-[#FF5A36]">
+                <th className="px-3 py-3 text-left font-semibold text-[#1a1613]">Dimension</th>
+                <th className="px-3 py-3 text-left font-semibold text-[#1a1613]">
                   MedView (tutoring)
                 </th>
-                <th className="px-3 py-3 text-left font-semibold text-[#1B5E4A]">
+                <th className="px-3 py-3 text-left font-semibold text-[#FF5A36]">
                   Nexpert (software)
                 </th>
               </tr>
@@ -103,7 +103,7 @@ export function MedViewComparisonSection({ onOpenGuide }: { onOpenGuide: () => v
             <tbody>
               {ROWS.map((row) => (
                 <tr key={row.dimension} className="align-top border-b border-slate-100">
-                  <td className="px-3 py-4 font-semibold text-[#1c241f]">{row.dimension}</td>
+                  <td className="px-3 py-4 font-semibold text-[#1a1613]">{row.dimension}</td>
                   <td className="px-3 py-4 leading-relaxed text-[#6b736d]">{row.medview}</td>
                   <td className="px-3 py-4 leading-relaxed text-[#4b554e]">{row.nexpert}</td>
                 </tr>
@@ -113,13 +113,13 @@ export function MedViewComparisonSection({ onOpenGuide }: { onOpenGuide: () => v
         </div>
 
         <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-lg font-medium text-[#1c241f]">
+          <p className="text-lg font-medium text-[#1a1613]">
             MedView sells the climb. Nexpert shows you the map. Use the map first — then decide
             whether you need a guide.
           </p>
           <button
             onClick={onOpenGuide}
-            className="shrink-0 rounded-xl bg-[#1B5E4A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#134437]"
+            className="shrink-0 rounded-xl bg-[#FF5A36] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#E8432A]"
           >
             Read the medicine admissions guide &rarr;
           </button>

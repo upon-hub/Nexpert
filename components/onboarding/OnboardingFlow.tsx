@@ -124,7 +124,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
   // Confetti effect
   useEffect(() => {
     if (showConfetti) {
-      const colors = ['#2f785a', '#c9a227', '#22c55e', '#f59e0b', '#ec4899'];
+      const colors = ['#FF5A36', '#FFB03A', '#22c55e', '#f59e0b', '#ec4899'];
       const confettiCount = 50;
 
       for (let i = 0; i < confettiCount; i++) {
@@ -747,7 +747,7 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
 
         .progress-fill {
           height: 100%;
-          background: linear-gradient(90deg, #2f785a, #c9a227);
+          background: linear-gradient(90deg, #FF5A36, #FFB03A);
           border-radius: 4px;
           transition: width 0.5s ease-out;
         }
@@ -765,9 +765,9 @@ export function OnboardingFlow({ onComplete, onSkip, initialStep = 0 }: Onboardi
         }
 
         .step-indicator.active {
-          background-color: #eef2ff;
-          color: #2f785a;
-          border: 2px solid #2f785a;
+          background-color: #fff3ee;
+          color: #FF5A36;
+          border: 2px solid #FF5A36;
         }
 
         .step-indicator.complete {

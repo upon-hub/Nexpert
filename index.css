@@ -1,18 +1,18 @@
 /* Nexpert product UI baseline
-   Australian palette — eucalyptus green + sandstone gold on warm cream.
-   Calmer, readable, decision-first screens for parents and students. */
+   Bright, positive, modern palette — coral primary + amber accent on warm white.
+   Warm, optimistic, decision-first screens for parents and students. */
 :root {
-  --nexpert-ink: #1c241f;
-  --nexpert-muted: #6b736d;
-  --nexpert-line: #e2ddd1;
+  --nexpert-ink: #1a1613;
+  --nexpert-muted: #6e675f;
+  --nexpert-line: #ece6dd;
   --nexpert-surface: #ffffff;
-  --nexpert-soft: #fbf8f2;
-  --nexpert-brand: #1B5E4A;
-  --nexpert-brand-dark: #134437;
-  --nexpert-gold: #c9a227;
-  --nexpert-good: #1f7a54;
-  --nexpert-warn: #b45309;
-  --nexpert-danger: #be123c;
+  --nexpert-soft: #fff9f5;
+  --nexpert-brand: #ff5a36;
+  --nexpert-brand-dark: #e8432a;
+  --nexpert-gold: #ffb03a;
+  --nexpert-good: #16a34a;
+  --nexpert-warn: #d97706;
+  --nexpert-danger: #e11d48;
 }
 
 html {
@@ -23,7 +23,7 @@ html {
 body {
   color: var(--nexpert-ink);
   background:
-    radial-gradient(circle at top left, rgba(27, 94, 74, 0.07), transparent 30rem),
+    radial-gradient(circle at top left, rgba(255, 90, 54, 0.06), transparent 30rem),
     var(--nexpert-soft);
   line-height: 1.45;
 }
@@ -45,18 +45,18 @@ body {
   background: rgba(255, 255, 255, 0.96);
   border: 1px solid var(--nexpert-line);
   border-radius: 0.875rem;
-  box-shadow: 0 6px 18px rgba(28, 36, 31, 0.05);
+  box-shadow: 0 6px 18px rgba(26, 22, 19, 0.05);
 }
 
 .nx-card {
   background: #fff;
   border: 1px solid var(--nexpert-line);
   border-radius: 0.75rem;
-  box-shadow: 0 4px 12px rgba(28, 36, 31, 0.04);
+  box-shadow: 0 4px 12px rgba(26, 22, 19, 0.04);
 }
 
 .nx-focus:focus-visible {
-  outline: 2px solid rgba(27, 94, 74, 0.28);
+  outline: 2px solid rgba(255, 90, 54, 0.3);
   outline-offset: 2px;
 }
 
@@ -84,8 +84,8 @@ body {
   position: sticky;
   top: 0;
   z-index: 1;
-  background: #fbf8f2;
-  color: #6b736d;
+  background: #fff9f5;
+  color: #6e675f;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -100,7 +100,7 @@ body {
 }
 
 .nx-table tbody tr:hover {
-  background: #f4f8f4;
+  background: #fff3ee;
 }
 
 .nx-modal-shell {

@@ -140,11 +140,11 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                       <div className="flex justify-between items-start md:items-center flex-col md:flex-row gap-4">
                         <div className="flex items-center gap-5">
                            <div className="p-4 bg-white/10 rounded-2xl backdrop-blur-md">
-                               <Flag className="w-8 h-8 text-sky-300" />
+                               <Flag className="w-8 h-8 text-white" />
                            </div>
                            <div>
                               <h2 className="text-xl font-serif font-medium">Term Roadmap</h2>
-                              <p className="text-blue-200 text-sm mt-1">4-Term performance cycle for Year {termViewYear}.</p>
+                              <p className="text-white/80 text-sm mt-1">4-Term performance cycle for Year {termViewYear}.</p>
                            </div>
                         </div>
                         <div className="flex bg-white/10 p-1.5 rounded-2xl backdrop-blur-md">
@@ -152,7 +152,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                              <button 
                                key={yr}
                                onClick={() => setTermViewYear(yr)}
-                               className={`px-6 py-2 rounded-xl text-xs font-medium transition-all ${termViewYear === yr ? 'bg-white text-[#1F1A17] shadow-sm' : 'text-blue-200 hover:text-white'}`}
+                               className={`px-6 py-2 rounded-xl text-xs font-medium transition-all ${termViewYear === yr ? 'bg-white text-[#1F1A17] shadow-sm' : 'text-white/80 hover:text-white'}`}
                              >
                                 Year {yr}
                              </button>
@@ -205,7 +205,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                          </div>
                          <div>
                             <h2 className="text-xl font-serif font-medium">Performance Sync</h2>
-                            <p className="text-blue-200 text-sm mt-1">Full 7-day routine mapping for {student.name}.</p>
+                            <p className="text-white/80 text-sm mt-1">Full 7-day routine mapping for {student.name}.</p>
                          </div>
                       </div>
                    </div>
@@ -248,10 +248,10 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
            <div className="bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col xl:h-[calc(100vh-96px)] xl:sticky xl:top-6 overflow-hidden">
               <div className="p-6 border-b border-slate-100 bg-gradient-to-r from-[#0ea5e9] to-[#2563eb] text-white">
                  <h3 className="font-medium text-sm flex items-center gap-3">
-                    <Sparkles className="w-5 h-5 text-sky-300" />
+                    <Sparkles className="w-5 h-5 text-white" />
                     Pathly Advisor
                  </h3>
-                 <p className="text-[10px] text-blue-200 mt-2 font-medium opacity-90 uppercase tracking-widest">Consultancy Mode Active</p>
+                 <p className="text-[10px] text-white/80 mt-2 font-medium opacity-90 uppercase tracking-widest">Consultancy Mode Active</p>
               </div>
               <div className="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50/20 custom-scrollbar">
                  {chatHistory.length === 0 && (

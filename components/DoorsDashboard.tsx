@@ -156,10 +156,10 @@ const DoorsDashboard: React.FC<{ student: StudentProfile }> = ({ student }) => {
         <div className="flex items-start justify-between flex-col md:flex-row gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <DoorOpen className="w-5 h-5 text-sky-300" />
+              <DoorOpen className="w-5 h-5 text-white" />
               <h2 className="text-xl font-semibold tracking-tight">Academic Doors</h2>
             </div>
-            <p className="text-blue-200 text-sm mt-1">
+            <p className="text-white/80 text-sm mt-1">
               {data?.studentName} - Year {data?.currentYearLevel} - {data?.curriculum}
             </p>
           </div>
@@ -175,19 +175,19 @@ const DoorsDashboard: React.FC<{ student: StudentProfile }> = ({ student }) => {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5">
             <div className="bg-white/10 rounded-xl p-3 text-center">
               <div className="text-3xl font-bold text-emerald-300">{data.summary.open}</div>
-              <div className="text-[11px] uppercase tracking-wider text-blue-200 mt-1">Open</div>
+              <div className="text-[11px] uppercase tracking-wider text-white/80 mt-1">Open</div>
             </div>
             <div className="bg-white/10 rounded-xl p-3 text-center">
               <div className="text-3xl font-bold text-amber-300">{data.summary.narrowing}</div>
-              <div className="text-[11px] uppercase tracking-wider text-blue-200 mt-1">Narrowing</div>
+              <div className="text-[11px] uppercase tracking-wider text-white/80 mt-1">Narrowing</div>
             </div>
             <div className="bg-white/10 rounded-xl p-3 text-center">
               <div className="text-3xl font-bold text-rose-300">{data.summary.closed}</div>
-              <div className="text-[11px] uppercase tracking-wider text-blue-200 mt-1">Closed</div>
+              <div className="text-[11px] uppercase tracking-wider text-white/80 mt-1">Closed</div>
             </div>
             <div className="bg-white/10 rounded-xl p-3 text-center">
               <div className="text-3xl font-bold text-slate-200">{data.summary.at_risk}</div>
-              <div className="text-[11px] uppercase tracking-wider text-blue-200 mt-1">At risk</div>
+              <div className="text-[11px] uppercase tracking-wider text-white/80 mt-1">At risk</div>
             </div>
           </div>
         )}

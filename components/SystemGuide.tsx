@@ -64,7 +64,7 @@ function UniversityDetail({ uni }: { uni: University }) {
       <div className="bg-[#0ea5e9] px-5 py-4 text-white">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <div className="text-xs font-medium uppercase tracking-widest text-blue-200">Selected university</div>
+            <div className="text-xs font-medium uppercase tracking-widest text-white/80">Selected university</div>
             <h2 className="mt-1 text-lg font-semibold leading-tight">{uni.name}</h2>
             <p className="mt-1 text-sm text-slate-300">{uni.location} · {uni.country}</p>
           </div>
@@ -254,7 +254,7 @@ export const SystemGuide: React.FC = () => {
                   ['Merit credits', '3 points'],
                   ['Achieved credits', '2 points'],
                 ].map(([label, value]) => (
-                  <div key={label} className="flex justify-between border-b border-white/10 pb-2 text-sm"><span className="text-slate-300">{label}</span><span className="font-medium text-blue-200">{value}</span></div>
+                  <div key={label} className="flex justify-between border-b border-white/10 pb-2 text-sm"><span className="text-slate-300">{label}</span><span className="font-medium text-white/80">{value}</span></div>
                 ))}
               </div>
               <p className="mt-4 text-xs leading-relaxed text-slate-300">Based on best 80 credits at Level 3. Medicine/Law targets typically need very high rank scores plus prerequisites.</p>

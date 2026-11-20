@@ -5,30 +5,40 @@ interface NexpertMarkProps {
 }
 
 /**
- * Nexpert brand mark — "Open Door + Rising Path".
- * A bold rounded arch (the doorway) with a clean upward arrow rising through
- * it: once you know which doors are open, your path opens up. Bright sky→blue
- * gradient, two shapes only, crisp at favicon size.
+ * Nexpert brand mark — "Sunrise Door".
+ * A bold rounded arch (the doorway) framing a rising sun above a horizon line:
+ * through the open door, a bright future rises. Sky→blue gradient, three shapes,
+ * crisp at favicon size.
  */
 export function NexpertMark({ className = 'h-9 w-9' }: NexpertMarkProps) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" fill="none">
       <defs>
-        <linearGradient id="nx-mark-g" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="nx-mark-g" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#38bdf8" />
           <stop offset="1" stopColor="#2563eb" />
         </linearGradient>
       </defs>
       {/* open arch doorway */}
       <path
-        d="M12 42 V23 a12 12 0 0 1 24 0 V42"
+        d="M12 42V23a12 12 0 0 1 24 0v19"
         stroke="url(#nx-mark-g)"
-        strokeWidth="5.5"
+        strokeWidth="5"
         strokeLinecap="round"
         fill="none"
       />
-      {/* the rising path */}
-      <path d="M24 15 L33 31 H26.7 L24 26.2 L21.3 31 H15 Z" fill="url(#nx-mark-g)" />
+      {/* rising sun */}
+      <circle cx="24" cy="26.5" r="6.5" fill="url(#nx-mark-g)" />
+      {/* horizon */}
+      <line
+        x1="17"
+        y1="36"
+        x2="31"
+        y2="36"
+        stroke="url(#nx-mark-g)"
+        strokeWidth="4"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

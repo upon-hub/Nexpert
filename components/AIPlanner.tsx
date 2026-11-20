@@ -262,7 +262,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
                        <p className="mb-4 font-serif text-[#0f172a] font-medium text-lg leading-tight px-4">AI Counselor</p>
                        <div className="space-y-3">
                           <button className="block w-full text-left p-4 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 text-[#0f172a] text-xs font-medium shadow-sm transition-all hover:translate-x-1" onClick={() => setChatInput(`How does ${student.degreeTarget} change my subject selection?`)}>
-                             "Impact of ${student.degreeTarget}?"
+                             {`Impact of ${student.degreeTarget}?`}
                           </button>
                        </div>
                     </div>

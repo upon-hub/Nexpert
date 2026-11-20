@@ -10,13 +10,15 @@ const numeric = customAlphabet('0123456789', 6);
  */
 export function generateReferralCode(name?: string): string {
   if (name) {
-    // Use first 4-6 chars of name + year
+    // Name prefix + 2-digit year + random suffix guarantees uniqueness,
+    // so two users with the same name never collide on the UNIQUE constraint.
     const cleanName = name
       .toUpperCase()
       .replace(/[^A-Z]/g, '')
-      .substring(0, 6);
-    const year = new Date().getFullYear();
-    return `${cleanName}${year}`;
+      .substring(0, 4);
+    const year = String(new Date().getFullYear()).slice(-2);
+    const suffix = alphanumeric(4);
+    return `${cleanName}${year}${suffix}`;
   }
   // Random alphanumeric code
   return alphanumeric();

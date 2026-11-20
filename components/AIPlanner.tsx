@@ -110,7 +110,7 @@ const AIPlanner: React.FC<AIPlannerProps> = ({ student, activeView }) => {
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#0ea5e9] text-white">
             <Sparkles className="h-7 w-7" />
           </div>
-          <h3 className="mt-5 text-xl font-bold text-[#1a1613]">You've used your free AI requests</h3>
+          <h3 className="mt-5 text-xl font-bold text-[#0f172a]">You've used your free AI requests</h3>
           <p className="mt-3 text-sm leading-relaxed text-[#6b736d]">
             Your free plan includes a limited number of AI analyses. Your door status is still
             available — upgrade to continue with AI strategic plans, counselling and recommendations.

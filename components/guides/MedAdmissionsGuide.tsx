@@ -17,7 +17,7 @@ function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) 
         <thead>
           <tr>
             {head.map((h, i) => (
-              <th key={i} className="border-b border-slate-200 px-3 py-2 text-left font-semibold text-[#1a1613]">
+              <th key={i} className="border-b border-slate-200 px-3 py-2 text-left font-semibold text-[#0f172a]">
                 {h}
               </th>
             ))}
@@ -62,7 +62,7 @@ export function MedAdmissionsGuide({ onBack, initialTab }: { onBack?: () => void
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0ea5e9]">
             The medicine admissions guide
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-[-0.02em] text-[#1a1613] sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-[-0.02em] text-[#0f172a] sm:text-4xl">
             UCAT, interviews and the application timeline
           </h1>
           <p className="mt-3 max-w-3xl text-lg leading-relaxed text-[#6b736d]">
@@ -82,7 +82,7 @@ export function MedAdmissionsGuide({ onBack, initialTab }: { onBack?: () => void
               className={`whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium transition-colors ${
                 active === s.id
                   ? 'border-[#0ea5e9] text-[#0ea5e9]'
-                  : 'border-transparent text-[#6b736d] hover:text-[#1a1613]'
+                  : 'border-transparent text-[#6b736d] hover:text-[#0f172a]'
               }`}
             >
               {s.label}
@@ -104,7 +104,7 @@ function UCATSection() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold text-[#1a1613]">What is the UCAT ANZ?</h2>
+        <h2 className="text-2xl font-bold text-[#0f172a]">What is the UCAT ANZ?</h2>
         <p className="mt-3 leading-relaxed text-[#4b554e]">
           The UCAT ANZ (University Clinical Aptitude Test for Australia and New Zealand) is a
           two-hour, computer-based admissions test used by Australian and New Zealand universities
@@ -115,7 +115,7 @@ function UCATSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">The four subtests</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">The four subtests</h3>
         <p className="mt-2 text-sm text-[#4b554e]">
           Four separately timed, multiple-choice subtests. Total test time is roughly two hours and
           cannot be paused once begun.
@@ -134,7 +134,7 @@ function UCATSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">How it is scored</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">How it is scored</h3>
         <p className="mt-2 text-sm leading-relaxed text-[#4b554e]">
           The three cognitive subtests (Verbal Reasoning, Decision Making, Quantitative Reasoning)
           are each scaled to 300–900 and summed into a Total Scale Score of 900–2700. There is no
@@ -144,7 +144,7 @@ function UCATSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">Key dates for 2026 (for 2027 entry)</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">Key dates for 2026 (for 2027 entry)</h3>
         <div className="mt-4">
           <Table
             head={['Milestone', 'Date (2026)']}
@@ -162,7 +162,7 @@ function UCATSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">Test fees (AUD)</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">Test fees (AUD)</h3>
         <div className="mt-4">
           <Table
             head={['Fee type', 'Amount (AUD)']}
@@ -178,7 +178,7 @@ function UCATSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">How to prepare</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">How to prepare</h3>
         <p className="mt-2 text-sm leading-relaxed text-[#4b554e]">
           The UCAT is not a knowledge test — you cannot memorise your way to a high score. It assesses
           cognitive skills that improve with targeted, timed practice. Start 6–9 months early, use the
@@ -188,20 +188,20 @@ function UCATSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">Which universities use it</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">Which universities use it</h3>
         <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#4b554e]">
           <li>
-            <strong className="text-[#1a1613]">University of Auckland (2027 entry):</strong> UCAT
+            <strong className="text-[#0f172a]">University of Auckland (2027 entry):</strong> UCAT
             contributes 15% of selection, alongside GPA (60%) and MMI (25%). For 2028 entry, Auckland
             replaces UCAT with the Casper test.
           </li>
           <li>
-            <strong className="text-[#1a1613]">University of Otago:</strong> HSFY and Graduate applicants
+            <strong className="text-[#0f172a]">University of Otago:</strong> HSFY and Graduate applicants
             must meet annual thresholds. For 2026: Verbal Reasoning ≥ 20th percentile and Situational
             Judgement ≥ 10th percentile.
           </li>
           <li>
-            <strong className="text-[#1a1613]">Australia:</strong> Monash, UQ, Adelaide, UWA, UNSW,
+            <strong className="text-[#0f172a]">Australia:</strong> Monash, UQ, Adelaide, UWA, UNSW,
             Newcastle, Curtin and others use it for direct-entry medicine and dentistry.
           </li>
         </ul>
@@ -220,7 +220,7 @@ function InterviewsSection() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold text-[#1a1613]">Why the interview matters</h2>
+        <h2 className="text-2xl font-bold text-[#0f172a]">Why the interview matters</h2>
         <p className="mt-3 leading-relaxed text-[#4b554e]">
           The interview is a weighted, scored component, not a formality. At Auckland it contributes
           25% of selection; at Monash and UQ it is a mandatory gate. Grades and UCAT tell universities
@@ -230,7 +230,7 @@ function InterviewsSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">What is an MMI?</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">What is an MMI?</h3>
         <p className="mt-2 text-sm leading-relaxed text-[#4b554e]">
           The Multiple Mini Interview is the dominant format across Australia and New Zealand. You
           rotate through a series of short, independently scored stations — typically 6–10, each 5–10
@@ -239,7 +239,7 @@ function InterviewsSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">University of Auckland MMI (2026)</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">University of Auckland MMI (2026)</h3>
         <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#4b554e]">
           <li>8 stations — 7 assessed + 1 administrative (ID verification).</li>
           <li>Each assessed station: 30 seconds to read, then 3 minutes to respond.</li>
@@ -254,7 +254,7 @@ function InterviewsSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">University of Otago</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">University of Otago</h3>
         <p className="mt-2 text-sm leading-relaxed text-[#4b554e]">
           Otago does not require an MMI for the standard HSFY pathway — selection is based on academic
           performance and UCAT thresholds. Alternative-category and some equity applicants may attend a
@@ -263,20 +263,20 @@ function InterviewsSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">Common question types</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">Common question types</h3>
         <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#4b554e]">
-          <li><strong className="text-[#1a1613]">Ethical dilemmas</strong> — conflicting values, consider perspectives, propose a course of action.</li>
-          <li><strong className="text-[#1a1613]">Communication / role-play</strong> — explain a concept, break bad news, resolve a misunderstanding.</li>
-          <li><strong className="text-[#1a1613]">Motivation & self-reflection</strong> — why medicine, a time you failed.</li>
-          <li><strong className="text-[#1a1613]">Cultural competence & equity</strong> — Te Tiriti o Waitangi, Māori health equity.</li>
-          <li><strong className="text-[#1a1613]">Teamwork & leadership</strong> — conflict, leading under pressure.</li>
-          <li><strong className="text-[#1a1613]">Problem-solving / task-based</strong> — structured thinking under time.</li>
-          <li><strong className="text-[#1a1613]">Current health issues</strong> — reasoned, balanced discussion.</li>
+          <li><strong className="text-[#0f172a]">Ethical dilemmas</strong> — conflicting values, consider perspectives, propose a course of action.</li>
+          <li><strong className="text-[#0f172a]">Communication / role-play</strong> — explain a concept, break bad news, resolve a misunderstanding.</li>
+          <li><strong className="text-[#0f172a]">Motivation & self-reflection</strong> — why medicine, a time you failed.</li>
+          <li><strong className="text-[#0f172a]">Cultural competence & equity</strong> — Te Tiriti o Waitangi, Māori health equity.</li>
+          <li><strong className="text-[#0f172a]">Teamwork & leadership</strong> — conflict, leading under pressure.</li>
+          <li><strong className="text-[#0f172a]">Problem-solving / task-based</strong> — structured thinking under time.</li>
+          <li><strong className="text-[#0f172a]">Current health issues</strong> — reasoned, balanced discussion.</li>
         </ul>
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">How to prepare</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">How to prepare</h3>
         <p className="mt-2 text-sm leading-relaxed text-[#4b554e]">
           Understand your target university&rsquo;s exact format, practise out loud on camera, build a
           personal experience bank of 5–7 stories, learn an ethical-reasoning framework, research NZ/AU
@@ -292,7 +292,7 @@ function TimelineSection() {
   return (
     <div className="space-y-8">
       <div>
-        <h2 className="text-2xl font-bold text-[#1a1613]">Year 11 to offer</h2>
+        <h2 className="text-2xl font-bold text-[#0f172a]">Year 11 to offer</h2>
         <p className="mt-3 leading-relaxed text-[#4b554e]">
           Getting into medicine is a multi-year sequence of subject choices, tests, applications and
           interviews. Missing a deadline or dropping a subject can close a door permanently. Every
@@ -301,7 +301,7 @@ function TimelineSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">Year 11 — foundation and subject selection</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">Year 11 — foundation and subject selection</h3>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4b554e]">
           <li>Choose subjects strategically — medicine needs chemistry and biology; engineering needs calculus and physics.</li>
           <li>Aim for Excellence / high grades across the board.</li>
@@ -311,7 +311,7 @@ function TimelineSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">Year 12 — academic and UCAT foundation</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">Year 12 — academic and UCAT foundation</h3>
         <ul className="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[#4b554e]">
           <li>Aim for Merit and Excellence (NCEA Level 2 / IB Year 1 / Cambridge AS).</li>
           <li>Begin light UCAT prep with the official tutorials (15–20 min, a few times a week).</li>
@@ -321,7 +321,7 @@ function TimelineSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">Year 13 — the critical year, month by month</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">Year 13 — the critical year, month by month</h3>
         <div className="mt-4">
           <Table
             head={['Month', 'Milestone', 'Detail']}
@@ -341,7 +341,7 @@ function TimelineSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">NZ pathway: University of Auckland (2027 entry)</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">NZ pathway: University of Auckland (2027 entry)</h3>
         <div className="mt-4">
           <Table
             head={['Component', 'Weighting / note']}
@@ -357,7 +357,7 @@ function TimelineSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">NZ pathway: University of Otago (2027 entry)</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">NZ pathway: University of Otago (2027 entry)</h3>
         <div className="mt-4">
           <Table
             head={['Component', 'Requirement / note']}
@@ -373,7 +373,7 @@ function TimelineSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">AU direct-entry medicine</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">AU direct-entry medicine</h3>
         <div className="mt-4">
           <Table
             head={['University', 'Min ATAR', 'UCAT', 'Interview']}
@@ -393,7 +393,7 @@ function TimelineSection() {
       </div>
 
       <div>
-        <h3 className="text-lg font-semibold text-[#1a1613]">How Nexpert fits in</h3>
+        <h3 className="text-lg font-semibold text-[#0f172a]">How Nexpert fits in</h3>
         <p className="mt-2 text-sm leading-relaxed text-[#4b554e]">
           At every stage you are making decisions that open or close doors. The 12-Door Engine takes
           your current inputs and computes, for each target, whether the door is 🟢 OPEN, 🟡 NARROWING

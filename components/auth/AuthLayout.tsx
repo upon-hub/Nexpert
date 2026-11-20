@@ -62,7 +62,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         <div className="w-full max-w-md">
           <div className="xl:hidden flex items-center justify-center gap-3 mb-6">
             <NexpertMark className="h-9 w-9" />
-            <span className="text-xl font-bold tracking-tight text-[#1a1613]">Nexpert</span>
+            <span className="text-xl font-bold tracking-tight text-[#0f172a]">Nexpert</span>
           </div>
           {children}
         </div>

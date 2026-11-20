@@ -2,9 +2,9 @@
    Bright, positive, modern palette — coral primary + amber accent on warm white.
    Warm, optimistic, decision-first screens for parents and students. */
 :root {
-  --nexpert-ink: #1a1613;
-  --nexpert-muted: #6e675f;
-  --nexpert-line: #ece6dd;
+  --nexpert-ink: #0f172a;
+  --nexpert-muted: #475569;
+  --nexpert-line: #e2e8f0;
   --nexpert-surface: #ffffff;
   --nexpert-soft: #f0f9ff;
   --nexpert-brand: #0ea5e9;
@@ -85,7 +85,7 @@ body {
   top: 0;
   z-index: 1;
   background: #f0f9ff;
-  color: #6e675f;
+  color: #475569;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.03em;

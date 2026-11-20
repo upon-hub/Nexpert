@@ -69,7 +69,7 @@ export function UniversityShowcase() {
           <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0ea5e9]">
             Where your doors lead
           </p>
-          <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#1a1613] sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#0f172a] sm:text-4xl">
             The universities your child can actually reach
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-[#6b736d]">
@@ -98,7 +98,7 @@ export function UniversityShowcase() {
                       loading="lazy"
                     />
                   </div>
-                  <p className="mt-4 text-sm font-semibold text-[#1a1613]">{u.shortName}</p>
+                  <p className="mt-4 text-sm font-semibold text-[#0f172a]">{u.shortName}</p>
                   {u.qsRank && (
                     <p className="mt-1 text-xs text-[#6b736d]">QS {u.qsRank}</p>
                   )}

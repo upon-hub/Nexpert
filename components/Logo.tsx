@@ -8,7 +8,7 @@ interface NexpertMarkProps {
  * Nexpert brand mark — an open arch doorway with a beam of light rising
  * through it. The door is the product's core metaphor (12 university doors,
  * open / narrowing / closed); the ascending beam is the path that opens up
- * once you know which doors are open. A warm coral→amber sunrise gradient —
+ * once you know which doors are open. A bright sky→blue gradient —
  * bright, positive, forward-looking.
  *
  * Two shapes only: a bold rounded arch + a rising chevron. Reads clearly at
@@ -46,7 +46,7 @@ interface NexpertLogoProps {
 export function NexpertLogo({
   className = 'flex items-center gap-2.5',
   markClassName = 'h-9 w-9',
-  wordmarkClassName = 'text-xl font-extrabold tracking-tight text-[#1a1613]',
+  wordmarkClassName = 'text-xl font-extrabold tracking-tight text-[#0f172a]',
 }: NexpertLogoProps) {
   return (
     <span className={className}>

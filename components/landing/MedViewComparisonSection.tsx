@@ -75,12 +75,12 @@ export function MedViewComparisonSection({ onOpenGuide }: { onOpenGuide: () => v
         <p className="text-sm font-semibold uppercase tracking-[0.16em] text-[#0ea5e9]">
           Tutor-led coaching vs data-driven determinism
         </p>
-        <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#1a1613] sm:text-4xl">
+        <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#0f172a] sm:text-4xl">
           MedView vs Nexpert: the climb vs the map
         </h2>
 
         <div className="mt-6 rounded-2xl border border-[#0284c7]/40 bg-[#f0f9ff] p-6">
-          <p className="text-lg font-medium leading-relaxed text-[#1a1613]">
+          <p className="text-lg font-medium leading-relaxed text-[#0f172a]">
             We don&rsquo;t sell tutor hype — we compute deterministically. MedView connects you with
             people who can coach you; Nexpert connects you with the data that tells you where you
             actually stand.
@@ -91,8 +91,8 @@ export function MedViewComparisonSection({ onOpenGuide }: { onOpenGuide: () => v
           <table className="w-full min-w-[720px] border-collapse text-sm">
             <thead>
               <tr className="border-b-2 border-[#0ea5e9]">
-                <th className="px-3 py-3 text-left font-semibold text-[#1a1613]">Dimension</th>
-                <th className="px-3 py-3 text-left font-semibold text-[#1a1613]">
+                <th className="px-3 py-3 text-left font-semibold text-[#0f172a]">Dimension</th>
+                <th className="px-3 py-3 text-left font-semibold text-[#0f172a]">
                   MedView (tutoring)
                 </th>
                 <th className="px-3 py-3 text-left font-semibold text-[#0ea5e9]">
@@ -103,7 +103,7 @@ export function MedViewComparisonSection({ onOpenGuide }: { onOpenGuide: () => v
             <tbody>
               {ROWS.map((row) => (
                 <tr key={row.dimension} className="align-top border-b border-slate-100">
-                  <td className="px-3 py-4 font-semibold text-[#1a1613]">{row.dimension}</td>
+                  <td className="px-3 py-4 font-semibold text-[#0f172a]">{row.dimension}</td>
                   <td className="px-3 py-4 leading-relaxed text-[#6b736d]">{row.medview}</td>
                   <td className="px-3 py-4 leading-relaxed text-[#4b554e]">{row.nexpert}</td>
                 </tr>
@@ -113,7 +113,7 @@ export function MedViewComparisonSection({ onOpenGuide }: { onOpenGuide: () => v
         </div>
 
         <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-lg font-medium text-[#1a1613]">
+          <p className="text-lg font-medium text-[#0f172a]">
             MedView sells the climb. Nexpert shows you the map. Use the map first — then decide
             whether you need a guide.
           </p>

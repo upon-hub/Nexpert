@@ -5,34 +5,30 @@ interface NexpertMarkProps {
 }
 
 /**
- * Nexpert brand mark — an open arch doorway with a beam of light rising
- * through it. The door is the product's core metaphor (12 university doors,
- * open / narrowing / closed); the ascending beam is the path that opens up
- * once you know which doors are open. A bright sky→blue gradient —
- * bright, positive, forward-looking.
- *
- * Two shapes only: a bold rounded arch + a rising chevron. Reads clearly at
- * favicon size and stays crisp at any scale.
+ * Nexpert brand mark — "Open Door + Rising Path".
+ * A bold rounded arch (the doorway) with a clean upward arrow rising through
+ * it: once you know which doors are open, your path opens up. Bright sky→blue
+ * gradient, two shapes only, crisp at favicon size.
  */
 export function NexpertMark({ className = 'h-9 w-9' }: NexpertMarkProps) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true" fill="none">
       <defs>
         <linearGradient id="nx-mark-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#0ea5e9" />
+          <stop offset="0" stopColor="#38bdf8" />
           <stop offset="1" stopColor="#2563eb" />
         </linearGradient>
       </defs>
       {/* open arch doorway */}
       <path
-        d="M9 41 V21 a15 15 0 0 1 30 0 V41"
+        d="M12 42 V23 a12 12 0 0 1 24 0 V42"
         stroke="url(#nx-mark-g)"
-        strokeWidth="6"
+        strokeWidth="5.5"
         strokeLinecap="round"
         fill="none"
       />
-      {/* the light — the path revealed through the open door */}
-      <path d="M24 13 L35 31 H28.5 L24 24.5 L19.5 31 H13 Z" fill="url(#nx-mark-g)" />
+      {/* the rising path */}
+      <path d="M24 15 L33 31 H26.7 L24 26.2 L21.3 31 H15 Z" fill="url(#nx-mark-g)" />
     </svg>
   );
 }

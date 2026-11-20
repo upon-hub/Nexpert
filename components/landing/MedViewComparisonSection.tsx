@@ -104,7 +104,7 @@ export function MedViewComparisonSection({ onOpenGuide }: { onOpenGuide: () => v
               {ROWS.map((row) => (
                 <tr key={row.dimension} className="align-top border-b border-slate-100">
                   <td className="px-3 py-4 font-semibold text-[#0f172a]">{row.dimension}</td>
-                  <td className="px-3 py-4 leading-relaxed text-[#6b736d]">{row.medview}</td>
+                  <td className="px-3 py-4 leading-relaxed text-[#64748b]">{row.medview}</td>
                   <td className="px-3 py-4 leading-relaxed text-[#4b554e]">{row.nexpert}</td>
                 </tr>
               ))}

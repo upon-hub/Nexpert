@@ -29,7 +29,7 @@ export function WhyItMattersSection() {
       <div className="mx-auto max-w-4xl px-6 lg:px-8">
         <SectionEyebrow>The decision behind the decision</SectionEyebrow>
         <SectionTitle>Why a university choice changes a life</SectionTitle>
-        <p className="mt-5 text-lg leading-relaxed text-[#6b736d]">
+        <p className="mt-5 text-lg leading-relaxed text-[#64748b]">
           Choosing a university is not like choosing a phone plan or a car. It is one of the
           few decisions a young person makes that quietly shapes the next forty years — their
           career, their earning power, their friendships, where they live, and how they see
@@ -69,7 +69,7 @@ function LifeFactor({ title, body }: { title: string; body: string }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-[#f8fafc] p-6">
       <h3 className="text-lg font-semibold text-[#0f172a]">{title}</h3>
-      <p className="mt-2 text-[15px] leading-relaxed text-[#6b736d]">{body}</p>
+      <p className="mt-2 text-[15px] leading-relaxed text-[#64748b]">{body}</p>
     </div>
   );
 }
@@ -80,7 +80,7 @@ export function DoorsExplainedSection() {
       <div className="mx-auto max-w-4xl px-6 lg:px-8">
         <SectionEyebrow>The 12 doors</SectionEyebrow>
         <SectionTitle>What it means when a door is open, narrowing, or closed</SectionTitle>
-        <p className="mt-5 text-lg leading-relaxed text-[#6b736d]">
+        <p className="mt-5 text-lg leading-relaxed text-[#64748b]">
           Nexpert describes university entry as a hallway with twelve doors. Each door is a
           distinct pathway into a programme, and at any point in a student's schooling it is
           open, narrowing, or closed.
@@ -125,7 +125,7 @@ function DoorStatus({ label, color, body }: { label: string; color: string; body
       <span className={`mt-1 h-3 w-3 flex-shrink-0 rounded-full ${color}`} />
       <div>
         <h3 className="text-lg font-semibold text-[#0f172a]">{label}</h3>
-        <p className="mt-1 leading-relaxed text-[#6b736d]">{body}</p>
+        <p className="mt-1 leading-relaxed text-[#64748b]">{body}</p>
       </div>
     </div>
   );
@@ -165,7 +165,7 @@ export function WhatsNextSection() {
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
         <SectionEyebrow>After a door opens</SectionEyebrow>
         <SectionTitle>What's next, year by year</SectionTitle>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#6b736d]">
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#64748b]">
           Knowing a door is open is only the first step. The work of walking through it —
           subjects, tests, applications, scholarships and timing — is where most families feel
           uncertain. Here is the roadmap.
@@ -178,7 +178,7 @@ export function WhatsNextSection() {
               <p className="mt-1 text-sm font-medium text-[#0ea5e9]">{s.sub}</p>
               <ul className="mt-4 space-y-3">
                 {s.items.map((item, i) => (
-                  <li key={i} className="flex gap-2 text-sm leading-relaxed text-[#6b736d]">
+                  <li key={i} className="flex gap-2 text-sm leading-relaxed text-[#64748b]">
                     <span className="mt-1.5 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[#0284c7]" />
                     {item}
                   </li>
@@ -216,7 +216,7 @@ export function QualificationsAtAGlanceSection({ onOpenGuide }: { onOpenGuide: (
       <div className="mx-auto max-w-5xl px-6 lg:px-8">
         <SectionEyebrow>The three qualification systems</SectionEyebrow>
         <SectionTitle>NCEA, IB and Cambridge — what they actually mean</SectionTitle>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#6b736d]">
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#64748b]">
           Most New Zealand students will meet one of three qualification systems. Each has
           different strengths and interacts differently with NZ, Australian and UK admissions.
         </p>
@@ -226,7 +226,7 @@ export function QualificationsAtAGlanceSection({ onOpenGuide }: { onOpenGuide: (
             <div key={q.name} className="flex flex-col rounded-2xl border border-slate-200 bg-white p-6">
               <h3 className="text-lg font-bold text-[#0f172a]">{q.name}</h3>
               <p className="mt-1 text-sm text-[#0ea5e9]">{q.full}</p>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#6b736d]">{q.body}</p>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-[#64748b]">{q.body}</p>
             </div>
           ))}
         </div>

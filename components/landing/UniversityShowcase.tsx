@@ -72,7 +72,7 @@ export function UniversityShowcase() {
           <h2 className="mt-3 text-3xl font-bold tracking-[-0.02em] text-[#0f172a] sm:text-4xl">
             The universities your child can actually reach
           </h2>
-          <p className="mt-4 text-lg leading-relaxed text-[#6b736d]">
+          <p className="mt-4 text-lg leading-relaxed text-[#64748b]">
             Nexpert tracks entry to the universities New Zealand and Australian families
             most commonly choose — from local pathways to the Group of Eight, Oxbridge and
             the Russell Group.
@@ -100,7 +100,7 @@ export function UniversityShowcase() {
                   </div>
                   <p className="mt-4 text-sm font-semibold text-[#0f172a]">{u.shortName}</p>
                   {u.qsRank && (
-                    <p className="mt-1 text-xs text-[#6b736d]">QS {u.qsRank}</p>
+                    <p className="mt-1 text-xs text-[#64748b]">QS {u.qsRank}</p>
                   )}
                 </div>
               ))}

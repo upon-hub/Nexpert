@@ -65,7 +65,7 @@ export function MedAdmissionsGuide({ onBack, initialTab }: { onBack?: () => void
           <h1 className="mt-2 text-3xl font-bold tracking-[-0.02em] text-[#0f172a] sm:text-4xl">
             UCAT, interviews and the application timeline
           </h1>
-          <p className="mt-3 max-w-3xl text-lg leading-relaxed text-[#6b736d]">
+          <p className="mt-3 max-w-3xl text-lg leading-relaxed text-[#64748b]">
             Everything a New Zealand or Australian student needs to know to keep the medicine door
             open — the admission test, the interview, and when each milestone opens and closes.
             Every figure below is drawn from a published source; where we could not verify, we say so.
@@ -82,7 +82,7 @@ export function MedAdmissionsGuide({ onBack, initialTab }: { onBack?: () => void
               className={`whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium transition-colors ${
                 active === s.id
                   ? 'border-[#0ea5e9] text-[#0ea5e9]'
-                  : 'border-transparent text-[#6b736d] hover:text-[#0f172a]'
+                  : 'border-transparent text-[#64748b] hover:text-[#0f172a]'
               }`}
             >
               {s.label}

@@ -1,6 +1,6 @@
 /* Nexpert product UI baseline
-   Bright, positive, modern palette — coral primary + amber accent on warm white.
-   Warm, optimistic, decision-first screens for parents and students. */
+   Bright, positive, modern palette — sky blue primary + cyan accent on cool white.
+   Bright, optimistic, decision-first screens for parents and students. */
 :root {
   --nexpert-ink: #0f172a;
   --nexpert-muted: #475569;
@@ -9,7 +9,7 @@
   --nexpert-soft: #f0f9ff;
   --nexpert-brand: #0ea5e9;
   --nexpert-brand-dark: #0284c7;
-  --nexpert-gold: #2563eb;
+  --nexpert-accent: #2563eb;
   --nexpert-good: #16a34a;
   --nexpert-warn: #d97706;
   --nexpert-danger: #e11d48;

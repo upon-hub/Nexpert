@@ -69,7 +69,7 @@ export function QualificationsGuide({ onBack, initialTab }: { onBack?: () => voi
           <h1 className="mt-2 text-3xl font-bold tracking-[-0.02em] text-[#0f172a] sm:text-4xl">
             NCEA, IB and Cambridge — scoring, conversion and entry
           </h1>
-          <p className="mt-3 max-w-3xl text-lg leading-relaxed text-[#6b736d]">
+          <p className="mt-3 max-w-3xl text-lg leading-relaxed text-[#64748b]">
             The three secondary qualifications most commonly studied in New Zealand, and how
             they compare for university entry across New Zealand, Australia and the UK. Every
             number below is drawn from a published source; where we could not verify a figure,
@@ -87,7 +87,7 @@ export function QualificationsGuide({ onBack, initialTab }: { onBack?: () => voi
               className={`whitespace-nowrap border-b-2 px-3 py-3 text-sm font-medium transition-colors ${
                 active === s.id
                   ? 'border-[#0ea5e9] text-[#0ea5e9]'
-                  : 'border-transparent text-[#6b736d] hover:text-[#0f172a]'
+                  : 'border-transparent text-[#64748b] hover:text-[#0f172a]'
               }`}
             >
               {s.label}
@@ -351,8 +351,8 @@ function ChoiceCard({ title, tag, best, body }: { title: string; tag: string; be
       <h3 className="text-lg font-bold text-[#0f172a]">{title}</h3>
       <p className="mt-1 text-sm text-[#0ea5e9]">{tag}</p>
       <p className="mt-3 text-sm font-semibold text-[#0f172a]">Best for:</p>
-      <p className="text-sm text-[#6b736d]">{best}</p>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-[#6b736d]">{body}</p>
+      <p className="text-sm text-[#64748b]">{best}</p>
+      <p className="mt-3 flex-1 text-sm leading-relaxed text-[#64748b]">{body}</p>
     </div>
   );
 }

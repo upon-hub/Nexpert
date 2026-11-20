@@ -176,7 +176,7 @@ export function LandingPage({
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              'radial-gradient(56rem 44rem at 76% -12%, rgba(14,165,233,0.16), transparent 62%), radial-gradient(44rem 40rem at -10% 110%, rgba(255,176,58,0.20), transparent 60%), radial-gradient(34rem 30rem at 50% 115%, rgba(14,165,233,0.10), transparent 60%)',
+              'radial-gradient(56rem 44rem at 76% -12%, rgba(14,165,233,0.16), transparent 62%), radial-gradient(44rem 40rem at -10% 110%, rgba(14,165,233,0.16), transparent 60%), radial-gradient(34rem 30rem at 50% 115%, rgba(14,165,233,0.10), transparent 60%)',
           }}
         />
         <div

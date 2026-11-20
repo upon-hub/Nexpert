@@ -1,0 +1,15 @@
+<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="c2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+  </defs>
+  <!-- left door (closed) -->
+  <rect x="7" y="16" width="9" height="24" rx="4.5" fill="url(#c2)"/>
+  <!-- right door (closed) -->
+  <rect x="32" y="16" width="9" height="24" rx="4.5" fill="url(#c2)"/>
+  <!-- centre door (open arch + rising arrow) -->
+  <path d="M19.5 40V25a4.5 4.5 0 0 1 9 0V40" stroke="url(#c2)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M24 14.5 27.5 21h-2L24 17.9 22.5 21h-2z" fill="url(#c2)"/>
+</svg>

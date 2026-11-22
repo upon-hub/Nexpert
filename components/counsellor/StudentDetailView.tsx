@@ -64,7 +64,7 @@ export default function StudentDetailView({ studentId, onBack }: Props) {
     ? `Projected Rank Score: ${s.projected_ncea_rank_score ?? '?'} / 320`
     : s.curriculum === 'IB'
       ? `Projected IB: ${s.projected_ib_points ?? '?'} / 45`
-      : `Projected UCAS: ${s.projected_cie_ucas_points ?? '?'}`;
+      : `Projected NZ CIE: ${s.projected_cie_ucas_points ?? '?'}`;
 
   return (
     <div className="min-h-screen bg-slate-50">

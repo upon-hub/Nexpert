@@ -67,7 +67,7 @@ export function HowItWorksPage() {
           name: 'How does Nexpert determine which university doors are open?',
           acceptedAnswer: {
             '@type': 'Answer',
-            text: 'A deterministic engine scores 12 admission pathways against curriculum-specific rank score, IB points or UCAS tariff thresholds, plus required subjects and admission test bands. Same inputs always produce the same output.',
+            text: 'A deterministic engine scores 12 admission pathways against curriculum-specific rank score, IB points or NZ CIE rank score thresholds, plus required subjects and admission test bands. Same inputs always produce the same output.',
           },
         },
       ],

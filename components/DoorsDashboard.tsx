@@ -65,7 +65,7 @@ const STATUS_ORDER: Record<DoorStatus, number> = { OPEN: 0, NARROWING: 1, CLOSED
 
 function projectedScoreConfig(curriculum: string): { min: number; max: number; label: string; step: number } {
   if (curriculum === 'IB') return { min: 20, max: 45, label: 'IB Diploma points (24-45)', step: 1 };
-  if (curriculum === 'Cambridge') return { min: 0, max: 200, label: 'UCAS tariff points (A-Level)', step: 4 };
+  if (curriculum === 'Cambridge') return { min: 0, max: 200, label: 'NZ CIE rank score (A-Level)', step: 4 };
   return { min: 0, max: 320, label: 'NCEA Rank Score (0-320)', step: 4 };
 }
 

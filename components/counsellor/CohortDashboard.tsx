@@ -163,7 +163,7 @@ export default function CohortDashboard({ school, onSelectStudent, onLogout, cou
                 const displayTraj = doorView?.trajectory ?? s.worst_trajectory;
                 const score = s.curriculum === 'NCEA' ? `${s.projected_ncea_rank_score ?? '?'}/320`
                   : s.curriculum === 'IB' ? `${s.projected_ib_points ?? '?'}/45`
-                    : `${s.projected_cie_ucas_points ?? '?'} UCAS`;
+                    : `${s.projected_cie_ucas_points ?? '?'} NZ CIE`;
                 return (
                   <tr key={s.id} className="cursor-pointer" onClick={() => onSelectStudent(s.id)}>
                     <td>

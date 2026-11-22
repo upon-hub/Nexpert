@@ -61,7 +61,7 @@ export const DOOR_DEFINITIONS: DoorSeed[] = [
     required_subjects: ['Calculus', 'Physics'],
     sort_order: 20,
     description: 'Competitive entry to BE(Hons) and similar. Calculus + Physics required at L3.',
-    notes: 'UoA & AUT BE(Hons) guaranteed entry Rank Score 250 + 14 L3 credits each in Calculus & Physics.',
+    notes: 'UoA & AUT BE(Hons) guaranteed entry Rank Score 250 + 14 L3 credits each in Calculus & Physics. Canterbury does NOT use NCEA rank score: requires 14 L3 credits in calculus (incl. differentiation + integration) + physics + chemistry (chemistry not required for Computer/Electrical/Mechatronics/Software). CIE NOTE: NZ universities use NZ CIE rank score (0-420, BE(Hons)=300), not UCAS tariff — threshold_cie_ucas_points field is wrong scale, pending rename/revalue.',
   },
   {
     id: 'nz_med_uoa_hsfy',

@@ -250,7 +250,7 @@ function ConversionSection() {
             ['~165', 'Bachelor of Science (general), Bachelor of Education'],
             ['~180', 'Bachelor of Commerce, Design, Communications'],
             ['~200', 'Bachelor of Health Sciences, Biomedical Science, conjoints'],
-            ['~260', 'Bachelor of Engineering (Honours)'],
+            ['~250', 'Bachelor of Engineering (Honours)'],
             ['~280', 'Bachelor of Nursing, Architectural Studies'],
           ]}
         />

@@ -48,8 +48,8 @@ export const NZ_UNIVERSITIES: EnhancedUniversity[] = [
           { id: 'biomed', name: 'Biomedical Engineering', description: 'Engineering solutions for healthcare', careerPaths: ['Biomedical Engineer', 'Medical Device Designer', 'Research Scientist'], keySubjects: ['Biology', 'Biomechanics', 'Medical Imaging'], relatedMajors: ['Chemical', 'Electrical'] }
         ],
         requirements: {
-          ncea: { rankScore: 260, literacyCredits: 10, numeracyCredits: 10, specificSubjects: ['Calculus', 'Physics'], ueRequired: true },
-          ib: { minimumPoints: 33, hlSubjects: ['Mathematics', 'Physics'], slSubjects: [], minimumHLScore: 5 },
+          ncea: { rankScore: 250, literacyCredits: 10, numeracyCredits: 10, specificSubjects: ['Calculus', 'Physics'], ueRequired: true },
+          ib: { minimumPoints: 32, hlSubjects: ['Mathematics', 'Physics'], slSubjects: [], minimumHLScore: 5 },
           cambridge: { ucasPoints: 120, aLevels: ['Mathematics', 'Physics'], asLevels: [], minimumGrades: { 'Mathematics': 'B', 'Physics': 'B' } },
           atar: 90
         },
@@ -67,7 +67,7 @@ export const NZ_UNIVERSITIES: EnhancedUniversity[] = [
           { id: 'gp', name: 'General Practice', description: 'Primary healthcare', careerPaths: ['General Practitioner', 'Family Doctor'], keySubjects: ['Anatomy', 'Physiology', 'Pathology'], relatedMajors: [] }
         ],
         requirements: {
-          ncea: { rankScore: 280, literacyCredits: 10, numeracyCredits: 10, specificSubjects: ['Biology', 'Chemistry', 'Physics or Calculus'], ueRequired: true },
+          ncea: { rankScore: 280, literacyCredits: 10, numeracyCredits: 10, specificSubjects: [], ueRequired: true },
           ib: { minimumPoints: 36, hlSubjects: ['Biology', 'Chemistry'], slSubjects: ['Mathematics'], minimumHLScore: 6 },
           cambridge: { ucasPoints: 140, aLevels: ['Biology', 'Chemistry'], asLevels: ['Mathematics'], minimumGrades: { 'Biology': 'A', 'Chemistry': 'A' } },
           atar: 95
@@ -200,7 +200,7 @@ export const NZ_UNIVERSITIES: EnhancedUniversity[] = [
           { id: 'pre-pharm', name: 'Pre-Pharmacy', description: 'Pathway to BPharm', careerPaths: ['Pharmacist', 'Clinical Pharmacist'], keySubjects: ['Biology', 'Chemistry'], relatedMajors: [] }
         ],
         requirements: {
-          ncea: { rankScore: 280, literacyCredits: 10, numeracyCredits: 10, specificSubjects: ['Biology', 'Chemistry', 'Physics or Calculus'], ueRequired: true },
+          ncea: { rankScore: 280, literacyCredits: 10, numeracyCredits: 10, specificSubjects: [], ueRequired: true },
           ib: { minimumPoints: 36, hlSubjects: ['Biology', 'Chemistry'], slSubjects: [], minimumHLScore: 6 },
           cambridge: { ucasPoints: 140, aLevels: ['Biology', 'Chemistry'], asLevels: [], minimumGrades: { 'Biology': 'A', 'Chemistry': 'A' } },
           atar: 95
@@ -219,7 +219,7 @@ export const NZ_UNIVERSITIES: EnhancedUniversity[] = [
           { id: 'dent', name: 'Dentistry', description: 'General dental practice', careerPaths: ['Dentist', 'Oral Surgeon', 'Orthodontist'], keySubjects: ['Anatomy', 'Oral Biology', 'Dental Materials'], relatedMajors: [] }
         ],
         requirements: {
-          ncea: { rankScore: 280, literacyCredits: 10, numeracyCredits: 10, specificSubjects: ['Biology', 'Chemistry', 'Physics or Calculus'], ueRequired: true },
+          ncea: { rankScore: 280, literacyCredits: 10, numeracyCredits: 10, specificSubjects: [], ueRequired: true },
           ib: { minimumPoints: 36, hlSubjects: ['Biology', 'Chemistry'], slSubjects: [], minimumHLScore: 6 },
           cambridge: { ucasPoints: 140, aLevels: ['Biology', 'Chemistry'], asLevels: [], minimumGrades: { 'Biology': 'A', 'Chemistry': 'A' } },
           atar: 95
@@ -334,8 +334,9 @@ export const NZ_UNIVERSITIES: EnhancedUniversity[] = [
           { id: 'soft', name: 'Software Engineering', description: 'Software development', careerPaths: ['Software Engineer', 'Developer'], keySubjects: ['Programming', 'Software Design', 'Algorithms'], relatedMajors: [] }
         ],
         requirements: {
-          ncea: { rankScore: 260, literacyCredits: 10, numeracyCredits: 10, specificSubjects: ['Calculus', 'Physics'], ueRequired: true },
-          ib: { minimumPoints: 33, hlSubjects: ['Mathematics', 'Physics'], slSubjects: [], minimumHLScore: 5 },
+          // FLAG: Canterbury does NOT use NCEA rank score. Actual entry = 14 L3 credits in calculus (incl. differentiation+integration) + physics + chemistry. rankScore below is indicative only.
+          ncea: { rankScore: 250, literacyCredits: 10, numeracyCredits: 10, specificSubjects: ['Calculus', 'Physics'], ueRequired: true },
+          ib: { minimumPoints: 32, hlSubjects: ['Mathematics', 'Physics'], slSubjects: [], minimumHLScore: 5 },
           cambridge: { ucasPoints: 120, aLevels: ['Mathematics', 'Physics'], asLevels: [], minimumGrades: { 'Mathematics': 'B', 'Physics': 'B' } },
           atar: 90
         },

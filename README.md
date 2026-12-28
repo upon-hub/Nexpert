@@ -52,7 +52,7 @@ npm run db:migrate                  # base schema
 npm run db:migrate:ai               # AI config tables
 npm run db:migrate:doors            # door definitions schema
 npm run db:migrate:counsellor       # counsellor MVP tables
-npm run db:seed                     # seeds admin@nexpert.co.nz / TestPassword123
+npm run db:seed                     # seeds admin@nexpert.co.nz (password: SEED_ADMIN_PASSWORD, or printed once)
 npm run db:seed:doors               # 12 door definitions + ATAR bands
 npm run dev                         # tsx watch — auto-restarts on file change
 
@@ -64,7 +64,7 @@ npm run dev
 
 Open `http://localhost:3000`. Log in with the seeded test account:
 - **Email**: `admin@nexpert.co.nz`
-- **Password**: `TestPassword123`
+- **Password**: the `SEED_ADMIN_PASSWORD` you set in `api/.env`, or the random one `db:seed` printed
 
 If `npm run db:migrate` fails with `ECONNREFUSED` on port 5432, Postgres isn't running. Start it (`sudo service postgresql start`) and confirm your `DATABASE_URL` matches the credentials you created.
 

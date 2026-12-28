@@ -14,7 +14,7 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-nexpert}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexpert_live_password}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/live/.env.live}
       POSTGRES_DB: ${POSTGRES_DB:-nexpert_live}
     volumes:
       - live_db_data:/var/lib/postgresql/data
@@ -24,7 +24,7 @@ services:
       timeout: 3s
       retries: 20
     ports:
-      - "${POSTGRES_PORT:-5433}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"   # host-only; never expose Postgres publicly
 
   redis:
     image: redis:7-alpine
@@ -51,9 +51,9 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3001
-      DATABASE_URL: postgresql://${POSTGRES_USER:-nexpert}:${POSTGRES_PASSWORD:-nexpert_live_password}@db:5432/${POSTGRES_DB:-nexpert_live}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nexpert}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in deploy/live/.env.live}@db:5432/${POSTGRES_DB:-nexpert_live}
       REDIS_URL: redis://redis:6379
-      JWT_SECRET: ${JWT_SECRET:-change-this-live-jwt-secret-to-a-long-random-value}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (32+ random chars) in deploy/live/.env.live}
       FRONTEND_URL: ${FRONTEND_URL:-https://nexpert.co.nz}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       AZURE_FOUNDRY_API_KEY: ${AZURE_FOUNDRY_API_KEY:-}
@@ -76,6 +76,7 @@ services:
       SMTP_PASSWORD: ${SMTP_PASSWORD:-}
       SMTP_FROM: ${SMTP_FROM:-noreply@nexpert.co.nz}
       ADMIN_EMAILS: ${ADMIN_EMAILS:-admin@nexpert.co.nz}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-}
       PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-paypal-live-placeholder-client-id}
       PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-paypal-live-placeholder-client-secret}
       PAYPAL_WEBHOOK_ID: ${PAYPAL_WEBHOOK_ID:-paypal-live-placeholder-webhook}

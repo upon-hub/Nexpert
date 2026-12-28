@@ -23,7 +23,7 @@ npm install
 npm run dev
 ```
 
-- Family product: `http://localhost:3000` — login `admin@nexpert.co.nz / TestPassword123`
+- Family product: `http://localhost:3000` — login `admin@nexpert.co.nz` with `SEED_ADMIN_PASSWORD` (or the random password `db:seed` printed)
 - Counsellor product: `http://localhost:3000/counsellor` — login `demo@nexpert.nz / demo`
 
 Minimum env: `DATABASE_URL`, `JWT_SECRET` (≥32 chars), `GEMINI_API_KEY` (placeholder works for counsellor MVP — has deterministic fallback).

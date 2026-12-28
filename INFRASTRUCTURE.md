@@ -33,7 +33,7 @@ npm install && npm run dev      # :3000
 ```
 
 Test accounts after `db:seed` + `db:seed:demo`:
-- Family product: `admin@nexpert.co.nz / TestPassword123`
+- Family product: `admin@nexpert.co.nz` with `SEED_ADMIN_PASSWORD` (or the random password `db:seed` printed)
 - Counsellor product: `demo@nexpert.nz / demo`
 
 ---

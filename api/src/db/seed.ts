@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import bcrypt from 'bcrypt';
 import { nanoid } from 'nanoid';
 import { pool, query } from '../config/database.js';
@@ -11,8 +12,14 @@ async function seed() {
     try {
       await client.query('BEGIN');
 
-      // Create test users
-      const passwordHash = await bcrypt.hash('TestPassword123', 10);
+      // Admin user password: from SEED_ADMIN_PASSWORD, or a random one shown once.
+      // Never a fixed value: this repo is public and live:reset runs this seed.
+      const providedPassword = process.env.SEED_ADMIN_PASSWORD || undefined; // empty counts as unset
+      if (providedPassword !== undefined && providedPassword.length < 12) {
+        throw new Error('SEED_ADMIN_PASSWORD must be at least 12 characters.');
+      }
+      const adminPassword = providedPassword ?? randomBytes(18).toString('base64url');
+      const passwordHash = await bcrypt.hash(adminPassword, 10);
 
       // Admin/test user
       const adminResult = await client.query(
@@ -26,6 +33,9 @@ async function seed() {
       if (adminResult.rows.length > 0) {
         const adminId = adminResult.rows[0].id;
         console.log('Created admin user:', adminId);
+        if (providedPassword === undefined) {
+          console.log(`Generated admin password (shown once, store it now): ${adminPassword}`);
+        }
 
         // Create user settings
         await client.query(
